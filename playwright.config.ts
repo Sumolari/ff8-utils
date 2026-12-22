@@ -13,7 +13,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `npm run start -- --port ${PORT}`,
+    command: `next start --port ${PORT}`,
     url: `http://localhost:${PORT}/en/junctions/all`,
   },
 });

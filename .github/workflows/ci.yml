@@ -27,8 +27,8 @@ jobs:
       - run: npm ci
       - run: npx --no -- biome ci
 
-  build:
-    name: type check and build
+  unit:
+    name: unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,7 +40,23 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run test:coverage
+
+  build:
+    name: type check, build and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx --no -- playwright install --with-deps chromium-headless-shell
+      - run: npm run test:e2e
 
   commitlint:
     runs-on: ubuntu-latest

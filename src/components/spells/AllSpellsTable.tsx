@@ -1,6 +1,5 @@
 'use client';
 
-import { Tooltip } from '@nextui-org/react';
 import {
   type SortDescriptor,
   Table,
@@ -8,7 +7,8 @@ import {
   TableColumn,
   TableHeader,
   TableRow,
-} from '@nextui-org/table';
+  Tooltip,
+} from '@nextui-org/react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import {

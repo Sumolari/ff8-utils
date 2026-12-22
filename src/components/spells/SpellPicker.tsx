@@ -1,13 +1,14 @@
 'use client';
 
 import {
+  Button,
   Drawer,
   DrawerBody,
   DrawerContent,
   DrawerFooter,
   DrawerHeader,
-} from '@nextui-org/drawer';
-import { Button, useDisclosure } from '@nextui-org/react';
+  useDisclosure,
+} from '@nextui-org/react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import {

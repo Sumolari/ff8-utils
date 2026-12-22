@@ -1,11 +1,11 @@
-import { Button } from '@nextui-org/button';
 import {
+  Button,
   Dropdown,
   DropdownItem,
   DropdownMenu,
   DropdownTrigger,
-} from '@nextui-org/dropdown';
-import { NavbarItem } from '@nextui-org/navbar';
+  NavbarItem,
+} from '@nextui-org/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown } from '@/components/icons/ChevronDown';
 import { availableLocales, Link, usePathname } from '@/i18n/routing';

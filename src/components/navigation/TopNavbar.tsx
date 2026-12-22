@@ -1,17 +1,15 @@
 'use client';
 
 import {
-  Navbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarItem,
-} from '@nextui-org/navbar';
-import {
   Button,
   Dropdown,
   DropdownItem,
   DropdownMenu,
   DropdownTrigger,
+  Navbar,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
 } from '@nextui-org/react';
 import { useTranslations } from 'next-intl';
 import { ChevronDown } from '@/components/icons/ChevronDown';

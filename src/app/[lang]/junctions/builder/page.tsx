@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
-import H2 from '@/components/typography/H2';
 import JunctionsBuilder from '@/components/spells/JuctionsBuilder';
 import SpellFilter from '@/components/spells/SpellFilter';
+import H2 from '@/components/typography/H2';
 
 export default function Home() {
   const t = useTranslations();

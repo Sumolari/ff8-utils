@@ -1,20 +1,20 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Button, Chip, Divider, Tooltip } from '@nextui-org/react';
 import { useTranslations } from 'next-intl';
-import { BaseStat, ElementalStat, Stat, StatusStat } from '@/models/stat';
-import { SpellName } from '@/models/spell';
+import { useEffect, useState } from 'react';
 import {
   useMaxStatValueForSpellSelection,
   useSpellSelection,
 } from '@/context/SpellSelectionContext';
+import { ALL_ELEMENTS, type Element } from '@/models/element';
+import type { SpellName } from '@/models/spell';
+import { BaseStat, ElementalStat, type Stat, StatusStat } from '@/models/stat';
+import { ALL_STATUS, type Status } from '@/models/status';
 import { setRemoving } from '@/utils/Set';
+import magic from '../../../data/magic.json';
 import SpellPicker from './SpellPicker';
 import StatCellBody from './StatCellBody';
-import magic from '../../../data/magic.json';
-import { Button, Chip, Divider, Tooltip } from '@nextui-org/react';
-import { ALL_ELEMENTS, Element } from '@/models/element';
-import { ALL_STATUS, Status } from '@/models/status';
 
 type JunctionSlot =
   | BaseStat

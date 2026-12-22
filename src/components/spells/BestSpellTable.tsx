@@ -1,22 +1,22 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { Tooltip } from '@nextui-org/react';
 import {
   Table,
-  TableHeader,
   TableBody,
   TableColumn,
+  TableHeader,
   TableRow,
 } from '@nextui-org/table';
-import { Tooltip } from '@nextui-org/react';
+import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import {
   useMaxStatValueForSpellSelection,
   useSortedSpellSelection,
 } from '@/context/SpellSelectionContext';
-import { Stat } from '@/models/stat';
-import { getSpellCell, SPELL_COLUMN_KEY } from './getSpellCell';
-import { isJunctionableToStat, SpellName } from '@/models/spell';
-import { ReactNode } from 'react';
+import { isJunctionableToStat, type SpellName } from '@/models/spell';
+import type { Stat } from '@/models/stat';
+import { getSpellCell, type SPELL_COLUMN_KEY } from './getSpellCell';
 
 export default function BestSpellTable({
   disallowedSpells,

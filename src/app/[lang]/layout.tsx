@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import './globals.css';
 import TopNavbar from '@/components/navigation/TopNavbar';
 import { Providers } from '../providers';

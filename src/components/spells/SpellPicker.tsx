@@ -1,22 +1,26 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import {
   Drawer,
-  DrawerContent,
-  DrawerHeader,
   DrawerBody,
+  DrawerContent,
   DrawerFooter,
+  DrawerHeader,
 } from '@nextui-org/drawer';
 import { Button, useDisclosure } from '@nextui-org/react';
+import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import {
   useMaxStatValueForSpellSelection,
   useSortedSpellSelection,
 } from '@/context/SpellSelectionContext';
-import { Stat } from '@/models/stat';
-import { SPELL_COLUMN_KEY } from './getSpellCell';
-import { isJunctionableToStat, Spell, SpellName } from '@/models/spell';
-import { ReactNode } from 'react';
+import {
+  isJunctionableToStat,
+  type Spell,
+  type SpellName,
+} from '@/models/spell';
+import type { Stat } from '@/models/stat';
+import type { SPELL_COLUMN_KEY } from './getSpellCell';
 import StatCellBody from './StatCellBody';
 
 function JunctionableSpell({

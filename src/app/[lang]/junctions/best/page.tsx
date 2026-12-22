@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
+import BestSpellsTables from '@/components/spells/BestSpellsTables';
 import SpellFilter from '@/components/spells/SpellFilter';
 import H2 from '@/components/typography/H2';
-import BestSpellsTables from '@/components/spells/BestSpellsTables';
 import {
   ALL_BASE_STATS,
   ALL_ELEMENTAL_STATS,

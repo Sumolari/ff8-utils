@@ -1,7 +1,7 @@
-import { BaseStat, ElementalStat, StatusStat, Stat } from './stat';
-import magic from '../../data/magic.json';
-import { Element } from './element';
-import { Status } from './status';
+import type magic from '../../data/magic.json';
+import type { Element } from './element';
+import type { BaseStat, ElementalStat, Stat, StatusStat } from './stat';
+import type { Status } from './status';
 
 export type SpellName = keyof typeof magic;
 export type Spell = Record<BaseStat, number> &

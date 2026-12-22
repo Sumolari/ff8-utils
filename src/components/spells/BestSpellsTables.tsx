@@ -1,8 +1,8 @@
-import { Stat } from '@/models/stat';
+import type { ReactNode } from 'react';
 import BestSpellTable from '@/components/spells/BestSpellTable';
-import { SpellName } from '@/models/spell';
-import { SPELL_COLUMN_KEY } from './getSpellCell';
-import { ReactNode } from 'react';
+import type { SpellName } from '@/models/spell';
+import type { Stat } from '@/models/stat';
+import type { SPELL_COLUMN_KEY } from './getSpellCell';
 
 export default function BestSpellsTables({
   disallowedSpells,

@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 export function ChevronDown({
   fill,
@@ -12,6 +12,7 @@ export function ChevronDown({
 } & SVGProps<never>) {
   return (
     <svg
+      aria-hidden="true"
       fill="none"
       height={size || height || 24}
       viewBox="0 0 24 24"

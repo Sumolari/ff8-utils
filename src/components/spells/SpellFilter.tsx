@@ -1,23 +1,23 @@
 'use client';
 
 import {
+  Button,
+  Checkbox,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  useDisclosure,
+} from '@nextui-org/react';
+import { useTranslations } from 'next-intl';
+import {
   useDisableAllSpells,
   useSelectAllSpells,
   useSpellSelection,
   useToggleSpell,
 } from '@/context/SpellSelectionContext';
 import { useAllSpells } from '@/hooks/useAllSpells';
-import {
-  Button,
-  Checkbox,
-  Modal,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  useDisclosure,
-} from '@nextui-org/react';
-import { useTranslations } from 'next-intl';
 
 export default function SpellFilter({ className }: { className?: string }) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();

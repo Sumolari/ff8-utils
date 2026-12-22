@@ -1,8 +1,8 @@
 import { TableCell } from '@nextui-org/react';
-import { Spell, SpellName } from '@/models/spell';
-import { Stat } from '@/models/stat';
+import type { ReactNode } from 'react';
+import type { Spell, SpellName } from '@/models/spell';
+import type { Stat } from '@/models/stat';
 import StatCellBody from './StatCellBody';
-import { ReactNode } from 'react';
 
 export const SPELL_COLUMN_KEY = 'spell' as const;
 

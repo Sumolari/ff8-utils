@@ -1,7 +1,7 @@
-import type { Stat } from '@/models/stat';
-import type { Spell } from '@/models/spell';
-import { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
+import type { Spell } from '@/models/spell';
+import type { Stat } from '@/models/stat';
 
 function NumericValueBody({
   value,

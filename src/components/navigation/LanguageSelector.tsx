@@ -1,14 +1,14 @@
-import { useLocale, useTranslations } from 'next-intl';
-import { NavbarItem } from '@nextui-org/navbar';
-import {
-  DropdownItem,
-  DropdownTrigger,
-  Dropdown,
-  DropdownMenu,
-} from '@nextui-org/dropdown';
 import { Button } from '@nextui-org/button';
-import { availableLocales, usePathname, Link } from '@/i18n/routing';
+import {
+  Dropdown,
+  DropdownItem,
+  DropdownMenu,
+  DropdownTrigger,
+} from '@nextui-org/dropdown';
+import { NavbarItem } from '@nextui-org/navbar';
+import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown } from '@/components/icons/ChevronDown';
+import { availableLocales, Link, usePathname } from '@/i18n/routing';
 
 export default function LanguageSelector() {
   const pathname = usePathname();

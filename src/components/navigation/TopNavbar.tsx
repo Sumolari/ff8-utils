@@ -1,14 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import {
   Navbar,
   NavbarBrand,
   NavbarContent,
   NavbarItem,
 } from '@nextui-org/navbar';
-import LanguageSelector from './LanguageSelector';
-import { Link } from '@/i18n/routing';
 import {
   Button,
   Dropdown,
@@ -16,7 +13,10 @@ import {
   DropdownMenu,
   DropdownTrigger,
 } from '@nextui-org/react';
+import { useTranslations } from 'next-intl';
 import { ChevronDown } from '@/components/icons/ChevronDown';
+import { Link } from '@/i18n/routing';
+import LanguageSelector from './LanguageSelector';
 
 export default function TopNavbar() {
   const t = useTranslations();

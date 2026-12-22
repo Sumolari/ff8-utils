@@ -1,21 +1,21 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { Tooltip } from '@nextui-org/react';
 import {
+  type SortDescriptor,
   Table,
-  TableHeader,
   TableBody,
   TableColumn,
+  TableHeader,
   TableRow,
-  SortDescriptor,
 } from '@nextui-org/table';
-import { Tooltip } from '@nextui-org/react';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import {
   useMaxStatValueForSpellSelection,
   useSortedSpellSelection,
 } from '@/context/SpellSelectionContext';
-import { ALL_BASE_STATS, Stat } from '@/models/stat';
-import { useState } from 'react';
+import { ALL_BASE_STATS, type Stat } from '@/models/stat';
 
 import { getSpellCell, SPELL_COLUMN_KEY } from './getSpellCell';
 

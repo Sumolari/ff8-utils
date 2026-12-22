@@ -1,16 +1,16 @@
 'use client';
 
-import { SortDescriptor } from '@nextui-org/react';
-import { Spell, SpellName } from '@/models/spell';
+import type { SortDescriptor } from '@nextui-org/react';
 import {
-  ActionDispatch,
+  type ActionDispatch,
   createContext,
-  ReactNode,
+  type ReactNode,
   useContext,
   useReducer,
 } from 'react';
+import type { Spell, SpellName } from '@/models/spell';
+import { ALL_STATS, type Stat } from '@/models/stat';
 import magic from '../../data/magic.json';
-import { ALL_STATS, Stat } from '@/models/stat';
 
 const ALL_SPELLS = Object.keys(magic) as Array<keyof typeof magic>;
 const initialSpellSelection = new Set(ALL_SPELLS);
@@ -61,9 +61,11 @@ export function useMaxStatValueForSpellSelection() {
         typeof spell[stat] === 'number'
           ? spell[stat]
           : Object.values(spell[stat]).length
-          ? Object.values(spell[stat]).reduce((sum, value) => sum + value, 0) /
-            Object.values(spell[stat]).length
-          : 0,
+            ? Object.values(spell[stat]).reduce(
+                (sum, value) => sum + value,
+                0,
+              ) / Object.values(spell[stat]).length
+            : 0,
       );
     }, 0),
   ]);

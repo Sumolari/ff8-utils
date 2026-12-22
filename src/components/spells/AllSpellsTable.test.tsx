@@ -56,7 +56,7 @@ describe('AllSpellsTable', () => {
     expect(getSpellNames().slice(0, 3)).toEqual(['Ultima', 'Full', 'Meteor']);
   });
 
-  it.fails('known defect: has a translated accessible name', () => {
+  it('has a translated accessible name', () => {
     renderWithProviders(<AllSpellsTable />);
     expect(screen.getByRole('grid')).toHaveAccessibleName('Junctions');
   });

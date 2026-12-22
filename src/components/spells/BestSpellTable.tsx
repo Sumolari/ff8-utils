@@ -45,7 +45,7 @@ export default function BestSpellTable({
 
   return (
     <Table
-      aria-label={'BestJunctionsTable.title'}
+      aria-label={`${t('BestJunctionsTable.title')}: ${t(`Stats.${stat}.full`)}`}
       removeWrapper
       isStriped
       isHeaderSticky

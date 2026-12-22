@@ -50,7 +50,7 @@ export default function AllSpellsTable() {
 
   return (
     <Table
-      aria-label={'JunctionsTable.title'}
+      aria-label={t('JuctionsTable.title')}
       sortDescriptor={sortDescriptor}
       onSortChange={setSortDescriptor}
       removeWrapper

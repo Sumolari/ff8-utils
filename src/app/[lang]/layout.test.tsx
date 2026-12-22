@@ -25,7 +25,7 @@ vi.mock('@/components/navigation/TopNavbar', () => ({
   default: () => <nav>navbar</nav>,
 }));
 
-const params = Promise.resolve({ locale: 'en' });
+const params = Promise.resolve({ lang: 'en' });
 
 describe('LocaleLayout', () => {
   it('shows the navigation bar and the page content', async () => {
@@ -34,6 +34,7 @@ describe('LocaleLayout', () => {
     );
     const page = new DOMParser().parseFromString(html, 'text/html');
 
+    expect(page.documentElement.lang).toBe('en');
     expect(page.documentElement.className).toBe('dark');
     expect(page.querySelector('nav')?.textContent).toBe('navbar');
     expect(page.querySelector('main')?.textContent).toBe('content');

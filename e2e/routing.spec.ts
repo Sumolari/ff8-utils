@@ -41,7 +41,6 @@ for (const [path, language, title] of [
   });
 
   test(`${path} declares its language`, async ({ page }) => {
-    test.fail(true, 'Known defect: the layout reads a missing route parameter');
     await page.goto(path);
     expect(await page.locator('html').getAttribute('lang')).toBe(language);
   });

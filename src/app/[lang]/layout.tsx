@@ -8,14 +8,17 @@ import { Providers } from '../providers';
 
 type Props = {
   children: ReactNode;
-  params: Promise<{ locale: string }>;
+  params: Promise<{ lang: string }>;
 };
 
 export async function generateMetadata({
   params,
 }: Omit<Props, 'children'>): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'LocaleLayout' });
+  const { lang } = await params;
+  const t = await getTranslations({
+    locale: lang,
+    namespace: 'LocaleLayout',
+  });
 
   return {
     title: t('title'),
@@ -24,11 +27,11 @@ export async function generateMetadata({
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
-  const { locale } = await params;
+  const { lang } = await params;
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="dark">
+    <html lang={lang} className="dark">
       <body>
         <Providers>
           <NextIntlClientProvider messages={messages}>

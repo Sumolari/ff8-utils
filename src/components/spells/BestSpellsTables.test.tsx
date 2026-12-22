@@ -66,10 +66,12 @@ describe('BestSpellsTables', () => {
     expect(screen.getByText('hp:ultima')).toBeInTheDocument();
   });
 
-  it.fails('known defect: has a translated accessible name', () => {
+  it('names each table after its stat', () => {
     renderWithProviders(
-      <BestSpellsTables disallowedSpells={new Set()} stats={[BaseStat.hp]} />,
+      <BestSpellsTables disallowedSpells={new Set()} stats={[BaseStat.str]} />,
     );
-    expect(screen.getByRole('grid')).toHaveAccessibleName('Best junction');
+    expect(screen.getByRole('grid')).toHaveAccessibleName(
+      'Best junction: Strength',
+    );
   });
 });

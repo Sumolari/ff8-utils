@@ -1,18 +1,18 @@
 // @vitest-environment node
 import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
-import middleware from './middleware';
+import proxy from './proxy';
 
 const ORIGIN = 'http://localhost:3000';
 
 const request = (path: string, acceptLanguage = 'es') =>
-  middleware(
+  proxy(
     new NextRequest(`${ORIGIN}${path}`, {
       headers: { 'accept-language': acceptLanguage },
     }),
   );
 
-describe('middleware', () => {
+describe('proxy', () => {
   it.each([
     ['en', '/en'],
     ['es', '/es'],

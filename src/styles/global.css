@@ -6,7 +6,7 @@
  *   computer         (width >= 1240px) and (pointer: fine)
  */
 :root {
-  --page: #050505;
+  --page: #000;
   --text: #f4f4f4;
   --text-soft: #d2d2d2;
   --text-dim: #c4c4c4;

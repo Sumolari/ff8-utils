@@ -40,10 +40,6 @@
   padding: 10px 0 0;
 }
 
-.list ol {
-  background: #242424;
-}
-
 .spell {
   --bar: #bdbdbd;
   --bar-track: #222;
@@ -59,12 +55,11 @@
 .spell[data-junctioned] {
   --bar: var(--junctioned);
 
-  background: var(--junctioned-row);
   color: var(--junctioned);
 }
 
 .spell[data-in-other-slot]:not([data-selected]) .name {
-  color: var(--text-weak);
+  color: var(--text-dim);
 }
 
 .spell[data-selected] {
@@ -242,7 +237,7 @@
     display: none;
   }
 
-  .spell[data-selected]:not([data-junctioned]) {
+  .spell[data-selected] {
     background: none;
   }
 }

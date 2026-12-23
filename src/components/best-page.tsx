@@ -101,7 +101,9 @@ function BestSpell({ spell, stat, rank }: BestSpellProps) {
         >
           {formatValue(spell, stat)}
         </span>
-        <Bar {...barWidths(spell, stat)} class={styles.bar} />
+        {isPercentage(stat) && (
+          <Bar {...barWidths(spell, stat)} class={styles.bar} />
+        )}
       </button>
     </li>
   );

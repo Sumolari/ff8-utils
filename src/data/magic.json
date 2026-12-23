@@ -8,7 +8,7 @@
     "spd": 20,
     "eva": 8,
     "hit": 22,
-    "luck": 25,
+    "luck": 15,
     "elemAtk": {
       "wind": 80
     },
@@ -29,7 +29,16 @@
     "hit": 30,
     "luck": 30,
     "elemAtk": {},
-    "elemDef": {},
+    "elemDef": {
+      "earth": 100,
+      "fire": 100,
+      "holy": 100,
+      "ice": 100,
+      "poison": 100,
+      "thunder": 100,
+      "water": 100,
+      "wind": 100
+    },
     "stAtk": {},
     "stDef": {}
   },
@@ -287,7 +296,7 @@
   "dispel": {
     "hp": 1000,
     "str": 12,
-    "vit": 36,
+    "vit": 38,
     "mag": 16,
     "spr": 60,
     "spd": 8,
@@ -298,7 +307,7 @@
     "elemDef": {},
     "stAtk": {},
     "stDef": {
-      "drain": 100
+      "drain": 50
     }
   },
   "double": {
@@ -318,14 +327,14 @@
   },
   "drain": {
     "hp": 400,
-    "str": 15,
-    "vit": 6,
-    "mag": 18,
-    "spr": 6,
-    "spd": 10,
-    "eva": 4,
-    "hit": 40,
-    "luck": 2,
+    "str": 13,
+    "vit": 30,
+    "mag": 20,
+    "spr": 24,
+    "spd": 6,
+    "eva": 2,
+    "hit": 5,
+    "luck": 4,
     "elemAtk": {},
     "elemDef": {},
     "stAtk": { "drain": 100 },
@@ -444,7 +453,9 @@
     "hit": 12,
     "luck": 20,
     "elemAtk": {},
-    "elemDef": {},
+    "elemDef": {
+      "earth": 50
+    },
     "stAtk": {},
     "stDef": {}
   },
@@ -453,7 +464,7 @@
     "str": 20,
     "vit": 80,
     "mag": 20,
-    "spr": 65,
+    "spr": 85,
     "spd": 8,
     "eva": 4,
     "hit": 8,
@@ -479,7 +490,7 @@
     "mag": 20,
     "spr": 20,
     "spd": 50,
-    "eva": 6,
+    "eva": 8,
     "hit": 10,
     "luck": 10,
     "elemAtk": {},
@@ -494,7 +505,7 @@
     "mag": 45,
     "spr": 48,
     "spd": 10,
-    "eva": 6,
+    "eva": 8,
     "hit": 24,
     "luck": 14,
     "elemAtk": {
@@ -543,7 +554,7 @@
   },
   "meltdown": {
     "hp": 1500,
-    "str": 21,
+    "str": 24,
     "vit": 80,
     "mag": 20,
     "spr": 20,
@@ -577,7 +588,7 @@
   "pain": {
     "hp": 2800,
     "str": 42,
-    "vit": 36,
+    "vit": 38,
     "mag": 60,
     "spr": 45,
     "spd": 4,
@@ -660,7 +671,7 @@
     "spr": 60,
     "spd": 8,
     "eva": 4,
-    "hit": 12,
+    "hit": 8,
     "luck": 8,
     "elemAtk": {},
     "elemDef": {},
@@ -687,7 +698,7 @@
     "str": 6,
     "vit": 18,
     "mag": 10,
-    "spr": 42,
+    "spr": 40,
     "spd": 3,
     "eva": 2,
     "hit": 3,
@@ -710,7 +721,7 @@
     "hp": 100,
     "str": 6,
     "vit": 5,
-    "mag": 8,
+    "mag": 12,
     "spr": 10,
     "spd": 4,
     "eva": 4,
@@ -718,8 +729,8 @@
     "luck": 2,
     "elemAtk": {},
     "elemDef": {},
-    "stAtk": {},
-    "stDef": {}
+    "stAtk": { "sleep": 100 },
+    "stDef": { "sleep": 100 }
   },
   "slow": {
     "hp": 500,
@@ -727,7 +738,7 @@
     "vit": 16,
     "mag": 20,
     "spr": 20,
-    "spd": 10,
+    "spd": 40,
     "eva": 8,
     "hit": 10,
     "luck": 10,
@@ -851,7 +862,7 @@
     "spd": 60,
     "eva": 24,
     "hit": 60,
-    "luck": 64,
+    "luck": 60,
     "elemAtk": {},
     "elemDef": {
       "earth": 100,

@@ -28,6 +28,10 @@
   color: var(--junctioned);
 }
 
+.total[data-state="immune"] {
+  color: var(--immune);
+}
+
 .total[data-state="up"] {
   color: var(--up);
 }

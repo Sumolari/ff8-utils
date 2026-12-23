@@ -22,7 +22,7 @@ const effectsOfStat = (stat: Stat): readonly Effect[] =>
 const stateOf = (stat: Stat, total: number, previous: number) => {
   if (stat === ElementalStat.def && total > 100) return 'absorb';
   if (total !== previous) return total > previous ? 'up' : 'down';
-  if (total >= 100) return 'full';
+  if (total >= 100) return stat === StatusStat.def ? 'immune' : 'full';
   return total > 0 ? 'some' : 'none';
 };
 

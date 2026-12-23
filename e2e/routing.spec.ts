@@ -40,3 +40,14 @@ test('the header opens each page and changes the language', async ({
   await page.getByRole('link', { name: 'Simulador de enlaces' }).click();
   await expect(page).toHaveURL(PATHS.es.builder);
 });
+
+test('the icons exist', async ({ page }) => {
+  await page.goto(PATHS.en.builder);
+  const icons = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]');
+  await expect(icons).toHaveCount(3);
+  for (const icon of await icons.all()) {
+    const path = await icon.getAttribute('href');
+    const response = await page.request.get(path ?? '');
+    expect(response.headers()['content-type']).toMatch(/^image\//);
+  }
+});

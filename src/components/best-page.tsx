@@ -77,16 +77,15 @@ function BestSpell({ spell, stat, rank }: BestSpellProps) {
   const { spells } = useMessages();
   const isSelected = useComputed(() => detailSpell.value === spell).value;
   const isLocked = useComputed(() => lockedSpell.value === spell).value;
-  const isJunctioned = useComputed(
-    () => statOfSpell(junctions.value, spell) === stat,
-  ).value;
+  const usedStat = useComputed(() => statOfSpell(junctions.value, spell)).value;
   return (
     <li>
       <button
         type="button"
         class={styles.spell}
         data-selected={isSelected || undefined}
-        data-junctioned={isJunctioned || undefined}
+        data-junctioned={usedStat === stat || undefined}
+        data-in-other-slot={(usedStat && usedStat !== stat) || undefined}
         aria-pressed={layout.value === 'phone' ? undefined : isLocked}
         onPointerEnter={({ pointerType }) => {
           if (pointerType === 'mouse') previewDetail(spell);

@@ -40,6 +40,10 @@
   padding: 10px 0 0;
 }
 
+.list ol {
+  background: #242424;
+}
+
 .spell {
   --bar: #bdbdbd;
   --bar-track: #222;
@@ -52,19 +56,23 @@
   padding: 0 10px;
 }
 
+.spell[data-junctioned] {
+  --bar: var(--junctioned);
+
+  background: var(--junctioned-row);
+  color: var(--junctioned);
+}
+
+.spell[data-in-other-slot]:not([data-selected]) .name {
+  color: var(--text-weak);
+}
+
 .spell[data-selected] {
   background: var(--selected-row);
-  color: var(--selected);
 }
 
 .spell[aria-pressed="true"] {
   box-shadow: inset 4px 0 0 var(--selected);
-}
-
-.list .spell[data-junctioned] {
-  --bar: var(--junctioned);
-
-  color: var(--junctioned);
 }
 
 .rank {
@@ -110,6 +118,10 @@
 @media (hover: hover) {
   .list .spell:hover {
     background: var(--pointed-row);
+
+    & .name {
+      color: inherit;
+    }
   }
 
   .showAll:hover {
@@ -230,8 +242,7 @@
     display: none;
   }
 
-  .spell[data-selected] {
+  .spell[data-selected]:not([data-junctioned]) {
     background: none;
-    color: inherit;
   }
 }

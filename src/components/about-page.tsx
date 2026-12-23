@@ -13,24 +13,21 @@ const FONT = 'https://fonts.google.com/specimen/Share+Tech';
 
 export function AboutPage() {
   const { about } = useMessages();
+  const [beforeLink, afterLink] = about.fanProject.split('{repository}');
+  const repository = <ExternalLink href={REPOSITORY}>GitHub</ExternalLink>;
   return (
     <main class={styles.page} data-scroll="y">
       <div class={styles.blocks}>
         <Window title={about.tool} class={styles.tool}>
           <p>{about.purpose}</p>
-          <p>{about.fanProject}</p>
-          <div class={styles.links}>
-            <ExternalLink href={REPOSITORY}>{about.sourceCode}</ExternalLink>
-            <ExternalLink href={`${REPOSITORY}/issues`}>
-              {about.reportProblem}
-            </ExternalLink>
-          </div>
+          <p>
+            {beforeLink}
+            {repository}
+            {afterLink}
+          </p>
         </Window>
         <Window title={about.credits} class={styles.credits}>
           <dl>
-            <Row name={about.repository}>
-              <ExternalLink href={REPOSITORY}>Sumolari/ff8-utils</ExternalLink>
-            </Row>
             <Row name={about.junctionData}>
               <ExternalLink href={REDDIT_POST}>
                 {about.redditTable}
@@ -40,7 +37,6 @@ export function AboutPage() {
               </ExternalLink>
               <ExternalLink href={WIKI}>Final Fantasy Wiki</ExternalLink>
             </Row>
-            <Row name={about.icons}>{about.iconsSource}</Row>
             <Row name={about.font}>
               <ExternalLink href={FONT}>Share Tech</ExternalLink>
             </Row>
@@ -49,6 +45,7 @@ export function AboutPage() {
         <Window title={about.legal} class={styles.legal}>
           <dl>
             <Row name={about.license}>MIT</Row>
+            <Row name={about.sourceCode}>{repository}</Row>
           </dl>
           <p>{about.legalNote}</p>
         </Window>

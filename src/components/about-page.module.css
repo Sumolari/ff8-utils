@@ -44,12 +44,6 @@
   margin-bottom: 14px;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-}
-
 .link {
   display: inline-flex;
   align-items: center;
@@ -57,6 +51,11 @@
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* In a sentence, a link has the height of its line. */
+.blocks p .link {
+  display: inline;
 }
 
 .row {

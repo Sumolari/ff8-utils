@@ -85,10 +85,6 @@
   box-shadow: inset 0 -3px 0 var(--selected-slot);
 }
 
-.arrow {
-  font-size: 11px;
-}
-
 .table tbody tr {
   cursor: pointer;
 }
@@ -207,19 +203,6 @@
 
   .table thead button {
     min-height: 40px;
-  }
-
-  /* Above the title, the arrow does not make the column wider. */
-  .arrow {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    line-height: 11px;
-  }
-
-  .table thead :not([data-group="base"]) > button .arrow {
-    right: auto;
-    left: 4px;
   }
 
   .table tbody th button {

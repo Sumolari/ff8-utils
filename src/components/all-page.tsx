@@ -136,10 +136,7 @@ function ColumnHeaders({ spellTitle }: { spellTitle: string }) {
               title={stats[stat].full}
               onClick={() => toggleSort(stat)}
             >
-              {stats[stat].short}{' '}
-              <span aria-hidden="true" class={styles.arrow}>
-                {isSorted && '▼'}
-              </span>
+              {stats[stat].short}
             </button>
           </th>
         );

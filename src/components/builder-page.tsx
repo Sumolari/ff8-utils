@@ -155,7 +155,8 @@ function Totals({
   status: StatusStat;
 }) {
   return (
-    <div class={styles.tabTotals} data-scroll="y">
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: the arrow keys scroll it when it has the focus.
+    <div class={styles.tabTotals} data-scroll="y" tabIndex={0}>
       <EffectTotals stat={elements} />
       <hr />
       <EffectTotals stat={status} />

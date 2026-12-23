@@ -112,7 +112,7 @@
 
 .mark,
 .change {
-  color: var(--text-dim);
+  color: var(--text-soft);
 }
 
 .tile[data-direction="up"] :is(.mark, .change) {

@@ -151,7 +151,7 @@
 }
 
 .table td[data-none] {
-  color: #a8a8a8;
+  color: var(--text-dim);
 }
 
 .cell {

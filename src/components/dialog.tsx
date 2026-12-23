@@ -10,6 +10,21 @@ type Props = {
   children: ComponentChildren;
 };
 
+// The menu of the phone opens the filter, so this element can be from before the previous dialog.
+let opener: HTMLElement | null = null;
+
+const rememberOpener = () => {
+  const element = document.activeElement;
+  if (element instanceof HTMLElement && element !== document.body)
+    opener = element.closest('dialog') ? opener : element;
+};
+
+/** The page behind a dialog cannot get the focus, so the last dialog that closes gives it back. */
+const focusOpener = () => {
+  opener?.focus({ preventScroll: true });
+  if (document.activeElement === opener) opener = null;
+};
+
 /** A modal dialog. The browser keeps the focus inside it and closes it with the Escape key. */
 export function Dialog({
   open,
@@ -21,7 +36,10 @@ export function Dialog({
   const isOpen = open.value;
 
   useEffect(() => {
-    if (isOpen) ref.current?.showModal();
+    if (!isOpen) return;
+    rememberOpener();
+    ref.current?.showModal();
+    return focusOpener;
   }, [isOpen]);
 
   if (!isOpen) return null;

@@ -1,31 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎮 Final Fantasy VIII Utils
 
-## Getting Started
+This website helps you to plan junctions in Final Fantasy VIII. You can use it in English and in Spanish.
 
-This project uses [pnpm](https://pnpm.io). Install the dependencies, and then start the development server:
+## ✨ Features
+
+- **Junctions builder**: junction spells to your stats and see the result.
+- **All junctions**: compare the values of all the spells.
+- **Best junctions**: find the best spells for each stat.
+
+## 🚀 Start
+
+1. Install [pnpm](https://pnpm.io). It downloads the correct version of Node.js.
+2. Run these commands:
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command          | Function                                |
+| ---------------- | --------------------------------------- |
+| `pnpm dev`       | Start the development server.           |
+| `pnpm build`     | Build the site in `dist/`.              |
+| `pnpm start`     | Show the built site on port 3100.       |
+| `pnpm lint:fix`  | Correct the format of the code.         |
+| `pnpm typecheck` | Do a check of the types.                |
+| `pnpm test`      | Run the unit tests.                     |
+| `pnpm test:e2e`  | Build the site and test it in Chromium. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Before you run the browser tests for the first time, install Chromium:
 
-## Learn More
+```bash
+pnpm exec playwright install chromium-headless-shell
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 📦 Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Run `pnpm build`.
+2. Copy `dist/` to the web server.
+3. Configure the web server:
+   - Remove `.html` from the paths. For example, `/en/about` shows `/en/about.html`.
+   - Use the redirects and the headers in `release.json`.
+   - Redirect `/` to the language of the browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project has the [MIT license](LICENSE).

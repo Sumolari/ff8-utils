@@ -112,11 +112,11 @@ export function SpellMatrix({ slot }: { slot: Slot | null }) {
   );
 }
 
-type RowProps = {
+interface RowProps {
   spell: SpellName;
   slot: Slot | null;
   selectedStat: Stat | null;
-};
+}
 
 function MatrixRow({ spell, slot, selectedStat }: RowProps) {
   const { spells, stats } = useMessages();

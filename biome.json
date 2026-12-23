@@ -22,7 +22,8 @@
     },
     "rules": {
       "style": {
-        "noDescendingSpecificity": "off"
+        "noDescendingSpecificity": "off",
+        "useConsistentTypeDefinitions": "error"
       }
     }
   },

@@ -32,7 +32,7 @@ export function EffectIcon({
   );
 }
 
-type Props = {
+interface Props {
   spell: SpellName;
   stat: Stat;
   /**
@@ -42,7 +42,7 @@ type Props = {
    * - single: 1 icon at most.
    */
   variant: 'grid' | 'row' | 'slot' | 'best' | 'single';
-};
+}
 
 const LIMITS = { grid: MAX_GRID_ICONS, row: 3, slot: 3, best: 3, single: 1 };
 

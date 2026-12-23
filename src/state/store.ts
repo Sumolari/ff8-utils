@@ -20,7 +20,11 @@ import type { SpellName } from '@/models/spell';
 import { ALL_STATS, BaseStat, type Stat } from '@/models/stat';
 
 export type Layout = 'computer' | 'tablet' | 'phone';
-type Hover = { spell: SpellName; stat?: Stat; target?: Target };
+interface Hover {
+  spell: SpellName;
+  stat?: Stat;
+  target?: Target;
+}
 
 export const DEFAULT_HIDDEN: readonly SpellName[] = ['apocalypse'];
 

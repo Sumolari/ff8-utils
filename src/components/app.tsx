@@ -23,7 +23,11 @@ const CONTENT = {
   about: AboutPage,
 };
 
-type Props = { language: Language; page: Page; messages: Messages };
+interface Props {
+  language: Language;
+  page: Page;
+  messages: Messages;
+}
 
 export function App({ language, page: firstPage, messages }: Props) {
   const { page, announcement } = useNavigation(firstPage, language, messages);

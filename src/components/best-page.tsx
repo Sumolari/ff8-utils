@@ -71,7 +71,11 @@ function BestList({ stat }: { stat: Stat }) {
   );
 }
 
-type BestSpellProps = { spell: SpellName; stat: Stat; rank: number };
+interface BestSpellProps {
+  spell: SpellName;
+  stat: Stat;
+  rank: number;
+}
 
 function BestSpell({ spell, stat, rank }: BestSpellProps) {
   const { spells } = useMessages();

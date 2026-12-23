@@ -3,12 +3,12 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import styles from './dialog.module.css';
 
-type Props = {
+interface Props {
   open: Signal<boolean>;
   label: string;
   class?: string;
   children: ComponentChildren;
-};
+}
 
 // The menu of the phone opens the filter, so this element can be from before the previous dialog.
 let opener: HTMLElement | null = null;

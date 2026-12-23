@@ -1,6 +1,10 @@
 import styles from './bar.module.css';
 
-type Props = { width: number; extra?: number; class?: string };
+interface Props {
+  width: number;
+  extra?: number;
+  class?: string;
+}
 
 export function Bar({ width, extra = 0, class: className = '' }: Props) {
   return (

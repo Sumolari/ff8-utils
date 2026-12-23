@@ -26,13 +26,13 @@ import { EffectIcons } from './effect-icons';
 import { useMessages } from './messages-context';
 import styles from './slot-tile.module.css';
 
-type SlotView = {
+interface SlotView {
   /** The spell that gives the value of the tile. */
   spell: SpellName | null;
   /** The difference with the present value, when the tile shows a possible value. */
   change: number | null;
   state: 'empty' | 'filled' | 'compared' | 'unavailable' | 'up' | 'down';
-};
+}
 
 const viewOf = (slot: Slot): SlotView => {
   const stat = statOfSlot(slot);

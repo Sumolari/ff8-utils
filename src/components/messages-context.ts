@@ -3,7 +3,10 @@ import { useContext } from 'preact/hooks';
 import type { Messages } from '@/i18n/messages';
 import type { Language } from '@/i18n/routes';
 
-type PageTexts = { language: Language; messages: Messages };
+interface PageTexts {
+  language: Language;
+  messages: Messages;
+}
 
 export const PageContext = createContext<PageTexts | null>(null);
 

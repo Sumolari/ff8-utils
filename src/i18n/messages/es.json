@@ -10,7 +10,26 @@
   "pages": {
     "builder": "Simulador de enlaces",
     "all": "Todos los enlaces",
-    "best": "Mejores enlaces"
+    "best": "Mejores enlaces",
+    "about": "Acerca de"
+  },
+  "about": {
+    "tool": "La herramienta",
+    "purpose": "Esta herramienta te ayuda a planificar los enlaces en Final Fantasy VIII. Puedes comparar todas las magias, encontrar la mejor para cada atributo y preparar un conjunto completo de enlaces.",
+    "fanProject": "Es un proyecto hecho por fans. Su código fuente está en GitHub.",
+    "sourceCode": "Código fuente en GitHub",
+    "reportProblem": "Informar de un problema",
+    "credits": "Créditos",
+    "repository": "Código fuente",
+    "junctionData": "Datos de los enlaces",
+    "redditTable": "Tabla de enlaces de FlickMasher en Reddit",
+    "redditComment": "Versión ordenada de esa tabla",
+    "icons": "Iconos",
+    "iconsSource": "Dibujados para este proyecto",
+    "font": "Tipografía",
+    "legal": "Licencia y aviso legal",
+    "license": "Licencia",
+    "legalNote": "Final Fantasy VIII y sus nombres son propiedad de Square Enix. Este proyecto no tiene relación oficial con Square Enix."
   },
   "ui": {
     "filter": "Filtrar magias",

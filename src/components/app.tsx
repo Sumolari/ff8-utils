@@ -3,6 +3,7 @@ import type { Messages } from '@/i18n/messages';
 import type { Language, Page } from '@/i18n/routes';
 import { connectBrowser } from '@/state/browser';
 import { cancelMove, detailOpen, detailSpell } from '@/state/store';
+import { AboutPage } from './about-page';
 import { AllPage } from './all-page';
 import styles from './app.module.css';
 import { BestPage } from './best-page';
@@ -14,7 +15,12 @@ import { SpellFilter } from './spell-filter';
 import { SpellDetails } from './spell-panel';
 import { Window } from './window';
 
-const CONTENT = { builder: BuilderPage, all: AllPage, best: BestPage };
+const CONTENT = {
+  builder: BuilderPage,
+  all: AllPage,
+  best: BestPage,
+  about: AboutPage,
+};
 
 type Props = { language: Language; page: Page; messages: Messages };
 

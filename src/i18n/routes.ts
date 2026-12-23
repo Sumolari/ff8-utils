@@ -1,7 +1,7 @@
 export const LANGUAGES = ['en', 'es'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-export const PAGES = ['builder', 'all', 'best'] as const;
+export const PAGES = ['builder', 'all', 'best', 'about'] as const;
 export type Page = (typeof PAGES)[number];
 
 export const PATHS: Record<Language, Record<Page, string>> = {
@@ -9,11 +9,13 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     builder: '/en/junctions/builder',
     all: '/en/junctions/all',
     best: '/en/junctions/best',
+    about: '/en/about',
   },
   es: {
     builder: '/es/enlaces/simulador',
     all: '/es/enlaces/todos',
     best: '/es/enlaces/mejores',
+    about: '/es/acerca-de',
   },
 };
 

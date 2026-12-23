@@ -10,7 +10,26 @@
   "pages": {
     "builder": "Junctions builder",
     "all": "All junctions",
-    "best": "Best junctions"
+    "best": "Best junctions",
+    "about": "About"
+  },
+  "about": {
+    "tool": "The tool",
+    "purpose": "This tool helps you to plan junctions in Final Fantasy VIII. You can compare all the spells, find the best spell for each stat, and build a full set of junctions.",
+    "fanProject": "It is a fan project. Its source code is on GitHub.",
+    "sourceCode": "Source code on GitHub",
+    "reportProblem": "Report a problem",
+    "credits": "Credits",
+    "repository": "Source code",
+    "junctionData": "Junction data",
+    "redditTable": "FlickMasher's junction table on Reddit",
+    "redditComment": "Sorted version of that table",
+    "icons": "Icons",
+    "iconsSource": "Drawn for this project",
+    "font": "Font",
+    "legal": "License and legal",
+    "license": "License",
+    "legalNote": "Final Fantasy VIII and its names are property of Square Enix. This project has no official relation with Square Enix."
   },
   "ui": {
     "filter": "Filter spells",

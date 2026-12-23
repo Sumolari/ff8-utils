@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { PATHS } from '../src/i18n/routes';
-import { accessibilityDefects } from './accessibility';
 
 test('the spell filter applies to the other pages', async ({ page }) => {
   await page.goto(PATHS.en.all);
@@ -211,8 +210,6 @@ test('the names of the spells in other slots are dim', async ({ page }) => {
   await expect(name('Aura')).toHaveCSS('color', 'rgb(244, 244, 244)');
   await name('Ultima').hover();
   await expect(name('Ultima')).toHaveCSS('color', 'rgb(244, 244, 244)');
-  await page.getByRole('banner').hover();
-  expect(await accessibilityDefects(page)).toEqual([]);
 });
 
 test('the table shows all the spells when no slot is selected', async ({
@@ -233,8 +230,6 @@ test('the table shows all the spells when no slot is selected', async ({
   await expect(preview).toBeVisible();
   await preview.click();
   await expect(names.first()).toHaveText('Aero');
-  await page.getByRole('banner').hover();
-  expect(await accessibilityDefects(page)).toEqual([]);
 });
 
 test('a click locks a spell in the details of the best junctions', async ({
@@ -255,7 +250,6 @@ test('a click locks a spell in the details of the best junctions', async ({
   await spell('Holy').hover();
   await expect(title).toHaveText('Ultima');
   await expect(spell('Ultima')).toHaveAttribute('aria-pressed', 'true');
-  expect(await accessibilityDefects(page)).toEqual([]);
 
   await spell('Holy').click();
   await expect(title).toHaveText('Holy');
@@ -286,7 +280,6 @@ test('a click locks a spell in the details of all junctions', async ({
     'aria-pressed',
     'true',
   );
-  expect(await accessibilityDefects(page)).toEqual([]);
 
   await row('Holy').click();
   await expect(title).toHaveText('Holy');

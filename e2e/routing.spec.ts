@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { LANGUAGES, PAGES, PATHS, REDIRECTS } from '../src/i18n/routes';
-import { accessibilityDefects } from './accessibility';
 
 for (const [from, to] of Object.entries(REDIRECTS)) {
   test(`${from} redirects to ${to}`, async ({ page }) => {
@@ -23,7 +22,6 @@ for (const language of LANGUAGES) {
       await expect(page.locator('html')).toHaveAttribute('lang', language);
       await expect(page).toHaveTitle(/ – .*Final Fantasy VIII/);
       await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-      expect(await accessibilityDefects(page)).toEqual([]);
       expect(errors).toEqual([]);
     });
   }

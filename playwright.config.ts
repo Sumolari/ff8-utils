@@ -22,12 +22,12 @@ export default defineConfig({
     {
       name: 'tablet',
       use: { ...touch, viewport: { width: 1180, height: 820 } },
-      testMatch: '**/{tablet,layout}.spec.ts',
+      testMatch: '**/{tablet,layout,accessibility}.spec.ts',
     },
     {
       name: 'phone',
       use: { ...touch, viewport: { width: 390, height: 844 } },
-      testMatch: '**/{phone,layout}.spec.ts',
+      testMatch: '**/{phone,layout,accessibility}.spec.ts',
     },
   ],
   webServer: {

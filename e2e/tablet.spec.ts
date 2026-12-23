@@ -24,23 +24,39 @@ test('a finger moves a spell to a slot and out of it', async ({ page }) => {
   await expect(magic).toHaveAccessibleName('Magic: Empty');
 });
 
-test('the totals fit in a small tablet', async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await page.addInitScript(() => {
-    const junctions = { elemDef1: 'firaga', elemDef2: 'fira', stDef1: 'pain' };
-    localStorage.setItem('ff8-utils.state', JSON.stringify({ junctions }));
-  });
-  await page.goto(PATHS.es.builder);
-  await expect(page.getByText('Absorbe 130%')).toBeVisible();
-  const cutNames = await page
-    .locator('main li > span:first-child')
-    .evaluateAll((names) =>
-      names
-        .filter(({ scrollWidth, clientWidth }) => scrollWidth > clientWidth)
+for (const [width, height] of [
+  [1000, 700],
+  [1024, 768],
+  [744, 1133],
+])
+  test(`the totals fit in ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() => {
+      const junctions = {
+        elemDef1: 'firaga',
+        elemDef2: 'fira',
+        stDef1: 'pain',
+      };
+      localStorage.setItem('ff8-utils.state', JSON.stringify({ junctions }));
+    });
+    await page.goto(PATHS.es.builder);
+    await expect(page.getByText('Absorbe 130%')).toBeVisible();
+    const cutTexts = await page.locator('main li').evaluateAll((totals) =>
+      totals
+        .filter((total) => {
+          const name = total.firstElementChild;
+          const window = total.closest('section');
+          if (!name || !window) return true;
+          return (
+            name.scrollWidth > name.clientWidth ||
+            total.getBoundingClientRect().right >
+              window.getBoundingClientRect().right - 6
+          );
+        })
         .map(({ textContent }) => textContent),
     );
-  expect(cutNames).toEqual([]);
-});
+    expect(cutTexts).toEqual([]);
+  });
 
 test('the groups of stats change the columns', async ({ page }) => {
   await page.goto(PATHS.en.all);

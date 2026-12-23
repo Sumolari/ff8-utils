@@ -50,7 +50,7 @@ test('the groups of stats change the columns', async ({ page }) => {
   await expect(speed).toBeHidden();
   await expect(
     page.getByRole('columnheader', { name: 'Elem A' }),
-  ).toHaveAttribute('aria-sort', 'descending');
+  ).toBeVisible();
 });
 
 for (const name of ['all', 'best'] as const) {

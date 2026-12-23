@@ -31,7 +31,7 @@ describe('builder', () => {
     const { user } = renderPage('builder');
     await user.click(button('HP: Empty'));
     await user.click(button('Ultima, HP: 6000'));
-    expect(button('HP: Ultima 6000')).toHaveAttribute('aria-pressed', 'true');
+    expect(button('HP: Ultima 6000')).toHaveAttribute('aria-pressed', 'false');
 
     await user.click(button('Release Ultima from HP'));
     expect(button('HP: Empty')).toHaveFocus();
@@ -112,16 +112,16 @@ describe('builder', () => {
 describe('all junctions', () => {
   const firstSpell = () => screen.getAllByRole('rowheader')[0];
 
-  it('sorts the spells in the two directions', async () => {
+  it('sorts the spells by name or from the best one', async () => {
     const { user } = renderPage('all');
-    expect(firstSpell()).toHaveTextContent('Ultima');
+    expect(firstSpell()).toHaveTextContent('Aero');
     await user.click(button(/^SPD/));
     expect(firstSpell()).toHaveTextContent('Triple');
     const header = button(/^SPD/).closest('th');
     expect(header).toHaveAttribute('aria-sort', 'descending');
     await user.click(button(/^SPD/));
-    expect(header).toHaveAttribute('aria-sort', 'ascending');
-    expect(firstSpell()).not.toHaveTextContent('Triple');
+    expect(header).not.toHaveAttribute('aria-sort');
+    expect(firstSpell()).toHaveTextContent('Aero');
   });
 
   it('shows the details of a spell', async () => {

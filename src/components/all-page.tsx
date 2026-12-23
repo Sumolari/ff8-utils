@@ -2,7 +2,7 @@ import { useComputed } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { slotShortName } from '@/i18n/format';
 import { slotOfSpell, statOfSpell } from '@/logic/junctions';
-import { groupOfStat, type StatGroup, statOfSlot } from '@/logic/slots';
+import { groupOfStat, statOfSlot } from '@/logic/slots';
 import {
   barWidths,
   formatChange,
@@ -12,9 +12,10 @@ import {
   MAX_ICON_COLUMNS,
   powerOf,
   RANKING,
+  relativePower,
 } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
-import { ALL_STATS, BaseStat, ElementalStat, StatusStat } from '@/models/stat';
+import { ALL_STATS } from '@/models/stat';
 import {
   detailSpell,
   isVisible,
@@ -22,11 +23,11 @@ import {
   layout,
   lockedSpell,
   previewDetail,
-  showStat,
-  sort,
-  sortBy,
-  statGroup,
+  showGroup,
+  shownStat,
+  sortedStat,
   toggleLock,
+  toggleSort,
 } from '@/state/store';
 import styles from './all-page.module.css';
 import { Bar } from './bar';
@@ -34,25 +35,14 @@ import { EffectIcons } from './effect-icons';
 import { useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
 import { SpellPanel } from './spell-panel';
+import { useAlphabeticalSpells } from './use-alphabetical-spells';
 import { Window } from './window';
 
-const GROUPS: ReadonlyArray<{
-  group: StatGroup;
-  text: 'stats' | 'elements' | 'status';
-  stat: BaseStat | ElementalStat | StatusStat;
-}> = [
-  { group: 'base', text: 'stats', stat: BaseStat.hp },
-  { group: 'elements', text: 'elements', stat: ElementalStat.atk },
-  { group: 'status', text: 'status', stat: StatusStat.atk },
-];
-
-const sortedSpells = () => {
-  const { stat, descending } = sort.value;
-  const spells = RANKING[stat].filter(isVisible);
-  const useful = spells.filter((spell) => hasEffect(spell, stat));
-  const useless = spells.filter((spell) => !hasEffect(spell, stat));
-  return [...(descending ? useful : useful.reverse()), ...useless];
-};
+const GROUPS = [
+  { group: 'base', text: 'stats' },
+  { group: 'elements', text: 'elements' },
+  { group: 'status', text: 'status' },
+] as const;
 
 export function AllPage() {
   const { pages, ui } = useMessages();
@@ -60,12 +50,12 @@ export function AllPage() {
     <main class={styles.page}>
       <Window title={pages.all} class={styles.list}>
         <div class={styles.groups}>
-          {GROUPS.map(({ group, text, stat }) => (
+          {GROUPS.map(({ group, text }) => (
             <button
               key={group}
               type="button"
-              aria-pressed={statGroup.value === group}
-              onClick={() => showStat(stat)}
+              aria-pressed={groupOfStat(shownStat.value) === group}
+              onClick={() => showGroup(group)}
             >
               {ui[text]}
             </button>
@@ -82,20 +72,21 @@ export function AllPage() {
 
 function SpellTable() {
   const { ui } = useMessages();
-  const { stat } = sort.value;
+  const alphabetical = useAlphabeticalSpells();
+  const order = sortedStat.value ? RANKING[sortedStat.value] : alphabetical;
   return (
     <div class={styles.scroller} data-scroll="y">
       <NoSpells />
       <table
         class={styles.table}
-        data-shown-group={statGroup.value}
-        style={{ '--icon-columns': MAX_ICON_COLUMNS[stat] }}
+        data-shown-group={groupOfStat(shownStat.value)}
+        style={{ '--icon-columns': MAX_ICON_COLUMNS[shownStat.value] }}
       >
         <thead>
           <ColumnHeaders spellTitle={ui.spell} />
         </thead>
         <tbody>
-          {sortedSpells().map((spell) => (
+          {order.filter(isVisible).map((spell) => (
             <SpellRow key={spell} spell={spell} />
           ))}
         </tbody>
@@ -106,22 +97,27 @@ function SpellTable() {
 
 function ColumnHeaders({ spellTitle }: { spellTitle: string }) {
   const { stats } = useMessages();
-  const { stat: sorted, descending } = sort.value;
+  const sorted = sortedStat.value;
+  const shown = shownStat.value;
   const ref = useRef<HTMLTableRowElement>(null);
 
   // On the phone, the headers are a line that scrolls.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new column can be out of view.
   useEffect(() => {
     const row = ref.current;
-    const header = row?.querySelector<HTMLElement>('[data-sorted]');
+    const header = row?.querySelector<HTMLElement>('[data-shown]');
     if (!row || !header || row.scrollWidth <= row.clientWidth) return;
     row.scrollLeft =
       header.offsetLeft - (row.clientWidth - header.offsetWidth) / 2;
-  }, [sorted]);
+  }, [shown]);
 
   return (
     <tr ref={ref} data-scroll="x">
-      <th scope="col" class={styles.corner}>
+      <th
+        scope="col"
+        class={styles.corner}
+        aria-sort={sorted ? undefined : 'ascending'}
+      >
         {spellTitle}
       </th>
       {ALL_STATS.map((stat) => {
@@ -131,19 +127,18 @@ function ColumnHeaders({ spellTitle }: { spellTitle: string }) {
             key={stat}
             scope="col"
             data-group={groupOfStat(stat)}
+            data-shown={stat === shown || undefined}
             data-sorted={isSorted || undefined}
-            aria-sort={
-              isSorted ? (descending ? 'descending' : 'ascending') : undefined
-            }
+            aria-sort={isSorted ? 'descending' : undefined}
           >
             <button
               type="button"
               title={stats[stat].full}
-              onClick={() => sortBy(stat)}
+              onClick={() => toggleSort(stat)}
             >
               {stats[stat].short}{' '}
               <span aria-hidden="true" class={styles.arrow}>
-                {isSorted && (descending ? '▼' : '▲')}
+                {isSorted && '▼'}
               </span>
             </button>
           </th>
@@ -155,13 +150,15 @@ function ColumnHeaders({ spellTitle }: { spellTitle: string }) {
 
 function SpellRow({ spell }: { spell: SpellName }) {
   const { spells } = useMessages();
-  const sorted = sort.value.stat;
+  const sorted = sortedStat.value;
   const isSelected = useComputed(() => detailSpell.value === spell).value;
   const isLocked = useComputed(() => lockedSpell.value === spell).value;
   const usedStat = useComputed(() => statOfSpell(junctions.value, spell)).value;
   return (
     <tr
       data-selected={isSelected || undefined}
+      data-current={usedStat === sorted || undefined}
+      data-in-other-slot={(usedStat && usedStat !== sorted) || undefined}
       onClick={() => toggleLock(spell)}
       onPointerEnter={({ pointerType }) => {
         if (pointerType === 'mouse') previewDetail(spell);
@@ -180,9 +177,15 @@ function SpellRow({ spell }: { spell: SpellName }) {
         <td
           key={stat}
           data-group={groupOfStat(stat)}
+          data-shown={stat === shownStat.value || undefined}
           data-sorted={stat === sorted || undefined}
           data-junctioned={stat === usedStat || undefined}
           data-none={!hasEffect(spell, stat) || undefined}
+          style={
+            stat === sorted
+              ? { '--heat': (relativePower(spell, stat) ** 2).toFixed(2) }
+              : undefined
+          }
         >
           <span class={styles.cell}>
             <EffectIcons spell={spell} stat={stat} variant="grid" />

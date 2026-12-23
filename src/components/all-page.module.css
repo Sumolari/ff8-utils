@@ -81,8 +81,8 @@
 }
 
 .table thead [data-sorted] {
-  color: var(--selected);
-  box-shadow: inset 0 -3px 0 var(--selected);
+  color: var(--selected-slot);
+  box-shadow: inset 0 -3px 0 var(--selected-slot);
 }
 
 .arrow {
@@ -98,7 +98,6 @@
   z-index: 1;
   left: 0;
   padding: 0;
-  background: #333;
 }
 
 .table tbody th button {
@@ -107,28 +106,8 @@
   padding: 0 10px;
 }
 
-.table tbody [data-selected],
-.table tbody [data-selected] th {
-  background: var(--selected-row);
-}
-
-.table tbody [data-selected] th {
-  color: var(--selected);
-}
-
 .table tbody th:has([aria-pressed="true"]) {
   box-shadow: inset 4px 0 0 var(--selected);
-}
-
-@media (hover: hover) {
-  .table tbody tr:hover {
-    background: var(--pointed-row);
-  }
-
-  .table tbody tr:hover th {
-    background: var(--pointed-row);
-    color: var(--text);
-  }
 }
 
 .table td {
@@ -138,19 +117,13 @@
   padding: 0 8px 0 4px;
 }
 
-.table td[data-sorted] {
-  --bar: var(--selected);
-
-  color: var(--selected);
-}
-
 .table tbody td[data-junctioned] {
   --bar: var(--junctioned);
 
   color: var(--junctioned);
 }
 
-.table td[data-none] {
+.table :where(td[data-none]) {
   color: var(--text-dim);
 }
 
@@ -206,7 +179,7 @@
   }
 
   .panel {
-    flex: 0 0 340px;
+    flex: 0 0 560px;
     align-self: flex-start;
     height: auto;
   }
@@ -220,7 +193,7 @@
   }
 
   .scroller {
-    --head: 56px;
+    --head: 52px;
   }
 
   .table thead th {
@@ -228,12 +201,34 @@
   }
 
   .table thead .corner {
-    width: 11%;
+    width: 10%;
     padding-top: 12px;
   }
 
+  .table thead button {
+    min-height: 40px;
+  }
+
+  /* Above the title, the arrow does not make the column wider. */
+  .arrow {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    line-height: 11px;
+  }
+
+  .table thead :not([data-group="base"]) > button .arrow {
+    right: auto;
+    left: 4px;
+  }
+
   .table tbody th button {
-    min-height: 38px;
+    min-height: 36px;
+  }
+
+  .table .bar,
+  .table td[data-none] .cell {
+    display: none;
   }
 }
 
@@ -310,15 +305,8 @@
     font-size: 19px;
   }
 
-  .table tbody [data-selected],
-  .table tbody [data-selected] th {
-    background: none;
-    color: inherit;
-  }
-
   .table tbody th {
     position: static;
-    background: none;
   }
 
   .table tbody th button {
@@ -332,13 +320,16 @@
     padding: 0 14px 0 10px;
   }
 
-  .table tbody td[data-sorted] {
+  .table thead [data-shown]:not([data-sorted]) {
+    box-shadow: inset 0 -3px 0 var(--text);
+  }
+
+  .table tbody td[data-shown] {
     --bar: #d8d8d8;
     --bar-track: transparent;
     --icon: 16px;
 
     display: block;
-    color: inherit;
   }
 
   .cell {
@@ -405,7 +396,75 @@
   }
 }
 
+/* The colors are the same as in the table of the builder (spell-matrix.module.css). */
 @media (width >= 700px) {
+  .scroller {
+    background: #242424;
+  }
+
+  .table thead th:not(.corner, [data-sorted]) {
+    color: var(--text-weak);
+  }
+
+  .table thead button {
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  .table tbody th {
+    background: #333;
+  }
+
+  .table tbody td {
+    color: var(--text-weak);
+  }
+
+  .table td [data-effect] {
+    opacity: 0.5;
+  }
+
+  .table td[data-sorted] {
+    background: rgb(var(--slot-strength) / var(--heat));
+  }
+
+  .table :is([data-current], [data-selected], tr:hover) td,
+  .table tbody td[data-sorted] {
+    color: var(--text);
+  }
+
+  .table :is([data-current], [data-selected], tr:hover) [data-effect],
+  .table :is([data-sorted], [data-junctioned]) [data-effect] {
+    opacity: 1;
+  }
+
+  .table [data-in-other-slot]:not([data-selected], :hover) th {
+    color: var(--text-weak);
+  }
+
+  .table [data-current] td {
+    background: #3a3410;
+  }
+
+  .table [data-current] :is(th, td[data-sorted]) {
+    background: var(--junctioned-row);
+  }
+
+  .table [data-current] th {
+    color: var(--junctioned);
+  }
+
+  .table tbody tr:is([data-selected], :hover) :is(th, td, td[data-sorted]) {
+    background: var(--selected-row);
+  }
+
+  .table tbody tr:hover th[scope="row"] {
+    background: var(--pointed-row);
+  }
+
+  .table tbody tr td[data-junctioned] {
+    color: var(--junctioned);
+  }
+
   .table thead tr::before,
   .table thead tr::after {
     content: none;

@@ -8,7 +8,7 @@ import {
   junctions,
   type Layout,
   layout,
-  showStat,
+  sortBy,
 } from './store';
 
 export const STORAGE_KEY = 'ff8-utils.state';
@@ -66,7 +66,7 @@ const readHash = () => {
   const name = location.hash.slice(1);
   if (!name) return;
   if (isSpell(name)) held.value = name;
-  else if (ALL_STATS.includes(name as Stat)) showStat(name as Stat);
+  else if (ALL_STATS.includes(name as Stat)) sortBy(name as Stat);
   history.replaceState(history.state, '', location.pathname);
 };
 

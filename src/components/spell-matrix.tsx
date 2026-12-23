@@ -16,7 +16,7 @@ import {
   held,
   hover,
   isVisible,
-  junction,
+  junctionFromTable,
   junctions,
   selectedSlot,
   selectSlot,
@@ -168,7 +168,7 @@ function MatrixRow({ spell, slot, selectedStat }: RowProps) {
                 {...hoverWithMouse(spell, stat, target)}
                 onClick={({ clientX: x, clientY: y }) => {
                   lastClick = { x, y };
-                  junction(spell, target());
+                  junctionFromTable(spell, target());
                 }}
               >
                 <EffectIcons spell={spell} stat={stat} variant="grid" />{' '}

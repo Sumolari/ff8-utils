@@ -66,3 +66,14 @@ test('a spell can go to a slot when no slot is selected', async ({ page }) => {
   await expect(strength).toHaveAccessibleName('Fuerza: Artema 100');
   await expect(strength).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('the list of a stat can be sorted by name', async ({ page }) => {
+  await page.goto(PATHS.en.all);
+  const first = page.locator('tbody tr').first();
+  const strength = page.getByRole('button', { name: 'STR', exact: true });
+  await expect(first).toHaveText(/^Aero.*300$/s, { useInnerText: true });
+  await strength.tap();
+  await expect(first).toHaveText(/^Ultima.*100$/s, { useInnerText: true });
+  await strength.tap();
+  await expect(first).toHaveText(/^Aero.*17$/s, { useInnerText: true });
+});

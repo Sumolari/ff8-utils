@@ -142,12 +142,16 @@ test.describe('yellow is for junctioned values and blue for the selection', () =
 
   test('in all junctions', async ({ page }) => {
     await page.goto(PATHS.en.all);
+    await page.getByRole('button', { name: 'HP', exact: true }).click();
     const row = page.getByRole('row', { name: /^Holy/ });
-    await row.hover();
-    await expect(row).toHaveCSS('background-color', POINTED);
-    await page.getByRole('banner').hover();
-    await expect(row).toHaveCSS('background-color', SELECTED);
+    const name = row.getByRole('rowheader');
     const [hp, strength] = [0, 1].map((n) => row.getByRole('cell').nth(n));
+    await expect(name).toHaveCSS('background-color', 'rgb(75, 67, 15)');
+    await row.hover();
+    await expect(name).toHaveCSS('background-color', POINTED);
+    await expect(strength).toHaveCSS('background-color', SELECTED);
+    await page.getByRole('banner').hover();
+    await expect(name).toHaveCSS('background-color', SELECTED);
     await expect(hp).toHaveCSS('color', JUNCTIONED);
     await expect(strength).not.toHaveCSS('color', JUNCTIONED);
   });
@@ -221,15 +225,34 @@ test('the table shows all the spells when no slot is selected', async ({
   await expect(names.last()).toHaveText('Zombie');
   await expect(page.locator('th[aria-sort]')).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Ultima, Strength: 100' }).click();
+  const strength = page.getByRole('button', { name: /^Strength: / });
+  await strength.click();
   await expect(names.first()).toHaveText('Ultima');
-  const slot = page.getByRole('button', { name: 'Strength: Ultima 100' });
-  await expect(slot).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Holy, Strength: 55' }).hover();
-  const preview = page.getByRole('button', { name: /^Strength: Holy 55/ });
-  await expect(preview).toBeVisible();
-  await preview.click();
+  await strength.click();
   await expect(names.first()).toHaveText('Aero');
+});
+
+test('a click on a value keeps or completes the selected slot', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.builder);
+  const slot = (name: RegExp) => page.getByRole('button', { name });
+  const value = (name: string) => page.getByRole('button', { name });
+
+  await value('Ultima, Strength: 100').click();
+  const strength = slot(/^Strength: Ultima 100/);
+  await expect(strength).toHaveAttribute('aria-pressed', 'false');
+
+  await strength.click();
+  await value('Full, HP: 4800').click();
+  await expect(slot(/^HP: Full 4800/)).toHaveAttribute('aria-pressed', 'false');
+  await expect(strength).toHaveAttribute('aria-pressed', 'true');
+
+  await value('Holy, Strength: 55').click();
+  await expect(slot(/^Strength: Holy 55/)).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
 });
 
 test('a click locks a spell in the details of the best junctions', async ({
@@ -293,7 +316,9 @@ test('a click locks a spell in the details of all junctions', async ({
   await expect(title).toHaveText('Holy');
 });
 
-test('the best junctions have the colors of the builder', async ({ page }) => {
+test('the best junctions show the junctioned spells without a background', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     const junctions = { hp: 'full', str: 'ultima' };
     localStorage.setItem('ff8-utils.state', JSON.stringify({ junctions }));
@@ -303,11 +328,11 @@ test('the best junctions have the colors of the builder', async ({ page }) => {
     page
       .getByRole('region', { name: 'HP', exact: true })
       .getByRole('button', { name });
-  await expect(spell('Full')).toHaveCSS('background-color', 'rgb(75, 67, 15)');
+  await expect(spell('Full')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(spell('Full')).toHaveCSS('color', JUNCTIONED);
   await expect(spell('Ultima').getByText('Ultima', { exact: true })).toHaveCSS(
     'color',
-    'rgb(166, 166, 166)',
+    'rgb(196, 196, 196)',
   );
 });
 
@@ -332,3 +357,70 @@ for (const path of [PATHS.en.all, PATHS.en.best])
     await expect(details).not.toHaveCSS('border-top-color', blue);
     await expect(title).not.toHaveCSS('color', blue);
   });
+
+test('the table of all junctions is equal to the table of the builder', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const junctions = { hp: 'full', str: 'meteor' };
+    localStorage.setItem('ff8-utils.state', JSON.stringify({ junctions }));
+  });
+  const looks = async () => {
+    await page.getByRole('banner').hover();
+    await expect(page.locator('tbody tr').first()).toContainText('Ultima');
+    return page.locator('table').evaluate((table) =>
+      ['Ultima', 'Full', 'Meteor', 'Holy'].map((spell) => {
+        const row = [...table.querySelectorAll('tbody tr')].find(
+          ({ textContent }) => textContent?.startsWith(spell),
+        );
+        const cells = [...(row?.children ?? [])];
+        return [table.querySelector('thead th'), ...cells].map((cell) => {
+          if (!cell) return null;
+          const { color, backgroundColor, fontSize } = getComputedStyle(cell);
+          const { x, y, width, height } = cell.getBoundingClientRect();
+          const box = [x, y, width, height].map(Math.round);
+          return [spell, color, backgroundColor, fontSize, ...box].join();
+        });
+      }),
+    );
+  };
+  await page.goto(PATHS.en.builder);
+  await page.getByRole('button', { name: /^HP: Full/ }).click();
+  const builder = await looks();
+  await page.goto(PATHS.en.all);
+  await page.getByRole('button', { name: 'HP', exact: true }).click();
+  expect(await looks()).toEqual(builder);
+  const bars = page.locator('tbody td > :last-child:not(:first-child)');
+  await expect(bars.first()).toBeHidden();
+  await expect(bars.filter({ visible: true })).toHaveCount(0);
+});
+
+test('the best junctions have bars only for elements and status', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.best);
+  const lastPart = (list: string) =>
+    page
+      .getByRole('region', { name: list, exact: true })
+      .getByRole('button')
+      .first()
+      .locator('> :last-child');
+  await expect(lastPart('HP')).toHaveText('6000');
+  for (const list of ['Elemental Attack', 'Status Defense']) {
+    await expect(lastPart(list)).toBeVisible();
+    await expect(lastPart(list)).toBeEmpty();
+  }
+});
+
+test('an immunity is violet, and blue in a preview', async ({ page }) => {
+  await page.goto(PATHS.en.builder);
+  const immune = page
+    .getByRole('listitem')
+    .filter({ hasText: /^Death.*Immune/ });
+  const death = page.getByRole('button', { name: /^Death, Status Defense/ });
+  await death.hover();
+  await expect(immune).toHaveCSS('color', 'rgb(166, 227, 255)');
+  await death.click();
+  await page.getByRole('banner').hover();
+  await expect(immune).toHaveCSS('color', 'rgb(205, 180, 255)');
+});

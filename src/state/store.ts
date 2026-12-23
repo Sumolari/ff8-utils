@@ -17,7 +17,7 @@ import {
 } from '@/logic/slots';
 import { ALL_SPELLS } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
-import { BaseStat, type Stat } from '@/models/stat';
+import { ALL_STATS, BaseStat, type Stat } from '@/models/stat';
 
 export type Layout = 'computer' | 'tablet' | 'phone';
 type Hover = { spell: SpellName; stat?: Stat; target?: Target };
@@ -47,11 +47,10 @@ export const lockedSpell = signal<SpellName | null>(null);
 export const detailOpen = signal(false);
 export const filterOpen = signal(false);
 export const menuOpen = signal(false);
-export const sort = signal<{ stat: Stat; descending: boolean }>({
-  stat: BaseStat.hp,
-  descending: true,
-});
-export const statGroup = signal<StatGroup>('base');
+/** The stat that sorts the spells from the best one. Without it, they are sorted by name. */
+export const sortedStat = signal<Stat | null>(null);
+/** The phone shows only this stat, and the tablet shows only its group. */
+export const shownStat = signal<Stat>(BaseStat.hp);
 
 export const isVisible = (spell: SpellName) => !hiddenSpells.value.has(spell);
 export const visibleCount = computed(() => ALL_SPELLS.filter(isVisible).length);
@@ -105,6 +104,14 @@ export const junction = (spell: SpellName, target: Target) =>
     junctions.value = place(junctions.value, spell, target, heldFrom.value);
     if (target !== 'out') selectedSlot.value = target;
     cancelMove();
+  });
+
+/** A click on a value of the table completes the selected slot, but does not select a different one. */
+export const junctionFromTable = (spell: SpellName, target: Target) =>
+  batch(() => {
+    const selected = selectedSlot.value;
+    junction(spell, target);
+    selectedSlot.value = selected === target ? null : selected;
   });
 
 export const releaseSlot = (slot: Slot) =>
@@ -169,15 +176,25 @@ export const drop = () => {
   else cancelMove();
 };
 
-export const showStat = (stat: Stat, descending = true) =>
+export const sortBy = (stat: Stat) =>
   batch(() => {
-    sort.value = { stat, descending };
-    statGroup.value = groupOfStat(stat);
+    sortedStat.value = stat;
+    shownStat.value = stat;
   });
 
-export const sortBy = (stat: Stat) => {
-  const { stat: current, descending } = sort.value;
-  showStat(stat, stat === current ? !descending : true);
+export const toggleSort = (stat: Stat) => {
+  if (sortedStat.value === stat) sortedStat.value = null;
+  else sortBy(stat);
+};
+
+/** The columns of a different group hide the sorted one, so its sort stops. */
+export const showGroup = (group: StatGroup) => {
+  if (groupOfStat(shownStat.value) === group) return;
+  batch(() => {
+    sortedStat.value = null;
+    shownStat.value =
+      ALL_STATS.find((stat) => groupOfStat(stat) === group) ?? BaseStat.hp;
+  });
 };
 
 export const setHidden = (spell: SpellName, hidden: boolean) => {
@@ -233,5 +250,6 @@ export const resetStore = () =>
     filterOpen.value = false;
     menuOpen.value = false;
     layout.value = 'computer';
-    showStat(BaseStat.hp);
+    sortedStat.value = null;
+    shownStat.value = BaseStat.hp;
   });

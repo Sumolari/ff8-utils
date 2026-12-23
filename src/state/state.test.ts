@@ -9,6 +9,7 @@ import {
   hideAllSpells,
   hover,
   junction,
+  junctionFromTable,
   junctions,
   layout,
   lift,
@@ -18,11 +19,12 @@ import {
   selectedSlot,
   selectSlot,
   showAllSpells,
+  showGroup,
+  shownStat,
   slotForStat,
-  sort,
-  sortBy,
-  statGroup,
+  sortedStat,
   toggleInSelectedSlot,
+  toggleSort,
   visibleCount,
   visibleTab,
 } from './store';
@@ -42,6 +44,20 @@ describe('selection', () => {
     toggleInSelectedSlot('ultima');
     expect(junctions.value).toEqual({});
     expect(selectedSlot.value).toBe('hp');
+  });
+
+  it('stays the same or ends after a click in the table', () => {
+    junctionFromTable('ultima', 'hp');
+    expect(selectedSlot.value).toBeNull();
+    selectedSlot.value = 'str';
+    junctionFromTable('full', 'hp');
+    expect(selectedSlot.value).toBe('str');
+    junctionFromTable('ultima', 'str');
+    expect(selectedSlot.value).toBeNull();
+    selectedSlot.value = 'str';
+    junctionFromTable('ultima', 'out');
+    expect(selectedSlot.value).toBe('str');
+    expect(junctions.value).toEqual({ hp: 'full' });
   });
 
   it('uses the first empty slot of a stat', () => {
@@ -112,12 +128,22 @@ describe('movement', () => {
   });
 });
 
-it('sortBy changes the direction of the same stat', () => {
-  sortBy(ElementalStat.def);
-  expect(sort.value).toEqual({ stat: 'elemDef', descending: true });
-  expect(statGroup.value).toBe('elements');
-  sortBy(ElementalStat.def);
-  expect(sort.value.descending).toBe(false);
+it('toggleSort starts and stops the sort by a stat', () => {
+  toggleSort(ElementalStat.def);
+  expect(sortedStat.value).toBe('elemDef');
+  expect(shownStat.value).toBe('elemDef');
+  toggleSort(ElementalStat.def);
+  expect(sortedStat.value).toBeNull();
+  expect(shownStat.value).toBe('elemDef');
+});
+
+it('a different group of stats stops the sort', () => {
+  toggleSort(ElementalStat.def);
+  showGroup('elements');
+  expect(sortedStat.value).toBe('elemDef');
+  showGroup('status');
+  expect(sortedStat.value).toBeNull();
+  expect(shownStat.value).toBe('stAtk');
 });
 
 it('the filter shows all or none', () => {
@@ -177,6 +203,6 @@ describe('connectBrowser', () => {
     disconnect();
     location.hash = '#elemDef';
     connect();
-    expect(sort.value.stat).toBe('elemDef');
+    expect(sortedStat.value).toBe('elemDef');
   });
 });

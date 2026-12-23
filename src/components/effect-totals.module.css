@@ -1,0 +1,67 @@
+.totals {
+  --icon: 17px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin-top: 12px;
+}
+
+.total {
+  --bar: currentcolor;
+  --bar-track: #161616;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.total[data-state="none"] {
+  color: var(--text-dim);
+}
+
+.total[data-state="full"] {
+  color: var(--junctioned);
+}
+
+.total[data-state="up"] {
+  color: var(--up);
+}
+
+.total[data-state="down"] {
+  color: var(--down);
+}
+
+.total[data-state="absorb"] {
+  --bar: #bdbdbd;
+
+  color: var(--absorb);
+}
+
+/* The longest texts, such as "Absorbe 100%", do not fit in a larger size. */
+@media (width >= 1000px) and (width < 1180px), (width < 380px) {
+  .total {
+    font-size: 14px;
+    letter-spacing: -0.2px;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bar {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

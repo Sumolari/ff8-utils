@@ -1,47 +1,42 @@
 import { expect, test } from '@playwright/test';
+import { LANGUAGES, PAGES, PATHS, REDIRECTS } from '../src/i18n/routes';
+import { accessibilityDefects } from './accessibility';
 
-for (const [path, expected] of [
-  ['/junctions', '/en/junctions/all'],
-  ['/enlaces', '/es/enlaces/todos'],
-  ['/en', '/en/junctions/all'],
-  ['/es', '/es/enlaces/todos'],
-  ['/en/junctions', '/en/junctions/all'],
-  ['/es/enlaces', '/es/enlaces/todos'],
-  ['/es/junctions/best', '/es/enlaces/mejores'],
-]) {
-  test(`${path} redirects to ${expected}`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page).toHaveURL(expected);
-    await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  test(`${from} redirects to ${to}`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+    await expect(page.getByRole('main')).toBeVisible();
   });
 }
 
-for (const [locale, expected] of [
-  ['en-US', '/en/junctions/all'],
-  ['es-ES', '/es/enlaces/todos'],
-  ['fr-FR', '/es/enlaces/todos'],
-]) {
-  test.describe(`with the browser language ${locale}`, () => {
-    test.use({ locale });
-
-    test(`/ redirects to ${expected}`, async ({ page }) => {
-      await page.goto('/');
-      await expect(page).toHaveURL(expected);
+for (const language of LANGUAGES) {
+  for (const name of PAGES) {
+    const path = PATHS[language][name];
+    test(`${path} works without errors`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', ({ message }) => errors.push(message));
+      page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(message.text());
+      });
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page).toHaveTitle(/ – .*Final Fantasy VIII/);
+      await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+      expect(await accessibilityDefects(page)).toEqual([]);
+      expect(errors).toEqual([]);
     });
-  });
+  }
 }
 
-for (const [path, language, title] of [
-  ['/en/junctions/all', 'en', 'Final Fantasy VIII Utils'],
-  ['/es/enlaces/todos', 'es', 'Utilidades para Final Fantasy VIII'],
-]) {
-  test(`${path} has a translated title`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page).toHaveTitle(title);
-  });
-
-  test(`${path} declares its language`, async ({ page }) => {
-    await page.goto(path);
-    expect(await page.locator('html').getAttribute('lang')).toBe(language);
-  });
-}
+test('the header opens each page and changes the language', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.all);
+  await page.getByRole('link', { name: 'Best junctions' }).click();
+  await expect(page).toHaveURL(PATHS.en.best);
+  await page.getByRole('link', { name: 'es', exact: true }).click();
+  await expect(page).toHaveURL(PATHS.es.best);
+  await page.getByRole('link', { name: 'Simulador de enlaces' }).click();
+  await expect(page).toHaveURL(PATHS.es.builder);
+});

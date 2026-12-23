@@ -1,0 +1,11 @@
+/* The second bar (green) is above the first one: it shows what is above 100%. */
+.bar {
+  display: block;
+  height: 3px;
+  background:
+    linear-gradient(var(--absorb), var(--absorb)) 0 / var(--extra) 100%
+    no-repeat,
+    linear-gradient(var(--bar, #d8d8d8), var(--bar, #d8d8d8)) 0 / var(--width)
+    100% no-repeat,
+    var(--bar-track, transparent);
+}

@@ -1,34 +1,12 @@
-import { NextUIProvider } from '@nextui-org/react';
-import { render } from '@testing-library/react';
+import { render } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
-import { NextIntlClientProvider } from 'next-intl';
-import type { ReactNode } from 'react';
-import { SpellSelectionProvider } from '@/context/SpellSelectionContext';
-import type { Locale } from '@/i18n/routing';
-import en from '../../messages/en.json';
-import es from '../../messages/es.json';
+import { App } from '@/components/app';
+import { MESSAGES } from '@/i18n/messages';
+import type { Language, Page } from '@/i18n/routes';
 
-const messagesByLocale = { en, es };
-
-export function renderWithProviders(
-  ui: ReactNode,
-  { locale = 'en' }: { locale?: Locale } = {},
-) {
-  const user = userEvent.setup();
-
-  const view = render(
-    <NextUIProvider disableAnimation>
-      <NextIntlClientProvider
-        locale={locale}
-        messages={messagesByLocale[locale]}
-        onError={(error) => {
-          throw error;
-        }}
-      >
-        <SpellSelectionProvider>{ui}</SpellSelectionProvider>
-      </NextIntlClientProvider>
-    </NextUIProvider>,
-  );
-
-  return { user, ...view };
-}
+export const renderPage = (page: Page, language: Language = 'en') => ({
+  user: userEvent.setup(),
+  ...render(
+    <App language={language} page={page} messages={MESSAGES[language]} />,
+  ),
+});

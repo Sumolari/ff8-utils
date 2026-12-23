@@ -18,18 +18,39 @@
   },
   "linter": {
     "domains": {
-      "next": "recommended",
       "react": "recommended"
     },
     "rules": {
-      "suspicious": {
-        "noUnknownAtRules": {
-          "level": "on",
-          "options": {
-            "ignore": ["tailwind"]
+      "style": {
+        "noDescendingSpecificity": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/icons/*.svg"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          },
+          "style": {
+            "useConst": "off",
+            "useImportType": "off"
           }
         }
       }
     }
-  }
+  ]
 }

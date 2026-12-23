@@ -1,0 +1,88 @@
+import { fill, slotName } from '@/i18n/format';
+import type { Messages } from '@/i18n/messages';
+import { ALL_SLOTS, statOfSlot } from '@/logic/slots';
+import {
+  formatPower,
+  formatValue,
+  hasEffect,
+  isPercentage,
+} from '@/logic/spells';
+import type { SpellName } from '@/models/spell';
+import { ALL_BASE_STATS, ALL_STATS } from '@/models/stat';
+import {
+  activeSpell,
+  comparedSpell,
+  dropTarget,
+  held,
+  junctions,
+  layout,
+  nextJunctions,
+} from '@/state/store';
+import styles from './builder-help.module.css';
+import { EffectIcons } from './effect-icons';
+import { useMessages } from './messages-context';
+
+const HELP = {
+  computer: 'helpComputer',
+  tablet: 'helpTablet',
+  phone: 'helpPhone',
+} as const;
+
+const describeChanges = (messages: Messages) =>
+  ALL_SLOTS.filter(
+    (slot) => junctions.value[slot] !== nextJunctions.value[slot],
+  )
+    .map((slot) => {
+      const stat = statOfSlot(slot);
+      const value = (spell?: SpellName) =>
+        spell ? formatValue(spell, stat) : formatPower(0, stat);
+      const before = value(junctions.value[slot]);
+      const after = value(nextJunctions.value[slot]);
+      return `${slotName(messages, slot)} ${before} → ${after}.`;
+    })
+    .join(' ');
+
+const helpText = (messages: Messages) => {
+  const { spells, stats, ui } = messages;
+  const spell = activeSpell.value;
+  if (!spell) return ui[HELP[layout.value]];
+
+  const name = `${spells[spell]}.`;
+  if (comparedSpell.value) {
+    if (held.value) return `${name} ${ui.chooseStat}`;
+    const values = ALL_BASE_STATS.map(
+      (stat) => `${stats[stat].short} ${formatValue(spell, stat)}`,
+    );
+    return `${name} ${values.join('  ')}`;
+  }
+  const target = dropTarget.value;
+  if (target && target !== 'out' && !hasEffect(spell, statOfSlot(target)))
+    return fill(ui.noEffect, {
+      spell: spells[spell],
+      slot: slotName(messages, target),
+    });
+  return `${name} ${describeChanges(messages) || ui.noChange}`;
+};
+
+export function BuilderHelp() {
+  const messages = useMessages();
+  const spell = activeSpell.value;
+  return (
+    <div class={styles.help}>
+      <p aria-live="polite" class={styles.text}>
+        {helpText(messages)}
+      </p>
+      <div class={styles.effects}>
+        {spell &&
+          ALL_STATS.filter(
+            (stat) => isPercentage(stat) && hasEffect(spell, stat),
+          ).map((stat) => (
+            <span key={stat}>
+              {messages.stats[stat].short} {formatValue(spell, stat)}
+              <EffectIcons spell={spell} stat={stat} variant="grid" />
+            </span>
+          ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,55 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100dvh;
+  min-height: 560px;
+  padding: 8px 18px 18px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app[data-page="builder"] {
+  min-height: 1180px;
+}
+
+.sheetWindow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 40px);
+  padding: 14px 14px max(16px, env(safe-area-inset-bottom));
+}
+
+.sheetWindow > div {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .app[data-page="builder"] {
+    min-height: 820px;
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .app {
+    padding: 12px 24px 20px;
+  }
+
+  .app[data-page="builder"] {
+    min-height: 860px;
+  }
+}
+
+@media (width < 700px) {
+  .app {
+    gap: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .app[data-page="builder"] {
+    min-height: 780px;
+  }
+}

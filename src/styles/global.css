@@ -1,0 +1,226 @@
+/*
+ * Layouts. The components and src/state/browser.ts use the same limits:
+ *   phone            (width < 700px)
+ *   tablet, portrait the default
+ *   landscape        (width >= 1000px) and (orientation: landscape), and also the computer
+ *   computer         (width >= 1240px) and (pointer: fine)
+ */
+:root {
+  --page: #050505;
+  --text: #f4f4f4;
+  --text-soft: #d2d2d2;
+  --text-dim: #c4c4c4;
+  --text-weak: #a6a6a6;
+  --accent: #ffe25a;
+  --up: #a6e3ff;
+  --down: #ffbd8c;
+  --absorb: #5fe08a;
+  --remove: #ffa0a0;
+  --remove-hover: #ffd0d0;
+  /* Yellow is for the junctioned values. Blue is for the previews and the selected elements. */
+  --junctioned: #ffe25a;
+  --junctioned-row: #4b430f;
+  --selected: #a6e3ff;
+  --selected-row: #17384a;
+  --pointed-row: #1f5470;
+  /* Orange is for the slot that gets the next spell, and for its column. */
+  --selected-slot: #ffa040;
+  --slot-strength: 140 72 8;
+  --preview-strength: 20 88 122;
+  --line: #6e6e6e;
+  --window: linear-gradient(100deg, #323232, #4b4b4b);
+  --window-border: #a2a2a2 #1a1a1a #1a1a1a #a2a2a2;
+  --text-outline: 1px 0 0 #000, 0 1px 0 #000, 1px 1px 0 #000;
+  color-scheme: dark;
+  scrollbar-color: #a2a2a2 #2a2a2a;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 18px / 23px var(--font);
+  text-shadow: var(--text-outline);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 400;
+  list-style: none;
+}
+
+th {
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+a,
+button,
+label {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #8a8a8a;
+  white-space: nowrap;
+}
+
+.button-main {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 180px;
+  padding: 16px 24px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.empty p {
+  max-width: 360px;
+}
+
+.empty .empty-title {
+  color: var(--text);
+  font-size: 24px;
+  line-height: 29px;
+}
+
+.sheet {
+  width: 100%;
+  margin: auto 0 0;
+}
+
+.for-touch {
+  display: none;
+}
+
+@media (width < 700px) {
+  body {
+    font-size: 17px;
+    line-height: 21px;
+  }
+}
+
+@media (pointer: coarse) {
+  .for-mouse {
+    display: none;
+  }
+
+  .for-touch {
+    display: block;
+  }
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background-color: #141414;
+  }
+}
+
+/* Shadows at the ends of a scrolled area, only when there is more content on that side. */
+@supports (animation-timeline: scroll()) {
+  [data-scroll]::before,
+  [data-scroll]::after {
+    position: sticky;
+    z-index: 2;
+    opacity: 0;
+    animation: shadow-in linear both;
+    content: "";
+    pointer-events: none;
+  }
+
+  [data-scroll]::after {
+    animation-name: shadow-out;
+  }
+
+  [data-scroll="y"]::before,
+  [data-scroll="y"]::after {
+    display: block;
+    height: 24px;
+    animation-timeline: scroll(nearest block);
+  }
+
+  [data-scroll="y"]::before {
+    top: calc(var(--head, 0px) - var(--scroll-top, 0px));
+    margin-bottom: -24px;
+    background: linear-gradient(rgb(0 0 0 / 0.8), transparent);
+    animation-range: 0 24px;
+  }
+
+  [data-scroll="y"]::after {
+    bottom: calc(-1 * var(--scroll-bottom, 0px));
+    margin-top: -24px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+    animation-range: calc(100% - 24px) 100%;
+  }
+}
+
+@keyframes shadow-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shadow-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

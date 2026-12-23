@@ -1,0 +1,190 @@
+{
+  "site": {
+    "title": "Final Fantasy VIII Utils",
+    "description": "Utilities to make your Final Fantasy VIII games more enjoyable"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español"
+  },
+  "pages": {
+    "builder": "Junctions builder",
+    "all": "All junctions",
+    "best": "Best junctions"
+  },
+  "ui": {
+    "filter": "Filter spells",
+    "filterShort": "Filter",
+    "filterHintMouse": "Click a spell, or hold the button and move across several.",
+    "filterHintTouch": "Only the selected spells are shown on all pages.",
+    "all": "All",
+    "none": "None",
+    "close": "Close",
+    "menu": "Menu",
+    "language": "Language",
+    "stats": "Stats",
+    "elements": "Elements",
+    "status": "Status",
+    "attack": "Attack",
+    "defense": "Def",
+    "empty": "Empty",
+    "spells": "Spells",
+    "spell": "Spell",
+    "defenses": "Defenses",
+    "attacks": "Attacks",
+    "elementalDefense": "Elemental defense",
+    "statusDefense": "Status defense",
+    "immune": "Immune",
+    "absorb": "Absorb",
+    "dropToRelease": "Drop here to release",
+    "release": "Release {spell}",
+    "releaseShort": "Release",
+    "releaseFrom": "Release {spell} from {slot}",
+    "putBack": "Put back",
+    "swapSides": "Swap sides",
+    "types": "{count} types",
+    "noEffect": "{spell} has no effect on {slot}.",
+    "chooseStat": "Choose a stat. Each stat shows the value that it gets.",
+    "noChange": "No change.",
+    "junctionedTo": "Junctioned to {slot}",
+    "notJunctioned": "Not junctioned",
+    "useInBuilder": "Use in the builder",
+    "unlock": "Unlock",
+    "showAll": "Show all",
+    "noSpells": "No spells are selected.",
+    "noSpellSelected": "No spell selected",
+    "noSpellHintMouse": "Point at a spell to see its details here.",
+    "noSpellHintTouch": "Touch a spell to see its details here.",
+    "helpComputer": "Point at a value to see its effect. Click to junction it. Drag a spell name or a stat to move it.",
+    "helpTablet": "Touch a stat, then a spell. Or drag a spell to any stat.",
+    "helpPhone": "Touch a stat, then a spell. Hold a spell to compare."
+  },
+  "stats": {
+    "hp": {
+      "full": "HP",
+      "short": "HP"
+    },
+    "str": {
+      "full": "Strength",
+      "short": "STR"
+    },
+    "vit": {
+      "full": "Vitality",
+      "short": "VIT"
+    },
+    "mag": {
+      "full": "Magic",
+      "short": "MAG"
+    },
+    "spr": {
+      "full": "Spirit",
+      "short": "SPR"
+    },
+    "spd": {
+      "full": "Speed",
+      "short": "SPD"
+    },
+    "eva": {
+      "full": "Evasion",
+      "short": "EVA"
+    },
+    "hit": {
+      "full": "Hit",
+      "short": "HIT"
+    },
+    "luck": {
+      "full": "Luck",
+      "short": "LUCK"
+    },
+    "elemAtk": {
+      "full": "Elemental Attack",
+      "short": "Elem A"
+    },
+    "elemDef": {
+      "full": "Elemental Defense",
+      "short": "Elem D"
+    },
+    "stAtk": {
+      "full": "Status Attack",
+      "short": "St A"
+    },
+    "stDef": {
+      "full": "Status Defense",
+      "short": "St D"
+    }
+  },
+  "effects": {
+    "earth": "Earth",
+    "fire": "Fire",
+    "holy": "Holy",
+    "ice": "Ice",
+    "poison": "Poison",
+    "thunder": "Thunder",
+    "water": "Water",
+    "wind": "Wind",
+    "berserk": "Berserk",
+    "confuse": "Confuse",
+    "curse": "Curse",
+    "darkness": "Darkness",
+    "death": "Death",
+    "drain": "Drain",
+    "petrify": "Petrify",
+    "silence": "Silence",
+    "sleep": "Sleep",
+    "slow": "Slow",
+    "stop": "Stop",
+    "zombie": "Zombie"
+  },
+  "spells": {
+    "aero": "Aero",
+    "apocalypse": "Apocalypse",
+    "aura": "Aura",
+    "berserk": "Berserk",
+    "bio": "Bio",
+    "blind": "Blind",
+    "blizzard": "Blizzard",
+    "blizzara": "Blizzara",
+    "blizzaga": "Blizzaga",
+    "break": "Break",
+    "cure": "Cure",
+    "cura": "Cura",
+    "curaga": "Curaga",
+    "confuse": "Confuse",
+    "death": "Death",
+    "demi": "Demi",
+    "dispel": "Dispel",
+    "double": "Double",
+    "drain": "Drain",
+    "esuna": "Esuna",
+    "fire": "Fire",
+    "fira": "Fira",
+    "firaga": "Firaga",
+    "flare": "Flare",
+    "float": "Float",
+    "full": "Full",
+    "haste": "Haste",
+    "holy": "Holy",
+    "life": "Life",
+    "meltdown": "Meltdown",
+    "meteor": "Meteor",
+    "pain": "Pain",
+    "protect": "Protect",
+    "quake": "Quake",
+    "reflect": "Reflect",
+    "regen": "Regen",
+    "scan": "Scan",
+    "shell": "Shell",
+    "silence": "Silence",
+    "sleep": "Sleep",
+    "slow": "Slow",
+    "stop": "Stop",
+    "thunder": "Thunder",
+    "tundara": "Tundara",
+    "thundaga": "Thundaga",
+    "triple": "Triple",
+    "tornado": "Tornado",
+    "ultima": "Ultima",
+    "water": "Water",
+    "zombie": "Zombie"
+  }
+}

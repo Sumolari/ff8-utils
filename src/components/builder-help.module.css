@@ -1,0 +1,56 @@
+.help {
+  flex: none;
+  min-width: 0;
+}
+
+.text {
+  min-height: 23px;
+}
+
+.effects {
+  --icon: 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  min-height: 20px;
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.effects > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .text {
+    min-height: 46px;
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .help {
+    flex: 1;
+  }
+
+  .text {
+    min-height: 46px;
+  }
+}
+
+@media (width < 700px) {
+  .help {
+    padding: 0 10px;
+  }
+
+  .text {
+    min-height: 42px;
+  }
+
+  .effects:empty {
+    display: none;
+  }
+}

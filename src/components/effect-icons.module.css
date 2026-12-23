@@ -1,0 +1,239 @@
+.icon {
+  display: block;
+  flex: none;
+  width: var(--icon, 15px);
+  height: var(--icon, 15px);
+  border-radius: 3px;
+  background: #121212;
+  forced-color-adjust: none;
+}
+
+/* The SVG file gives the shape, and the text color gives the color. */
+.icon::before {
+  display: block;
+  height: 100%;
+  background: currentcolor;
+  content: "";
+  mask: center / contain no-repeat;
+}
+
+.icon[data-round] {
+  border-radius: 50%;
+}
+
+.icon[data-effect="earth"] {
+  color: #e0ac74;
+
+  &::before {
+    mask-image: url("./icons/earth.svg");
+  }
+}
+
+.icon[data-effect="fire"] {
+  color: #ff8f66;
+
+  &::before {
+    mask-image: url("./icons/fire.svg");
+  }
+}
+
+.icon[data-effect="holy"] {
+  color: #fff4c2;
+
+  &::before {
+    mask-image: url("./icons/holy.svg");
+  }
+}
+
+.icon[data-effect="ice"] {
+  color: #a5e8ff;
+
+  &::before {
+    mask-image: url("./icons/ice.svg");
+  }
+}
+
+.icon[data-effect="poison"] {
+  color: #d0a8ff;
+
+  &::before {
+    mask-image: url("./icons/poison.svg");
+  }
+}
+
+.icon[data-effect="thunder"] {
+  color: #ffd84a;
+
+  &::before {
+    mask-image: url("./icons/thunder.svg");
+  }
+}
+
+.icon[data-effect="water"] {
+  color: #7dbcff;
+
+  &::before {
+    mask-image: url("./icons/water.svg");
+  }
+}
+
+.icon[data-effect="wind"] {
+  color: #a9f2b8;
+
+  &::before {
+    mask-image: url("./icons/wind.svg");
+  }
+}
+
+.icon[data-effect="berserk"] {
+  color: #ff8272;
+
+  &::before {
+    mask-image: url("./icons/berserk.svg");
+  }
+}
+
+.icon[data-effect="confuse"] {
+  color: #ffc06a;
+
+  &::before {
+    mask-image: url("./icons/confuse.svg");
+  }
+}
+
+.icon[data-effect="curse"] {
+  color: #c99aff;
+
+  &::before {
+    mask-image: url("./icons/curse.svg");
+  }
+}
+
+.icon[data-effect="darkness"] {
+  color: #a9bfdc;
+
+  &::before {
+    mask-image: url("./icons/darkness.svg");
+  }
+}
+
+.icon[data-effect="death"] {
+  color: #e2e2e2;
+
+  &::before {
+    mask-image: url("./icons/death.svg");
+  }
+}
+
+.icon[data-effect="drain"] {
+  color: #ff94b4;
+
+  &::before {
+    mask-image: url("./icons/drain.svg");
+  }
+}
+
+.icon[data-effect="petrify"] {
+  color: #cfbd9f;
+
+  &::before {
+    mask-image: url("./icons/petrify.svg");
+  }
+}
+
+.icon[data-effect="silence"] {
+  color: #a9dcff;
+
+  &::before {
+    mask-image: url("./icons/silence.svg");
+  }
+}
+
+.icon[data-effect="sleep"] {
+  color: #aebfff;
+
+  &::before {
+    mask-image: url("./icons/sleep.svg");
+  }
+}
+
+.icon[data-effect="slow"] {
+  color: #ffd38f;
+
+  &::before {
+    mask-image: url("./icons/slow.svg");
+  }
+}
+
+.icon[data-effect="stop"] {
+  color: #ff9d6e;
+
+  &::before {
+    mask-image: url("./icons/stop.svg");
+  }
+}
+
+.icon[data-effect="zombie"] {
+  color: #a5e08f;
+
+  &::before {
+    mask-image: url("./icons/zombie.svg");
+  }
+}
+
+.effects {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.icons {
+  display: flex;
+  gap: 2px;
+}
+
+.count {
+  display: none;
+  font-size: 14px;
+}
+
+.count:only-child {
+  display: inline;
+}
+
+.effects[data-variant="grid"] .icons {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), auto);
+}
+
+/* Small screens have room for fewer icons. */
+@media (width < 1000px), (orientation: portrait) {
+  .effects[data-variant="best"][data-count="3"] .icons {
+    display: none;
+  }
+
+  .effects[data-variant="best"][data-count="3"] .count {
+    display: inline;
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .effects[data-variant="best"][data-count="3"] .icons {
+    display: flex;
+  }
+
+  .effects[data-variant="best"][data-count="3"] .count {
+    display: none;
+  }
+}
+
+@media (width < 700px) {
+  .effects:is([data-variant="best"], [data-variant="slot"])
+    .icons:not(:only-child) {
+    display: none;
+  }
+
+  .effects:is([data-variant="best"], [data-variant="slot"]) .count {
+    display: inline;
+  }
+}

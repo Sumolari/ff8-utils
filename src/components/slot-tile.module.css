@@ -1,0 +1,267 @@
+.slot {
+  --size: 20px;
+
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.tile {
+  --color: var(--text);
+  --bar: #d8d8d8;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 6px;
+  min-width: 0;
+  height: 66px;
+  padding: 4px 8px 8px;
+  border: 2px solid var(--frame, var(--line));
+  overflow: hidden;
+  background: #262626;
+  color: var(--color);
+  font-size: var(--size);
+  line-height: calc(var(--size) + 3px);
+  touch-action: pan-y;
+}
+
+.tile[data-over] {
+  --frame: var(--selected);
+}
+
+@media (hover: hover) {
+  .slot:hover .tile {
+    --frame: var(--selected);
+  }
+}
+
+.slot .tile[aria-pressed="true"] {
+  --frame: var(--selected-slot);
+}
+
+.tile[data-state="empty"] {
+  --color: var(--text-dim);
+}
+
+.tile[data-state="up"] {
+  --color: var(--up);
+  --bar: var(--up);
+}
+
+.tile[data-state="down"] {
+  --color: var(--down);
+  --bar: var(--down);
+}
+
+.tile[data-state="compared"] {
+  --color: var(--selected);
+  --bar: var(--selected);
+
+  background: rgb(var(--preview-strength) / var(--heat));
+}
+
+.tile[data-state="unavailable"] {
+  --color: var(--text-dim);
+
+  background: none;
+}
+
+.label {
+  color: var(--frame, var(--text));
+  font-size: 14px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.name {
+  grid-row: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile[data-state="compared"] .name {
+  color: #e8e8e8;
+}
+
+.present {
+  display: inline;
+}
+
+.result {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  font-size: calc(var(--size) + 4px);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.value {
+  position: relative;
+}
+
+.mark {
+  position: absolute;
+  right: 100%;
+  margin-right: 4px;
+  font-size: 12px;
+}
+
+.mark,
+.change {
+  color: var(--text-dim);
+}
+
+.tile[data-direction="up"] :is(.mark, .change) {
+  color: var(--up);
+}
+
+.tile[data-direction="down"] :is(.mark, .change) {
+  color: var(--down);
+}
+
+.change {
+  grid-area: 2 / 2;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 15px;
+  text-align: right;
+}
+
+.change:empty {
+  display: none;
+}
+
+.slot[data-group="base"] .tile:has(.change:not(:empty)) .result {
+  grid-row: 1;
+  line-height: 17px;
+}
+
+.bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+}
+
+.remove {
+  display: none;
+}
+
+/* The narrow tiles of the elements and statuses. */
+.slot:not([data-group="base"]) {
+  --size: 17px;
+
+  & .tile {
+    grid-template-columns: minmax(0, 1fr);
+    height: 76px;
+    padding: 1px 6px 5px;
+    line-height: calc(var(--size) + 1px);
+  }
+
+  & .label {
+    line-height: 15px;
+  }
+
+  & .result {
+    display: flex;
+    grid-area: 3 / 1;
+    align-items: center;
+    align-self: auto;
+    min-height: calc(var(--size) + 1px);
+    font-size: inherit;
+  }
+
+  & .value {
+    margin-left: auto;
+    padding-left: 3px;
+  }
+
+  & .mark {
+    position: static;
+    margin: 0;
+    font-size: 9px;
+    line-height: 0;
+    vertical-align: 2px;
+  }
+
+  & .change {
+    display: block;
+    grid-area: 4 / 1;
+    height: 13px;
+    font-size: 13px;
+    line-height: 13px;
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .slot[data-group="base"] {
+    --size: 18px;
+
+    & .tile {
+      height: 60px;
+      padding-right: 34px;
+    }
+  }
+
+  .remove {
+    position: absolute;
+    z-index: 1;
+    top: 2px;
+    right: 2px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    color: var(--remove);
+  }
+
+  .remove::before {
+    width: 12px;
+    height: 12px;
+    background: currentcolor;
+    content: "";
+    mask: url("./icons/remove.svg") center / contain no-repeat;
+  }
+
+  .slot:not([data-group="base"]) .remove {
+    bottom: auto;
+    width: 26px;
+    height: 24px;
+  }
+
+  .remove:hover {
+    color: var(--remove-hover);
+  }
+}
+
+@media (width < 700px) {
+  .slot[data-group="base"] {
+    --size: 16px;
+
+    & .tile {
+      height: 50px;
+    }
+  }
+
+  .slot:not([data-group="base"]) {
+    --size: 15px;
+
+    & .tile {
+      height: 70px;
+    }
+
+    /* The mark and the icons do not fit together. */
+    & .tile:has(.change:not(:empty)) .result > :not(.value) {
+      display: none;
+    }
+  }
+
+  .present {
+    display: none;
+  }
+}

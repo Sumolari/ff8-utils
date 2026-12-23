@@ -1,0 +1,190 @@
+{
+  "site": {
+    "title": "Utilidades para Final Fantasy VIII",
+    "description": "Utilidades para que disfrutes más de tus partidas de Final Fantasy VIII"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español"
+  },
+  "pages": {
+    "builder": "Simulador de enlaces",
+    "all": "Todos los enlaces",
+    "best": "Mejores enlaces"
+  },
+  "ui": {
+    "filter": "Filtrar magias",
+    "filterShort": "Filtrar",
+    "filterHintMouse": "Haz clic en una magia, o mantén pulsado el botón y pasa sobre varias.",
+    "filterHintTouch": "Solo se muestran las magias seleccionadas en todas las páginas.",
+    "all": "Todas",
+    "none": "Ninguna",
+    "close": "Cerrar",
+    "menu": "Menú",
+    "language": "Idioma",
+    "stats": "Atributos",
+    "elements": "Elementos",
+    "status": "Estados",
+    "attack": "Ataque",
+    "defense": "Def",
+    "empty": "Vacío",
+    "spells": "Magias",
+    "spell": "Magia",
+    "defenses": "Defensas",
+    "attacks": "Ataques",
+    "elementalDefense": "Defensa elemental",
+    "statusDefense": "Defensa de estado",
+    "immune": "Inmune",
+    "absorb": "Absorbe",
+    "dropToRelease": "Suelta aquí para desenlazar",
+    "release": "Desenlazar {spell}",
+    "releaseShort": "Desenlazar",
+    "releaseFrom": "Desenlazar {spell} de {slot}",
+    "putBack": "Devolver",
+    "swapSides": "Cambiar de lado",
+    "types": "{count} tipos",
+    "noEffect": "{spell} no tiene efecto en {slot}.",
+    "chooseStat": "Elige un atributo. Cada uno muestra el valor que obtiene.",
+    "noChange": "Sin cambios.",
+    "junctionedTo": "Enlazada a {slot}",
+    "notJunctioned": "Sin enlazar",
+    "useInBuilder": "Usar en el simulador",
+    "unlock": "Desbloquear",
+    "showAll": "Ver todas",
+    "noSpells": "No hay magias seleccionadas.",
+    "noSpellSelected": "Ninguna magia seleccionada",
+    "noSpellHintMouse": "Apunta a una magia para ver aquí sus detalles.",
+    "noSpellHintTouch": "Toca una magia para ver aquí sus detalles.",
+    "helpComputer": "Apunta a un valor para ver su efecto. Haz clic para enlazarlo. Arrastra una magia o un atributo para moverlo.",
+    "helpTablet": "Toca un atributo y después una magia. O arrastra una magia a un atributo.",
+    "helpPhone": "Toca un atributo y después una magia. Mantén pulsada una magia para comparar."
+  },
+  "stats": {
+    "hp": {
+      "full": "Vitalidad",
+      "short": "VIT"
+    },
+    "str": {
+      "full": "Fuerza",
+      "short": "FRZ"
+    },
+    "vit": {
+      "full": "Resistencia",
+      "short": "RST"
+    },
+    "mag": {
+      "full": "Poder mágico",
+      "short": "PM"
+    },
+    "spr": {
+      "full": "Espíritu",
+      "short": "ESP"
+    },
+    "spd": {
+      "full": "Rapidez",
+      "short": "RAP"
+    },
+    "eva": {
+      "full": "Evasión",
+      "short": "EVS"
+    },
+    "hit": {
+      "full": "Puntería",
+      "short": "PNT"
+    },
+    "luck": {
+      "full": "Suerte",
+      "short": "SUE"
+    },
+    "elemAtk": {
+      "full": "Ataque Elemental",
+      "short": "Atq ELM"
+    },
+    "elemDef": {
+      "full": "Defensa Elemental",
+      "short": "Def ELM"
+    },
+    "stAtk": {
+      "full": "Ataque de Estado",
+      "short": "Atq EST"
+    },
+    "stDef": {
+      "full": "Defensa de Estado",
+      "short": "Def EST"
+    }
+  },
+  "effects": {
+    "earth": "Tierra",
+    "fire": "Fuego",
+    "holy": "Sacro",
+    "ice": "Frío",
+    "poison": "Veneno",
+    "thunder": "Rayo",
+    "water": "Agua",
+    "wind": "Aire",
+    "berserk": "Locura",
+    "confuse": "Confusión",
+    "curse": "Maldición",
+    "darkness": "Ceguera",
+    "death": "Muerte",
+    "drain": "Absorción",
+    "petrify": "Piedra",
+    "silence": "Mudez",
+    "sleep": "Sueño",
+    "slow": "Freno",
+    "stop": "Paro",
+    "zombie": "Zombie"
+  },
+  "spells": {
+    "aero": "Aero",
+    "apocalypse": "Apocalipsis",
+    "aura": "Aura",
+    "berserk": "Locura",
+    "bio": "Bio",
+    "blind": "Tiniebla",
+    "blizzard": "Hielo",
+    "blizzara": "Hielo+",
+    "blizzaga": "Hielo++",
+    "break": "Petra",
+    "cure": "Cura",
+    "cura": "Cura+",
+    "curaga": "Cura++",
+    "confuse": "Confu",
+    "death": "Muerte",
+    "demi": "Gravedad",
+    "dispel": "Antimagia",
+    "double": "Doble",
+    "drain": "Drenaje",
+    "esuna": "Esna",
+    "fire": "Piro",
+    "fira": "Piro+",
+    "firaga": "Piro++",
+    "flare": "Fulgor",
+    "float": "Lévita",
+    "full": "Lázaro+",
+    "haste": "Prisa",
+    "holy": "Sanctus",
+    "life": "Lázaro",
+    "meltdown": "Fusión",
+    "meteor": "Meteo",
+    "pain": "Dolor",
+    "protect": "Coraza",
+    "quake": "Seísmo",
+    "reflect": "Espejo",
+    "regen": "Revitalia",
+    "scan": "Libra",
+    "shell": "Escudo",
+    "silence": "Mutis",
+    "sleep": "Morfeo",
+    "slow": "Freno",
+    "stop": "Paro",
+    "thunder": "Electro",
+    "tundara": "Electro+",
+    "thundaga": "Electro++",
+    "triple": "Triple",
+    "tornado": "Tornado",
+    "ultima": "Artema",
+    "water": "Aqua",
+    "zombie": "Zombie"
+  }
+}

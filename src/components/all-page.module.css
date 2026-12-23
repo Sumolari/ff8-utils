@@ -1,0 +1,413 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  gap: 22px;
+  min-height: 0;
+}
+
+.panel {
+  flex: none;
+  height: 216px;
+  padding: 16px;
+  container: panel / inline-size;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 0 0;
+}
+
+.groups {
+  display: flex;
+}
+
+.groups button {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.groups button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.scroller {
+  --head: 44px;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.table {
+  --icon: 14px;
+
+  width: 100%;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 0;
+  background: #222;
+}
+
+.table thead .corner {
+  z-index: 3;
+  left: 0;
+  width: 18%;
+  padding: 0 10px;
+  text-align: left;
+}
+
+.table thead button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px 0 4px;
+  text-align: right;
+}
+
+.table thead :not([data-group="base"]) > button {
+  text-align: left;
+}
+
+.table thead [data-sorted] {
+  color: var(--selected);
+  box-shadow: inset 0 -3px 0 var(--selected);
+}
+
+.arrow {
+  font-size: 11px;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody th {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  padding: 0;
+  background: #333;
+}
+
+.table tbody th button {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 10px;
+}
+
+.table tbody [data-selected],
+.table tbody [data-selected] th {
+  background: var(--selected-row);
+}
+
+.table tbody [data-selected] th {
+  color: var(--selected);
+}
+
+.table tbody th:has([aria-pressed="true"]) {
+  box-shadow: inset 4px 0 0 var(--selected);
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--pointed-row);
+  }
+
+  .table tbody tr:hover th {
+    background: var(--pointed-row);
+    color: var(--text);
+  }
+}
+
+.table td {
+  --bar: #bdbdbd;
+  --bar-track: #222;
+
+  padding: 0 8px 0 4px;
+}
+
+.table td[data-sorted] {
+  --bar: var(--selected);
+
+  color: var(--selected);
+}
+
+.table tbody td[data-junctioned] {
+  --bar: var(--junctioned);
+
+  color: var(--junctioned);
+}
+
+.table td[data-none] {
+  color: #a8a8a8;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  line-height: 21px;
+}
+
+.value {
+  margin-left: auto;
+}
+
+.impact {
+  display: none;
+}
+
+.table tbody tr:last-child > * {
+  padding-bottom: 16px;
+}
+
+@media (width < 1240px), (pointer: coarse) {
+  .table[data-shown-group="base"] [data-group]:not([data-group="base"]),
+  .table[data-shown-group="elements"] [data-group]:not([data-group="elements"]),
+  .table[data-shown-group="status"] [data-group]:not([data-group="status"]) {
+    display: none;
+  }
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .page {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .panel {
+    flex: 0 0 330px;
+    align-self: flex-start;
+    height: auto;
+  }
+
+  .table thead .corner {
+    width: 11%;
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .page {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .panel {
+    flex: 0 0 340px;
+    align-self: flex-start;
+    height: auto;
+  }
+
+  .list {
+    padding: 0;
+  }
+
+  .groups {
+    display: none;
+  }
+
+  .scroller {
+    --head: 56px;
+  }
+
+  .table thead th {
+    padding-top: 12px;
+  }
+
+  .table thead .corner {
+    width: 11%;
+    padding-top: 12px;
+  }
+
+  .table tbody th button {
+    min-height: 38px;
+  }
+}
+
+/* The phone shows one stat: the headers are a line of buttons and each spell is a row. */
+@media (width < 700px) {
+  .page {
+    padding-top: 4px;
+  }
+
+  .panel,
+  .groups,
+  .list > h2 {
+    display: none;
+  }
+
+  .page .list {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .scroller {
+    --head: 52px;
+
+    scrollbar-width: none;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    display: block;
+    border: solid var(--line);
+    border-width: 1px 0;
+    background: #222;
+  }
+
+  .table thead tr {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .table thead .corner {
+    display: none;
+  }
+
+  .table[data-shown-group] thead th[data-group] {
+    position: static;
+    display: block;
+    flex: none;
+  }
+
+  .table thead th button {
+    min-width: 54px;
+    min-height: 50px;
+    padding: 0 12px;
+    text-align: center;
+  }
+
+  .table tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 52px;
+    border-bottom: 1px solid #222;
+    font-size: 19px;
+  }
+
+  .table tbody [data-selected],
+  .table tbody [data-selected] th {
+    background: none;
+    color: inherit;
+  }
+
+  .table tbody th {
+    position: static;
+    background: none;
+  }
+
+  .table tbody th button {
+    min-height: 51px;
+    padding: 0 0 0 14px;
+    line-height: 22px;
+  }
+
+  .table tbody td {
+    display: none;
+    padding: 0 14px 0 10px;
+  }
+
+  .table tbody td[data-sorted] {
+    --bar: #d8d8d8;
+    --bar-track: transparent;
+    --icon: 16px;
+
+    display: block;
+    color: inherit;
+  }
+
+  .cell {
+    gap: 10px;
+  }
+
+  .cell > [data-variant] {
+    width: max(25px, var(--icon-columns) * 18px - 2px);
+  }
+
+  .value {
+    width: 58px;
+    text-align: right;
+  }
+
+  .bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+  }
+
+  .impact {
+    --icon: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--junctioned);
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .increase {
+    color: var(--up);
+  }
+
+  .table tbody tr:last-child > * {
+    padding-bottom: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .table thead tr::before,
+    .table thead tr::after {
+      flex: none;
+      width: 24px;
+      animation-timeline: scroll(nearest inline);
+    }
+
+    .table thead tr::before {
+      left: 0;
+      margin-right: -24px;
+      background: linear-gradient(90deg, rgb(0 0 0 / 0.8), transparent);
+      animation-range: 0 24px;
+    }
+
+    .table thead tr::after {
+      right: 0;
+      margin-left: -24px;
+      background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.8));
+      animation-range: calc(100% - 24px) 100%;
+    }
+  }
+}
+
+@media (width >= 700px) {
+  .table thead tr::before,
+  .table thead tr::after {
+    content: none;
+  }
+}

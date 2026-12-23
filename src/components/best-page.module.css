@@ -1,0 +1,237 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  gap: 22px;
+  min-height: 0;
+}
+
+.panel {
+  flex: none;
+  height: 216px;
+  padding: 16px;
+  container: panel / inline-size;
+}
+
+/* The negative margins give room to the titles, which are above their windows. */
+.scroller {
+  --scroll-top: 14px;
+  --scroll-bottom: 18px;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: -14px 0 -18px;
+  padding: 14px 0 18px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 10px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 0 0;
+}
+
+.spell {
+  --bar: #bdbdbd;
+  --bar-track: #222;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.spell[data-selected] {
+  background: var(--selected-row);
+  color: var(--selected);
+}
+
+.spell[aria-pressed="true"] {
+  box-shadow: inset 4px 0 0 var(--selected);
+}
+
+.list .spell[data-junctioned] {
+  --bar: var(--junctioned);
+
+  color: var(--junctioned);
+}
+
+.rank {
+  flex: 0 0 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.value[data-percentage] {
+  min-width: 52px;
+}
+
+.bar {
+  position: absolute;
+  right: 10px;
+  bottom: 2px;
+  left: 30px;
+  height: 2px;
+}
+
+.showAll {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+@media (hover: hover) {
+  .list .spell:hover {
+    background: var(--pointed-row);
+  }
+
+  .showAll:hover {
+    background: #141414;
+  }
+}
+
+.list li:nth-child(n + 6) {
+  display: none;
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .page {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .panel {
+    flex: 0 0 330px;
+    align-self: flex-start;
+    height: auto;
+  }
+
+  .lists {
+    column-gap: 12px;
+  }
+}
+
+/* The window of the spell is the last one of the grid. */
+@media (width >= 1240px) and (pointer: fine) {
+  .page {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-content: start;
+    gap: 22px 12px;
+  }
+
+  .scroller,
+  .lists {
+    display: contents;
+  }
+
+  .page .scroller::before,
+  .page .scroller::after {
+    content: none;
+  }
+
+  .panel {
+    grid-column: span 2;
+    align-self: stretch;
+    height: auto;
+    padding: 14px 16px 12px;
+  }
+
+  .list li:nth-child(n + 6) {
+    display: list-item;
+  }
+
+  .spell,
+  .showAll {
+    min-height: 34px;
+  }
+}
+
+/* The grid does not fit in the page: the lists scroll and the window of the spell does not. */
+@media (width >= 1240px) and (pointer: fine) and (height < 896px),
+  (width >= 1240px) and (width < 1300px) and (pointer: fine) and (
+    height < 948px
+  ) {
+  .page {
+    display: flex;
+    flex-direction: row;
+    align-content: normal;
+    gap: 18px;
+  }
+
+  .scroller {
+    display: block;
+    scrollbar-width: auto;
+  }
+
+  .page .scroller::before,
+  .page .scroller::after {
+    content: "";
+  }
+
+  .lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+
+  .panel {
+    flex: 0 0 330px;
+    align-self: flex-start;
+    padding: 16px;
+  }
+}
+
+@media (width < 700px) {
+  .panel {
+    display: none;
+  }
+
+  .scroller {
+    --scroll-top: 16px;
+    --scroll-bottom: 16px;
+
+    margin: 0;
+    padding: 16px 6px;
+  }
+
+  .lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 6px;
+  }
+
+  .list li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .spell[data-selected] {
+    background: none;
+    color: inherit;
+  }
+}

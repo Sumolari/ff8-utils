@@ -1,0 +1,291 @@
+.builder {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+}
+
+.junctions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+  min-width: 0;
+}
+
+.group {
+  display: contents;
+}
+
+.stats,
+.elements,
+.status {
+  grid-column: 1 / -1;
+  padding: 14px 12px 12px;
+}
+
+.elements,
+.status {
+  order: 1;
+}
+
+.totals {
+  order: 2;
+  padding: 4px 12px 12px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 6px;
+}
+
+.totals .swap {
+  display: none;
+}
+
+.spellArea {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.spells {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.content[hidden],
+.footer {
+  display: none;
+}
+
+/* The static page contains the table: a small screen must not show it before the script starts. */
+.content > :has(> table) {
+  display: none;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.toolbar h3 {
+  font-size: 20px;
+}
+
+.toolbar .release {
+  border-color: var(--remove);
+  color: var(--remove);
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.tab[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.tabTotals {
+  --scroll-bottom: 16px;
+
+  flex: 1;
+  min-height: 0;
+  padding: 0 10px 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.tabTotals hr {
+  height: 1px;
+  margin: 14px 0 0;
+  border: 0;
+  background: #8a8a8a;
+}
+
+.releaseArea {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--down);
+  background: #1c1c1c;
+  font-size: 20px;
+  text-align: center;
+}
+
+.releaseArea[data-over] {
+  background: #6b3a12;
+}
+
+.ghost {
+  position: fixed;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  padding: 10px 18px;
+  border: 2px solid var(--selected);
+  background: var(--pointed-row);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-size: 22px;
+  line-height: 26px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.ghost[data-visible] {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .toolbar .release:hover {
+    border-color: var(--remove-hover);
+    color: var(--remove-hover);
+  }
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .builder {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .builder[data-swapped] {
+    flex-direction: row-reverse;
+  }
+
+  .junctions {
+    flex: 1;
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .elementTotals {
+    padding-bottom: 60px;
+  }
+
+  .totals .swap {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    display: inline-flex;
+  }
+
+  .spellArea {
+    flex: 0 0 clamp(300px, 30.5vw, 360px);
+  }
+
+  .spells {
+    gap: 8px;
+    padding: 12px 10px 0;
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .builder,
+  .builder[data-swapped] {
+    flex-direction: row-reverse;
+    gap: 20px;
+  }
+
+  .junctions {
+    display: flex;
+    flex: 0 0 560px;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* One window contains the slots and their totals. */
+  .group {
+    position: relative;
+    display: block;
+    padding: 14px 12px 12px;
+    border: 2px solid;
+    border-color: var(--window-border);
+    background: var(--window);
+    box-shadow: 0 0 0 1px #000;
+  }
+
+  .group > section {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .totals > h2,
+  .totals .swap {
+    display: none;
+  }
+
+  .footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .spellArea {
+    flex: 1 1 0;
+  }
+
+  .content > :has(> table) {
+    display: block;
+  }
+
+  .spells {
+    padding: 0;
+  }
+}
+
+@media (width < 700px) {
+  .builder {
+    gap: 16px;
+    padding: 10px 0 0;
+  }
+
+  .junctions {
+    gap: 16px;
+    padding: 0 8px;
+  }
+
+  .stats,
+  .elements,
+  .status {
+    padding: 11px 6px 6px;
+  }
+
+  .totals {
+    display: none;
+  }
+
+  .spells {
+    gap: 4px;
+    padding: 8px 8px 0;
+  }
+
+  .content {
+    gap: 4px;
+  }
+}

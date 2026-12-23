@@ -131,6 +131,16 @@
   mask: url("./icons/unlock.svg") center / contain no-repeat;
 }
 
+/* The window of a locked spell. */
+section:has(> .details .unlock) {
+  border-top-color: var(--selected);
+  border-left-color: var(--selected);
+
+  & > h2 {
+    color: var(--selected);
+  }
+}
+
 /* The two columns of the computer and of the tablet in portrait. */
 @container panel (width >= 480px) {
   .details {

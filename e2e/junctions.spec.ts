@@ -292,3 +292,43 @@ test('a click locks a spell in the details of all junctions', async ({
   await row('Holy').hover();
   await expect(title).toHaveText('Holy');
 });
+
+test('the best junctions have the colors of the builder', async ({ page }) => {
+  await page.addInitScript(() => {
+    const junctions = { hp: 'full', str: 'ultima' };
+    localStorage.setItem('ff8-utils.state', JSON.stringify({ junctions }));
+  });
+  await page.goto(PATHS.en.best);
+  const spell = (name: string) =>
+    page
+      .getByRole('region', { name: 'HP', exact: true })
+      .getByRole('button', { name });
+  await expect(spell('Full')).toHaveCSS('background-color', 'rgb(75, 67, 15)');
+  await expect(spell('Full')).toHaveCSS('color', JUNCTIONED);
+  await expect(spell('Ultima').getByText('Ultima', { exact: true })).toHaveCSS(
+    'color',
+    'rgb(166, 166, 166)',
+  );
+});
+
+for (const path of [PATHS.en.all, PATHS.en.best])
+  test(`the details of a locked spell have a blue border and title in ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const details = page.getByRole('region', { name: 'Spell', exact: true });
+    const spell = page.getByRole('button', { name: 'Ultima' }).first();
+    const blue = 'rgb(166, 227, 255)';
+    await spell.hover();
+    await expect(details).not.toHaveCSS('border-top-color', blue);
+    await spell.click();
+    for (const side of ['top', 'left'])
+      await expect(details).toHaveCSS(`border-${side}-color`, blue);
+    for (const side of ['right', 'bottom'])
+      await expect(details).not.toHaveCSS(`border-${side}-color`, blue);
+    const title = details.getByRole('heading', { name: 'Spell', exact: true });
+    await expect(title).toHaveCSS('color', blue);
+    await page.getByRole('button', { name: 'Unlock' }).click();
+    await expect(details).not.toHaveCSS('border-top-color', blue);
+    await expect(title).not.toHaveCSS('color', blue);
+  });

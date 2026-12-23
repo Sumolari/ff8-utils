@@ -62,8 +62,8 @@ const watchLayout = () => {
 };
 
 /** A link can name a spell to junction (builder) or a stat to show (all junctions). */
-const readHash = () => {
-  const name = location.hash.slice(1);
+export const readHash = (hash: string) => {
+  const name = hash.slice(1);
   if (!name) return;
   if (isSpell(name)) held.value = name;
   else if (ALL_STATS.includes(name as Stat)) sortBy(name as Stat);
@@ -74,7 +74,7 @@ const readHash = () => {
 export const connectBrowser = () => {
   const stopLayout = batch(() => {
     restore();
-    readHash();
+    readHash(location.hash);
     return watchLayout();
   });
   const stopSave = effect(save);

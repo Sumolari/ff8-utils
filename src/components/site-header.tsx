@@ -68,6 +68,7 @@ function LanguageLinks({ page, short }: { page: Page; short?: boolean }) {
           href={PATHS[other][page]}
           lang={other}
           hreflang={other}
+          data-astro-prefetch="hover"
           title={messages.languages[other]}
           aria-current={other === language ? 'true' : undefined}
         >

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { App } from '@/components/app';
+import { pageTitle } from '@/i18n/format';
 import { MESSAGES } from '@/i18n/messages';
 import { LANGUAGES, PAGES, PATHS } from '@/i18n/routes';
 import Base from '@/layouts/Base.astro';
@@ -18,6 +19,6 @@ const { page } = Astro.props;
 const messages = MESSAGES[lang];
 ---
 
-<Base language={lang} title={`${messages.pages[page]} – ${messages.site.title}`} description={messages.site.description}>
+<Base language={lang} title={pageTitle(messages, page)} description={messages.site.description}>
   <App client:load language={lang} page={page} messages={messages} />
 </Base>

@@ -1,5 +1,9 @@
 import { groupOfStat, type Slot, slotNumber, statOfSlot } from '@/logic/slots';
 import type { Messages } from './messages';
+import type { Page } from './routes';
+
+export const pageTitle = ({ pages, site }: Messages, page: Page) =>
+  `${pages[page]} – ${site.title}`;
 
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, name) => String(values[name]));

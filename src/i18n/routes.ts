@@ -19,6 +19,11 @@ export const PATHS: Record<Language, Record<Page, string>> = {
   },
 };
 
+export const pageAt = (language: Language, pathname: string) =>
+  PAGES.find(
+    (page) => PATHS[language][page] === pathname.replace(/\.html$/, ''),
+  );
+
 export const REDIRECTS: Record<string, string> = {
   '/en': PATHS.en.all,
   '/es': PATHS.es.all,

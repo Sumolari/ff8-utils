@@ -99,6 +99,15 @@ export const cancelMove = () =>
     hover.value = null;
   });
 
+/** Ends all that belongs to one page, before a different page opens. */
+export const closeTemporary = () =>
+  batch(() => {
+    cancelMove();
+    detailOpen.value = false;
+    filterOpen.value = false;
+    menuOpen.value = false;
+  });
+
 export const junction = (spell: SpellName, target: Target) =>
   batch(() => {
     junctions.value = place(junctions.value, spell, target, heldFrom.value);

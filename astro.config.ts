@@ -9,7 +9,7 @@ export default defineConfig({
   // The file of a page is en/junctions/all.html, and its path is /en/junctions/all.
   build: { format: 'file' },
   integrations: [preact(), modulePreload()],
-  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  prefetch: { defaultStrategy: 'hover' },
   vite: { css: { modules: { generateScopedName: shortClassName } } },
   // The web server does these redirects (release.json). These pages are for a server without them.
   redirects: REDIRECTS,

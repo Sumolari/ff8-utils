@@ -13,6 +13,7 @@ import { PageContext, useMessages } from './messages-context';
 import { PhoneMenu, SiteHeader } from './site-header';
 import { SpellFilter } from './spell-filter';
 import { SpellDetails } from './spell-panel';
+import { useNavigation } from './use-navigation';
 import { Window } from './window';
 
 const CONTENT = {
@@ -24,7 +25,8 @@ const CONTENT = {
 
 type Props = { language: Language; page: Page; messages: Messages };
 
-export function App({ language, page, messages }: Props) {
+export function App({ language, page: firstPage, messages }: Props) {
+  const { page, announcement } = useNavigation(firstPage, language, messages);
   useEffect(connectBrowser, []);
   useEffect(() => {
     const onKeyDown = ({ key }: KeyboardEvent) => {
@@ -45,6 +47,9 @@ export function App({ language, page, messages }: Props) {
       <SpellFilter />
       <PhoneMenu page={page} />
       <SpellSheet />
+      <p aria-live="polite" class={styles.announcement}>
+        {announcement}
+      </p>
     </PageContext.Provider>
   );
 }

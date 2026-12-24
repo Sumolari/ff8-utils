@@ -58,6 +58,7 @@ export const BATTLE_RULES: BattleRule[] = [
   { battles: [104], from: 255, proof: { event: 'tiagit2' } },
   { battles: [136, 195], from: 390, proof: { event: 'glgatei2' } },
   { battles: [151], from: 429, proof: { event: 'gpbig1' } },
+  { battles: [161], from: 446, proof: { event: 'gpexit1' } },
   { battles: [166], from: 469, proof: { event: 'gmtika5' } },
   { battles: [171, 179], from: 470, proof: { event: 'gmtika2' } },
   { battles: [175], from: 473, proof: { event: 'gmcont1' } },
@@ -177,6 +178,28 @@ function* battles(): Generator<[encounter: number, from: number]> {
       yield [encounter, ofBattle.get(encounter) ?? regionStart(region)];
   for (const encounter of OTHER_BATTLES)
     yield [encounter, ofBattle.get(encounter) ?? 0];
+}
+
+/** The battles that do not occur at one point of the story: the player can find them from that point. */
+const OPEN_BATTLES: { battles: number[]; reason: string }[] = [
+  { battles: [189], reason: 'the player can go to the tomb later' },
+  { battles: [236, 237], reason: 'random battles in the ruins of Centra' },
+];
+
+export interface BattleStory {
+  /** The first story value with the battle. */
+  from: number;
+  isOpen?: true;
+}
+
+/** When the player can fight in a battle. */
+export function battleStory(battle: number): BattleStory {
+  const values = [...battles()].flatMap(([id, from]) =>
+    id === battle ? [from] : [],
+  );
+  if (!values.length) throw new Error(`The battle ${battle} has no place`);
+  const isOpen = OPEN_BATTLES.some(({ battles }) => battles.includes(battle));
+  return { from: Math.min(...values), ...(isOpen && { isOpen }) };
 }
 
 const LAST_DISC = 4;

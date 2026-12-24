@@ -38,7 +38,6 @@
   cursor: default;
 }
 
-/* The portraits of the disc have 32 × 48 pixels. */
 .portrait {
   flex: none;
   display: block;

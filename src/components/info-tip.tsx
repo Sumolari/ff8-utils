@@ -1,16 +1,28 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import styles from './tooltip.module.css';
 
 interface Props {
   id: string;
-  label: string;
+  /** The name of an icon. A trigger with a text does not need it. */
+  label?: string;
   text: string;
-  /** The look of the icon. */
+  /** The look of the trigger. */
   class: string;
+  children?: ComponentChildren;
+  /** The trigger is a part of a sentence. */
+  isInText?: boolean;
 }
 
-/** An icon that shows a text while the pointer is over it, or after a click until the next one. */
-export function InfoTip({ id, label, text, class: look }: Props) {
+/** An icon or a text that shows a text while the pointer is over it, or after a click until the next one. */
+export function InfoTip({
+  id,
+  label,
+  text,
+  class: look,
+  children,
+  isInText,
+}: Props) {
   const button = useRef<HTMLButtonElement>(null);
   const [isOpen, setOpen] = useState(false);
   useEffect(() => {
@@ -22,7 +34,7 @@ export function InfoTip({ id, label, text, class: look }: Props) {
     return () => removeEventListener('pointerdown', onPointerDown);
   }, [isOpen]);
   return (
-    <span class={styles.tip}>
+    <span class={isInText ? styles.tipInText : styles.tip}>
       <button
         ref={button}
         type="button"
@@ -32,7 +44,9 @@ export function InfoTip({ id, label, text, class: look }: Props) {
         aria-describedby={id}
         onClick={() => setOpen(!isOpen)}
         onBlur={() => setOpen(false)}
-      />
+      >
+        {children}
+      </button>
       <span role="tooltip" id={id} class={styles.tooltip}>
         {text}
       </span>

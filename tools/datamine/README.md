@@ -55,7 +55,7 @@ If the extraction finds a value without a name, it stops with an error.
 | `world.json`         | World map battles (by region and ground) and entrances.                              |
 | `timeline.json`      | Each story value, its name and the fields that set it.                               |
 | `models/*.glb`       | The 3D model of each enemy, with its textures and one animation.                     |
-| `portraits/*.png`    | The portrait of each member of the party, from the menu file.                        |
+| `portraits/*.png`    | The portrait of each character that the player controls, from the menu file.         |
 | `textures/*.png`     | The textures of each model, one below the other.                                     |
 
 A draw entry with an ID of 64 or more is a Guardian Force.
@@ -136,6 +136,10 @@ It writes `src/data/enemies.json`, `src/data/story.json`, `src/i18n/names/*.json
 ## Story points
 
 `src/data/story.json` has the story values that add an enemy, and the start of each disc. A value that changes only the party or the levels of the enemies is not a story point. If the party changes between a point and the next one, the site asks the player for the party.
+
+`battles` has the first story value of each battle in the conditions of the scripts. `isOpen` is for the battles that the player can also find later. They are in `OPEN_BATTLES` of `availability.mts`, a decision of the author.
+
+Some enemies have their own attack for a spell of the player, with the same name and a different power. In the scripts of the site, such an attack is the spell, so its name has a link.
 
 The first story value of a field in `fields.json` is frequently too low. Thus `availability.mts` has a table with the first story value of each group of battles. Each rule has a proof, and a unit test compares the proof with the extracted data:
 

@@ -109,5 +109,25 @@
       "from": 4000,
       "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
     }
-  ]
+  ],
+  "battles": {
+    "1": { "from": 65 },
+    "4": { "from": 65 },
+    "7": { "from": 880 },
+    "26": { "from": 122 },
+    "62": { "from": 170 },
+    "76": { "from": 525 },
+    "77": { "from": 525 },
+    "83": { "from": 750 },
+    "84": { "from": 750 },
+    "161": { "from": 446 },
+    "164": { "from": 479 },
+    "175": { "from": 473 },
+    "179": { "from": 470 },
+    "189": { "from": 315, "isOpen": true },
+    "233": { "from": 290 },
+    "236": { "from": 750, "isOpen": true },
+    "237": { "from": 750, "isOpen": true },
+    "436": { "from": 4050 }
+  }
 }

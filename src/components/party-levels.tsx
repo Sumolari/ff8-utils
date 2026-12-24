@@ -21,6 +21,7 @@ import {
 } from '@/state/store';
 import { useMessages } from './messages-context';
 import styles from './party-levels.module.css';
+import { Portrait } from './portrait';
 
 export function PartyLevels() {
   const { ui } = useMessages();
@@ -58,7 +59,7 @@ function Member({ name }: { name: Character }) {
             setFighter(name, currentTarget.checked)
           }
         />
-        <Portrait name={name} />
+        <Portrait name={name} class={styles.portrait} />
         {characters[name]}
       </label>
       <input
@@ -112,7 +113,12 @@ function PartyPicker() {
               {hasPortraits(from) && (
                 <span class={styles.portraits}>
                   {members.map((name) => (
-                    <Portrait key={name} name={name} label={characters[name]} />
+                    <Portrait
+                      key={name}
+                      name={name}
+                      label={characters[name]}
+                      class={styles.portrait}
+                    />
                   ))}
                 </span>
               )}
@@ -142,18 +148,5 @@ function PartyPicker() {
         </div>
       ))}
     </fieldset>
-  );
-}
-
-function Portrait({ name, label = '' }: { name: Character; label?: string }) {
-  return (
-    <img
-      src={`/portraits/${name}.png`}
-      width={32}
-      height={48}
-      alt={label}
-      title={label || undefined}
-      class={styles.portrait}
-    />
   );
 }

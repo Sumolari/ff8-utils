@@ -6,6 +6,7 @@ import type { Behavior, Use } from '../../src/models/script.ts';
 import { DISC_STORY } from './access.mts';
 import {
   appearances,
+  battleStory,
   encounterType,
   PARTIES,
   periodsOf,
@@ -99,11 +100,17 @@ function siteEnemy(id: string) {
   };
 }
 
+/** Some enemies have their own attack for a spell of the player. The game has the same name for both. */
+const spellOfAttack = (id: number) =>
+  SPELL_KEYS[spanishNames.spells.indexOf(spanishNames.enemyAttacks[id]) - 1];
+
 /** An attack without a name shows its type. Without a type, it is only an animation. */
 function abilityKey(ability: Ability | null | undefined): string | null {
   if (!ability) return null;
   const { type, id } = ability;
   if (type === 'spell') return `spell:${SPELL_KEYS[id - 1]}`;
+  if (type === 'attack' && spellOfAttack(id))
+    return `spell:${spellOfAttack(id)}`;
   if (type === 'item' || id in ATTACK_NAMES) return `${type}:${id}`;
   const { kind } = attacks[id];
   return kind === 'other' ? null : kind;
@@ -154,6 +161,20 @@ function scriptObjects(behaviors: Behavior[]) {
   };
 }
 
+/** When each battle in the conditions of the scripts occurs. */
+function scriptBattles(behaviors: Behavior[]) {
+  const numbers = behaviors
+    .flatMap((own) => Object.values(own))
+    .flatMap((own) => [...allSteps(own)])
+    .flatMap((step) => ('if' in step ? step.if : []))
+    .flatMap(({ when = [] }) => when)
+    .filter(({ type }) => type === 'battle')
+    .map(({ value }) => Number(value));
+  return Object.fromEntries(
+    [...new Set(numbers)].map((battle) => [battle, battleStory(battle)]),
+  );
+}
+
 export const MODEL_FOLDER = 'public/models/enemies';
 
 /** Return the source file of each 3D model of the site. */
@@ -167,11 +188,15 @@ export function siteModels(): Record<string, string> {
 
 export const PORTRAIT_FOLDER = 'public/portraits';
 
-/** Return the source file of the portrait of each member of the party. */
+/** Return the source file of the portrait of each character in the parties and in the scripts. */
 export function sitePortraits(): Record<string, string> {
-  const members = new Set(
-    PARTIES.flatMap((party) => party.members.split(' ')).filter(Boolean),
+  const inScripts = JSON.stringify(siteScripts()).matchAll(
+    /"character":"(\w+)"/g,
   );
+  const members = new Set([
+    ...PARTIES.flatMap((party) => party.members.split(' ')).filter(Boolean),
+    ...[...inScripts].map(([, name]) => name),
+  ]);
   return Object.fromEntries(
     [...members]
       .sort()
@@ -266,6 +291,7 @@ export function siteFiles(): Record<string, object> {
         from: rule.from,
         members: members.split(' ').filter(Boolean),
       })),
+      battles: scriptBattles(Object.values(behaviors)),
     },
     'src/i18n/names/en.json': names('en'),
     'src/i18n/names/es.json': names('es'),

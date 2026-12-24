@@ -1,15 +1,18 @@
 import { type ComponentChildren, Fragment } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { fill, rangeText, shortRangeText } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
 import { PATHS } from '@/i18n/routes';
+import { useStoryName } from '@/i18n/story-name';
 import {
+  ENEMIES,
   type EnemyName,
   isEnemy,
   type LevelRange,
   levelRanges,
 } from '@/logic/enemies';
 import { isSpell } from '@/logic/spells';
+import { discOf, storyOfBattle } from '@/logic/story';
 import type {
   ActionStep,
   Branch,
@@ -29,11 +32,14 @@ import {
   type Status,
 } from '@/models/status';
 import { loadScripts, scripts } from '@/state/scripts';
-import { enemyHash } from '@/state/store';
+import { enemyHash, isEnemyHidden, isEventHidden } from '@/state/store';
 import { StatusIcon } from './effect-icons';
 import { EnemyLabel } from './enemy-label';
 import styles from './enemy-script.module.css';
+import { EnemyThumbnail } from './enemy-thumbnail';
+import { InfoTip } from './info-tip';
 import { useMessages, usePage } from './messages-context';
+import { Portrait } from './portrait';
 import { RichText } from './rich-text';
 
 const PARTS: ScriptPart[] = ['init', 'turn', 'beforeHit', 'counter', 'death'];
@@ -359,7 +365,7 @@ function ConditionText({
         value: IS_ABOUT_ABILITY.test(type) ? (
           <Special id={String(value)}>{name}</Special>
         ) : type === 'battle' ? (
-          <span class={styles.number}>{name}</span>
+          <Battle number={Number(value)} />
         ) : (
           name
         ),
@@ -367,6 +373,29 @@ function ConditionText({
       }}
       Text={Numbers}
     />
+  );
+}
+
+/** The number of a battle, with its point of the story. The disc is not a spoiler. */
+function Battle({ number }: { number: number }) {
+  const { battles } = useMessages().script;
+  const storyName = useStoryName();
+  const id = useId();
+  const story = storyOfBattle(number);
+  if (!story) return <span class={styles.number}>{number}</span>;
+  const { point, isOpen } = story;
+  const when = isEventHidden(point)
+    ? battles.hiddenPoint
+    : fill(battles.point, { point: storyName(point) });
+  const text = fill(isOpen ? battles.open : battles.once, {
+    battle: number,
+    disc: discOf(point),
+    when,
+  });
+  return (
+    <InfoTip id={id} text={text} class={styles.battle} isInText>
+      {number}
+    </InfoTip>
   );
 }
 
@@ -415,11 +444,14 @@ function OtherEnemy({ enemy }: EnemyTarget) {
   const { language, messages } = usePage();
   if (enemy === null || !isEnemy(enemy))
     return <>{messages.script.targets.otherOne}</>;
+  const isHidden = isEnemyHidden(enemy);
+  const hasPicture = !isHidden && ENEMIES[enemy].hasModel;
   return (
     <a
-      class={styles.enemy}
+      class={`${styles.enemy} ${hasPicture ? styles.withPicture : ''}`}
       href={`${PATHS[language].enemyList}#${enemyHash(enemy)}`}
     >
+      {hasPicture && <EnemyThumbnail enemy={enemy} />}
       <EnemyLabel enemy={enemy} />
     </a>
   );
@@ -478,12 +510,22 @@ function StatusName({ status }: { status: string }) {
   );
 }
 
+function CharacterName({ name }: { name: string }) {
+  const { characters } = useMessages();
+  return (
+    <span class={`${styles.one} ${styles.withPicture}`}>
+      <Portrait name={name} />
+      {lookUp(characters, name)}
+    </span>
+  );
+}
+
 function Target({ target }: { target: ScriptTarget }) {
-  const { characters, script } = useMessages();
+  const { script } = useMessages();
   const { targets } = script;
   if (typeof target === 'string') return <>{lookUp(targets, target)}</>;
   if ('enemy' in target) return <OtherEnemy enemy={target.enemy} />;
-  if ('character' in target) return <>{lookUp(characters, target.character)}</>;
+  if ('character' in target) return <CharacterName name={target.character} />;
   if ('position' in target)
     return <>{fill(targets.position, { number: target.position })}</>;
   if ('variable' in target) return <>{targets.saved}</>;

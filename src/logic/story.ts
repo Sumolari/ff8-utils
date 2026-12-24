@@ -36,6 +36,24 @@ export const isStoryPoint = (value: unknown): value is number =>
 export const nextPoint = (story: number) =>
   ALL_POINTS.find((point) => point > story) ?? Number.POSITIVE_INFINITY;
 
+interface BattleStory {
+  /** The point of the story with the battle. */
+  point: number;
+  /** The player can find the battle from that point, and not only at it. */
+  isOpen: boolean;
+}
+
+/** When a battle of the scripts occurs. */
+export const storyOfBattle = (battle: number): BattleStory | undefined => {
+  const found = (
+    data.battles as Record<string, { from: number; isOpen?: boolean }>
+  )[battle];
+  if (!found) return undefined;
+  const { from, isOpen = false } = found;
+  const point = ALL_POINTS.findLast((story) => story <= from) ?? 0;
+  return { point, isOpen };
+};
+
 export const discOf = (story: number): DiscNumber =>
   DISCS.findLast((disc) => STORY_POINTS[disc][0] <= story) ?? '1';
 

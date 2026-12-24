@@ -122,17 +122,47 @@
   color: var(--number);
 }
 
+.steps .battle {
+  color: var(--number);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
 .steps .special {
   color: var(--special);
 }
 
 .status {
+  color: var(--conditional);
   white-space: nowrap;
+
+  & :is(.stat, .number) {
+    color: inherit;
+  }
 
   & > :first-child {
     display: inline-block;
     margin-right: 3px;
     vertical-align: -2px;
+  }
+}
+
+/* The picture is in the padding, so a new line cannot separate it from the name. */
+.withPicture {
+  --size: 20px;
+
+  position: relative;
+  padding-left: calc(var(--size) + 4px);
+
+  & > :first-child {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: var(--size);
+    height: var(--size);
+    object-fit: cover;
+    object-position: center;
   }
 }
 

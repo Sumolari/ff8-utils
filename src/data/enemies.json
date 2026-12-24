@@ -9,7 +9,7 @@
       "spd": [0, 4, 5, 8],
       "eva": [0, 10, 0, 20]
     },
-    "appearances": [[427, 254], [427, 255]],
+    "appearances": [[427, 255], [446, 254]],
     "levelGroups": [1, 20, 30],
     "elements": { "thunder": 150, "earth": 150, "poison": 0, "water": 150 },
     "statuses": { "slow": 10, "stop": 50 },
@@ -2391,7 +2391,7 @@
       "spd": [0, 6, 6, 12],
       "eva": [0, 6, 2, 12]
     },
-    "appearances": [[92, 255], [427, 254], [479, 122]],
+    "appearances": [[92, 255], [446, 254], [479, 122]],
     "levelGroups": [1, 20, 30],
     "elements": { "poison": 150 },
     "statuses": {

@@ -157,6 +157,45 @@ test.describe('the states of the pages have no defects', () => {
       await expect(page.getByRole('heading', { level: 3 })).toBeVisible();
     });
 
+  test('spells and items out of the level range', async ({ page }) => {
+    await open(page, `${enemyList}#caterchipillar`, {
+      story: 1750,
+      levels: { squall: 10 },
+      fighters: ['squall'],
+    });
+    const spell = page.getByRole('link', { name: 'Thundaga' });
+    await spell.scrollIntoViewIfNeeded();
+    await expect(page.getByTitle('Out of your level range')).toHaveCount(6);
+  });
+
+  test('note about the level of an enemy', async ({ page }) => {
+    await open(page, `${enemyList}#grat`, {
+      levels: { squall: 25 },
+      fighters: ['squall'],
+    });
+    const level = page.getByRole('button', { name: /^Lv / }).last();
+    if (test.info().project.name === 'computer') await level.hover();
+    else await level.tap();
+    const note = page
+      .getByRole('tooltip')
+      .filter({ hasText: 'This enemy appears', visible: true });
+    await expect(note).toHaveCount(1);
+    await expect(note).toBeInViewport({ ratio: 1 });
+  });
+
+  test('note about a battle in a script', async ({ page }) => {
+    await open(page, `${enemyList}#granaldo`);
+    const battle = page.getByRole('button', { name: '62', exact: true });
+    await battle.first().scrollIntoViewIfNeeded();
+    if (test.info().project.name === 'computer') await battle.first().hover();
+    else await battle.first().tap();
+    const note = page
+      .getByRole('tooltip')
+      .filter({ hasText: 'Battle 62', visible: true });
+    await expect(note).toHaveCount(1);
+    await expect(note).toBeInViewport({ ratio: 1 });
+  });
+
   test('3D model', async ({ page }) => {
     await open(page, `${enemyList}#bomb`);
     await button(page, /^Show the 3D model/).click();

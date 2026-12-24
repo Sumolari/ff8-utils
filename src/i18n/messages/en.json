@@ -179,8 +179,14 @@
     "earlierInStory": "Earlier in the story",
     "laterInStory": "Later in the story",
     "noDrawSource": "No enemy has this spell at this point of the story.",
-    "eitherLevel": "Level {from} or {to}",
-    "statsAtLevel": "{levels}. Stats at level {level}",
+    "levelFixed": "This enemy is always at level {level}.",
+    "levelFixedInStory": "At this point of the story, this enemy is always at level {level}.",
+    "levelFixedForParty": "With the levels of your party, this enemy is always at level {level}.",
+    "levelEither": "This enemy appears at level {from} or at level {to}, never between them.",
+    "levelRandom": "This enemy appears at a random level from {from} to {to}.",
+    "levelOptions": "This enemy appears at one of these levels: {levels}.",
+    "levelOfStats": "The stats shown are for level {level}.",
+    "levelWithoutParty": "This is the highest level of this enemy, and the stats shown are for this level. To see the levels that it can have with your party, enter the party levels in the settings.",
     "spellSources": "Effects and enemies"
   },
   "stats": {
@@ -303,7 +309,7 @@
     "slow": "Slow",
     "stop": "Stop",
     "thunder": "Thunder",
-    "tundara": "Tundara",
+    "tundara": "Thundara",
     "thundaga": "Thundaga",
     "triple": "Triple",
     "tornado": "Tornado",
@@ -328,6 +334,12 @@
     "ward": "Ward"
   },
   "script": {
+    "battles": {
+      "once": "Battle {battle} occurs on disc {disc}, {when}.",
+      "open": "You can find battle {battle} from disc {disc}, {when}, and later.",
+      "point": "at the story point “{point}”",
+      "hiddenPoint": "at a story point that is still hidden"
+    },
     "title": "Script",
     "hint": "What the enemy does in the battle, from the script of the game. The list does not include the messages and the actions that are only an animation. A counter is a number that the enemy keeps during the battle.",
     "loading": "Loading the script…",

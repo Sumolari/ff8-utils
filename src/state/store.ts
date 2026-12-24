@@ -142,6 +142,9 @@ export const enemyOfHash = (name: string) => {
 /** A link can show an enemy that is not available at the point of the story. */
 export const enemyLevels = (enemy: EnemyName) =>
   availableLevels.value.get(enemy) ?? levelsOf(enemy, situation.value);
+/** The levels of the enemy at the point of the story, for all the levels of the party. */
+export const enemyLevelsForAnyParty = (enemy: EnemyName) =>
+  levelsOf(enemy, { ...situation.value, average: null });
 export const highestLevel = (enemy: EnemyName) =>
   Math.max(...enemyLevels(enemy));
 

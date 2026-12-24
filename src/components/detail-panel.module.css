@@ -48,6 +48,26 @@
   white-space: nowrap;
 }
 
+/* The text of the level is a button that explains it. */
+.levelTip {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 24px;
+  min-height: 24px;
+  cursor: help;
+
+  & .value {
+    text-decoration: underline dotted var(--text-dim);
+    text-underline-offset: 3px;
+  }
+}
+
+.stats .levelTip {
+  justify-content: space-between;
+}
+
 .heading:has(.level) {
   justify-content: start;
   column-gap: 8px;
@@ -355,6 +375,11 @@
 
 .range {
   color: var(--text-soft);
+}
+
+.ranges .unreachable,
+.unreachable .range {
+  color: #bcbcbc;
 }
 
 .ranges .range {

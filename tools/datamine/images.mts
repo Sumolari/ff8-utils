@@ -3,11 +3,12 @@ import { crc32, deflateSync } from 'node:zlib';
 import type { Disc } from './disc.mts';
 
 const MENU_FILE = 21;
-/** The first image of the menu file. Its first row has the characters, in this order. */
+/** The first image of the menu file. It has the characters in rows, in this order. */
 const PORTRAITS_OFFSET = 0x13800;
-const PORTRAITS = 'squall zell irvine quistis rinoa selphie seifer edea'.split(
-  ' ',
-);
+const PORTRAITS =
+  'squall zell irvine quistis rinoa selphie seifer edea laguna kiros ward'.split(
+    ' ',
+  );
 const PORTRAIT_WIDTH = 32;
 const PORTRAIT_HEIGHT = 48;
 
@@ -63,7 +64,9 @@ export function portraits(disc: Disc): Record<string, Buffer> {
   return Object.fromEntries(
     PORTRAITS.map((name, i) => {
       const lines = Array.from({ length: PORTRAIT_HEIGHT }, (_, y) => {
-        const start = y * width + i * PORTRAIT_WIDTH;
+        const left = (i * PORTRAIT_WIDTH) % width;
+        const top = PORTRAIT_HEIGHT * Math.floor((i * PORTRAIT_WIDTH) / width);
+        const start = (top + y) * width + left;
         return indexes.subarray(start, start + PORTRAIT_WIDTH);
       });
       const pixels = indexedPixels(palette, Buffer.concat(lines));

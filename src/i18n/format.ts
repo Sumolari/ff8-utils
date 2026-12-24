@@ -24,7 +24,16 @@ const createFormats = (language: Language) => {
     const sign = change > 0 ? '+' : change < 0 ? '−' : '';
     return `${sign}${formatPower(Math.abs(change), stat)}`;
   };
-  return { formatNumber, formatPower, formatValue, formatChange };
+  const options = new Intl.ListFormat(language, { type: 'disjunction' });
+  const formatOptions = (values: number[]) =>
+    options.format(values.map(formatNumber));
+  return {
+    formatNumber,
+    formatPower,
+    formatValue,
+    formatChange,
+    formatOptions,
+  };
 };
 
 export type Formats = ReturnType<typeof createFormats>;

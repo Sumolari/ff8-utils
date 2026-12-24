@@ -26,6 +26,10 @@
   anchor-scope: --trigger;
 }
 
+.tipInText {
+  anchor-scope: --trigger;
+}
+
 .trigger {
   color: inherit;
   anchor-name: --trigger;

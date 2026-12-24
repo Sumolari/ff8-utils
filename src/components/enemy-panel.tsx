@@ -18,14 +18,15 @@ import type { Status } from '@/models/status';
 import {
   enemyDetail,
   enemyLevels,
+  enemyLevelsForAnyParty,
   isEnemyHidden,
   layout,
-  situation,
 } from '@/state/store';
 import { Bar } from './bar';
 import styles from './detail-panel.module.css';
 import { EffectIcon } from './effect-icons';
 import { EnemyLabel } from './enemy-label';
+import { EnemyLevel } from './enemy-level';
 import { EnemyModel, NoEnemyModel } from './enemy-model';
 import { EnemyScript } from './enemy-script';
 import { EnemyStory } from './enemy-story';
@@ -48,49 +49,13 @@ export function EnemyPanel() {
   );
 }
 
-/** Without the levels of the party, only the highest level is important. The stats are for that level. */
-function Level({ levels, isInStats }: { levels: number[]; isInStats?: true }) {
-  const { ui } = useMessages();
-  const from = levels[0];
-  const to = Math.max(...levels);
-  const hasRange = situation.value.average !== null && from !== to;
-  const isEither = levels.length === 2;
-  const title = fill(ui.statsAtLevel, {
-    levels: fill(isEither ? ui.eitherLevel : ui.levels, { from, to }),
-    level: to,
-  });
-  const value = (
-    <>
-      {hasRange && (
-        <span class={styles.rank}>
-          {from}
-          {isEither ? '/' : '–'}
-        </span>
-      )}
-      {to}
-    </>
-  );
-  const props = { title: hasRange ? title : undefined };
-  if (isInStats)
-    return (
-      <li class={`${styles.stat} ${styles.level}`} {...props}>
-        <span>{ui.levelShort}</span>
-        <span class={styles.value}>{value}</span>
-      </li>
-    );
-  return (
-    <p class={styles.level} {...props}>
-      {ui.levelShort} {value}
-    </p>
-  );
-}
-
 export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
   const { language, messages } = usePage();
   const { formatNumber } = useFormats();
   const { cards, guardianForces, items, script, spells, stats, ui } = messages;
   const data = ENEMIES[enemy];
   const levels = enemyLevels(enemy);
+  const allLevels = enemyLevelsForAnyParty(enemy);
   const level = Math.max(...levels);
   const hp = formatNumber(columnValue(enemy, BaseStat.hp, level));
   /** The level and the HP go next to the name. */
@@ -128,7 +93,7 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
           </h3>
           {hasWideHeading && (
             <>
-              <Level levels={levels} />
+              <EnemyLevel enemy={enemy} />
               <p class={styles.hp}>
                 <span>{stats[BaseStat.hp].short}</span> {hp}
               </p>
@@ -138,7 +103,7 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
         <ul class={styles.stats}>
           {!hasWideHeading && (
             <>
-              <Level levels={levels} isInStats />
+              <EnemyLevel enemy={enemy} isInStats />
               <li class={styles.stat}>
                 <span>{stats[BaseStat.hp].short}</span>
                 <span class={styles.value}>{hp}</span>
@@ -187,20 +152,23 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
           </Group>
           <Ranges
             title={ui.draw}
+            allLevels={allLevels}
             levels={levels}
-            ranges={levelRanges(enemy, data.draw, levels)}
+            ranges={levelRanges(enemy, data.draw, allLevels)}
             nameOf={nameOfDraw}
           />
           <Ranges
             title={ui.mug}
+            allLevels={allLevels}
             levels={levels}
-            ranges={levelRanges(enemy, data.mug, levels)}
+            ranges={levelRanges(enemy, data.mug, allLevels)}
             nameOf={nameOfItem}
           />
           <Ranges
             title={ui.drop}
+            allLevels={allLevels}
             levels={levels}
-            ranges={levelRanges(enemy, data.drop, levels)}
+            ranges={levelRanges(enemy, data.drop, allLevels)}
             nameOf={nameOfItem}
           />
           {data.cards.length > 0 && !isHidden && (
@@ -386,6 +354,8 @@ function Effects({
 interface RangesProps<T> {
   title: string;
   /** All the levels of the enemy. */
+  allLevels: number[];
+  /** The levels that the enemy can have with the present party. */
   levels: number[];
   ranges: LevelRange<T>[];
   nameOf: (entry: T) => ComponentChildren;
@@ -403,31 +373,53 @@ function RangeText({ text }: { text: string }) {
 }
 
 /** The entries for each range of levels. One range for all the levels does not show them. */
-function Ranges<T>({ title, levels, ranges, nameOf }: RangesProps<T>) {
+function Ranges<T>({
+  title,
+  allLevels,
+  levels,
+  ranges,
+  nameOf,
+}: RangesProps<T>) {
   const messages = useMessages();
   if (!ranges.length) return null;
   const isForAllLevels =
     ranges.length === 1 &&
-    ranges[0].from === levels[0] &&
-    ranges[0].to === levels.at(-1);
+    ranges[0].from === allLevels[0] &&
+    ranges[0].to === allLevels.at(-1);
+  const isInRange = ({ from, to }: LevelRange<T>) =>
+    levels.some((level) => level >= from && level <= to);
   return (
     <Group title={title}>
       <ul class={styles.ranges}>
-        {ranges.map(({ from, to, entries }) => (
-          <li key={from}>
-            {!isForAllLevels && (
-              <RangeText text={rangeText(messages, from, to)} />
-            )}
-            <span>
-              {entries.map((entry, index) => (
-                <Fragment key={String(entry)}>
-                  {index > 0 && ', '}
-                  {nameOf(entry)}
-                </Fragment>
-              ))}
-            </span>
-          </li>
-        ))}
+        {ranges.map((range) => {
+          const { from, to, entries } = range;
+          const isDim = !isInRange(range);
+          return (
+            <li
+              key={from}
+              class={isDim ? styles.unreachable : undefined}
+              title={isDim ? messages.ui.outOfRange : undefined}
+            >
+              {!isForAllLevels && (
+                <RangeText text={rangeText(messages, from, to)} />
+              )}
+              <span>
+                {entries.map((entry, index) => (
+                  <Fragment key={String(entry)}>
+                    {index > 0 && ', '}
+                    {nameOf(entry)}
+                  </Fragment>
+                ))}
+                {isDim && (
+                  <span class="visually-hidden">
+                    {' '}
+                    ({messages.ui.outOfRange})
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </Group>
   );

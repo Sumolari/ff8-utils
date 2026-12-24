@@ -179,8 +179,14 @@
     "earlierInStory": "Antes en la historia",
     "laterInStory": "Más adelante en la historia",
     "noDrawSource": "Ningún enemigo tiene esta magia en este punto de la historia.",
-    "eitherLevel": "Nivel {from} o {to}",
-    "statsAtLevel": "{levels}. Atributos a nivel {level}",
+    "levelFixed": "Este enemigo siempre tiene el nivel {level}.",
+    "levelFixedInStory": "En este punto de la historia, este enemigo siempre tiene el nivel {level}.",
+    "levelFixedForParty": "Con los niveles de tu grupo, este enemigo siempre tiene el nivel {level}.",
+    "levelEither": "Este enemigo aparece con el nivel {from} o con el nivel {to}, nunca con uno intermedio.",
+    "levelRandom": "Este enemigo aparece con un nivel al azar entre {from} y {to}.",
+    "levelOptions": "Este enemigo aparece con uno de estos niveles: {levels}.",
+    "levelOfStats": "Los atributos mostrados son los del nivel {level}.",
+    "levelWithoutParty": "Este es el nivel más alto de este enemigo, y los atributos mostrados son los de ese nivel. Para ver los niveles que puede tener con tu grupo, indica los niveles del grupo en los ajustes.",
     "spellSources": "Efectos y enemigos"
   },
   "stats": {
@@ -328,6 +334,12 @@
     "ward": "Ward"
   },
   "script": {
+    "battles": {
+      "once": "La batalla {battle} ocurre en el disco {disc}, {when}.",
+      "open": "Puedes encontrar la batalla {battle} desde el disco {disc}, {when}, y también más adelante.",
+      "point": "en el punto de la historia «{point}»",
+      "hiddenPoint": "en un punto de la historia que aún está oculto"
+    },
     "title": "Guion",
     "hint": "Lo que hace el enemigo en la batalla, según el guion del juego. La lista no incluye los mensajes ni las acciones que son solo una animación. Un contador es un número que el enemigo guarda durante la batalla.",
     "loading": "Cargando el guion…",

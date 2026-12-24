@@ -342,9 +342,9 @@ describe('story and party settings', () => {
     expect(screen.getByText('Average level: 25')).toBeInTheDocument();
     await user.click(button('Close'));
     await user.click(button('Grat'));
-    expect(
-      screen.getByTitle('Level 20 or 30. Stats at level 30'),
-    ).toBeInTheDocument();
+    expect(button('Lv 20/30')).toHaveAccessibleDescription(
+      'This enemy appears at level 20 or at level 30, never between them. The stats shown are for level 30.',
+    );
   });
 
   it('shows only the members at the point of the story', async () => {
@@ -738,7 +738,7 @@ describe('HP of an enemy', () => {
     await user.click(button('Bomb'));
     const panel = within(screen.getByRole('region', { name: 'Enemy' }));
     const [level, hp, strength] = panel.getAllByRole('listitem');
-    expect(level).toHaveTextContent(/^Lv100$/);
+    expect(level).toHaveTextContent(/^Lv 100/);
     expect(hp).toHaveTextContent(/^HP\d+,\d{3}$/);
     expect(hp.querySelector('[style*="--width"]')).toBeNull();
     expect(strength.querySelector('[style*="--width"]')).not.toBeNull();
@@ -751,7 +751,7 @@ describe('HP of an enemy', () => {
     const panel = within(screen.getByRole('region', { name: 'Enemy' }));
     const name = panel.getByRole('heading', { name: 'Bomb' });
     const [strength] = panel.getAllByRole('listitem');
-    expect(name.parentElement).toHaveTextContent(/^BombLv 100HP \d+,\d{3}$/);
+    expect(name.parentElement).toHaveTextContent(/^BombLv 100.*HP \d+,\d{3}$/);
     expect(name.parentElement?.querySelector('[style*="--width"]')).toBeNull();
     expect(strength).toHaveTextContent(/^STR/);
     expect(strength.querySelector('[style*="--width"]')).not.toBeNull();
@@ -845,12 +845,111 @@ describe('script of an enemy', () => {
     expect(script.getAllByText('Rencor de la raza')[0]).toBeInTheDocument();
   });
 
+  it.each([
+    [{}, 'at the story point “After: Quistis talks at the secret place”'],
+    [{ story: 170, spoilers: false }, 'at a story point that is still hidden'],
+    [
+      { story: 205, spoilers: false },
+      'at the story point “After: Quistis talks at the secret place”',
+    ],
+  ])('has the story point of a battle, with %o', async (state, when) => {
+    saveState(state);
+    const script = await openScript('Granaldo');
+    expect(
+      script.getAllByRole('button', { name: '62' })[0],
+    ).toHaveAccessibleDescription(`Battle 62 occurs on disc 1, ${when}.`);
+  });
+
+  it('has the portrait of each character', async () => {
+    const script = await openScript('Esthar Soldier (Terminator)');
+    const [name] = script.getAllByText('Kiros');
+    expect(name.querySelector('img')).toHaveAttribute(
+      'src',
+      '/portraits/kiros.png',
+    );
+  });
+
+  it.each([
+    [{}, 'SAM08G', true],
+    [{ story: 122, spoilers: false }, /^Hidden enemy/, false],
+  ])(
+    'has the picture of an enemy that is not hidden, with %o',
+    async (state, name, hasPicture) => {
+      saveState(state);
+      const script = await openScript('Elite Soldier');
+      const [link] = script.getAllByRole('link', { name });
+      expect(link.querySelector('[aria-hidden]') !== null).toBe(hasPicture);
+    },
+  );
+
+  it('has a link for a spell that is an attack of the enemy', async () => {
+    const script = await openScript('Ultimecia (with Griever)');
+    for (const [name, spell] of [
+      ['Ultima', 'ultima'],
+      ['Quake', 'quake'],
+      ['Tornado', 'tornado'],
+    ])
+      expect(script.getAllByRole('link', { name })[0]).toHaveAttribute(
+        'href',
+        `/en/spells/list#${spell}`,
+      );
+  });
+
   it('stays hidden for an enemy that is a spoiler', async () => {
     saveState({ story: 65, spoilers: false });
     history.replaceState(null, '', '/en/enemies/list#hidden-1');
     renderPage('enemyList');
     expect(screen.getByText('Mug')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Script' })).toBeNull();
+  });
+});
+
+describe('level of an enemy', () => {
+  it.each([
+    ['Ifrit', 0, 'Lv 6', /^This enemy is always at level 6\.$/],
+    ['Bomb', 0, 'Lv 100', /^This is the highest level/],
+    ['Ifrit', 10, 'Lv 6', /^This enemy is always at level 6\.$/],
+    ['Diablos', 10, 'Lv 10', /^With the levels of your party, .* level 10\.$/],
+    ['Grat', 10, 'Lv 8/12', /at level 8 or at level 12, never between them/],
+    ['Geezard', 10, 'Lv 1–100', /at a random level from 1 to 100\./],
+    ['Imp', 100, 'Lv 1–100', /one of these levels: 1, 80, 95, or 100\./],
+  ])(
+    'of %s with a party of level %i is %s',
+    async (enemy, level, text, hint) => {
+      saveState({
+        story: enemy === 'Imp' ? 4000 : enemy === 'Grat' ? 1750 : undefined,
+        ...(level && { levels: { squall: level }, fighters: ['squall'] }),
+      });
+      const { user } = renderPage('enemyList');
+      await user.click(button(enemy));
+      const tip = button(text);
+      expect(tip).toHaveAccessibleDescription(hint);
+      await user.click(tip);
+      expect(tip).toHaveAttribute('aria-expanded', 'true');
+    },
+  );
+});
+
+describe('draw, mug and drop of an enemy', () => {
+  const dimRows = () =>
+    ['Draw', 'Mug', 'Drop'].map((name) =>
+      within(screen.getByRole('heading', { name }).parentElement as HTMLElement)
+        .getAllByRole('listitem')
+        .map((item) => item.title === 'Out of your level range'),
+    );
+
+  it.each([
+    ['without levels of the party', {}, [false, false, false]],
+    [
+      'with a party of level 10',
+      { levels: { squall: 10 }, fighters: ['squall'] },
+      [false, true, true],
+    ],
+  ])('has all the ranges, %s', async (_, party, expected) => {
+    saveState({ story: 1750, ...party });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Caterchipillar'));
+    for (const rows of dimRows()) expect(rows).toEqual(expected);
   });
 });
 

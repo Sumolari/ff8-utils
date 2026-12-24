@@ -41,3 +41,23 @@ for (const enemy of ['buel', 'cockatrice', 'adamantoise', 't-rexaur'])
       Math.min(...weaknesses.map(({ left }) => left)),
     );
   });
+
+test('each kind of name has one color in the scripts', async ({ page }) => {
+  await page.goto(`${PATHS.en.enemyList}#ultimecia-with-griever`);
+  const colorsOf = (name: string) =>
+    page
+      .getByText(name, { exact: true })
+      .and(page.locator('li span'))
+      .evaluateAll((all) => [
+        ...new Set(all.map((element) => getComputedStyle(element).color)),
+      ]);
+  await expect(page.getByText('Invincible').first()).toBeAttached();
+  const [character, status] = [
+    await colorsOf('Rinoa'),
+    await colorsOf('Invincible'),
+  ];
+  expect(character).toHaveLength(1);
+  expect(status).toHaveLength(1);
+  expect(await colorsOf('Reflect')).toEqual(status);
+  expect(await colorsOf('Squall')).toEqual(character);
+});

@@ -1,0 +1,121 @@
+.breadcrumb {
+  min-width: 0;
+}
+
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+}
+
+.level {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+}
+
+.level:last-child {
+  flex: 0 1 auto;
+}
+
+.level + .level::before {
+  flex: none;
+  margin: 0 2px 0 6px;
+  color: var(--text-weak);
+  content: "/" / "";
+}
+
+.present,
+.only {
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+.only {
+  display: grid;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.present {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.present span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.present::after {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  content: "";
+  translate: 0 -2px;
+  rotate: 45deg;
+}
+
+.present[aria-expanded="true"]::after {
+  translate: 0 2px;
+  rotate: 225deg;
+}
+
+.level:last-child :is(.present, .only),
+.siblings a[aria-current] {
+  color: var(--accent);
+}
+
+.siblings {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  min-width: max(100%, 200px);
+  border: 2px solid;
+  border-color: var(--window-border);
+  background: var(--window);
+  box-shadow:
+    0 0 0 1px #000,
+    0 8px 24px #000;
+}
+
+.siblings a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .present:hover {
+    color: var(--accent);
+  }
+
+  .siblings a:hover {
+    background: var(--pointed-row);
+  }
+}
+
+@media (width < 700px) {
+  .breadcrumb {
+    position: relative;
+    font-size: 19px;
+  }
+
+  .level {
+    position: static;
+  }
+
+  .present,
+  .only {
+    padding: 0 4px;
+  }
+}

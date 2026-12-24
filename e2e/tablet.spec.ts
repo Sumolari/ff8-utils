@@ -24,6 +24,14 @@ test('a finger moves a spell to a slot and out of it', async ({ page }) => {
   await expect(magic).toHaveAccessibleName('Magic: Empty');
 });
 
+for (const list of ['spellList', 'enemyList'] as const)
+  test(`the table of ${list} has no bars`, async ({ page }) => {
+    await page.goto(PATHS.en[list]);
+    const bars = page.locator('tbody td > :last-child:not(:first-child)');
+    await expect(bars.first()).toBeHidden();
+    await expect(bars.filter({ visible: true })).toHaveCount(0);
+  });
+
 for (const [width, height] of [
   [1000, 700],
   [1024, 768],
@@ -59,7 +67,7 @@ for (const [width, height] of [
   });
 
 test('the groups of stats change the columns', async ({ page }) => {
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
   const speed = page.getByRole('columnheader', { name: 'SPD' });
   await expect(speed).toBeVisible();
   await page.getByRole('button', { name: 'Elements' }).tap();
@@ -69,29 +77,29 @@ test('the groups of stats change the columns', async ({ page }) => {
   ).toBeVisible();
 });
 
-for (const name of ['all', 'best'] as const) {
+for (const name of ['spellList', 'best'] as const) {
   test(`a second touch closes the details in ${PATHS.en[name]}`, async ({
     page,
   }) => {
     await page.goto(PATHS.en[name]);
     const spell = page.getByRole('button', { name: 'Ultima' }).first();
-    const unlock = page.getByRole('button', { name: 'Unlock' });
+    const link = page.getByRole('link', { name: 'Use in the builder' });
     await spell.tap();
-    await expect(unlock).toBeVisible();
+    await expect(link).toBeVisible();
     await spell.tap();
-    await expect(unlock).toBeHidden();
+    await expect(link).toBeHidden();
     await expect(page.getByText('No spell selected')).toBeVisible();
   });
 }
 
-test('the buttons of a locked spell fit in the details', async ({ page }) => {
+test('the link of a locked spell fits in the details', async ({ page }) => {
   await page.goto(PATHS.es.best);
   await page.getByRole('button', { name: 'Artema' }).first().tap();
-  const right = async (name: string, role: 'button' | 'region') => {
+  const right = async (name: string, role: 'link' | 'region') => {
     const box = await page.getByRole(role, { name, exact: true }).boundingBox();
     return box ? box.x + box.width : Number.NaN;
   };
-  expect(await right('Desbloquear', 'button')).toBeLessThanOrEqual(
+  expect(await right('Usar en el simulador', 'link')).toBeLessThanOrEqual(
     (await right('Magia', 'region')) - 16,
   );
 });

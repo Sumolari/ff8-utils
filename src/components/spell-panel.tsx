@@ -1,32 +1,49 @@
-import { fill, slotShortName } from '@/i18n/format';
+import { effectText, fill, slotShortName } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
+import {
+  ALL_ENEMIES,
+  type DrawSource,
+  drawSources,
+  isPresent,
+  laterEnemies,
+} from '@/logic/enemies';
 import { slotOfSpell, statOfSpell } from '@/logic/junctions';
 import {
   barWidths,
   effectNames,
-  formatValue,
   hasEffect,
   isPercentage,
+  powerOf,
   RANKING,
 } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
-import { ALL_BASE_STATS, ALL_STATS, type Stat } from '@/models/stat';
 import {
-  detailSpell,
+  ALL_BASE_STATS,
+  ALL_STATS,
+  ElementalStat,
+  type Stat,
+  StatusStat,
+} from '@/models/stat';
+import {
   isVisible,
   junctions,
-  lockedSpell,
-  unlockDetail,
+  showSpoilers,
+  situation,
+  spellDetail,
 } from '@/state/store';
 import { Bar } from './bar';
+import styles from './detail-panel.module.css';
 import { EffectIcon } from './effect-icons';
-import { useMessages, usePage } from './messages-context';
-import styles from './spell-panel.module.css';
+import { EncounterIcon } from './encounter-icon';
+import { HiddenEnemy } from './enemy-label';
+import { EnemyThumbnail } from './enemy-thumbnail';
+import { useFormats, useMessages, usePage } from './messages-context';
+import { useAlphabetical } from './use-alphabetical';
 
 /** The details of the spell that the user points at or touches. */
 export function SpellPanel() {
   const { ui } = useMessages();
-  const spell = detailSpell.value;
+  const spell = spellDetail.shown.value;
   if (spell) return <SpellDetails spell={spell} />;
   return (
     <div role="status" class="empty">
@@ -39,10 +56,15 @@ export function SpellPanel() {
 
 export function SpellDetails({ spell }: { spell: SpellName }) {
   const { language, messages } = usePage();
-  const { effects, spells, stats, ui } = messages;
+  const { spells, ui } = messages;
   const slot = slotOfSpell(junctions.value, spell);
   return (
-    <div class={styles.details}>
+    <div
+      class={styles.details}
+      data-long
+      data-spell
+      data-locked={spellDetail.locked.value === spell || undefined}
+    >
       <div class={styles.heading}>
         <h3>{spells[spell]}</h3>
         <span class={styles.where}>
@@ -51,45 +73,29 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
             : ui.notJunctioned}
         </span>
       </div>
-      <ul class={styles.stats}>
-        {ALL_BASE_STATS.map((stat) => (
-          <StatValue key={stat} spell={spell} stat={stat} />
-        ))}
-      </ul>
-      <div class={styles.groups}>
-        {ALL_STATS.filter(
-          (stat) => isPercentage(stat) && hasEffect(spell, stat),
-        ).map((stat) => {
-          const names = effectNames(spell, stat);
-          return (
-            <div
-              key={stat}
-              class={styles.group}
-              data-wide={names.length > 2 || undefined}
-            >
-              <div class={styles.groupName}>
-                <span>{stats[stat].full}</span>
-                <span
-                  class={styles.percentage}
-                  data-junctioned={
-                    statOfSpell(junctions.value, spell) === stat || undefined
-                  }
-                >
-                  {formatValue(spell, stat)}
-                </span>
-              </div>
-              <ul class={styles.effects}>
-                {names.map((effect) => (
-                  <li key={effect}>
-                    <EffectIcon effect={effect} stat={stat} />
-                    {effects[effect]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
+      <section
+        class={styles.scroller}
+        data-scroll="y"
+        aria-label={ui.spellSources}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the keyboard scrolls this area.
+        tabIndex={0}
+      >
+        <div class={styles.content}>
+          <ul class={styles.stats}>
+            {ALL_BASE_STATS.map((stat) => (
+              <StatValue key={stat} spell={spell} stat={stat} />
+            ))}
+          </ul>
+          <div class={styles.groups}>
+            {ALL_STATS.filter(
+              (stat) => isPercentage(stat) && hasEffect(spell, stat),
+            ).map((stat) => (
+              <StatEffects key={stat} spell={spell} stat={stat} />
+            ))}
+          </div>
+          <DrawSources spell={spell} />
+        </div>
+      </section>
       <div class={styles.actions}>
         <a
           class="button button-main"
@@ -97,26 +103,148 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
         >
           {ui.useInBuilder}
         </a>
-        {lockedSpell.value === spell && (
-          <button
-            type="button"
-            class={`button ${styles.unlock}`}
-            onClick={({ currentTarget }) => {
-              // The button goes away, and the keyboard focus must not go with it.
-              currentTarget.parentElement?.querySelector('a')?.focus();
-              unlockDetail();
-            }}
-          >
-            {ui.unlock}
-          </button>
-        )}
       </div>
     </div>
   );
 }
 
+/** The elements or statuses that the spell gives to a stat, and their percentage. */
+function StatEffects({ spell, stat }: { spell: SpellName; stat: Stat }) {
+  const messages = useMessages();
+  const { effects, stats } = messages;
+  const names = effectNames(spell, stat);
+  const power = powerOf(spell, stat);
+  const { width, extra } = barWidths(spell, stat);
+  const isImmune = stat === StatusStat.def && power >= 100;
+  const isAbsorbed = stat === ElementalStat.def && power > 100;
+  return (
+    <div class={styles.group} data-wide={names.length > 2 || undefined}>
+      <div
+        class={styles.groupName}
+        data-state={isImmune ? 'immune' : isAbsorbed ? 'absorb' : undefined}
+      >
+        <span class={styles.sectionTitle}>{stats[stat].full}</span>
+        <span
+          class={styles.percentage}
+          data-junctioned={
+            statOfSpell(junctions.value, spell) === stat || undefined
+          }
+        >
+          {effectText(messages, stat, power)}
+        </span>
+        <Bar width={width} extra={isAbsorbed ? extra : 0} class={styles.bar} />
+      </div>
+      <ul class={styles.effects}>
+        {names.map((effect) => (
+          <li key={effect}>
+            <EffectIcon effect={effect} stat={stat} />
+            {effects[effect]}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The enemies that have the spell. The levels of the party and the story divide them into lists. */
+function DrawSources({ spell }: { spell: SpellName }) {
+  const { enemies, ui } = useMessages();
+  const names = useAlphabetical(ALL_ENEMIES, enemies);
+  const sources = drawSources(spell, situation.value).sort(
+    (a, b) => names.indexOf(a.enemy) - names.indexOf(b.enemy),
+  );
+  const present = sources.filter(({ enemy }) =>
+    isPresent(enemy, situation.value),
+  );
+  const past = sources.filter((source) => !present.includes(source));
+  const near = present.filter(({ isInRange }) => isInRange);
+  const far = present.filter(({ isInRange }) => !isInRange);
+  const later = drawSources(
+    spell,
+    { ...situation.value, story: Infinity },
+    laterEnemies(situation.value),
+  );
+  return (
+    <div class={styles.drawSources}>
+      <h4 class={styles.sectionTitle}>{ui.drawFrom}</h4>
+      {!present.length && <p>{ui.noDrawSource}</p>}
+      <SourceList sources={near} />
+      {far.length > 0 && (
+        <div class={styles.far}>
+          <h5>{ui.outOfRange}</h5>
+          <SourceList sources={far} />
+        </div>
+      )}
+      {past.length > 0 && (
+        <div class={styles.past}>
+          <h5>{ui.earlierInStory}</h5>
+          <SourceList sources={past} />
+        </div>
+      )}
+      {later.length > 0 && (
+        <div class={styles.later}>
+          <h5>{ui.laterInStory}</h5>
+          <SourceList sources={later} isLater />
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface SourceListProps {
+  sources: DrawSource[];
+  /** Without spoilers, all the names are hidden and no enemy has a link, so the list does not tell which of the known enemies come back. */
+  isLater?: boolean;
+}
+
+function SourceList({ sources, isLater }: SourceListProps) {
+  const { language, messages } = usePage();
+  const { ui } = messages;
+  if (!sources.length) return null;
+  const isRedacted = isLater && !showSpoilers.value;
+  return (
+    <ul class={styles.sources}>
+      {sources.map(({ enemy, ranges }, index) => {
+        const levels = (
+          <span class={styles.range}>
+            ({ui.levelShort}{' '}
+            {ranges
+              .map(({ from, to }) => (from === to ? from : `${from}–${to}`))
+              .join(', ')}
+            )
+          </span>
+        );
+        return (
+          <li key={enemy}>
+            <EncounterIcon enemy={enemy} />
+            {isRedacted ? (
+              <span class={styles.source}>
+                <span>
+                  <HiddenEnemy number={index + 1} /> {levels}
+                </span>
+              </span>
+            ) : (
+              <a
+                class={styles.source}
+                href={`${PATHS[language].enemyList}#${enemy}`}
+              >
+                <EnemyThumbnail enemy={enemy} />
+                <span>
+                  <span class={styles.link}>{messages.enemies[enemy]}</span>{' '}
+                  {levels}
+                </span>
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function StatValue({ spell, stat }: { spell: SpellName; stat: Stat }) {
   const { stats } = useMessages();
+  const { formatValue } = useFormats();
   const isJunctioned = statOfSpell(junctions.value, spell) === stat;
   const rank = RANKING[stat].filter(isVisible).indexOf(spell) + 1;
   return (

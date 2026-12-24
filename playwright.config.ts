@@ -10,6 +10,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   use: {
+    // The 3D models need WebGL, also on a computer without a graphics card.
+    launchOptions: { args: ['--enable-unsafe-swiftshader'] },
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
   },
@@ -22,17 +24,17 @@ export default defineConfig({
     {
       name: 'tablet',
       use: { ...touch, viewport: { width: 1180, height: 820 } },
-      testMatch: '**/{tablet,layout,accessibility}.spec.ts',
+      testMatch: '**/{tablet,layout,enemies,accessibility,routing}.spec.ts',
     },
     {
       name: 'phone',
       use: { ...touch, viewport: { width: 390, height: 844 } },
-      testMatch: '**/{phone,layout,accessibility}.spec.ts',
+      testMatch: '**/{phone,layout,enemies,accessibility,routing}.spec.ts',
     },
   ],
   webServer: {
     command: 'node e2e/static-server.mts',
     env: { PORT: String(PORT) },
-    url: `http://localhost:${PORT}/en/junctions/all`,
+    url: `http://localhost:${PORT}/en/spells/list`,
   },
 });

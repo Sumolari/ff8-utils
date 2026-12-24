@@ -23,19 +23,6 @@
   white-space: nowrap;
 }
 
-.sheetWindow {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: calc(100dvh - 40px);
-  padding: 14px 14px max(16px, env(safe-area-inset-bottom));
-}
-
-.sheetWindow > div {
-  min-height: 0;
-  overflow-y: auto;
-}
-
 @media (width >= 1000px) and (orientation: landscape) {
   .app[data-page="builder"] {
     min-height: 820px;

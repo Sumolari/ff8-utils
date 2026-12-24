@@ -181,6 +181,126 @@
   }
 }
 
+.icon[data-effect="aura"] {
+  color: #ffe25a;
+
+  &::before {
+    mask-image: url("./icons/aura.svg");
+  }
+}
+
+.icon[data-effect="charged"] {
+  color: #ffc06a;
+
+  &::before {
+    mask-image: url("./icons/charged.svg");
+  }
+}
+
+.icon[data-effect="doom"] {
+  color: #d9a6ff;
+
+  &::before {
+    mask-image: url("./icons/doom.svg");
+  }
+}
+
+.icon[data-effect="double"] {
+  color: #c8f08a;
+
+  &::before {
+    mask-image: url("./icons/double.svg");
+  }
+}
+
+.icon[data-effect="eject"] {
+  color: #ffb08a;
+
+  &::before {
+    mask-image: url("./icons/eject.svg");
+  }
+}
+
+.icon[data-effect="float"] {
+  color: #c4e8ff;
+
+  &::before {
+    mask-image: url("./icons/float.svg");
+  }
+}
+
+.icon[data-effect="haste"] {
+  color: #ffb3d1;
+
+  &::before {
+    mask-image: url("./icons/haste.svg");
+  }
+}
+
+.icon[data-effect="invincible"] {
+  color: #ffe680;
+
+  &::before {
+    mask-image: url("./icons/invincible.svg");
+  }
+}
+
+.icon[data-effect="noVitality"] {
+  color: #ffa08c;
+
+  &::before {
+    mask-image: url("./icons/no-vitality.svg");
+  }
+}
+
+.icon[data-effect="petrifying"] {
+  color: #cfbd9f;
+
+  &::before {
+    mask-image: url("./icons/petrifying.svg");
+  }
+}
+
+.icon[data-effect="protect"] {
+  color: #ffd98a;
+
+  &::before {
+    mask-image: url("./icons/protect.svg");
+  }
+}
+
+.icon[data-effect="reflect"] {
+  color: #a8f0f0;
+
+  &::before {
+    mask-image: url("./icons/reflect.svg");
+  }
+}
+
+.icon[data-effect="regen"] {
+  color: #8ff0a8;
+
+  &::before {
+    mask-image: url("./icons/regen.svg");
+  }
+}
+
+.icon[data-effect="shell"] {
+  color: #9fd4ff;
+
+  &::before {
+    mask-image: url("./icons/shell.svg");
+  }
+}
+
+.icon[data-effect="triple"] {
+  color: #c8f08a;
+
+  &::before {
+    mask-image: url("./icons/triple.svg");
+  }
+}
+
 .effects {
   display: flex;
   flex: none;

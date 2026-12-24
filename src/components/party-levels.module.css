@@ -1,0 +1,137 @@
+.party {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.party h3 {
+  font-size: 21px;
+}
+
+.hint {
+  color: var(--text-soft);
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 20px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.member label:has(:disabled) {
+  color: var(--text-dim);
+  cursor: default;
+}
+
+/* The portraits of the disc have 32 × 48 pixels. */
+.portrait {
+  flex: none;
+  display: block;
+}
+
+.parties {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.parties legend {
+  padding: 0;
+  font-size: 19px;
+}
+
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #5f5f5f;
+}
+
+.option:has(:checked) {
+  border-color: var(--selected);
+  background: var(--selected-row);
+}
+
+.option label {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.option .show {
+  margin-left: 30px;
+}
+
+.option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.event {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.portraits {
+  display: flex;
+  gap: 2px;
+}
+
+.portraits .portrait {
+  width: 24px;
+  height: 36px;
+}
+
+.level {
+  width: 84px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #8a8a8a;
+  border-radius: 0;
+  background: #111;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.level::placeholder {
+  color: var(--text-weak);
+  opacity: 1;
+}
+
+.level:invalid {
+  border-color: var(--remove);
+}

@@ -1,23 +1,118 @@
 {
   "redirects": [
-    { "from": "/en", "to": "/en/junctions/all", "status": 308 },
-    { "from": "/en/", "to": "/en/junctions/all", "status": 308 },
-    { "from": "/es", "to": "/es/enlaces/todos", "status": 308 },
-    { "from": "/es/", "to": "/es/enlaces/todos", "status": 308 },
-    { "from": "/junctions", "to": "/en/junctions/all", "status": 308 },
-    { "from": "/enlaces", "to": "/es/enlaces/todos", "status": 308 },
-    { "from": "/en/junctions", "to": "/en/junctions/all", "status": 308 },
-    { "from": "/es/enlaces", "to": "/es/enlaces/todos", "status": 308 },
-    { "from": "/es/junctions", "to": "/es/enlaces/todos", "status": 308 },
-    { "from": "/es/junctions/all", "to": "/es/enlaces/todos", "status": 308 },
+    {
+      "from": "/en",
+      "to": "/en/spells/list",
+      "status": 308
+    },
+    {
+      "from": "/en/",
+      "to": "/en/spells/list",
+      "status": 308
+    },
+    {
+      "from": "/es",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/es/",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/en/spells",
+      "to": "/en/spells/list",
+      "status": 308
+    },
+    {
+      "from": "/es/magias",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/en/enemies",
+      "to": "/en/enemies/list",
+      "status": 308
+    },
+    {
+      "from": "/es/enemigos",
+      "to": "/es/enemigos/lista",
+      "status": 308
+    },
+    {
+      "from": "/en/spells/best-in-slot",
+      "to": "/en/spells/best-junctions",
+      "status": 308
+    },
+    {
+      "from": "/junctions",
+      "to": "/en/spells/list",
+      "status": 308
+    },
+    {
+      "from": "/enlaces",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/en/junctions",
+      "to": "/en/spells/list",
+      "status": 308
+    },
+    {
+      "from": "/en/junctions/all",
+      "to": "/en/spells/list",
+      "status": 308
+    },
+    {
+      "from": "/en/junctions/best",
+      "to": "/en/spells/best-junctions",
+      "status": 308
+    },
+    {
+      "from": "/en/junctions/builder",
+      "to": "/en/spells/junction-builder",
+      "status": 308
+    },
+    {
+      "from": "/es/enlaces",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/es/enlaces/todos",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/es/enlaces/mejores",
+      "to": "/es/magias/mejores",
+      "status": 308
+    },
+    {
+      "from": "/es/enlaces/simulador",
+      "to": "/es/magias/simulador",
+      "status": 308
+    },
+    {
+      "from": "/es/junctions",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
+    {
+      "from": "/es/junctions/all",
+      "to": "/es/magias/lista",
+      "status": 308
+    },
     {
       "from": "/es/junctions/best",
-      "to": "/es/enlaces/mejores",
+      "to": "/es/magias/mejores",
       "status": 308
     },
     {
       "from": "/es/junctions/builder",
-      "to": "/es/enlaces/simulador",
+      "to": "/es/magias/simulador",
       "status": 308
     }
   ],
@@ -27,12 +122,25 @@
       "name": "Cache-Control",
       "value": "public, max-age=31536000, immutable"
     },
-    { "path": "/es*", "name": "Cache-Control", "value": "no-cache" },
-    { "path": "/en*", "name": "Cache-Control", "value": "no-cache" }
+    {
+      "path": "/models/*",
+      "name": "Cache-Control",
+      "value": "public, max-age=86400"
+    },
+    {
+      "path": "/es*",
+      "name": "Cache-Control",
+      "value": "no-cache"
+    },
+    {
+      "path": "/en*",
+      "name": "Cache-Control",
+      "value": "no-cache"
+    }
   ],
   "languageRedirect": {
     "languages": ["en", "es"],
     "defaultLanguage": "es",
-    "excludePrefixes": ["/_astro"]
+    "excludePrefixes": ["/_astro", "/models"]
   }
 }

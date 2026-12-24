@@ -2,6 +2,7 @@
 // Usage: node site.mts
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import type { Behavior, Use } from '../../src/models/script.ts';
 import { DISC_STORY } from './access.mts';
 import {
   appearances,
@@ -9,11 +10,15 @@ import {
   PARTIES,
   periodsOf,
 } from './availability.mts';
+import { allSteps, behaviorsOf } from './behavior.mts';
+import type { EnemyScript } from './enemy-scripts.mts';
 import englishNames from './english-names.json' with { type: 'json' };
 import monsters from './output/enemies.json' with { type: 'json' };
+import attacks from './output/enemy-attacks.json' with { type: 'json' };
+import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import spanishNames from './output/names.json' with { type: 'json' };
 import storyNames from './story-names.json' with { type: 'json' };
-import type { ItemEntry, Monster } from './tables.mts';
+import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
 
 interface TwoNames {
@@ -25,6 +30,8 @@ const ENEMY_NAMES: Record<string, TwoNames> = englishNames.enemies;
 const GF_NAMES: Record<string, TwoNames> = englishNames.guardianForces;
 const ITEM_NAMES: Record<string, string> = englishNames.items;
 const CARD_NAMES: Record<string, string> = englishNames.cards;
+const ATTACK_NAMES: Record<string, string> = englishNames.attacks;
+const SCRIPTS = scripts as unknown as Record<string, EnemyScript>;
 const MONSTERS = monsters as unknown as Record<string, Monster>;
 const STORY_NAMES: Record<string, TwoNames> = storyNames;
 const APPEARANCES = appearances();
@@ -92,6 +99,61 @@ function siteEnemy(id: string) {
   };
 }
 
+/** An attack without a name shows its type. Without a type, it is only an animation. */
+function abilityKey(ability: Ability | null | undefined): string | null {
+  if (!ability) return null;
+  const { type, id } = ability;
+  if (type === 'spell') return `spell:${SPELL_KEYS[id - 1]}`;
+  if (type === 'item' || id in ATTACK_NAMES) return `${type}:${id}`;
+  const { kind } = attacks[id];
+  return kind === 'other' ? null : kind;
+}
+
+function useOf(id: string, line: number): Use | null {
+  const { abilities } = MONSTERS[id];
+  const use = LEVELS.map((level) => abilityKey(abilities[level][line])) as Use;
+  return use.some(Boolean) ? use : null;
+}
+
+/** The scripts of the enemies of the site. The names of the enemies replace their numbers. */
+function siteScripts(): Record<string, Behavior> {
+  const ids = Object.keys(ENEMY_NAMES).filter((id) => id in SCRIPTS);
+  const behaviors = behaviorsOf(
+    ids.map((id) => [SCRIPTS[id], (line) => useOf(id, line)]),
+  );
+  const all = Object.fromEntries(
+    ids.map((id, i) => [slug(ENEMY_NAMES[id].en), behaviors[i]]),
+  );
+  return JSON.parse(JSON.stringify(all), (key, value) => {
+    if (key !== 'enemy') return value;
+    return value in ENEMY_NAMES ? slug(ENEMY_NAMES[value].en) : null;
+  });
+}
+
+/** The items and cards that the enemies use, give or answer in their scripts. */
+function scriptObjects(behaviors: Behavior[]) {
+  const steps = behaviors
+    .flatMap((own) => Object.values(own))
+    .flatMap((own) => [...allSteps(own)]);
+  const used = steps
+    .flatMap((step) => ('use' in step ? step.use : []))
+    .filter((key) => key?.startsWith('item:'))
+    .map((key) => key?.slice('item:'.length));
+  const given = (action: string) =>
+    steps.flatMap((step) =>
+      'do' in step && step.do === action ? [step.value] : [],
+    );
+  const answered = steps
+    .flatMap((step) => ('if' in step ? step.if : []))
+    .flatMap(({ when = [] }) => when)
+    .filter(({ type }) => type === 'attackItem')
+    .map(({ value }) => value);
+  return {
+    items: [...used, ...given('giveItem'), ...answered].map(Number),
+    cards: given('giveCard').map(Number),
+  };
+}
+
 export const MODEL_FOLDER = 'public/models/enemies';
 
 /** Return the source file of each 3D model of the site. */
@@ -141,10 +203,18 @@ export function siteFiles(): Record<string, object> {
     ids.map((id) => [slug(ENEMY_NAMES[id].en), siteEnemy(id)]),
   );
   const all = Object.values(enemies);
-  const items = new Set(
-    all.flatMap(({ mug, drop }) => [...mug, ...drop].flat().map(([id]) => id)),
-  );
-  const cards = new Set(all.flatMap((enemy) => enemy.cards));
+  const behaviors = siteScripts();
+  const inScripts = scriptObjects(Object.values(behaviors));
+  const items = new Set([
+    ...all.flatMap(({ mug, drop }) =>
+      [...mug, ...drop].flat().map(([id]) => id),
+    ),
+    ...inScripts.items,
+  ]);
+  const cards = new Set([
+    ...all.flatMap((enemy) => enemy.cards),
+    ...inScripts.cards,
+  ]);
   const byId = (used: Set<number>, name: (id: number) => string) =>
     Object.fromEntries([...used].map((id) => [id, name(id)]));
   const points = storyPoints();
@@ -177,12 +247,19 @@ export function siteFiles(): Record<string, object> {
     cards: byId(cards, (id) =>
       language === 'en' ? CARD_NAMES[id] : spanishNames.cards[id],
     ),
+    attacks: Object.fromEntries(
+      Object.entries(ATTACK_NAMES).map(([id, name]) => [
+        id,
+        language === 'en' ? name : spanishNames.enemyAttacks[Number(id)].trim(),
+      ]),
+    ),
     events: Object.fromEntries(
       events.map((story) => [story, STORY_NAMES[story][language]]),
     ),
   });
   return {
     'src/data/enemies.json': enemies,
+    'src/data/enemy-scripts.json': behaviors,
     'src/data/story.json': {
       points,
       parties: PARTIES.map(({ rule, members }) => ({

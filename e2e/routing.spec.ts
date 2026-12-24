@@ -1,5 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { LANGUAGES, PAGES, PATHS, REDIRECTS } from '../src/i18n/routes';
+
+const openFromBreadcrumb = async (page: Page, from: string, to: string) => {
+  const breadcrumb = page.getByRole('banner').getByRole('navigation').first();
+  await breadcrumb.getByRole('button', { name: from, exact: true }).click();
+  await breadcrumb.getByRole('link', { name: to, exact: true }).click();
+};
 
 for (const [from, to] of Object.entries(REDIRECTS)) {
   test(`${from} redirects to ${to}`, async ({ page }) => {
@@ -27,16 +33,23 @@ for (const language of LANGUAGES) {
   }
 }
 
-test('the header opens each page and changes the language', async ({
+test('the breadcrumb opens each page and the header changes the language', async ({
   page,
-}) => {
-  await page.goto(PATHS.en.all);
-  await page.getByRole('link', { name: 'Best junctions' }).click();
+}, { project }) => {
+  test.skip(project.name === 'phone', 'The phone has the languages in a menu.');
+  await page.goto(PATHS.en.spellList);
+  await openFromBreadcrumb(page, 'Spells list', 'Best junctions');
   await expect(page).toHaveURL(PATHS.en.best);
   await page.getByRole('link', { name: 'es', exact: true }).click();
   await expect(page).toHaveURL(PATHS.es.best);
-  await page.getByRole('link', { name: 'Simulador de enlaces' }).click();
+  await openFromBreadcrumb(
+    page,
+    'Mejores por atributo',
+    'Simulador de enlaces',
+  );
   await expect(page).toHaveURL(PATHS.es.builder);
+  await openFromBreadcrumb(page, 'Magias', 'Enemigos');
+  await expect(page).toHaveURL(PATHS.es.enemyList);
 });
 
 test('the icons exist', async ({ page }) => {
@@ -50,11 +63,11 @@ test('the icons exist', async ({ page }) => {
   }
 });
 
-test('a tab opens in the same document and keeps the state', async ({ page }, {
+test('a page opens in the same document and keeps the state', async ({ page }, {
   project,
 }) => {
   test.skip(project.name === 'phone', 'The phone has a menu.');
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
   await page.evaluate(() => {
     document.body.dataset.document = 'first';
   });
@@ -64,15 +77,17 @@ test('a tab opens in the same document and keeps the state', async ({ page }, {
   const strength = page.getByRole('columnheader', { name: 'STR' });
   await strength.getByRole('button').click();
 
-  await link('Best junctions').click();
+  await openFromBreadcrumb(page, 'Spells list', 'Best junctions');
   await expect(page).toHaveURL(PATHS.en.best);
   await expect(page).toHaveTitle(/^Best junctions – /);
-  await expect(link('Best junctions')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('a[aria-current="page"]')).toHaveText(
+    'Best junctions',
+  );
   await expect(page.locator('p[aria-live]')).toHaveText('Best junctions');
 
   await page.goBack();
-  await expect(page).toHaveURL(PATHS.en.all);
-  await expect(page).toHaveTitle(/^All junctions – /);
+  await expect(page).toHaveURL(PATHS.en.spellList);
+  await expect(page).toHaveTitle(/^Spells list – /);
   await expect(strength).toHaveAttribute('aria-sort', 'descending');
   await page.goForward();
   await expect(page.getByRole('region', { name: 'Luck' })).toBeVisible();
@@ -81,7 +96,7 @@ test('a tab opens in the same document and keeps the state', async ({ page }, {
     .getByRole('link', { name: /^Show all/ })
     .first()
     .click();
-  await expect(page).toHaveURL(PATHS.en.all);
+  await expect(page).toHaveURL(PATHS.en.spellList);
   await expect(page.getByRole('columnheader', { name: 'HP' })).toHaveAttribute(
     'aria-sort',
     'descending',
@@ -89,7 +104,7 @@ test('a tab opens in the same document and keeps the state', async ({ page }, {
   await expect(sameDocument).toHaveCount(1);
 
   // Astro loads the page of the other language early, from its present address.
-  await link('Best junctions').click();
+  await openFromBreadcrumb(page, 'Spells list', 'Best junctions');
   await link('es').hover();
   const early = page.locator(`link[rel="prefetch"][href$="${PATHS.es.best}"]`);
   if (project.name === 'computer') await expect(early).toHaveCount(1);
@@ -103,24 +118,87 @@ test('a click with Ctrl or Command opens a tab of the browser', async ({
   context,
 }, { project }) => {
   test.skip(project.name !== 'computer', 'It needs a keyboard.');
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
+  await page.getByRole('button', { name: 'Spells list' }).click();
   const opened = context.waitForEvent('page');
   await page
     .getByRole('link', { name: 'Best junctions' })
     .click({ modifiers: ['ControlOrMeta'] });
   await expect(await opened).toHaveURL(PATHS.en.best);
-  await expect(page).toHaveURL(PATHS.en.all);
+  await expect(page).toHaveURL(PATHS.en.spellList);
 });
 
-test('the menu of the phone closes when it opens a page', async ({ page }, {
-  project,
-}) => {
-  test.skip(project.name !== 'phone', 'Only the phone has a menu.');
-  await page.goto(PATHS.en.all);
-  await page.getByRole('button', { name: 'Menu' }).tap();
-  const menu = page.getByRole('dialog', { name: 'Menu' });
-  await menu.getByRole('link', { name: 'Best junctions' }).tap();
-  await expect(page).toHaveURL(PATHS.en.best);
-  await expect(menu).toBeHidden();
-  await expect(page.getByRole('region', { name: 'Strength' })).toBeVisible();
+test('the breadcrumb closes with a press outside it', async ({ page }) => {
+  await page.goto(PATHS.en.enemyList);
+  await page.getByRole('button', { name: 'Enemies', exact: true }).click();
+  const link = page.getByRole('link', { name: 'About' });
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await page.getByRole('row', { name: /^Bite Bug/ }).click();
+  await expect(link).toBeHidden();
 });
+
+test('a click on a mark or on a disc selects its story point', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name === 'phone', 'The phone has no bar.');
+  await page.goto('/en/enemies/list');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const slider = page.getByRole('slider', { name: 'Story point' });
+  await page.getByRole('button', { name: 'Start of disc 3' }).click();
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Start of disc 3');
+  const last = Number(await slider.getAttribute('max'));
+  const box = await slider.boundingBox();
+  if (!box) throw new Error('The slider is not visible');
+  const thumb = 16;
+  for (const index of [0, 1, 2, 10, last - 1, last]) {
+    const x = box.x + thumb / 2 + ((box.width - thumb) * index) / last;
+    const y = box.y + box.height / 2;
+    if (project.use.hasTouch) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await expect(slider).toHaveValue(String(index));
+  }
+});
+
+test('a search result opens its details', async ({ page }, { project }) => {
+  await page.goto(PATHS.es.about);
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  const search = page.getByRole('combobox');
+  await expect(search).toBeFocused();
+  await search.fill('artema');
+  await page.getByRole('option', { name: /^Artema Magias/ }).click();
+  await expect(page).toHaveURL(PATHS.es.spellList);
+  const details = (name: string) =>
+    project.name === 'phone'
+      ? page.getByRole('dialog', { name })
+      : page.getByRole('region', { name, exact: true });
+  await expect(
+    details('Magia').getByRole('heading', { name: 'Artema' }),
+  ).toBeVisible();
+
+  await page.goto(`${PATHS.es.enemyList}#tonberry`);
+  await expect(
+    details('Enemigo').getByRole('heading', { name: 'Tomberi', exact: true }),
+  ).toBeVisible();
+  if (project.name !== 'phone')
+    await expect(page.locator('tr[data-name="tonberry"]')).toBeInViewport();
+});
+
+for (const [device, viewport] of [
+  ['computer', { width: 1440, height: 900 }],
+  ['phone', { width: 390, height: 844 }],
+] as const)
+  test(`an enemy in the details of a spell opens in the enemies list on a ${device}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(`${PATHS.en.spellList}#cura`);
+    await page.getByRole('link', { name: /^Geezard/ }).click();
+    await expect(page).toHaveURL(PATHS.en.enemyList);
+    await expect(page.getByRole('heading', { name: 'Geezard' })).toBeVisible();
+    if (device === 'computer')
+      await expect(
+        page.getByRole('button', { name: 'Geezard', pressed: true }),
+      ).toBeInViewport();
+    await page.goBack();
+    await expect(page).toHaveURL(PATHS.en.spellList);
+  });

@@ -1,0 +1,125 @@
+.dialog {
+  width: 770px;
+  height: min(960px, 100dvh - 32px);
+  margin: auto;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px;
+}
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section h3 {
+  font-size: 21px;
+}
+
+.hint {
+  color: var(--text-soft);
+}
+
+.section .picker {
+  display: none;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 8px;
+  text-align: left;
+  white-space: normal;
+}
+
+.change {
+  color: var(--accent);
+}
+
+.spoilers {
+  display: flex;
+}
+
+.spoilers label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.close {
+  flex: none;
+  align-self: flex-end;
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .dialog {
+    width: min(1080px, 100% - 36px);
+    height: min(780px, 100dvh - 32px);
+  }
+
+  .sections {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .story {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width < 700px) {
+  .dialog {
+    width: calc(100% - 12px);
+    height: calc(100dvh - 24px);
+    margin: 16px auto 8px;
+  }
+
+  .section .picker {
+    display: flex;
+  }
+
+  .close {
+    align-self: stretch;
+  }
+}
+
+.info {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-soft);
+}
+
+.info::before {
+  width: 20px;
+  height: 20px;
+  background: currentcolor;
+  content: "";
+  mask: url("./icons/info.svg") center / contain no-repeat;
+}
+
+@media (hover: hover) {
+  .info:hover {
+    color: var(--text);
+  }
+}

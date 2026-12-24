@@ -1,11 +1,22 @@
 import { batch, computed, signal } from '@preact/signals';
 import {
+  ALL_ENEMIES,
+  type EnemyColumn,
+  type EnemyName,
+  firstStory,
+  isAvailable,
+  isEnemy,
+  levelsOf,
+  type Situation,
+} from '@/logic/enemies';
+import {
   type Junctions,
   place,
   release,
   slotOfSpell,
   type Target,
 } from '@/logic/junctions';
+import { averageLevel } from '@/logic/levels';
 import {
   type BuilderTab,
   groupOfStat,
@@ -16,8 +27,16 @@ import {
   tabOfSlot,
 } from '@/logic/slots';
 import { ALL_SPELLS } from '@/logic/spells';
+import {
+  type Character,
+  isDiscStart,
+  LAST_POINT,
+  PARTY_SIZE,
+  partiesAt,
+} from '@/logic/story';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, BaseStat, type Stat } from '@/models/stat';
+import { createDetail, createSort } from './detail';
 
 export type Layout = 'computer' | 'tablet' | 'phone';
 interface Hover {
@@ -35,6 +54,15 @@ export const hiddenSpells = signal<ReadonlySet<SpellName>>(
   new Set(DEFAULT_HIDDEN),
 );
 
+/** Without spoilers, the site hides the names of the events. */
+export const showSpoilers = signal(true);
+export const storyPoint = signal(LAST_POINT);
+/** The event that selects one of the parties of the story point. Null is the first one. */
+export const partyEvent = signal<number | null>(null);
+export const partyLevels = signal<Partial<Record<Character, number>>>({});
+/** The members in the battle, in the order in which the user selected them. */
+export const fighters = signal<readonly Character[]>([]);
+
 export const selectedSlot = signal<Slot | null>(null);
 export const hover = signal<Hover | null>(null);
 /** The spell that the user moves, and the slot that it comes from. */
@@ -45,19 +73,77 @@ export const dropTarget = signal<Target | null>(null);
 export const tab = signal<BuilderTab>('spells');
 const dragTab = signal<BuilderTab | null>(null);
 
-export const detailSpell = signal<SpellName | null>(null);
-/** The spell that stays in the details when the pointer is on a different one. */
-export const lockedSpell = signal<SpellName | null>(null);
-export const detailOpen = signal(false);
-export const filterOpen = signal(false);
+export const spellDetail = createDetail<SpellName>(layout);
+export const enemyDetail = createDetail<EnemyName>(layout);
+/** The tablet shows only the group of the shown stat. */
+export const spellSort = createSort<Stat>(BaseStat.hp);
+export const enemySort = createSort<EnemyColumn>(BaseStat.hp);
+export const settingsOpen = signal(false);
+export const storyPickerOpen = signal(false);
+/** The events with a name that the user wanted to see. */
+export const revealedEvents = signal<ReadonlySet<number>>(new Set());
 export const menuOpen = signal(false);
-/** The stat that sorts the spells from the best one. Without it, they are sorted by name. */
-export const sortedStat = signal<Stat | null>(null);
-/** The phone shows only this stat, and the tablet shows only its group. */
-export const shownStat = signal<Stat>(BaseStat.hp);
+export const searchOpen = signal(false);
+export const modelOpen = signal(false);
+export const modelEnemy = signal<EnemyName | null>(null);
 
 export const isVisible = (spell: SpellName) => !hiddenSpells.value.has(spell);
 export const visibleCount = computed(() => ALL_SPELLS.filter(isVisible).length);
+
+export const parties = computed(() => partiesAt(storyPoint.value));
+export const party = computed(
+  () =>
+    parties.value.find(({ from }) => from === partyEvent.value) ??
+    parties.value[0],
+);
+export const members = computed(() => party.value.members);
+export const activeFighters = computed(() =>
+  fighters.value.filter((name) => members.value.includes(name)),
+);
+export const situation = computed<Situation>(() => ({
+  story: storyPoint.value,
+  average: averageLevel(
+    activeFighters.value.flatMap((name) => partyLevels.value[name] ?? []),
+  ),
+}));
+
+const availableLevels = computed(
+  () =>
+    new Map(
+      ALL_ENEMIES.filter((enemy) => isAvailable(enemy, situation.value)).map(
+        (enemy) => [enemy, levelsOf(enemy, situation.value)],
+      ),
+    ),
+);
+export const availableEnemies = computed(() => [
+  ...availableLevels.value.keys(),
+]);
+/** The enemies that come later in the story. The table shows them without names, if there are no spoilers. */
+export const futureEnemies = computed(() =>
+  showSpoilers.value
+    ? []
+    : ALL_ENEMIES.filter((enemy) => !availableLevels.value.has(enemy)).sort(
+        (a, b) => firstStory(a) - firstStory(b),
+      ),
+);
+export const isEnemyHidden = (enemy: EnemyName) =>
+  !showSpoilers.value && !availableLevels.value.has(enemy);
+const HIDDEN_ENEMY = 'hidden-';
+/** The part of a link that names an enemy. The browser shows it, so it does not reveal a hidden enemy. */
+export const enemyHash = (enemy: EnemyName) =>
+  isEnemyHidden(enemy)
+    ? `${HIDDEN_ENEMY}${futureEnemies.value.indexOf(enemy) + 1}`
+    : enemy;
+export const enemyOfHash = (name: string) => {
+  if (isEnemy(name)) return name;
+  if (!name.startsWith(HIDDEN_ENEMY)) return undefined;
+  return futureEnemies.value[Number(name.slice(HIDDEN_ENEMY.length)) - 1];
+};
+/** A link can show an enemy that is not available at the point of the story. */
+export const enemyLevels = (enemy: EnemyName) =>
+  availableLevels.value.get(enemy) ?? levelsOf(enemy, situation.value);
+export const highestLevel = (enemy: EnemyName) =>
+  Math.max(...enemyLevels(enemy));
 
 /** The spell under the pointer or in movement, when it has no target slot yet. */
 export const comparedSpell = computed(() => {
@@ -107,9 +193,25 @@ export const cancelMove = () =>
 export const closeTemporary = () =>
   batch(() => {
     cancelMove();
-    detailOpen.value = false;
-    filterOpen.value = false;
+    spellDetail.open.value = false;
+    enemyDetail.open.value = false;
+    settingsOpen.value = false;
+    storyPickerOpen.value = false;
     menuOpen.value = false;
+    searchOpen.value = false;
+    modelOpen.value = false;
+  });
+
+export const openSearch = () =>
+  batch(() => {
+    closeTemporary();
+    searchOpen.value = true;
+  });
+
+export const openModel = (enemy: EnemyName) =>
+  batch(() => {
+    modelEnemy.value = enemy;
+    modelOpen.value = true;
   });
 
 export const junction = (spell: SpellName, target: Target) =>
@@ -189,23 +291,12 @@ export const drop = () => {
   else cancelMove();
 };
 
-export const sortBy = (stat: Stat) =>
-  batch(() => {
-    sortedStat.value = stat;
-    shownStat.value = stat;
-  });
-
-export const toggleSort = (stat: Stat) => {
-  if (sortedStat.value === stat) sortedStat.value = null;
-  else sortBy(stat);
-};
-
 /** The columns of a different group hide the sorted one, so its sort stops. */
 export const showGroup = (group: StatGroup) => {
-  if (groupOfStat(shownStat.value) === group) return;
+  if (groupOfStat(spellSort.shown.value) === group) return;
   batch(() => {
-    sortedStat.value = null;
-    shownStat.value =
+    spellSort.sorted.value = null;
+    spellSort.shown.value =
       ALL_STATS.find((stat) => groupOfStat(stat) === group) ?? BaseStat.hp;
   });
 };
@@ -225,44 +316,59 @@ export const hideAllSpells = () => {
   hiddenSpells.value = new Set(ALL_SPELLS);
 };
 
-export const showDetail = (spell: SpellName) =>
-  batch(() => {
-    detailSpell.value = spell;
-    detailOpen.value = layout.value === 'phone';
-  });
+export const canFight = (name: Character) =>
+  activeFighters.value.includes(name) ||
+  activeFighters.value.length < PARTY_SIZE;
 
-export const previewDetail = (spell: SpellName) => {
-  if (!lockedSpell.value) detailSpell.value = spell;
+export const setFighter = (name: Character, fights: boolean) => {
+  const others = fighters.value.filter((other) => other !== name);
+  if (!fights) fighters.value = others;
+  else if (canFight(name)) fighters.value = [...others, name];
 };
 
-export const unlockDetail = () =>
+/** A member with a new level also fights, if the party has a free place. */
+export const setLevel = (name: Character, level: number | null) =>
   batch(() => {
-    lockedSpell.value = null;
-    // A finger does not point at a different spell, so the details close.
-    if (layout.value !== 'computer') detailSpell.value = null;
+    const { [name]: before, ...others } = partyLevels.value;
+    partyLevels.value = level === null ? others : { ...others, [name]: level };
+    if (level === null) setFighter(name, false);
+    else if (before === undefined) setFighter(name, true);
   });
 
-export const toggleLock = (spell: SpellName) => {
-  if (lockedSpell.value === spell) return unlockDetail();
-  batch(() => {
-    showDetail(spell);
-    lockedSpell.value = layout.value === 'phone' ? null : spell;
-  });
+/** The player already knows the events before the selected point. */
+export const isEventHidden = (story: number) =>
+  !showSpoilers.value &&
+  story >= storyPoint.value &&
+  !isDiscStart(story) &&
+  story !== LAST_POINT &&
+  !revealedEvents.value.has(story);
+
+export const revealEvent = (story: number) => {
+  revealedEvents.value = new Set([...revealedEvents.value, story]);
 };
+
+export const selectStory = (story: number) =>
+  batch(() => {
+    storyPoint.value = story;
+    partyEvent.value = null;
+    storyPickerOpen.value = false;
+  });
 
 export const resetStore = () =>
   batch(() => {
     cancelMove();
     junctions.value = {};
     hiddenSpells.value = new Set(DEFAULT_HIDDEN);
+    showSpoilers.value = true;
+    storyPoint.value = LAST_POINT;
+    partyEvent.value = null;
+    partyLevels.value = {};
+    fighters.value = [];
+    revealedEvents.value = new Set();
     selectedSlot.value = null;
     tab.value = 'spells';
-    detailSpell.value = null;
-    lockedSpell.value = null;
-    detailOpen.value = false;
-    filterOpen.value = false;
-    menuOpen.value = false;
+    for (const state of [spellDetail, enemyDetail, spellSort, enemySort])
+      state.reset();
+    closeTemporary();
     layout.value = 'computer';
-    sortedStat.value = null;
-    shownStat.value = BaseStat.hp;
   });

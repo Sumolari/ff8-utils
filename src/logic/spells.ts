@@ -64,17 +64,6 @@ export const RANKING = byStat((stat) =>
 
 export const isPercentage = (stat: Stat) => groupOfStat(stat) !== 'base';
 
-export const formatPower = (power: number, stat: Stat) =>
-  isPercentage(stat) ? `${power}%` : String(power);
-
-export const formatValue = (spell: SpellName, stat: Stat) =>
-  formatPower(powerOf(spell, stat), stat);
-
-export const formatChange = (change: number, stat: Stat) => {
-  const sign = change > 0 ? '+' : change < 0 ? '−' : '';
-  return `${sign}${formatPower(Math.abs(change), stat)}`;
-};
-
 /** The power from 0 to 1, in relation to the best spell for the stat. */
 export const relativePower = (spell: SpellName, stat: Stat) =>
   powerOf(spell, stat) / MAX_POWER[stat];

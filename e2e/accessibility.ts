@@ -12,6 +12,10 @@ export const accessibilityDefects = async (page: Page) => {
     nodes
       // A slot shows "STR", and its accessible name has the full text: "Strength: Ultima 100".
       .filter(({ html }) => id !== NAME_MISMATCH || !html.includes('data-slot'))
+      // The border of the steps of a script is narrow, but the line above it has the same action.
+      .filter(
+        ({ html }) => id !== 'target-size' || !html.includes('data-border'),
+      )
       // The edge of a scrolled area hides a part of a button, and the scroll shows it.
       .filter(({ failureSummary }) => !failureSummary?.includes('obscured'))
       .map(({ html, failureSummary }) => `${id}: ${html}\n${failureSummary}`),

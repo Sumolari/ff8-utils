@@ -14,6 +14,27 @@ export enum Status {
   zombie = 'zombie',
 }
 
+/** The statuses that only the battles have: a junction cannot use them. */
+export const BATTLE_STATUS = [
+  'aura',
+  'charged',
+  'doom',
+  'double',
+  'eject',
+  'float',
+  'haste',
+  'invincible',
+  'noVitality',
+  'petrifying',
+  'protect',
+  'reflect',
+  'regen',
+  'shell',
+  'triple',
+] as const;
+
+export type BattleStatus = (typeof BATTLE_STATUS)[number];
+
 export const ALL_STATUS = [
   Status.berserk,
   Status.confuse,

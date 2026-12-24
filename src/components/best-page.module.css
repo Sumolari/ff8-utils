@@ -6,9 +6,13 @@
   min-height: 0;
 }
 
+/* The details can be longer than the window (detail-panel.module.css). */
 .panel {
+  display: flex;
   flex: none;
-  height: 216px;
+  flex-direction: column;
+  height: 340px;
+  max-height: 100%;
   padding: 16px;
   container: panel / inline-size;
 }
@@ -167,8 +171,11 @@
   .panel {
     grid-column: span 2;
     align-self: stretch;
-    height: auto;
+    height: 0;
+    min-height: 100%;
+    max-height: none;
     padding: 14px 16px 12px;
+    container-name: panel short-panel;
   }
 
   .list li:nth-child(n + 6) {
@@ -211,6 +218,9 @@
   .panel {
     flex: 0 0 330px;
     align-self: flex-start;
+    height: auto;
+    min-height: 0;
+    max-height: 100%;
     padding: 16px;
   }
 }

@@ -1,7 +1,28 @@
-import { fireEvent, screen, within } from '@testing-library/preact';
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/preact';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { STORAGE_KEY } from '@/state/browser';
 import { renderPage } from '@/test/render';
+import { createModelViewer } from './model-viewer';
+
+// jsdom has no WebGL.
+vi.mock('./model-viewer', () => ({
+  createModelViewer: vi.fn(() => ({
+    clear: vi.fn(),
+    show: vi.fn(async () => {}),
+    setPlaying: vi.fn(),
+    rotate: vi.fn(),
+    zoom: vi.fn(),
+    reset: vi.fn(),
+    dispose: vi.fn(),
+  })),
+}));
 
 const PHONE = '(width < 700px)';
 const COMPUTER = '(width >= 1240px) and (pointer: fine)';
@@ -17,6 +38,12 @@ const save = (junctions: object) =>
 
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 
+/** The first button of a row has the name of the enemy. The second one is the icon. */
+const enemyNames = () =>
+  screen
+    .getAllByRole('rowheader')
+    .map((row) => within(row).getAllByRole('button')[0].textContent ?? '');
+
 describe('builder', () => {
   it('starts with 19 empty slots and no selection', () => {
     renderPage('builder');
@@ -30,8 +57,8 @@ describe('builder', () => {
     useScreen(COMPUTER);
     const { user } = renderPage('builder');
     await user.click(button('HP: Empty'));
-    await user.click(button('Ultima, HP: 6000'));
-    expect(button('HP: Ultima 6000')).toHaveAttribute('aria-pressed', 'false');
+    await user.click(button('Ultima, HP: 6,000'));
+    expect(button('HP: Ultima 6,000')).toHaveAttribute('aria-pressed', 'false');
 
     await user.click(button('Release Ultima from HP'));
     expect(button('HP: Empty')).toHaveFocus();
@@ -41,18 +68,18 @@ describe('builder', () => {
     useScreen(COMPUTER);
     save({ hp: 'full' });
     const { user } = renderPage('builder');
-    await user.click(button('HP: Full 4800'));
+    await user.click(button('HP: Full 4,800'));
     await user.pointer({
-      target: button('Ultima, HP: 6000'),
+      target: button('Ultima, HP: 6,000'),
       coords: { clientX: 40, clientY: 80 },
     });
-    expect(button('HP: Ultima 6000 (+1200)')).toBeInTheDocument();
+    expect(button('HP: Ultima 6,000 (+1,200)')).toBeInTheDocument();
     expect(
-      screen.getByText('Ultima. HP 4800 → 6000.', { exact: false }),
+      screen.getByText('Ultima. HP 4,800 → 6,000.', { exact: false }),
     ).toBeInTheDocument();
 
     await user.hover(screen.getByRole('rowheader', { name: 'Fire' }));
-    expect(button('HP: Full 100 (−4700)')).toBeInTheDocument();
+    expect(button('HP: Full 100 (−4,700)')).toBeInTheDocument();
     expect(
       button(/^Elemental Attack: Empty 50% \(\+50%\)/),
     ).toBeInTheDocument();
@@ -62,7 +89,7 @@ describe('builder', () => {
     save({ elemDef1: 'shell', elemDef2: 'firaga', stDef1: 'death' });
     renderPage('builder');
     const totals = screen.getByRole('region', { name: 'Elemental defense' });
-    expect(within(totals).getByText('Absorb 70%')).toBeInTheDocument();
+    expect(within(totals).getByText('Absorbs 70%')).toBeInTheDocument();
     const statuses = screen.getByRole('region', { name: 'Status defense' });
     expect(within(statuses).getByText('Immune')).toBeInTheDocument();
   });
@@ -109,11 +136,11 @@ describe('builder', () => {
   });
 });
 
-describe('all junctions', () => {
+describe('spells list', () => {
   const firstSpell = () => screen.getAllByRole('rowheader')[0];
 
   it('sorts the spells by name or from the best one', async () => {
-    const { user } = renderPage('all');
+    const { user } = renderPage('spellList');
     expect(firstSpell()).toHaveTextContent('Aero');
     await user.click(button(/^SPD/));
     expect(firstSpell()).toHaveTextContent('Triple');
@@ -126,7 +153,7 @@ describe('all junctions', () => {
 
   it('shows the details of a spell', async () => {
     save({ elemDef1: 'firaga' });
-    const { user } = renderPage('all');
+    const { user } = renderPage('spellList');
     expect(screen.getByText('No spell selected')).toBeInTheDocument();
     await user.click(button(/^Firaga/));
     const panel = screen.getByRole('region', { name: 'Spell' });
@@ -134,15 +161,14 @@ describe('all junctions', () => {
       within(panel).getByRole('heading', { name: 'Firaga' }),
     ).toBeInTheDocument();
     expect(within(panel).getByText('Junctioned to Elem D 1')).toBeVisible();
-    expect(within(panel).getByRole('link')).toHaveAttribute(
-      'href',
-      '/en/junctions/builder#firaga',
-    );
+    expect(
+      within(panel).getByRole('link', { name: 'Use in the builder' }),
+    ).toHaveAttribute('href', '/en/spells/junction-builder#firaga');
   });
 
   it('shows the details in a dialog on the phone', async () => {
     useScreen(PHONE);
-    const { user } = renderPage('all', 'es');
+    const { user } = renderPage('spellList', 'es');
     await user.click(button('Artema'));
     const dialog = screen.getByRole('dialog', { name: 'Magia' });
     await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }));
@@ -160,16 +186,16 @@ describe('best junctions', () => {
     );
     expect(within(speed).getByRole('link')).toHaveAttribute(
       'href',
-      '/en/junctions/all#spd',
+      '/en/spells/list#spd',
     );
   });
 });
 
-describe('filter', () => {
+describe('spell filter', () => {
   it('hides a spell', async () => {
-    const { user } = renderPage('all');
-    await user.click(button(/^Filter spells/));
-    const dialog = screen.getByRole('dialog', { name: 'Filter spells' });
+    const { user } = renderPage('spellList');
+    await user.click(button('Settings'));
+    const dialog = screen.getByRole('dialog', { name: 'Settings' });
     await user.click(within(dialog).getByRole('checkbox', { name: 'Ultima' }));
     expect(within(dialog).getByText('48/50')).toBeInTheDocument();
     expect(
@@ -179,7 +205,7 @@ describe('filter', () => {
 
   it('changes several spells while the mouse button is down', async () => {
     const { user } = renderPage('best');
-    await user.click(button(/^Filter spells/));
+    await user.click(button('Settings'));
     const box = (name: string) => screen.getByRole('checkbox', { name });
     await user.pointer([
       { keys: '[MouseLeft>]', target: box('Aero') },
@@ -195,8 +221,8 @@ describe('filter', () => {
   });
 
   it('has a message and a button when all the spells are hidden', async () => {
-    const { user } = renderPage('all');
-    await user.click(button(/^Filter spells/));
+    const { user } = renderPage('spellList');
+    await user.click(button('Settings'));
     await user.click(button('None'));
     await user.click(button('Close'));
     expect(screen.getByText('No spells are selected.')).toBeInTheDocument();
@@ -206,23 +232,767 @@ describe('filter', () => {
   });
 });
 
-describe('header', () => {
-  it('links to each page and to the same page in the other language', () => {
-    renderPage('best');
-    const link = (name: string) => screen.getByRole('link', { name });
-    expect(link('Best junctions')).toHaveAttribute('aria-current', 'page');
-    expect(link('All junctions')).toHaveAttribute('href', '/en/junctions/all');
-    expect(link('es')).toHaveAttribute('href', '/es/enlaces/mejores');
+const saveState = (state: object) =>
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+describe('story and party settings', () => {
+  const openPicker = async (user: ReturnType<typeof renderPage>['user']) => {
+    await user.click(button('Settings'));
+    await user.click(button(/Change$/));
+    return within(screen.getByRole('dialog', { name: 'Story point' }));
+  };
+
+  it('shows the name of a hidden event before it selects the event', async () => {
+    saveState({ spoilers: false, story: 0 });
+    const { user } = renderPage('enemyList');
+    const picker = await openPicker(user);
+    expect(picker.getByText('Start of disc 1')).toBeInTheDocument();
+    expect(picker.queryByText(/^After/)).toBeNull();
+    await user.click(picker.getByRole('button', { name: /^Hidden event 2\./ }));
+    const event = picker.getByRole('button', { name: /^After/ });
+    expect(event).toHaveTextContent('After: Quistis compares Squall');
+    expect(enemyNames()).not.toContain('Ifrit');
+    await user.click(event);
+    expect(screen.queryByRole('dialog', { name: 'Story point' })).toBeNull();
+    expect(button(/Change$/)).toHaveTextContent('After: Quistis compares');
+    expect(enemyNames()).toContain('Ifrit');
+    expect(enemyNames()).not.toContain('Adel');
   });
 
-  it('opens the filter from the menu of the phone', async () => {
-    const { user } = renderPage('all', 'es');
+  it('shows the names of the events before the selected point without spoilers', async () => {
+    saveState({ spoilers: false, story: 65 });
+    const { user } = renderPage('enemyList');
+    const picker = await openPicker(user);
+    expect(
+      picker
+        .getAllByRole('button')
+        .slice(0, 5)
+        .map(({ textContent }) => textContent?.split(/:|\./)[0]),
+    ).toEqual([
+      'Start of disc 1',
+      'After',
+      'After',
+      'Hidden event 3',
+      'Hidden event 4',
+    ]);
+  });
+
+  it('starts before the last battle and shows all the events', async () => {
+    const { user } = renderPage('enemyList');
+    const picker = await openPicker(user);
+    await user.click(picker.getByRole('button', { name: 'Disc 4' }));
+    expect(picker.getAllByRole('button', { name: /^After/ })).toHaveLength(1);
+    expect(
+      picker.getByRole('button', { name: 'Before the last battle' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await user.click(picker.getByRole('button', { name: 'Start of disc 4' }));
+    expect(button(/Change$/)).toHaveTextContent('Start of disc 4');
+    expect(enemyNames()).not.toContain('Griever');
+  });
+
+  it('keeps the name of a point of the bar hidden until the user shows it', async () => {
+    saveState({ spoilers: false, story: 22 });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Settings'));
+    const bar = screen.getByRole('slider', { name: 'Story point' });
+    expect(bar).toHaveAttribute('aria-valuetext', 'Disc 1, hidden event 1');
+    fireEvent.input(bar, { target: { value: '2' } });
+    expect(bar).toHaveAttribute('aria-valuetext', 'Disc 1, hidden event 2');
+    expect(enemyNames()).toContain('Ifrit');
+    expect(screen.queryByText(/^After/)).toBeNull();
+    await user.click(
+      screen.getAllByRole('button', { name: 'Show the name' })[0],
+    );
+    expect(bar).toHaveAttribute(
+      'aria-valuetext',
+      'After: Quistis compares Squall and Seifer',
+    );
+    await user.click(button('Previous story point'));
+    await user.click(button('Previous story point'));
+    expect(bar).toHaveAttribute('aria-valuetext', 'Start of disc 1');
+    expect(button('Previous story point')).toBeDisabled();
+  });
+
+  it('shows the note about the spoilers after a click, until the next one', async () => {
+    const { user } = renderPage('enemyList');
+    await user.click(button('Settings'));
+    const info = button('More information');
+    await user.click(info);
+    expect(info).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('heading', { name: 'Story point' }));
+    expect(info).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('calculates the levels with the average of three members', async () => {
+    saveState({ story: 750 });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Settings'));
+    for (const [name, level] of [
+      ['Squall', '30'],
+      ['Zell', '20'],
+      ['Rinoa', '26'],
+      ['Irvine', '90'],
+    ])
+      await user.type(
+        screen.getByRole('spinbutton', { name: `Level of ${name}` }),
+        level,
+      );
+    expect(screen.getByRole('checkbox', { name: 'Rinoa' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Irvine' })).toBeDisabled();
+    expect(screen.getByText('Average level: 25')).toBeInTheDocument();
+    await user.click(button('Close'));
+    await user.click(button('Grat'));
+    expect(
+      screen.getByTitle('Level 20 or 30. Stats at level 30'),
+    ).toBeInTheDocument();
+  });
+
+  it('shows only the members at the point of the story', async () => {
+    saveState({ story: 65, levels: { squall: 10, irvine: 90 } });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Settings'));
+    expect(
+      screen
+        .getAllByRole('spinbutton')
+        .map((input) => input.getAttribute('aria-label')),
+    ).toEqual(['Level of Squall', 'Level of Zell', 'Level of Seifer']);
+  });
+
+  it('asks for the party when it changes before the next point', async () => {
+    saveState({ story: 385, spoilers: false });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Settings'));
+    const names = () =>
+      screen
+        .getAllByRole('spinbutton')
+        .map((input) => input.getAttribute('aria-label'));
+    const [first, second] = screen.getAllByRole('radio');
+    expect(first).toBeChecked();
+    expect(names()).toEqual(['Level of Squall', 'Level of Irvine']);
+    expect(first).toHaveAccessibleName(/^Squall ?Irvine/);
+    expect(second).toHaveAccessibleName('Hidden event, party 2');
+    await user.click(button('Show the party'));
+    expect(first).toBeChecked();
+    expect(second).toHaveAccessibleName(/^Quistis ?Zell ?Selphie ?\S/);
+    expect(screen.queryByRole('button', { name: 'Show the party' })).toBeNull();
+    await user.click(second);
+    expect(first).toHaveAccessibleName('At the selected point');
+    expect(second).toHaveAccessibleName(/^Quistis ?Zell ?Selphie/);
+    await user.click(screen.getByRole('checkbox', { name: 'Show spoilers' }));
+    expect(first).toHaveAccessibleName(/^Squall ?Irvine/);
+    expect(names()).toEqual([
+      'Level of Quistis',
+      'Level of Zell',
+      'Level of Selphie',
+    ]);
+    fireEvent.input(screen.getByRole('slider'), { target: { value: '0' } });
+    fireEvent.input(screen.getByRole('slider'), { target: { value: '13' } });
+    expect(names()).toEqual(['Level of Squall', 'Level of Irvine']);
+  });
+
+  it('explains why the user cannot junction Apocalypse', async () => {
+    const { user } = renderPage('spellList');
+    await user.click(button('Settings'));
+    expect(
+      screen.getByRole('checkbox', { name: /^Apocalypse/ }),
+    ).toHaveAccessibleDescription(/last battle/);
+  });
+
+  it('separates the enemies that are out of the range of the party', async () => {
+    saveState({ story: 498, levels: { squall: 10 }, fighters: ['squall'] });
+    const { user } = renderPage('spellList');
+    await user.click(button('Firaga'));
+    const far = screen.getByText('Out of your level range').parentElement;
+    expect(
+      within(far as HTMLElement).getByRole('link', {
+        name: 'Bomb (Lv 30–100)',
+      }),
+    ).toHaveAttribute('href', '/en/enemies/list#bomb');
+  });
+});
+
+describe('header', () => {
+  it('has a level for the section and a level for the page', async () => {
+    const { user } = renderPage('best');
+    const breadcrumb = within(
+      screen.getByRole('navigation', { name: 'Breadcrumb' }),
+    );
+    const level = (name: string) => breadcrumb.getByRole('button', { name });
+    const links = () =>
+      breadcrumb
+        .getAllByRole('link')
+        .map((link) => [link.textContent, link.getAttribute('href')]);
+    expect(breadcrumb.queryByRole('link')).toBeNull();
+
+    await user.click(level('Spells'));
+    expect(level('Spells')).toHaveAttribute('aria-expanded', 'true');
+    expect(links()).toEqual([
+      ['Spells', '/en/spells/list'],
+      ['Enemies', '/en/enemies/list'],
+      ['About', '/en/about'],
+    ]);
+
+    await user.click(level('Best junctions'));
+    expect(level('Spells')).toHaveAttribute('aria-expanded', 'false');
+    expect(links()).toEqual([
+      ['Junction builder', '/en/spells/junction-builder'],
+      ['Spells list', '/en/spells/list'],
+      ['Best junctions', '/en/spells/best-junctions'],
+    ]);
+    expect(
+      breadcrumb.getByRole('link', { name: 'Best junctions' }),
+    ).toHaveAttribute('aria-current', 'page');
+
+    await user.keyboard('{Escape}');
+    expect(breadcrumb.queryByRole('link')).toBeNull();
+    expect(level('Best junctions')).toHaveFocus();
+  });
+
+  it('links to the same page in the other language', () => {
+    renderPage('best');
+    expect(screen.getByRole('link', { name: 'es' })).toHaveAttribute(
+      'href',
+      '/es/magias/mejores',
+    );
+  });
+
+  it('has the settings in the sections with game data', () => {
+    renderPage('enemyList');
+    expect(button('Settings')).toBeInTheDocument();
+    cleanup();
+    renderPage('about');
+    expect(screen.queryByRole('button', { name: 'Settings' })).toBeNull();
+  });
+
+  it('opens the settings from the menu of the phone', async () => {
+    const { user } = renderPage('spellList', 'es');
     await user.click(button('Menú'));
     const menu = screen.getByRole('dialog', { name: 'Menú' });
-    await user.click(within(menu).getByRole('button', { name: /^Filtrar/ }));
-    expect(
-      screen.getByRole('dialog', { name: 'Filtrar magias' }),
-    ).toBeInTheDocument();
+    await user.click(within(menu).getByRole('button', { name: 'Ajustes' }));
+    expect(screen.getByRole('dialog', { name: 'Ajustes' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog', { name: 'Menú' })).toBeNull();
+  });
+});
+
+describe('search', () => {
+  const options = () =>
+    screen.queryAllByRole('option').map(({ textContent }) => textContent);
+
+  it('shows the pages first, and then the results', async () => {
+    const { user } = renderPage('about');
+    await user.click(button('Search'));
+    expect(options()).toHaveLength(5);
+    await user.type(screen.getByRole('combobox'), 'bomb');
+    expect(options()).toEqual(['BombEnemies']);
+    expect(screen.getByRole('option')).toHaveAttribute(
+      'href',
+      '/en/enemies/list#bomb',
+    );
+    await user.keyboard('zzz');
+    expect(options()).toEqual([]);
+    expect(
+      screen.getByText('There are no results for “bombzzz”.'),
+    ).toBeInTheDocument();
+  });
+
+  it('opens with a key, and the arrows and Enter open a result', async () => {
+    const { user } = renderPage('about');
+    await user.keyboard('/');
+    await user.type(screen.getByRole('combobox'), 'ultim');
+    expect(options()[0]).toBe('UltimaSpells');
+    await user.keyboard('{ArrowDown}');
+    const active = screen.getByRole('option', { selected: true });
+    expect(active).toHaveTextContent(/^Ultima Weapon/);
+    expect(screen.getByRole('combobox')).toHaveAttribute(
+      'aria-activedescendant',
+      active.id,
+    );
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(location.pathname).toBe('/en/enemies/list');
+    expect(
+      screen.getByRole('heading', { name: 'Ultima Weapon' }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe('details of a spell', () => {
+  const details = async (spell: string) => {
+    useScreen(COMPUTER);
+    const { user } = renderPage('spellList');
+    await user.click(button(spell));
+    return within(screen.getByRole('region', { name: 'Spell' }));
+  };
+
+  it('names the defenses above their limit', async () => {
+    const panel = await details('Bio');
+    expect(panel.getByText('Absorbs 50%')).toBeInTheDocument();
+    expect(panel.getByText('Immune')).toBeInTheDocument();
+  });
+
+  it('marks the enemies that the player finds only one time', async () => {
+    const panel = await details('Ultima');
+    const bosses = panel
+      .getAllByRole('button', { name: 'Optional boss' })
+      .map((icon) => icon.closest('li')?.textContent);
+    expect(bosses).toEqual([
+      expect.stringContaining('Omega Weapon'),
+      expect.stringContaining('Ultima Weapon'),
+    ]);
+  });
+
+  it('marks the enemies that are only in some parts of the story', async () => {
+    const panel = await details('Cura');
+    const soldier = panel.getByText(/^G-Soldier/).closest('li');
+    expect(
+      within(soldier as HTMLElement).getByRole('button', {
+        name: 'Story enemy',
+      }),
+    ).toHaveAccessibleDescription(/only in some parts of the story/);
+  });
+});
+
+describe('enemies list', () => {
+  const firstEnemy = () => screen.getAllByRole('rowheader')[0];
+
+  it('sorts the enemies by name or from the highest value', async () => {
+    const { user } = renderPage('enemyList');
+    expect(firstEnemy()).toHaveTextContent('Abadon');
+    await user.click(button('HP'));
+    expect(firstEnemy()).toHaveTextContent('Omega Weapon');
+    await user.click(button('HP'));
+    expect(firstEnemy()).toHaveTextContent('Abadon');
+  });
+
+  it('shows the enemy under the mouse until a click locks one', async () => {
+    useScreen(COMPUTER);
+    const { user } = renderPage('enemyList');
+    const panel = within(screen.getByRole('region', { name: 'Enemy' }));
+    const row = (name: string) => screen.getByRole('button', { name });
+    expect(panel.getByText('No enemy selected')).toBeInTheDocument();
+
+    await user.hover(row('Ifrit'));
+    expect(panel.getByRole('heading', { name: 'Ifrit' })).toBeInTheDocument();
+    expect(panel.getByText('Absorbs 100%')).toBeInTheDocument();
+    expect(panel.getByText('Immune to all')).toBeInTheDocument();
+
+    await user.click(button('Bomb'));
+    await user.hover(row('Ifrit'));
+    expect(panel.getByRole('heading', { name: 'Bomb' })).toBeInTheDocument();
+    await user.click(button('Bomb'));
+    await user.hover(row('Ifrit'));
+    expect(panel.getByRole('heading', { name: 'Ifrit' })).toBeInTheDocument();
+  });
+});
+
+describe('enemies that come later in the story', () => {
+  it.each([true, false])(
+    'are not in the table, with spoilers: %s',
+    (spoilers) => {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ spoilers, story: 92 }),
+      );
+      renderPage('enemyList');
+      expect(enemyNames()).toContain('Bite Bug');
+      expect(document.body).not.toHaveTextContent('Omega Weapon');
+      expect(document.body).not.toHaveTextContent('Hidden enemy');
+    },
+  );
+
+  it('have no name in the panel without spoilers', () => {
+    useScreen(COMPUTER);
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ spoilers: false, story: 92 }),
+    );
+    history.replaceState(null, '', '/en/enemies/list#hidden-1');
+    renderPage('enemyList');
+    const panel = within(screen.getByRole('region', { name: 'Enemy' }));
+    expect(
+      panel.getByRole('heading', { name: 'Hidden enemy 1' }),
+    ).toBeInTheDocument();
+    expect(panel.queryByText('Cards')).toBeNull();
+    expect(panel.queryByRole('button', { name: /3D model/ })).toBeNull();
+  });
+
+  it('are at the end of the sources of a spell without their names', async () => {
+    useScreen(COMPUTER);
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ spoilers: false, story: 92 }),
+    );
+    const { user } = renderPage('spellList');
+    await user.click(button('Curaga'));
+    const later = screen.getByText('Later in the story').parentElement;
+    if (!later) throw new Error('The list has no parent.');
+    const items = within(later).getAllByRole('listitem');
+    for (const item of items)
+      expect(item).toHaveTextContent(/Hidden enemy \d+ \(Lv /);
+    expect(later.nextElementSibling).toBeNull();
+    expect(document.body).not.toHaveTextContent('Tonberry King');
+  });
+
+  it.each([
+    [610, false],
+    [648, true],
+  ])(
+    'at %i, a boss that the player defeated is in its own list: %s',
+    async (story, isPast) => {
+      useScreen(COMPUTER);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ story }));
+      const { user } = renderPage('spellList');
+      await user.click(button('Esuna'));
+      const past = screen.getByText('Earlier in the story').parentElement;
+      const boss = screen.getByText(/^NORG Pod|^NORG/).closest('li');
+      expect(past?.contains(boss)).toBe(isPast);
+    },
+  );
+
+  it('are in the sources of a spell with their names when the site shows the spoilers', async () => {
+    useScreen(COMPUTER);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ story: 92 }));
+    const { user } = renderPage('spellList');
+    await user.click(button('Curaga'));
+    const later = screen.getByText('Later in the story').parentElement;
+    expect(later).toHaveTextContent('Tonberry King');
+    expect(later).not.toHaveTextContent('Hidden enemy');
+  });
+
+  it.each([true, false])(
+    'are in two groups if they come back, and the later one has names only with spoilers: %s',
+    async (spoilers) => {
+      useScreen(COMPUTER);
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ spoilers, story: 498 }),
+      );
+      const { user } = renderPage('spellList');
+      await user.click(button('Cura'));
+      const past = screen.getByText('Earlier in the story').parentElement;
+      const later = screen.getByText('Later in the story').parentElement;
+      expect(past).toHaveTextContent('G-Soldier');
+      expect(later?.textContent?.includes('G-Soldier')).toBe(spoilers);
+      expect(later?.innerHTML.includes('g-soldier')).toBe(spoilers);
+      expect(later).not.toHaveTextContent('Biggs');
+      expect(later?.querySelector('a') !== null).toBe(spoilers);
+      const names = [...(later?.querySelectorAll('li') ?? [])].map(
+        ({ textContent }) => textContent?.replace(/ \(Lv .*/, ''),
+      );
+      expect(new Set(names).size).toBe(names.length);
+    },
+  );
+
+  it('open in the enemies list from a spell', async () => {
+    useScreen(COMPUTER);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ story: 92 }));
+    const { user } = renderPage('spellList');
+    await user.click(button('Curaga'));
+    await user.click(screen.getByRole('link', { name: /^Tonberry King/ }));
+    expect(
+      screen.getByRole('heading', { name: 'Tonberry King' }),
+    ).toBeInTheDocument();
+    expect(enemyNames()).not.toContain('Tonberry King');
+  });
+});
+
+describe('enemies that the player cannot find now', () => {
+  it.each([
+    [610, 'NORG Pod', false],
+    [648, 'NORG Pod', true],
+    [648, 'Bite Bug', false],
+  ])('at %i, the row of %s is dim: %s', (story, name, isDim) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ story }));
+    renderPage('enemyList');
+    const row = button(name);
+    expect(row.closest('tr')?.hasAttribute('data-gone')).toBe(isDim);
+    if (isDim) expect(row).toHaveAccessibleDescription(/^You cannot find/);
+  });
+});
+
+describe('details of an enemy', () => {
+  it('has the resistances and the weaknesses in two groups', async () => {
+    useScreen(COMPUTER);
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    const group = (name: string) =>
+      screen.getByRole('heading', { name }).parentElement;
+    expect(group('Elemental resistance')).toHaveTextContent('FireAbsorbs');
+    expect(group('Elemental resistance')).not.toHaveTextContent('Ice');
+    expect(group('Elemental weakness')).toHaveTextContent('Ice300%');
+  });
+
+  it('shows a spell in the spells list', async () => {
+    useScreen(COMPUTER);
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    await user.click(screen.getAllByRole('link', { name: 'Fire' })[0]);
+    expect(location.pathname).toBe('/en/spells/list');
+    expect(screen.getByRole('heading', { name: 'Fire' })).toBeInTheDocument();
+  });
+});
+
+describe('HP of an enemy', () => {
+  it('is in the first stats, with the level and without a bar', async () => {
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    const panel = within(screen.getByRole('region', { name: 'Enemy' }));
+    const [level, hp, strength] = panel.getAllByRole('listitem');
+    expect(level).toHaveTextContent(/^Lv100$/);
+    expect(hp).toHaveTextContent(/^HP\d+,\d{3}$/);
+    expect(hp.querySelector('[style*="--width"]')).toBeNull();
+    expect(strength.querySelector('[style*="--width"]')).not.toBeNull();
+  });
+
+  it('is next to the name on the computer', async () => {
+    useScreen(COMPUTER);
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    const panel = within(screen.getByRole('region', { name: 'Enemy' }));
+    const name = panel.getByRole('heading', { name: 'Bomb' });
+    const [strength] = panel.getAllByRole('listitem');
+    expect(name.parentElement).toHaveTextContent(/^BombLv 100HP \d+,\d{3}$/);
+    expect(name.parentElement?.querySelector('[style*="--width"]')).toBeNull();
+    expect(strength).toHaveTextContent(/^STR/);
+    expect(strength.querySelector('[style*="--width"]')).not.toBeNull();
+  });
+});
+
+describe('script of an enemy', () => {
+  const openScript = async (name: string, language: 'en' | 'es' = 'en') => {
+    const { user } = renderPage('enemyList', language);
+    await user.click(button(name));
+    const title = await screen.findByRole('heading', {
+      name: language === 'en' ? 'On its turn' : 'En su turno',
+    });
+    return within(title.closest('div') as HTMLElement);
+  };
+
+  it('shows the chance, the conditions and the targets', async () => {
+    const script = await openScript('Diablos');
+    const turn = script.getByRole('heading', { name: 'On its turn' });
+    expect(turn.parentElement).toHaveTextContent(
+      'If its HP is less than 50%:67%Physical attack on a random party member33%Gravija on all the party',
+    );
+    const counter = script.getByRole('heading', {
+      name: 'After an attack on it',
+    });
+    expect(counter.parentElement).toHaveTextContent(
+      'If the attacker used Demi:Curaga on its attacker',
+    );
+  });
+
+  it('shows the levels of an ability that changes with the level', async () => {
+    const script = await openScript('Geezard');
+    expect(script.getByText('Fira').closest('li')).toHaveTextContent(
+      'Fire (levels 20–29), Fira (level 30+) on a random party member',
+    );
+  });
+
+  it('has links to the spells, and not to the other attacks', async () => {
+    const script = await openScript('Diablos');
+    for (const link of script.getAllByRole('link', { name: 'Demi' }))
+      expect(link).toHaveAttribute('href', '/en/spells/list#demi');
+    expect(script.queryByRole('link', { name: 'Gravija' })).toBeNull();
+  });
+
+  it('has links to the other enemies, that select them', async () => {
+    const script = await openScript('Elite Soldier');
+    const [link] = script.getAllByRole('link', { name: 'GIM52A' });
+    expect(link).toHaveAttribute('href', '/en/enemies/list#gim52a');
+    await userEvent.setup().click(link);
+    expect(
+      await screen.findByRole('heading', { level: 3, name: 'GIM52A' }),
+    ).toBeInTheDocument();
+  });
+
+  it('has the icon of an altered status before its name', async () => {
+    const script = await openScript('Elite Soldier');
+    const [confuse] = script.getAllByText('Confuse');
+    expect(confuse.querySelector('[data-effect="confuse"]')).not.toBeNull();
+    const [shell] = script.getAllByText('Shell', { selector: 'span' });
+    expect(shell.querySelector('[data-effect="shell"]')).not.toBeNull();
+  });
+
+  it('hides and shows the steps of a condition', async () => {
+    const script = await openScript('Diablos');
+    const user = userEvent.setup();
+    const attacks = script.getAllByText('Gravija').length;
+    const [, border] = script.getAllByRole('button', { name: 'Hide script' });
+    await user.click(border);
+    expect(script.getAllByText('Gravija')).toHaveLength(attacks - 1);
+    const show = script.getByRole('button', { name: 'Show script' });
+    expect(show).toHaveFocus();
+    await user.click(show);
+    expect(script.getAllByText('Gravija')).toHaveLength(attacks);
+  });
+
+  it('hides the steps with a click on their condition, but not on its link', async () => {
+    const script = await openScript('Diablos');
+    const user = userEvent.setup();
+    const [condition] = script.getAllByText(/^If the attacker used Magic/);
+    await user.click(condition);
+    expect(script.queryByRole('link', { name: 'Curaga' })).toBeNull();
+    await user.click(condition);
+    const link = script.getAllByRole('link', { name: 'Demi' })[1];
+    link.addEventListener('click', (event) => event.preventDefault());
+    await user.click(link);
+    expect(script.getByRole('link', { name: 'Curaga' })).toBeInTheDocument();
+  });
+
+  it('is in the language of the page', async () => {
+    const script = await openScript('Tomberi', 'es');
+    expect(script.getAllByText('Rencor de la raza')[0]).toBeInTheDocument();
+  });
+
+  it('stays hidden for an enemy that is a spoiler', async () => {
+    saveState({ story: 65, spoilers: false });
+    history.replaceState(null, '', '/en/enemies/list#hidden-1');
+    renderPage('enemyList');
+    expect(screen.getByText('Mug')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Script' })).toBeNull();
+  });
+});
+
+describe('status resistance of an enemy', () => {
+  it('has a bar with the same percentage', async () => {
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bite Bug'));
+    const panel = within(screen.getByRole('region', { name: 'Enemy' }));
+    const death = panel.getByText('Death').closest('li');
+    expect(death).toHaveTextContent('30%');
+    expect(death?.querySelector('[style*="--width: 30%"]')).not.toBeNull();
+  });
+});
+
+describe('story points of an enemy', () => {
+  const points = () => {
+    const title = screen.getByRole('heading', { name: 'Story points' });
+    return within(title.parentElement?.parentElement as HTMLElement);
+  };
+
+  it('have their disc and their name, before the script', async () => {
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bite Bug'));
+    const [period, ...others] = points().getAllByRole('listitem');
+    expect(others).toEqual([]);
+    expect(period).toHaveTextContent(
+      'From Disc 1Start of disc 1Until Disc 4Before the last battle',
+    );
+    const icon = points().getByRole('button', {
+      name: 'More information: Story points',
+    });
+    expect(icon).toHaveAccessibleDescription(/^The points of the story/);
+    await user.click(icon);
+    expect(icon).toHaveAttribute('aria-expanded', 'true');
+    const titles = screen
+      .getAllByRole('heading', { level: 4 })
+      .map(({ textContent }) => textContent);
+    expect(titles.slice(-2)).toEqual(['Story points', 'Script']);
+  });
+
+  it('show only the disc of the later ones without spoilers, until the user selects them', async () => {
+    saveState({ story: 1750, spoilers: false });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Elite Soldier'));
+    const periods = points().getAllByRole('listitem');
+    expect(periods[0]).toHaveTextContent(/^From Disc 1After: .*Disc 1After: /);
+    const last = periods[periods.length - 1];
+    expect(last).toHaveTextContent(
+      /^From Disc 3Hidden event 6\..*Disc 3Hidden event 9\./,
+    );
+    await user.click(within(last).getAllByRole('button')[0]);
+    expect(last).toHaveTextContent(
+      /^From Disc 3After: .*Disc 3Hidden event 9\./,
+    );
+  });
+
+  it('show the disc of an enemy with a hidden name', () => {
+    saveState({ story: 0, spoilers: false });
+    history.replaceState(null, '', '/en/enemies/list#hidden-1');
+    renderPage('enemyList');
+    expect(points().getAllByRole('listitem')[0]).toHaveTextContent('Disc 1');
+  });
+});
+
+describe('3D model of an enemy', () => {
+  const small = () =>
+    screen.getByRole('button', { name: /^Show the 3D model/ });
+  const lastViewer = () =>
+    vi.mocked(createModelViewer).mock.results.at(-1)?.value;
+
+  it('opens in a dialog with controls', async () => {
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    await waitFor(() =>
+      expect(small()).toHaveAttribute('data-status', 'ready'),
+    );
+    expect(lastViewer().show).toHaveBeenLastCalledWith(
+      '/models/enemies/bomb.glb',
+    );
+    const smallViewer = lastViewer();
+
+    await user.click(small());
+    const dialog = within(screen.getByRole('dialog', { name: 'Bomb' }));
+    await waitFor(() =>
+      expect(dialog.getByRole('button', { name: 'Zoom in' })).toBeEnabled(),
+    );
+    expect(smallViewer.setPlaying).toHaveBeenLastCalledWith(false);
+    const { reset, rotate, setPlaying, zoom, dispose } = lastViewer();
+
+    await user.click(dialog.getByRole('button', { name: 'Zoom in' }));
+    expect(zoom.mock.lastCall[0]).toBeLessThan(1);
+    await user.keyboard('-');
+    expect(zoom.mock.lastCall[0]).toBeGreaterThan(1);
+    await user.click(dialog.getByRole('button', { name: 'Rotate left' }));
+    expect(rotate.mock.lastCall[0]).toBeGreaterThan(0);
+    await user.keyboard('{ArrowRight}');
+    expect(rotate.mock.lastCall[0]).toBeLessThan(0);
+    await user.click(dialog.getByRole('button', { name: 'Reset the view' }));
+    expect(reset).toHaveBeenCalledOnce();
+    await user.click(
+      dialog.getByRole('button', { name: 'Pause the animation' }),
+    );
+    expect(setPlaying).toHaveBeenLastCalledWith(false);
+    expect(
+      dialog.getByRole('button', { name: 'Play the animation' }),
+    ).toBeInTheDocument();
+
+    await user.click(dialog.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(dispose).toHaveBeenCalledOnce();
+    expect(small()).toHaveFocus();
+  });
+
+  it('gives the focus back to the details of the phone', async () => {
+    useScreen(PHONE);
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    await user.click(small());
+    const dialog = within(screen.getByRole('dialog', { name: 'Bomb' }));
+    await user.click(dialog.getByRole('button', { name: 'Close' }));
+    expect(small()).toHaveFocus();
+  });
+
+  it('does not show when the browser cannot draw it', async () => {
+    vi.mocked(createModelViewer).mockImplementationOnce(() => {
+      throw new Error('No WebGL');
+    });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bomb'));
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('button', { name: /^Show the 3D model/ }),
+      ).toBeNull(),
+    );
+  });
+
+  it('has a text in its place for the enemy without a model', async () => {
+    const { user } = renderPage('enemyList');
+    await user.click(button('Ultimecia (last form, lower part)'));
+    expect(screen.getByText('This enemy has no 3D model.')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /^Show the 3D model/ }),
+    ).toBeNull();
   });
 });

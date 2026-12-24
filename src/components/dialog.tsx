@@ -10,7 +10,7 @@ interface Props {
   children: ComponentChildren;
 }
 
-// The menu of the phone opens the filter, so this element can be from before the previous dialog.
+// The menu of the phone opens the settings, so this element can be from before the previous dialog.
 let opener: HTMLElement | null = null;
 
 const rememberOpener = () => {
@@ -37,9 +37,15 @@ export function Dialog({
 
   useEffect(() => {
     if (!isOpen) return;
+    const previous = document.activeElement;
     rememberOpener();
     ref.current?.showModal();
-    return focusOpener;
+    return () => {
+      // A dialog can open above a different one, which gets the focus back.
+      const isInDialog = previous?.isConnected && previous.closest('dialog');
+      if (isInDialog && previous instanceof HTMLElement) previous.focus();
+      else focusOpener();
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;

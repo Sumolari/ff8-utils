@@ -6,7 +6,7 @@ import { REDIRECTS } from './src/i18n/routes';
 
 export default defineConfig({
   output: 'static',
-  // The file of a page is en/junctions/all.html, and its path is /en/junctions/all.
+  // The file of a page is en/spells/list.html, and its path is /en/spells/list.
   build: { format: 'file' },
   integrations: [preact(), modulePreload()],
   prefetch: { defaultStrategy: 'hover' },

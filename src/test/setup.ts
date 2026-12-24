@@ -3,7 +3,7 @@ import { cleanup } from '@testing-library/preact';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { resetStore } from '@/state/store';
 
-// jsdom has no media queries and no modal dialogs.
+// jsdom has no media queries, no modal dialogs and no scroll.
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
@@ -13,6 +13,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.showModal = function showModal() {
     this.open = true;
   };
+  Element.prototype.scrollIntoView = () => {};
 });
 
 afterEach(() => {

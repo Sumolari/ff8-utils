@@ -1,13 +1,7 @@
 import { useComputed } from '@preact/signals';
 import { slotOfSpell, type Target } from '@/logic/junctions';
 import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
-import {
-  effectNames,
-  formatValue,
-  hasEffect,
-  RANKING,
-  relativePower,
-} from '@/logic/spells';
+import { effectNames, hasEffect, RANKING, relativePower } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { startDrag } from '@/state/drag';
@@ -23,7 +17,7 @@ import {
   slotForStat,
 } from '@/state/store';
 import { EffectIcons } from './effect-icons';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
 import styles from './spell-matrix.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
@@ -120,6 +114,7 @@ interface RowProps {
 
 function MatrixRow({ spell, slot, selectedStat }: RowProps) {
   const { spells, stats } = useMessages();
+  const { formatValue } = useFormats();
   // The row renders again only when its own part of these values changes.
   const isActive = useComputed(() => activeSpell.value === spell).value;
   const usedSlot = useComputed(() => slotOfSpell(junctions.value, spell)).value;

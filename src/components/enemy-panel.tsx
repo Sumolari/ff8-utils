@@ -1,0 +1,434 @@
+import { type ComponentChildren, Fragment } from 'preact';
+import { useId, useLayoutEffect, useRef } from 'preact/hooks';
+import { fill, rangeText } from '@/i18n/format';
+import { PATHS } from '@/i18n/routes';
+import {
+  columnValue,
+  ENEMIES,
+  ENEMY_STATS,
+  type EnemyName,
+  type LevelRange,
+  levelRanges,
+  relativeValue,
+} from '@/logic/enemies';
+import { type Effect, isSpell } from '@/logic/spells';
+import type { Element } from '@/models/element';
+import { BaseStat, ElementalStat, type Stat, StatusStat } from '@/models/stat';
+import type { Status } from '@/models/status';
+import {
+  enemyDetail,
+  enemyLevels,
+  isEnemyHidden,
+  layout,
+  situation,
+} from '@/state/store';
+import { Bar } from './bar';
+import styles from './detail-panel.module.css';
+import { EffectIcon } from './effect-icons';
+import { EnemyLabel } from './enemy-label';
+import { EnemyModel, NoEnemyModel } from './enemy-model';
+import { EnemyScript } from './enemy-script';
+import { EnemyStory } from './enemy-story';
+import { InfoTip } from './info-tip';
+import { useFormats, useMessages, usePage } from './messages-context';
+
+/** The details of the enemy that the user points at or touches. The phone shows them in a dialog. */
+export function EnemyPanel() {
+  const { ui } = useMessages();
+  const enemy = enemyDetail.shown.value;
+  if (layout.value === 'phone') return null;
+  if (enemy) return <EnemyDetails enemy={enemy} />;
+  return (
+    <div role="status" class="empty">
+      <p class="empty-title">{ui.noEnemySelected}</p>
+      <p class="for-mouse">{ui.noEnemyHintMouse}</p>
+      <p class="for-touch">{ui.noEnemyHintTouch}</p>
+      <p>{ui.statsAtHighestLevel}</p>
+    </div>
+  );
+}
+
+/** Without the levels of the party, only the highest level is important. The stats are for that level. */
+function Level({ levels, isInStats }: { levels: number[]; isInStats?: true }) {
+  const { ui } = useMessages();
+  const from = levels[0];
+  const to = Math.max(...levels);
+  const hasRange = situation.value.average !== null && from !== to;
+  const isEither = levels.length === 2;
+  const title = fill(ui.statsAtLevel, {
+    levels: fill(isEither ? ui.eitherLevel : ui.levels, { from, to }),
+    level: to,
+  });
+  const value = (
+    <>
+      {hasRange && (
+        <span class={styles.rank}>
+          {from}
+          {isEither ? '/' : '–'}
+        </span>
+      )}
+      {to}
+    </>
+  );
+  const props = { title: hasRange ? title : undefined };
+  if (isInStats)
+    return (
+      <li class={`${styles.stat} ${styles.level}`} {...props}>
+        <span>{ui.levelShort}</span>
+        <span class={styles.value}>{value}</span>
+      </li>
+    );
+  return (
+    <p class={styles.level} {...props}>
+      {ui.levelShort} {value}
+    </p>
+  );
+}
+
+export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
+  const { language, messages } = usePage();
+  const { formatNumber } = useFormats();
+  const { cards, guardianForces, items, script, spells, stats, ui } = messages;
+  const data = ENEMIES[enemy];
+  const levels = enemyLevels(enemy);
+  const level = Math.max(...levels);
+  const hp = formatNumber(columnValue(enemy, BaseStat.hp, level));
+  /** The level and the HP go next to the name. */
+  const hasWideHeading = layout.value === 'computer';
+  /** A card has the name of its enemy. */
+  const isHidden = isEnemyHidden(enemy);
+  const nameOfDraw = (name: string) =>
+    isSpell(name) ? (
+      <a class={styles.link} href={`${PATHS[language].spellList}#${name}`}>
+        {spells[name]}
+      </a>
+    ) : (
+      ((guardianForces as Record<string, string>)[name] ?? name)
+    );
+  const nameOfItem = ([item, smallest, largest]: [number, number, number]) => {
+    const amount = smallest === largest ? smallest : `${smallest}–${largest}`;
+    return `${(items as Record<string, string>)[item]} ×${amount}`;
+  };
+  const nameOfCard = (card: number) => (cards as Record<string, string>)[card];
+  const elements = Object.entries(data.elements) as [Element, number][];
+  const weaknesses = elements.filter(([, damage]) => damage > 100);
+  const resistances = elements
+    .filter(([, damage]) => damage < 100)
+    .map(([element, damage]): [Element, number] => [element, 100 - damage]);
+  return (
+    <div
+      class={styles.details}
+      data-long
+      data-locked={enemyDetail.locked.value === enemy || undefined}
+    >
+      <div class={styles.overview}>
+        <div class={styles.heading}>
+          <h3>
+            <EnemyLabel enemy={enemy} />
+          </h3>
+          {hasWideHeading && (
+            <>
+              <Level levels={levels} />
+              <p class={styles.hp}>
+                <span>{stats[BaseStat.hp].short}</span> {hp}
+              </p>
+            </>
+          )}
+        </div>
+        <ul class={styles.stats}>
+          {!hasWideHeading && (
+            <>
+              <Level levels={levels} isInStats />
+              <li class={styles.stat}>
+                <span>{stats[BaseStat.hp].short}</span>
+                <span class={styles.value}>{hp}</span>
+              </li>
+            </>
+          )}
+          {ENEMY_STATS.filter((stat) => stat !== BaseStat.hp).map((stat) => (
+            <li key={stat} class={styles.stat}>
+              <span>{stats[stat].short}</span>
+              <span class={styles.value}>
+                {formatNumber(columnValue(enemy, stat, level))}
+              </span>
+              <Bar
+                width={
+                  relativeValue(stat, columnValue(enemy, stat, level)) * 100
+                }
+                class={styles.bar}
+              />
+            </li>
+          ))}
+        </ul>
+        {!isHidden &&
+          (data.hasModel ? <EnemyModel enemy={enemy} /> : <NoEnemyModel />)}
+      </div>
+      <section
+        class={styles.scroller}
+        data-scroll="y"
+        aria-label={ui.enemyData}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the keyboard scrolls this area.
+        tabIndex={0}
+      >
+        <div class={styles.groups}>
+          <ElementGroups
+            key={enemy}
+            resistances={resistances}
+            weaknesses={weaknesses}
+          />
+          <Group title={ui.statusResistance}>
+            <Effects
+              stat={StatusStat.def}
+              percentages={Object.entries(data.statuses) as [Status, number][]}
+              emptyText={ui.immuneToAll}
+              hasBars
+              width={130}
+            />
+          </Group>
+          <Ranges
+            title={ui.draw}
+            levels={levels}
+            ranges={levelRanges(enemy, data.draw, levels)}
+            nameOf={nameOfDraw}
+          />
+          <Ranges
+            title={ui.mug}
+            levels={levels}
+            ranges={levelRanges(enemy, data.mug, levels)}
+            nameOf={nameOfItem}
+          />
+          <Ranges
+            title={ui.drop}
+            levels={levels}
+            ranges={levelRanges(enemy, data.drop, levels)}
+            nameOf={nameOfItem}
+          />
+          {data.cards.length > 0 && !isHidden && (
+            <Group title={ui.cards}>
+              <p>{data.cards.map(nameOfCard).join(', ')}</p>
+            </Group>
+          )}
+          <Group title={ui.enemyStory} hint={ui.enemyStoryHint}>
+            <EnemyStory enemy={enemy} />
+          </Group>
+          {!isHidden && (
+            <Group title={script.title} hint={script.hint}>
+              <EnemyScript key={enemy} enemy={enemy} levels={levels} />
+            </Group>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+type ElementPercentages = [Element, number][];
+
+/** The possible numbers of columns of the two lists, with the fewest rows first. */
+function columnOptions(resistances: number, weaknesses: number) {
+  const options = [
+    [1, 1],
+    [1, 2],
+    [2, 1],
+    [2, 2],
+  ].filter(
+    ([left, right]) =>
+      left <= Math.max(1, resistances) && right <= Math.max(1, weaknesses),
+  );
+  const rows = ([left, right]: number[]) =>
+    Math.max(Math.ceil(resistances / left), Math.ceil(weaknesses / right));
+  return options.sort((a, b) => rows(a) - rows(b));
+}
+
+interface ElementGroupsProps {
+  resistances: ElementPercentages;
+  weaknesses: ElementPercentages;
+}
+
+/** The two lists are next to each other if there is space for their texts. */
+function ElementGroups({ resistances, weaknesses }: ElementGroupsProps) {
+  const { ui } = useMessages();
+  const groups = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = groups.current;
+    if (!element) return;
+    const options = columnOptions(resistances.length, weaknesses.length);
+    const update = () => {
+      element.dataset.inRow = '';
+      const hasSpace = options.some(([left, right]) => {
+        element.style.setProperty('--resistance-columns', String(left));
+        element.style.setProperty('--weakness-columns', String(right));
+        return element.scrollWidth <= element.clientWidth;
+      });
+      if (!hasSpace) delete element.dataset.inRow;
+    };
+    update();
+    document.fonts?.ready.then(update);
+    addEventListener('resize', update);
+    return () => removeEventListener('resize', update);
+  });
+  return (
+    <div ref={groups} class={styles.elements}>
+      <Group title={ui.elementalResistance} titleInRow={ui.resistanceInRow}>
+        <Effects
+          stat={ElementalStat.def}
+          percentages={resistances}
+          emptyText={ui.noElements}
+          hasBars
+          width={166}
+        />
+      </Group>
+      <Group title={ui.elementalWeakness} titleInRow={ui.weaknessInRow}>
+        <Effects
+          stat={ElementalStat.def}
+          percentages={weaknesses}
+          emptyText={ui.noElements}
+          width={130}
+        />
+      </Group>
+    </div>
+  );
+}
+
+interface GroupProps {
+  title: string;
+  /** The visible title next to another group, when the two titles share a word. */
+  titleInRow?: string;
+  /** The text of an icon next to the title. */
+  hint?: string;
+  children: ComponentChildren;
+}
+
+function Group({ title, titleInRow, hint, children }: GroupProps) {
+  const { ui } = useMessages();
+  const id = useId();
+  const heading = (
+    <h4 class={styles.sectionTitle}>
+      {titleInRow ? (
+        <>
+          <span class={styles.fullTitle}>{title}</span>
+          <span aria-hidden="true" class={styles.titleInRow}>
+            {titleInRow}
+          </span>
+        </>
+      ) : (
+        title
+      )}
+    </h4>
+  );
+  return (
+    <div class={styles.group}>
+      {hint ? (
+        <div class={styles.titleLine}>
+          {heading}
+          <InfoTip
+            id={id}
+            label={fill(ui.moreInformationAbout, { title })}
+            text={hint}
+            class={styles.info}
+          />
+        </div>
+      ) : (
+        heading
+      )}
+      {children}
+    </div>
+  );
+}
+
+interface EffectsProps {
+  stat: Stat;
+  percentages: [Effect, number][];
+  emptyText: string;
+  /** The percentages are resistances, and not damage. */
+  hasBars?: boolean;
+  /** The smallest width of a column, in pixels. */
+  width: number;
+}
+
+function Effects({
+  stat,
+  percentages,
+  emptyText,
+  hasBars,
+  width,
+}: EffectsProps) {
+  const { effects, ui } = useMessages();
+  if (!percentages.length) return <p>{emptyText}</p>;
+  const textOf = (percentage: number) => {
+    if (hasBars && percentage > 100) return `${ui.absorb} ${percentage - 100}%`;
+    return hasBars && percentage === 100 ? ui.immune : `${percentage}%`;
+  };
+  const stateOf = (percentage: number) => {
+    if (!hasBars || percentage < 100) return undefined;
+    return percentage > 100 ? 'absorb' : 'immune';
+  };
+  return (
+    <ul class={styles.effects} style={{ '--effect-width': `${width}px` }}>
+      {percentages.map(([effect, percentage]) => (
+        <li key={effect} data-state={stateOf(percentage)}>
+          <EffectIcon effect={effect} stat={stat} />
+          <span class={styles.effectName}>{effects[effect]}</span>
+          <span class={styles.percentage}>{textOf(percentage)}</span>
+          {hasBars && (
+            <Bar
+              width={Math.min(100, percentage)}
+              extra={Math.min(100, Math.max(0, percentage - 100))}
+              class={styles.bar}
+            />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+interface RangesProps<T> {
+  title: string;
+  /** All the levels of the enemy. */
+  levels: number[];
+  ranges: LevelRange<T>[];
+  nameOf: (entry: T) => ComponentChildren;
+}
+
+/** The last digits of all the ranges are in line, and the "+" of an open range comes after them. */
+function RangeText({ text }: { text: string }) {
+  const [, word, numbers, plus] = /^(.*) ([^ +]+)(\+?)$/.exec(text) ?? [];
+  return (
+    <span class={styles.range}>
+      {word} <span class={styles.numbers}>{numbers}</span>
+      <span class={styles.plus}>{plus}</span>
+    </span>
+  );
+}
+
+/** The entries for each range of levels. One range for all the levels does not show them. */
+function Ranges<T>({ title, levels, ranges, nameOf }: RangesProps<T>) {
+  const messages = useMessages();
+  if (!ranges.length) return null;
+  const isForAllLevels =
+    ranges.length === 1 &&
+    ranges[0].from === levels[0] &&
+    ranges[0].to === levels.at(-1);
+  return (
+    <Group title={title}>
+      <ul class={styles.ranges}>
+        {ranges.map(({ from, to, entries }) => (
+          <li key={from}>
+            {!isForAllLevels && (
+              <RangeText text={rangeText(messages, from, to)} />
+            )}
+            <span>
+              {entries.map((entry, index) => (
+                <Fragment key={String(entry)}>
+                  {index > 0 && ', '}
+                  {nameOf(entry)}
+                </Fragment>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Group>
+  );
+}

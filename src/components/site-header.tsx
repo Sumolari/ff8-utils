@@ -1,15 +1,17 @@
-import { LANGUAGES, PAGES, PATHS, type Page } from '@/i18n/routes';
-import { filterOpen, menuOpen } from '@/state/store';
+import { LANGUAGES, PATHS, type Page, sectionOf } from '@/i18n/routes';
+import { menuOpen, openSearch, settingsOpen } from '@/state/store';
+import { Breadcrumb } from './breadcrumb';
 import { Dialog } from './dialog';
 import { usePage } from './messages-context';
 import styles from './site-header.module.css';
-import { SpellCount } from './spell-filter';
 import { Window } from './window';
 
-const openFilter = () => {
+const openSettings = () => {
   menuOpen.value = false;
-  filterOpen.value = true;
+  settingsOpen.value = true;
 };
+
+const hasSettings = (page: Page) => sectionOf(page) !== 'about';
 
 export function SiteHeader({ page }: { page: Page }) {
   const { site, pages, ui } = usePage().messages;
@@ -17,14 +19,22 @@ export function SiteHeader({ page }: { page: Page }) {
     <header class={styles.header}>
       <span class={styles.site}>{site.title}</span>
       <h1 class={styles.heading}>{pages[page]}</h1>
-      <nav aria-label={site.title} class={styles.nav}>
-        <PageLinks page={page} />
-      </nav>
+      <Breadcrumb page={page} />
+      <button
+        type="button"
+        class={`button ${styles.search}`}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="/ Control+K Meta+K"
+        onClick={openSearch}
+      >
+        <span>{ui.search}</span>
+      </button>
       <div class={styles.tools}>
-        <button type="button" class="button" onClick={openFilter}>
-          <span class={styles.longText}>{ui.filter}</span>
-          <span class={styles.shortText}>{ui.filterShort}</span> <SpellCount />
-        </button>
+        {hasSettings(page) && (
+          <button type="button" class="button" onClick={openSettings}>
+            {ui.settings}
+          </button>
+        )}
         <LanguageLinks page={page} short />
       </div>
       <button
@@ -38,23 +48,6 @@ export function SiteHeader({ page }: { page: Page }) {
         {ui.menu}
       </button>
     </header>
-  );
-}
-
-function PageLinks({ page }: { page: Page }) {
-  const { language, messages } = usePage();
-  return (
-    <>
-      {PAGES.map((name) => (
-        <a
-          key={name}
-          href={PATHS[language][name]}
-          aria-current={name === page ? 'page' : undefined}
-        >
-          {messages.pages[name]}
-        </a>
-      ))}
-    </>
   );
 }
 
@@ -84,12 +77,15 @@ export function PhoneMenu({ page }: { page: Page }) {
   return (
     <Dialog open={menuOpen} label={ui.menu} class="sheet">
       <Window title={ui.menu} class={styles.menu}>
-        <nav aria-label={ui.menu} class={styles.menuLinks}>
-          <PageLinks page={page} />
-        </nav>
-        <button type="button" class={styles.menuFilter} onClick={openFilter}>
-          {ui.filter} <SpellCount />
-        </button>
+        {hasSettings(page) && (
+          <button
+            type="button"
+            class={styles.menuSettings}
+            onClick={openSettings}
+          >
+            {ui.settings}
+          </button>
+        )}
         <LanguageLinks page={page} />
         <button
           type="button"

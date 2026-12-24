@@ -1,14 +1,6 @@
 import { fill, slotLabel, slotName } from '@/i18n/format';
 import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
-import {
-  barWidths,
-  formatChange,
-  formatPower,
-  formatValue,
-  hasEffect,
-  powerOf,
-  relativePower,
-} from '@/logic/spells';
+import { barWidths, hasEffect, powerOf, relativePower } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import { isClickOfDrag, startDrag } from '@/state/drag';
 import {
@@ -23,7 +15,7 @@ import {
 } from '@/state/store';
 import { Bar } from './bar';
 import { EffectIcons } from './effect-icons';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import styles from './slot-tile.module.css';
 
 interface SlotView {
@@ -65,6 +57,7 @@ const markOf = (change: number | null) => {
 
 export function SlotTile({ slot }: { slot: Slot }) {
   const messages = useMessages();
+  const { formatChange, formatPower, formatValue } = useFormats();
   const { spells, ui } = messages;
   const stat = statOfSlot(slot);
   const current = junctions.value[slot];

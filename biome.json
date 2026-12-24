@@ -6,7 +6,12 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!public", "!tools/datamine/output"]
+    "includes": [
+      "**",
+      "!public",
+      "!src/data/enemy-scripts.json",
+      "!tools/datamine/output"
+    ]
   },
   "formatter": {
     "indentStyle": "space"

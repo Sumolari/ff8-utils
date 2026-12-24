@@ -1,0 +1,618 @@
+/* The parts of a spell that scroll together. */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  grid-area: heading;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.heading h3 {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+.where,
+.rank {
+  color: var(--text-soft);
+}
+
+.where {
+  text-align: right;
+}
+
+.stats {
+  display: grid;
+  grid-area: stats;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px 14px;
+}
+
+.level {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.heading:has(.level) {
+  justify-content: start;
+  column-gap: 8px;
+}
+
+.hp {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  & span {
+    margin-right: 4px;
+  }
+}
+
+/* The 3D model is at the right of the name and of the stats. */
+.overview {
+  display: grid;
+  flex: none;
+  grid-area: overview;
+  grid-template:
+    "heading" auto
+    "stats" 1fr / minmax(0, 1fr);
+  gap: 8px 14px;
+}
+
+.overview:has(.stats + :not([hidden])) {
+  grid-template:
+    "heading model" auto
+    "stats model" 1fr / minmax(0, 1fr) auto;
+
+  & .stats {
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+  }
+}
+
+.stat {
+  --bar: currentcolor;
+  --bar-track: #161616;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+@container panel ((width < 340px) or (width >= 660px)) {
+  .overview,
+  .overview .stats {
+    column-gap: 10px;
+  }
+}
+
+@media (width < 360px) {
+  .overview,
+  .overview .stats {
+    column-gap: 10px;
+  }
+}
+
+.overview .stat {
+  column-gap: 2px;
+  grid-template-columns: auto 1fr;
+}
+
+.overview .value {
+  text-align: right;
+}
+
+.level .rank {
+  color: inherit;
+  font-size: inherit;
+}
+
+.stat[data-junctioned],
+.groupName .percentage[data-junctioned] {
+  color: var(--junctioned);
+}
+
+.rank {
+  font-size: 14px;
+}
+
+.rank[data-best] {
+  color: var(--text);
+}
+
+.value {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+}
+
+.groups {
+  display: flex;
+  grid-area: groups;
+  flex-direction: column;
+  align-content: flex-start;
+  gap: 8px 12px;
+}
+
+.groups:empty {
+  display: none;
+}
+
+.groupName {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* The button is larger than its icon, to make it easier to touch. */
+.info {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-block: -5px;
+  color: var(--text-soft);
+}
+
+.info::before {
+  position: absolute;
+  inset: 8px;
+  background: currentcolor;
+  content: "";
+  mask: url("./icons/info.svg") center / contain no-repeat;
+}
+
+@media (hover: hover) {
+  .info:hover {
+    color: var(--text);
+  }
+}
+
+/* The bars of the effects of a spell. */
+.groupName:has(.bar) {
+  --bar: #d8d8d8;
+  --bar-track: #161616;
+
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin-bottom: 5px;
+}
+
+.groupName .bar {
+  flex: 0 0 100%;
+}
+
+:is(.groupName, .effects li)[data-state="absorb"] {
+  --bar: #bdbdbd;
+
+  & .percentage {
+    color: var(--absorb);
+  }
+}
+
+:is(.groupName, .effects li)[data-state="immune"] {
+  --bar: var(--immune);
+
+  & .percentage {
+    color: var(--immune);
+  }
+}
+
+.percentage {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.effects {
+  --icon: 17px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px 12px;
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.effects li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.effects li:has(.bar) {
+  --bar-track: #161616;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  margin-bottom: 4px;
+}
+
+.effectName {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.effectName + .percentage {
+  margin-left: auto;
+}
+
+.group .effects:has(.effectName) {
+  column-gap: 10px;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--effect-width)), 1fr)
+    );
+}
+
+.elements {
+  display: grid;
+  gap: 8px 16px;
+}
+
+.titleInRow {
+  display: none;
+}
+
+/* Each group keeps its title and its list inside its own column. */
+.elements[data-in-row] {
+  grid-template-columns:
+    minmax(min-content, calc(var(--resistance-columns) * 205px))
+    auto;
+  justify-content: space-between;
+  white-space: nowrap;
+
+  & .fullTitle {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  & .titleInRow {
+    display: inline;
+  }
+
+  & .effects {
+    grid-template-columns: repeat(var(--weakness-columns), auto);
+  }
+
+  & > :first-child .effects {
+    grid-template-columns: repeat(var(--resistance-columns), 1fr);
+  }
+
+  & .effects li:has(.bar) {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  & .effectName {
+    overflow: visible;
+    min-width: max-content;
+  }
+
+  & .percentage {
+    text-align: right;
+  }
+
+  & > :last-child {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: end;
+  }
+
+  /* The line between the lists starts below the titles. */
+  & > :last-child::before {
+    position: absolute;
+    top: 32px;
+    bottom: 2px;
+    left: -8px;
+    border-left: 1px solid var(--line);
+    content: "";
+  }
+}
+
+.ranges li {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.ranges li:not(:has(.range)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.range {
+  color: var(--text-soft);
+}
+
+.ranges .range {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.numbers {
+  margin-left: auto;
+}
+
+.plus {
+  width: 1ch;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--text-dim);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  a.link:hover,
+  .source:hover .link {
+    color: var(--accent);
+    text-decoration-color: currentcolor;
+  }
+}
+
+.sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 2px 14px;
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* The names stay aligned, and the icons are to the left of them. */
+.sources li {
+  --size: 26px;
+
+  position: relative;
+}
+
+/* All the row is the target of the pointer. */
+.source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.drawSources:has([aria-expanded]) .sources li {
+  padding-left: 19px;
+}
+
+.sources li > :has([aria-expanded]) {
+  position: absolute;
+  top: calc(50% - 12px);
+  left: -5px;
+}
+
+.sources .range {
+  white-space: nowrap;
+}
+
+.source > span:has(:global(.hidden-name)),
+.link:has(:global(.hidden-name)) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.source :global(.hidden-name) {
+  width: 126px;
+}
+
+.far,
+.past,
+.later {
+  margin-top: 8px;
+}
+
+.far,
+.past,
+.later h5 {
+  color: var(--text-dim);
+}
+
+:is(.far, .past, .later) h5 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+:is(.far, .past) .sources .range {
+  color: inherit;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  grid-area: use;
+  gap: 8px;
+}
+
+.actions a {
+  flex: 1;
+  padding: 0 6px;
+}
+
+/* The window of a locked entry. */
+section:has(> .details[data-locked]) {
+  border-top-color: var(--selected);
+  border-left-color: var(--selected);
+
+  & > h2 {
+    color: var(--selected);
+  }
+}
+
+/* Only the groups of long details scroll. The dialog of the phone scrolls all its details. */
+@container panel (width > 0) {
+  .details[data-long] {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* The area and its shadows reach the edges of the panel, through its padding. */
+  .scroller {
+    flex: 1;
+    min-height: 0;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-y: auto;
+  }
+
+  .scroller::before,
+  .scroller::after {
+    margin-inline: -16px;
+  }
+
+  .scroller:last-child {
+    --scroll-bottom: 16px;
+
+    margin-bottom: -16px;
+    padding-bottom: 16px;
+  }
+}
+
+/* The two columns of the computer and of the tablet in portrait. */
+@container panel (width >= 480px) {
+  .scroller {
+    grid-area: groups;
+  }
+
+  .overview .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .content .groups {
+    flex-flow: row wrap;
+    gap: 8px 20px;
+  }
+
+  /* A long value, such as "Absorbe 100%", stays in the line of its title. */
+  .content .group {
+    flex: 1 1 40%;
+    min-width: max-content;
+  }
+
+  .content .group .effects {
+    contain: inline-size;
+  }
+
+  .content .group[data-wide] {
+    flex-basis: 100%;
+  }
+
+  .content .group[data-wide] .effects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stats {
+    row-gap: 6px;
+  }
+
+  .effects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container panel (width >= 660px) {
+  .details[data-long]:not([data-spell]) {
+    display: grid;
+    grid-template: "overview groups" 1fr / max(42%, 290px) minmax(0, 1fr);
+    column-gap: 26px;
+  }
+
+  .overview .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content {
+    display: grid;
+    grid-template:
+      "stats groups" auto
+      "sources sources" auto / 40% minmax(0, 1fr);
+    gap: 10px 26px;
+  }
+
+  .content .groups {
+    align-content: flex-start;
+    column-gap: 14px;
+  }
+
+  .drawSources {
+    grid-area: sources;
+  }
+
+  .stats {
+    row-gap: 12px;
+  }
+}
+
+/* The effects are next to the stats, because this panel has no room below them. */
+@container short-panel (width >= 480px) {
+  .content {
+    display: grid;
+    grid-template:
+      "stats groups" auto
+      "sources sources" auto / 56% minmax(0, 1fr);
+    gap: 10px 20px;
+  }
+
+  .content .group[data-wide] .effects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content .group {
+    flex-basis: 100%;
+  }
+
+  .drawSources {
+    grid-area: sources;
+  }
+}
+
+/* The dialog of the phone scrolls, but the action stays in view. */
+@media (width < 700px) {
+  .actions {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .actions a {
+    background: #333;
+  }
+}

@@ -4,7 +4,6 @@ import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
 import {
   barWidths,
   effectNames,
-  formatValue,
   hasEffect,
   isPercentage,
   RANKING,
@@ -21,7 +20,7 @@ import {
 } from '@/state/store';
 import { Bar } from './bar';
 import { EffectIcons } from './effect-icons';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
 import styles from './spell-cards.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
@@ -49,6 +48,7 @@ export function SpellCards({ slot }: { slot: Slot | null }) {
 
 function SpellCard({ spell, slot }: { spell: SpellName; slot: Slot | null }) {
   const messages = useMessages();
+  const { formatValue } = useFormats();
   const { spells, ui } = messages;
   const stat = slot && statOfSlot(slot);
   const usedSlot = slotOfSpell(junctions.value, spell);

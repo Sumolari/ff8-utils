@@ -1,0 +1,184 @@
+.preview {
+  position: relative;
+  grid-area: model;
+  width: 148px;
+  height: 148px;
+  border: 1px solid #8a8a8a;
+  background: radial-gradient(#4a4a4a, #161616);
+}
+
+.preview[hidden] {
+  display: none;
+}
+
+/* The longest HP needs this space next to the model. */
+@container panel ((width < 340px) or (width >= 660px)) {
+  .preview {
+    width: 98px;
+    height: 132px;
+  }
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 19px;
+  text-align: center;
+}
+
+.button::after {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  content: "";
+  mask: url("./icons/expand.svg") center / contain no-repeat;
+}
+
+.preview canvas,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dialog {
+  width: min(860px, 100% - 36px);
+  margin: auto;
+}
+
+.window {
+  height: min(760px, 100dvh - 60px);
+  padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+}
+
+.content {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(#4a4a4a, #161616);
+}
+
+.stage canvas {
+  cursor: grab;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hint {
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.controls .control {
+  flex: 1 1 44px;
+  max-width: 64px;
+  padding: 0;
+}
+
+.control:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.control::before {
+  width: 18px;
+  height: 18px;
+  background: currentcolor;
+  content: "";
+  mask: var(--image) center / contain no-repeat;
+}
+
+.rotateLeft {
+  --image: url("./icons/rotate-left.svg");
+}
+
+.rotateRight {
+  --image: url("./icons/rotate-right.svg");
+}
+
+.zoomIn {
+  --image: url("./icons/zoom-in.svg");
+}
+
+.zoomOut {
+  --image: url("./icons/zoom-out.svg");
+}
+
+.play {
+  --image: url("./icons/play.svg");
+}
+
+.pause {
+  --image: url("./icons/pause.svg");
+}
+
+.reset {
+  --image: url("./icons/reset.svg");
+}
+
+.close {
+  margin-left: auto;
+}
+
+@media (width < 360px) {
+  .preview {
+    width: 92px;
+    height: 120px;
+  }
+}
+
+@media (width < 700px) {
+  .dialog {
+    width: 100%;
+    margin: auto 0 0;
+  }
+
+  .window {
+    height: calc(100dvh - 20px);
+  }
+
+  .controls .control {
+    flex-basis: 36px;
+    max-width: none;
+  }
+
+  .close {
+    flex: 1 0 100%;
+  }
+}

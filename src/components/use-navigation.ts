@@ -25,7 +25,7 @@ export const useNavigation = (
   useEffect(() => {
     const show = (next: Page, hash: string) => {
       closeTemporary();
-      readHash(hash);
+      readHash(hash, next);
       setPage(next);
       document.title = pageTitle(messages, next);
       setAnnouncement(messages.pages[next]);

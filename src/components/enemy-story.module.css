@@ -1,0 +1,56 @@
+.periods {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.point {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8px max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+  padding-block: 2px;
+}
+
+.point::before {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+/* The line from the first point of a period to the last one. */
+.point:not(:last-child)::after {
+  position: absolute;
+  top: 12px;
+  left: 3px;
+  width: 2px;
+  height: 100%;
+  background: var(--accent);
+  content: "";
+}
+
+.disc {
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  margin-block: -2px;
+}
+
+@media (hover: hover) {
+  .hidden:hover :global(.hidden-name) {
+    outline: 1px solid var(--accent);
+  }
+}

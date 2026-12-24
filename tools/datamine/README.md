@@ -44,6 +44,7 @@ If the extraction finds a value without a name, it stops with an error.
 | `enemies.json`       | Statistics, abilities, draw, mug, drop and cards of each enemy for each level group. |
 | `encounters.json`    | Enemies of each battle, and when the player can select them (`targetable`).          |
 | `enemy-scripts.json` | The scripts that control each enemy, and their texts.                                |
+| `enemy-attacks.json` | The kind and the power of each attack of the enemies.                                |
 | `refinements.json`   | All the refinements, with the ability that they use.                                 |
 | `items.json`         | Price and sell rate of each item.                                                    |
 | `shops.json`         | Stock of each shop and the fields that open it.                                      |
@@ -86,6 +87,13 @@ Each enemy has five scripts: `init` (it enters the battle), `turn`, `counter` (a
 - `use` and `useRandom` refer to positions in `abilities` of `enemies.json`. The names of the attacks are in `names.json`, and many attacks have no name.
 - `enter`, `enable` and `leave` refer to `slot` in `encounters.json`.
 - `giveItem` and `giveCard` are in `sources.json` with the key `enemyScripts`.
+
+`behavior.mts` changes the scripts into nested steps for the site (`src/data/enemy-scripts.json`):
+
+- An `if` with a random number becomes a list of options with percentages.
+- An attack without a name shows its kind. The site does not include the messages, the attacks that are only an animation, and the variables that only choose a message.
+- The HP conditions use tenths of the maximum HP, but the value 10 is one quarter. The code of the battle on the disc does this (`ROOT_FILE.battleCode`, operation `if`).
+- "Not equal" for a status of a team is true when one member or more does not have the status.
 
 ## Card players
 

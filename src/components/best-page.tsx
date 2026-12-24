@@ -1,28 +1,14 @@
 import { useComputed } from '@preact/signals';
 import { PATHS } from '@/i18n/routes';
 import { statOfSpell } from '@/logic/junctions';
-import {
-  barWidths,
-  formatValue,
-  hasEffect,
-  isPercentage,
-  RANKING,
-} from '@/logic/spells';
+import { barWidths, hasEffect, isPercentage, RANKING } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, type Stat } from '@/models/stat';
-import {
-  detailSpell,
-  isVisible,
-  junctions,
-  layout,
-  lockedSpell,
-  previewDetail,
-  toggleLock,
-} from '@/state/store';
+import { isVisible, junctions, layout, spellDetail } from '@/state/store';
 import { Bar } from './bar';
 import styles from './best-page.module.css';
 import { EffectIcons } from './effect-icons';
-import { useMessages, usePage } from './messages-context';
+import { useFormats, useMessages, usePage } from './messages-context';
 import { SpellPanel } from './spell-panel';
 import { Window } from './window';
 
@@ -62,7 +48,7 @@ function BestList({ stat }: { stat: Stat }) {
       </ol>
       <a
         class={styles.showAll}
-        href={`${PATHS[language].all}#${stat}`}
+        href={`${PATHS[language].spellList}#${stat}`}
         aria-label={`${ui.showAll}: ${stats[stat].full}`}
       >
         {ui.showAll}
@@ -79,8 +65,9 @@ interface BestSpellProps {
 
 function BestSpell({ spell, stat, rank }: BestSpellProps) {
   const { spells } = useMessages();
-  const isSelected = useComputed(() => detailSpell.value === spell).value;
-  const isLocked = useComputed(() => lockedSpell.value === spell).value;
+  const { formatValue } = useFormats();
+  const isSelected = useComputed(() => spellDetail.shown.value === spell).value;
+  const isLocked = useComputed(() => spellDetail.locked.value === spell).value;
   const usedStat = useComputed(() => statOfSpell(junctions.value, spell)).value;
   return (
     <li>
@@ -92,9 +79,9 @@ function BestSpell({ spell, stat, rank }: BestSpellProps) {
         data-in-other-slot={(usedStat && usedStat !== stat) || undefined}
         aria-pressed={layout.value === 'phone' ? undefined : isLocked}
         onPointerEnter={({ pointerType }) => {
-          if (pointerType === 'mouse') previewDetail(spell);
+          if (pointerType === 'mouse') spellDetail.preview(spell);
         }}
-        onClick={() => toggleLock(spell)}
+        onClick={() => spellDetail.toggleLock(spell)}
       >
         <span class={styles.rank}>{rank}</span>
         <span class={styles.name}>{spells[spell]}</span>

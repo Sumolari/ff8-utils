@@ -2,26 +2,41 @@ import { useEffect, useMemo } from 'preact/hooks';
 import type { Messages } from '@/i18n/messages';
 import type { Language, Page } from '@/i18n/routes';
 import { connectBrowser } from '@/state/browser';
-import { cancelMove, detailOpen, detailSpell } from '@/state/store';
+import {
+  cancelMove,
+  enemyDetail,
+  openSearch,
+  spellDetail,
+} from '@/state/store';
 import { AboutPage } from './about-page';
-import { AllPage } from './all-page';
 import styles from './app.module.css';
 import { BestPage } from './best-page';
 import { BuilderPage } from './builder-page';
-import { Dialog } from './dialog';
-import { PageContext, useMessages } from './messages-context';
+import { DetailSheet } from './detail-sheet';
+import { EnemyListPage } from './enemy-list-page';
+import { EnemyModelDialog } from './enemy-model';
+import { EnemyDetails } from './enemy-panel';
+import { PageContext } from './messages-context';
+import { SearchDialog } from './search-dialog';
+import { SettingsDialog } from './settings-dialog';
 import { PhoneMenu, SiteHeader } from './site-header';
-import { SpellFilter } from './spell-filter';
+import { SpellListPage } from './spell-list-page';
 import { SpellDetails } from './spell-panel';
+import { StoryPicker } from './story-picker';
 import { useNavigation } from './use-navigation';
-import { Window } from './window';
 
 const CONTENT = {
   builder: BuilderPage,
-  all: AllPage,
+  spellList: SpellListPage,
   best: BestPage,
+  enemyList: EnemyListPage,
   about: AboutPage,
 };
+
+const isSearchShortcut = (event: KeyboardEvent) =>
+  event.metaKey || event.ctrlKey
+    ? event.key.toLowerCase() === 'k' && !event.shiftKey && !event.altKey
+    : event.key === '/' && !(event.target instanceof HTMLInputElement);
 
 interface Props {
   language: Language;
@@ -31,10 +46,14 @@ interface Props {
 
 export function App({ language, page: firstPage, messages }: Props) {
   const { page, announcement } = useNavigation(firstPage, language, messages);
-  useEffect(connectBrowser, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only the first page has the link.
+  useEffect(() => connectBrowser(firstPage), []);
   useEffect(() => {
-    const onKeyDown = ({ key }: KeyboardEvent) => {
-      if (key === 'Escape') cancelMove();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') cancelMove();
+      if (!isSearchShortcut(event)) return;
+      event.preventDefault();
+      openSearch();
     };
     addEventListener('keydown', onKeyDown);
     return () => removeEventListener('keydown', onKeyDown);
@@ -48,35 +67,20 @@ export function App({ language, page: firstPage, messages }: Props) {
         <SiteHeader page={page} />
         <Content />
       </div>
-      <SpellFilter />
       <PhoneMenu page={page} />
-      <SpellSheet />
+      <SettingsDialog />
+      <StoryPicker />
+      <SearchDialog />
+      <DetailSheet detail={spellDetail} title={messages.ui.spell}>
+        {(spell) => <SpellDetails spell={spell} />}
+      </DetailSheet>
+      <DetailSheet detail={enemyDetail} title={messages.ui.enemy}>
+        {(enemy) => <EnemyDetails enemy={enemy} />}
+      </DetailSheet>
+      <EnemyModelDialog />
       <p aria-live="polite" class={styles.announcement}>
         {announcement}
       </p>
     </PageContext.Provider>
-  );
-}
-
-/** The details of a spell on the phone. */
-function SpellSheet() {
-  const { ui } = useMessages();
-  const spell = detailSpell.value;
-  if (!spell) return null;
-  return (
-    <Dialog open={detailOpen} label={ui.spell} class="sheet">
-      <Window title={ui.spell} class={styles.sheetWindow}>
-        <SpellDetails spell={spell} />
-        <button
-          type="button"
-          class="button"
-          onClick={() => {
-            detailOpen.value = false;
-          }}
-        >
-          {ui.close}
-        </button>
-      </Window>
-    </Dialog>
   );
 }

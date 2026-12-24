@@ -61,11 +61,12 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0 16px;
-  min-height: 44px;
+  min-height: 52px;
   padding: 4px 0;
+  line-height: 44px;
 }
 
 .row:not(:last-child),

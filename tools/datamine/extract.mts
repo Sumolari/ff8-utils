@@ -37,6 +37,7 @@ import {
   cardAi,
   cardNames,
   drawPoints,
+  enemyAttacks,
   FIRST_MONSTER_FILE,
   junctions,
   kernelNames,
@@ -248,6 +249,7 @@ export function extract(source: string): Record<string, object> {
     shops: { stock, fields: events.shops },
     'draw-points': points,
     enemies: monsters,
+    'enemy-attacks': enemyAttacks(kernel),
     'enemy-scripts': scripts,
     encounters: new Map(encounters.entries()),
     world: {

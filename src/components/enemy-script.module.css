@@ -1,0 +1,200 @@
+.part {
+  margin-top: 14px;
+
+  & h5 {
+    margin: 0 0 5px;
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 18px;
+    text-transform: uppercase;
+  }
+
+  & > .steps {
+    padding: 9px 12px;
+    border: 1px solid #5f5f5f;
+    background: #1a1a1a;
+  }
+}
+
+.steps {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.steps b {
+  font-weight: 400;
+}
+
+.steps :is(.condition, .ability) {
+  color: var(--text-soft);
+}
+
+.steps .ability b {
+  color: var(--text);
+}
+
+/* Several random choices, one after the other. */
+.steps > li + li:has(> .steps:only-child),
+.steps > li:has(> .steps:only-child) + li {
+  margin-top: 6px;
+}
+
+.title {
+  cursor: pointer;
+}
+
+/* The steps of a condition or of a percentage are inside it. */
+.nested {
+  position: relative;
+  margin: 2px 0 3px;
+  padding-left: 14px;
+}
+
+.border,
+.show {
+  scroll-margin: 40px;
+  cursor: pointer;
+}
+
+.border {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 3px;
+    width: 1px;
+    background: var(--text-dim);
+  }
+}
+
+.show {
+  min-height: 24px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 18px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr);
+  gap: 8px;
+}
+
+.percentage {
+  font-variant-numeric: tabular-nums;
+}
+
+.option .percentage {
+  text-align: right;
+}
+
+/* The colors of the parts of a step. */
+.steps {
+  --stat: #23e5fd;
+  --number: #ffd29e;
+  --counter: #23fecd;
+  --physical: #ffa893;
+  --special: #fda0d4;
+  --enemy: #ffcffe;
+  --one: #8cfe48;
+  --several: #d2aefe;
+  --attacker: #9fcc61;
+  --conditional: #96c2f9;
+  --other-enemy: #ffac2c;
+  --nothing: #bcbcbc;
+}
+
+.stat {
+  color: var(--stat);
+}
+
+.number {
+  color: var(--number);
+}
+
+.steps .special {
+  color: var(--special);
+}
+
+.status {
+  white-space: nowrap;
+
+  & > :first-child {
+    display: inline-block;
+    margin-right: 3px;
+    vertical-align: -2px;
+  }
+}
+
+.counter {
+  color: var(--counter);
+}
+
+.steps .ability .physical {
+  color: var(--physical);
+}
+
+.enemy {
+  color: var(--enemy);
+}
+
+.attacker {
+  color: var(--attacker);
+}
+
+.conditional {
+  color: var(--conditional);
+}
+
+.otherEnemy {
+  color: var(--other-enemy);
+}
+
+.enemy,
+a.special {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .show:hover,
+  .title:hover:not(:has(a:hover)) + .nested > .show,
+  .enemy:hover,
+  .steps a.special:hover {
+    color: var(--accent);
+  }
+
+  .border:hover::before,
+  .title:hover:not(:has(a:hover)) + .nested > .border::before {
+    width: 3px;
+    background: var(--accent);
+  }
+}
+
+.several {
+  color: var(--several);
+}
+
+.one {
+  color: var(--one);
+}
+
+.nothing {
+  color: var(--nothing);
+}
+
+.steps :global(.hidden-name) {
+  display: inline-block;
+  width: 126px;
+  vertical-align: middle;
+}

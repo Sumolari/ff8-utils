@@ -1,15 +1,6 @@
-import { useMemo } from 'preact/hooks';
 import { ALL_SPELLS } from '@/logic/spells';
-import { usePage } from './messages-context';
+import { useMessages } from './messages-context';
+import { useAlphabetical } from './use-alphabetical';
 
-export const useAlphabeticalSpells = () => {
-  const { language, messages } = usePage();
-  const { spells } = messages;
-  return useMemo(
-    () =>
-      [...ALL_SPELLS].sort((a, b) =>
-        spells[a].localeCompare(spells[b], language),
-      ),
-    [language, spells],
-  );
-};
+export const useAlphabeticalSpells = () =>
+  useAlphabetical(ALL_SPELLS, useMessages().spells);

@@ -1,0 +1,12 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 40px);
+  padding: 14px 14px max(16px, env(safe-area-inset-bottom));
+}
+
+.window > div {
+  min-height: 0;
+  overflow-y: auto;
+}

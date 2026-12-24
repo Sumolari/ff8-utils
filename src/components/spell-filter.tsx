@@ -1,80 +1,72 @@
+import { Fragment } from 'preact';
 import { useRef } from 'preact/hooks';
 import { ALL_SPELLS } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import {
-  filterOpen,
   hiddenSpells,
   hideAllSpells,
   setHidden,
   showAllSpells,
   visibleCount,
 } from '@/state/store';
-import { Dialog } from './dialog';
 import { useMessages } from './messages-context';
 import styles from './spell-filter.module.css';
+import tooltip from './tooltip.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
-import { Window } from './window';
-
-export function SpellCount() {
-  return (
-    <span class={styles.count}>
-      {visibleCount.value}/{ALL_SPELLS.length}
-    </span>
-  );
-}
 
 export function SpellFilter() {
-  const { spells, ui } = useMessages();
+  const { notes, spells, ui } = useMessages();
+  const noteOf = (spell: SpellName) =>
+    (notes as Partial<Record<SpellName, string>>)[spell];
   const names = useAlphabeticalSpells();
   const { onPaint, onEnter, onToggle } = usePaint();
-  if (!filterOpen.value) return null;
-
   return (
-    <Dialog open={filterOpen} label={ui.filter} class={styles.dialog}>
-      <Window title={ui.filter} class={styles.window}>
-        <div class={styles.actions}>
-          <span aria-live="polite" class={styles.total}>
-            <SpellCount />
+    <section class={styles.filter}>
+      <div class={styles.actions}>
+        <h3>{ui.filter}</h3>
+        <span aria-live="polite" class={styles.total}>
+          <span class={styles.count}>
+            {visibleCount.value}/{ALL_SPELLS.length}
           </span>
-          <button type="button" class="button" onClick={showAllSpells}>
-            {ui.all}
-          </button>
-          <button type="button" class="button" onClick={hideAllSpells}>
-            {ui.none}
-          </button>
-          <button
-            type="button"
-            class="button button-main"
-            onClick={() => {
-              filterOpen.value = false;
-            }}
-          >
-            {ui.close}
-          </button>
-        </div>
-        <p class={`${styles.hint} for-mouse`}>{ui.filterHintMouse}</p>
-        <p class={`${styles.hint} for-touch`}>{ui.filterHintTouch}</p>
-        <div class={styles.scroller} data-scroll="y">
-          <div class={styles.spells}>
-            {names.map((spell) => (
-              <label
-                key={spell}
-                class={styles.spell}
-                onPointerDown={(event) => onPaint(event, spell)}
-                onPointerEnter={() => onEnter(spell)}
+        </span>
+        <button type="button" class="button" onClick={showAllSpells}>
+          {ui.all}
+        </button>
+        <button type="button" class="button" onClick={hideAllSpells}>
+          {ui.none}
+        </button>
+      </div>
+      <p class={`${styles.hint} for-mouse`}>{ui.filterHintMouse}</p>
+      <p class={`${styles.hint} for-touch`}>{ui.filterHintTouch}</p>
+      <div class={styles.spells}>
+        {names.map((spell) => (
+          <Fragment key={spell}>
+            <label
+              class={styles.spell}
+              onPointerDown={(event) => onPaint(event, spell)}
+              onPointerEnter={() => onEnter(spell)}
+            >
+              <input
+                type="checkbox"
+                checked={!hiddenSpells.value.has(spell)}
+                aria-describedby={noteOf(spell) && `note-${spell}`}
+                onClick={(event) => onToggle(event, spell)}
+              />
+              <span class={styles.name}>{spells[spell]}</span>
+            </label>
+            {noteOf(spell) && (
+              <span
+                role="tooltip"
+                id={`note-${spell}`}
+                class={`${tooltip.tooltip} ${styles.note}`}
               >
-                <input
-                  type="checkbox"
-                  checked={!hiddenSpells.value.has(spell)}
-                  onClick={(event) => onToggle(event, spell)}
-                />
-                <span class={styles.name}>{spells[spell]}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-      </Window>
-    </Dialog>
+                {noteOf(spell)}
+              </span>
+            )}
+          </Fragment>
+        ))}
+      </div>
+    </section>
   );
 }
 

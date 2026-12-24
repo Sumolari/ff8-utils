@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { FORMATS } from '@/i18n/format';
 import { BaseStat, ElementalStat, StatusStat } from '@/models/stat';
 import {
   type Junctions,
@@ -19,8 +20,6 @@ import {
 import {
   ALL_SPELLS,
   barWidths,
-  formatChange,
-  formatValue,
   hasEffect,
   iconColumns,
   powerOf,
@@ -45,8 +44,11 @@ describe('slots', () => {
 });
 
 describe('spells', () => {
+  const { formatChange, formatValue } = FORMATS.en;
+
   it('give a number or the average percentage of their effects', () => {
-    expect(formatValue('ultima', BaseStat.hp)).toBe('6000');
+    expect(formatValue('ultima', BaseStat.hp)).toBe('6,000');
+    expect(FORMATS.es.formatValue('ultima', BaseStat.hp)).toBe('6.000');
     expect(formatValue('firaga', ElementalStat.def)).toBe('150%');
     expect(powerOf('ultima', ElementalStat.atk)).toBe(0);
     expect(hasEffect('ultima', ElementalStat.atk)).toBe(false);

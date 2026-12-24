@@ -9,6 +9,9 @@ const REDDIT_POST =
 const REDDIT_COMMENT =
   'https://www.reddit.com/r/FinalFantasy/comments/berob7/comment/el81vvg/';
 const WIKI = 'https://finalfantasy.fandom.com/wiki/Junction_system';
+const MODDING_WIKI = 'https://github.com/HobbitDur/FF8ModdingWiki';
+const IFRIT_ENHANCED = 'https://github.com/HobbitDur/IfritEnhanced';
+const THREE = 'https://threejs.org';
 const FONT = 'https://fonts.google.com/specimen/Share+Tech';
 
 export function AboutPage() {
@@ -28,7 +31,8 @@ export function AboutPage() {
         </Window>
         <Window title={about.credits} class={styles.credits}>
           <dl>
-            <Row name={about.junctionData}>
+            <Row name={about.gameData}>{about.gameDataSource}</Row>
+            <Row name={about.thanks}>
               <ExternalLink href={REDDIT_POST}>
                 {about.redditTable}
               </ExternalLink>
@@ -36,6 +40,15 @@ export function AboutPage() {
                 {about.redditComment}
               </ExternalLink>
               <ExternalLink href={WIKI}>Final Fantasy Wiki</ExternalLink>
+              <ExternalLink href={MODDING_WIKI}>
+                {about.moddingWiki}
+              </ExternalLink>
+              <ExternalLink href={IFRIT_ENHANCED}>
+                {about.englishNames}
+              </ExternalLink>
+            </Row>
+            <Row name={about.viewer}>
+              <ExternalLink href={THREE}>three.js</ExternalLink>
             </Row>
             <Row name={about.font}>
               <ExternalLink href={FONT}>Share Tech</ExternalLink>

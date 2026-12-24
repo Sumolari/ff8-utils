@@ -1,21 +1,22 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 import { PATHS } from '../src/i18n/routes';
 
 test('the spell filter applies to the other pages', async ({ page }) => {
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
   const ultima = page.getByRole('rowheader', { name: 'Ultima' });
   await expect(ultima).toBeVisible();
 
-  await page.getByRole('button', { name: 'Filter spells' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('checkbox', { name: 'Ultima' }).uncheck();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(ultima).toHaveCount(0);
 
+  await page.getByRole('button', { name: 'Spells list' }).click();
   await page.getByRole('link', { name: 'Best junctions' }).click();
   await expect(page.getByRole('region', { name: 'HP' })).toContainText(
-    'Full4800',
+    'Full4,800',
   );
   await expect(page.getByText('Ultima')).toHaveCount(0);
 });
@@ -23,8 +24,8 @@ test('the spell filter applies to the other pages', async ({ page }) => {
 test('the builder junctions, moves and releases a spell', async ({ page }) => {
   await page.goto(PATHS.en.builder);
   await page.getByRole('button', { name: 'HP: Empty' }).click();
-  await page.getByRole('button', { name: 'Ultima, HP: 6000' }).click();
-  const hp = page.getByRole('button', { name: 'HP: Ultima 6000' });
+  await page.getByRole('button', { name: 'Ultima, HP: 6,000' }).click();
+  const hp = page.getByRole('button', { name: 'HP: Ultima 6,000' });
   await expect(hp).toBeVisible();
 
   await hp.dragTo(page.getByRole('button', { name: 'Strength: Empty' }));
@@ -48,16 +49,16 @@ test('a spell name moves to a slot', async ({ page }) => {
   await page
     .getByRole('rowheader', { name: 'Firaga' })
     .dragTo(page.getByRole('button', { name: 'Elemental Defense 1: Empty' }));
-  await expect(page.getByText('Absorb 50%')).toBeVisible();
+  await expect(page.getByText('Absorbs 50%')).toBeVisible();
 });
 
 test('the junctions stay after a new visit', async ({ page }) => {
   await page.goto(PATHS.en.builder);
   await page.getByRole('button', { name: 'HP: Empty' }).click();
-  await page.getByRole('button', { name: 'Ultima, HP: 6000' }).click();
+  await page.getByRole('button', { name: 'Ultima, HP: 6,000' }).click();
   await page.reload();
   await expect(
-    page.getByRole('button', { name: 'HP: Ultima 6000' }),
+    page.getByRole('button', { name: 'HP: Ultima 6,000' }),
   ).toBeVisible();
 });
 
@@ -90,7 +91,7 @@ for (const [stat, slot, value] of [
     'Status Defense 1',
     'Esuna, Status Defense: ×10 20%',
   ],
-  ['another stat', 'Status Defense 3', 'Reflect, HP: 2000'],
+  ['another stat', 'Status Defense 3', 'Reflect, HP: 2,000'],
 ]) {
   test(`the value under the pointer is readable: ${stat}`, async ({ page }) => {
     await page.addInitScript(() => {
@@ -140,8 +141,8 @@ test.describe('yellow is for junctioned values and blue for the selection', () =
     });
   });
 
-  test('in all junctions', async ({ page }) => {
-    await page.goto(PATHS.en.all);
+  test('in the spells list', async ({ page }) => {
+    await page.goto(PATHS.en.spellList);
     await page.getByRole('button', { name: 'HP', exact: true }).click();
     const row = page.getByRole('row', { name: /^Holy/ });
     const name = row.getByRole('rowheader');
@@ -244,8 +245,11 @@ test('a click on a value keeps or completes the selected slot', async ({
   await expect(strength).toHaveAttribute('aria-pressed', 'false');
 
   await strength.click();
-  await value('Full, HP: 4800').click();
-  await expect(slot(/^HP: Full 4800/)).toHaveAttribute('aria-pressed', 'false');
+  await value('Full, HP: 4,800').click();
+  await expect(slot(/^HP: Full 4,800/)).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
   await expect(strength).toHaveAttribute('aria-pressed', 'true');
 
   await value('Holy, Strength: 55').click();
@@ -264,11 +268,9 @@ test('a click locks a spell in the details of the best junctions', async ({
       .getByRole('region', { name: 'HP', exact: true })
       .getByRole('button', { name });
   const title = page.locator('main').getByRole('heading', { level: 3 });
-  const unlock = page.getByRole('button', { name: 'Unlock' });
 
   await spell('Ultima').hover();
   await expect(title).toHaveText('Ultima');
-  await expect(unlock).toBeHidden();
   await spell('Ultima').click();
   await spell('Holy').hover();
   await expect(title).toHaveText('Ultima');
@@ -279,22 +281,15 @@ test('a click locks a spell in the details of the best junctions', async ({
   await spell('Holy').click();
   await spell('Ultima').hover();
   await expect(title).toHaveText('Ultima');
-
-  await spell('Ultima').click();
-  await unlock.click();
-  await expect(unlock).toBeHidden();
-  await spell('Holy').hover();
-  await expect(title).toHaveText('Holy');
 });
 
-test('a click locks a spell in the details of all junctions', async ({
+test('a click locks a spell in the details of the spells list', async ({
   page,
 }) => {
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
   const row = (name: string) =>
     page.getByRole('row', { name: new RegExp(`^${name}`) });
   const title = page.locator('main').getByRole('heading', { level: 3 });
-  const unlock = page.getByRole('button', { name: 'Unlock' });
 
   await row('Ultima').click();
   await row('Holy').hover();
@@ -309,11 +304,6 @@ test('a click locks a spell in the details of all junctions', async ({
   await row('Holy').click();
   await row('Ultima').hover();
   await expect(title).toHaveText('Ultima');
-
-  await row('Ultima').click();
-  await unlock.click();
-  await row('Holy').hover();
-  await expect(title).toHaveText('Holy');
 });
 
 test('the best junctions show the junctioned spells without a background', async ({
@@ -336,7 +326,7 @@ test('the best junctions show the junctioned spells without a background', async
   );
 });
 
-for (const path of [PATHS.en.all, PATHS.en.best])
+for (const path of [PATHS.en.spellList, PATHS.en.best])
   test(`the details of a locked spell have a blue border and title in ${path}`, async ({
     page,
   }) => {
@@ -353,7 +343,7 @@ for (const path of [PATHS.en.all, PATHS.en.best])
       await expect(details).not.toHaveCSS(`border-${side}-color`, blue);
     const title = details.getByRole('heading', { name: 'Spell', exact: true });
     await expect(title).toHaveCSS('color', blue);
-    await page.getByRole('button', { name: 'Unlock' }).click();
+    await spell.click();
     await expect(details).not.toHaveCSS('border-top-color', blue);
     await expect(title).not.toHaveCSS('color', blue);
   });
@@ -387,7 +377,7 @@ test('the table of all junctions is equal to the table of the builder', async ({
   await page.goto(PATHS.en.builder);
   await page.getByRole('button', { name: /^HP: Full/ }).click();
   const builder = await looks();
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
   await page.getByRole('button', { name: 'HP', exact: true }).click();
   expect(await looks()).toEqual(builder);
   const bars = page.locator('tbody td > :last-child:not(:first-child)');
@@ -405,7 +395,7 @@ test('the best junctions have bars only for elements and status', async ({
       .getByRole('button')
       .first()
       .locator('> :last-child');
-  await expect(lastPart('HP')).toHaveText('6000');
+  await expect(lastPart('HP')).toHaveText('6,000');
   for (const list of ['Elemental Attack', 'Status Defense']) {
     await expect(lastPart(list)).toBeVisible();
     await expect(lastPart(list)).toBeEmpty();
@@ -424,3 +414,71 @@ test('an immunity is violet, and blue in a preview', async ({ page }) => {
   await page.getByRole('banner').hover();
   await expect(immune).toHaveCSS('color', 'rgb(205, 180, 255)');
 });
+
+test('a click locks an enemy in the details of the enemies list', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.enemyList);
+  const row = (name: string) =>
+    page.getByRole('row', { name: new RegExp(`^${name} `) });
+  const title = page.locator('main').getByRole('heading', { level: 3 });
+  await row('Behemoth').hover();
+  await expect(title).toHaveText('Behemoth');
+  await row('Behemoth').click();
+  await row('Bite Bug').hover();
+  await expect(title).toHaveText('Behemoth');
+  await expect(
+    page.getByRole('region', { name: 'Enemy', exact: true }),
+  ).toHaveCSS('border-top-color', 'rgb(166, 227, 255)');
+  await row('Behemoth').click();
+  await row('Bite Bug').hover();
+  await expect(title).toHaveText('Bite Bug');
+});
+
+test('the 3D model of an enemy rotates, zooms and gives the focus back', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1240, height: 500 });
+  await page.goto(`${PATHS.en.enemyList}#tonberry`);
+  const small = page.getByRole('button', { name: /^Show the 3D model/ });
+  await expect(small).toHaveAttribute('data-status', 'ready');
+  await small.click();
+  const dialog = page.getByRole('dialog', { name: 'Tonberry' });
+  await dialog.getByRole('button', { name: 'Pause the animation' }).click();
+  const canvas = dialog.getByRole('img', { name: '3D model of Tonberry' });
+  const expectChange = async (action: () => Promise<void>) => {
+    const before = await stableImage(canvas);
+    await action();
+    await expect
+      .poll(async () => (await canvas.screenshot()).equals(before))
+      .toBe(false);
+  };
+
+  const box = await canvas.boundingBox();
+  if (!box) throw new Error('The canvas is not visible.');
+  await expectChange(async () => {
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 4, box.y + box.height / 2);
+    await page.mouse.up();
+  });
+  await expectChange(() => page.mouse.wheel(0, -300));
+  await expectChange(() =>
+    dialog.getByRole('button', { name: 'Rotate left' }).click(),
+  );
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(small).toBeFocused();
+});
+
+/** The camera continues to move for a short time after each action. */
+async function stableImage(canvas: Locator) {
+  let image = await canvas.screenshot();
+  await expect(async () => {
+    const next = await canvas.screenshot();
+    const isStable = next.equals(image);
+    image = next;
+    expect(isStable).toBe(true);
+  }).toPass({ intervals: [50] });
+  return image;
+}

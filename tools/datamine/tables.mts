@@ -22,6 +22,9 @@ const SPELL_COUNT = 57;
 const BATTLE_ITEM_COUNT = 33;
 const OTHER_ITEM_COUNT = 166;
 const ENEMY_ATTACK_COUNT = 384;
+const ENEMY_ATTACK_SECTION = 3;
+const ENEMY_ATTACK_SIZE = 20;
+const ENEMY_ATTACK_TYPE_OFFSET = 6;
 export const CARD_COUNT = 110;
 const CARD_SEARCH_OFFSET = 961983;
 const CARD_STRATEGY_OFFSET = 962056;
@@ -100,6 +103,10 @@ export interface DrawPoint {
 export interface Ability {
   type: 'spell' | 'item' | 'attack';
   id: number;
+}
+export interface EnemyAttack {
+  kind: 'physical' | 'magic' | 'cure' | 'fixed' | 'other';
+  power: number;
 }
 export interface Monster {
   name: string;
@@ -197,8 +204,40 @@ export function kernelNames(kernel: Buffer) {
       ...names(7, 38, 24, BATTLE_ITEM_COUNT),
       ...names(8, 39, 4, OTHER_ITEM_COUNT),
     ],
-    enemyAttacks: names(3, 34, 20, ENEMY_ATTACK_COUNT),
+    enemyAttacks: names(
+      ENEMY_ATTACK_SECTION,
+      34,
+      ENEMY_ATTACK_SIZE,
+      ENEMY_ATTACK_COUNT,
+    ),
   };
+}
+
+/** The types of attack of the kernel. Type 0 is only an animation or a special effect. */
+const ATTACK_KINDS: Record<number, EnemyAttack['kind']> = {
+  1: 'physical',
+  2: 'magic',
+  3: 'cure',
+  7: 'physical',
+  8: 'magic',
+  22: 'magic',
+  26: 'other',
+  27: 'fixed',
+  28: 'fixed',
+  34: 'fixed',
+  36: 'physical',
+};
+
+export function enemyAttacks(kernel: Buffer): EnemyAttack[] {
+  const start = kernel.readUInt32LE(4 + 4 * ENEMY_ATTACK_SECTION);
+  return Array.from({ length: ENEMY_ATTACK_COUNT }, (_, i) => {
+    const [type, power] = kernel.subarray(
+      start + ENEMY_ATTACK_SIZE * i + ENEMY_ATTACK_TYPE_OFFSET,
+    );
+    const kind = type ? ATTACK_KINDS[type] : 'other';
+    if (!kind) throw new Error(`Unknown type ${type} of the attack ${i}`);
+    return { kind, power };
+  });
 }
 
 /** Return the junction values of 100 spells as the game stores them (HP is divided by 100). */

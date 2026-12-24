@@ -1,3 +1,4 @@
+import { effectText } from '@/i18n/format';
 import { totalEffect } from '@/logic/junctions';
 import { groupOfStat, slotsOfStat } from '@/logic/slots';
 import { ALL_SPELLS, type Effect, effectsOf } from '@/logic/spells';
@@ -28,7 +29,8 @@ const stateOf = (stat: Stat, total: number, previous: number) => {
 
 /** The sum of the junctions of a stat, for each element or status. */
 export function EffectTotals({ stat }: { stat: Stat }) {
-  const { effects, ui } = useMessages();
+  const messages = useMessages();
+  const { effects } = messages;
   const slots = slotsOfStat(stat);
   return (
     <ul class={styles.totals}>
@@ -39,19 +41,13 @@ export function EffectTotals({ stat }: { stat: Stat }) {
           total,
           totalEffect(junctions.value, slots, effect),
         );
-        const text =
-          state === 'absorb'
-            ? `${ui.absorb} ${total - 100}%`
-            : stat === StatusStat.def && total >= 100
-              ? ui.immune
-              : `${total}%`;
         return (
           <li key={effect} class={styles.total} data-state={state}>
             <span class={styles.name}>
               <EffectIcon effect={effect} stat={stat} />
               {effects[effect]}
             </span>
-            <span>{text}</span>
+            <span>{effectText(messages, stat, total)}</span>
             <Bar
               class={styles.bar}
               width={Math.min(100, total)}

@@ -1,0 +1,144 @@
+.bar {
+  --thumb: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.step {
+  flex: none;
+  width: 44px;
+  padding: 0;
+  font-size: 24px;
+}
+
+.step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.line {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.discs {
+  display: flex;
+}
+
+.disc {
+  flex: 0 1 0;
+  min-width: 0;
+  color: var(--text-dim);
+}
+
+.disc[data-current] {
+  color: var(--accent);
+}
+
+.label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 30px;
+  padding: 0 8px 2px 4px;
+  color: inherit;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .label {
+    min-height: 44px;
+  }
+}
+
+@media (hover: hover) {
+  .label:hover {
+    color: var(--text);
+  }
+}
+
+.points {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-left: 2px solid var(--text-dim);
+}
+
+.disc:last-child .points {
+  border-right: 2px solid var(--text-dim);
+}
+
+.points span {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  background: #0c0c0c;
+}
+
+.points span::after {
+  position: absolute;
+  inset: 3px calc(50% - 1px);
+  background: var(--text-weak);
+  content: "";
+}
+
+.points [data-past] {
+  background: #2f7fa6;
+}
+
+.points [data-past]::after {
+  background: var(--text);
+}
+
+/* The browser keeps the thumb inside the slider, so the slider starts and ends at the centres of
+   the first and the last mark, plus half a thumb. */
+.slider {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% / var(--points) - var(--thumb) / 2);
+  width: calc(100% - 100% / var(--points) + var(--thumb));
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 32px;
+  border: 2px solid #1a1a1a;
+  border-radius: 0;
+  background: var(--accent);
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: 32px;
+  border: 2px solid #1a1a1a;
+  border-radius: 0;
+  background: var(--accent);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+}
+
+@media (width < 700px) {
+  .bar {
+    display: none;
+  }
+}

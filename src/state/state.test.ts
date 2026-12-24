@@ -1,13 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Page } from '@/i18n/routes';
 import { ElementalStat } from '@/models/stat';
 import { connectBrowser, STORAGE_KEY } from './browser';
 import {
   comparedSpell,
   drop,
+  enemyDetail,
+  enemyHash,
   held,
   hiddenSpells,
   hideAllSpells,
   hover,
+  isEventHidden,
   junction,
   junctionFromTable,
   junctions,
@@ -16,15 +20,20 @@ import {
   moveOver,
   nextJunctions,
   park,
+  partyLevels,
+  revealEvent,
   selectedSlot,
   selectSlot,
+  selectStory,
+  setLevel,
   showAllSpells,
   showGroup,
-  shownStat,
+  showSpoilers,
+  situation,
   slotForStat,
-  sortedStat,
+  spellDetail,
+  spellSort,
   toggleInSelectedSlot,
-  toggleSort,
   visibleCount,
   visibleTab,
 } from './store';
@@ -129,21 +138,21 @@ describe('movement', () => {
 });
 
 it('toggleSort starts and stops the sort by a stat', () => {
-  toggleSort(ElementalStat.def);
-  expect(sortedStat.value).toBe('elemDef');
-  expect(shownStat.value).toBe('elemDef');
-  toggleSort(ElementalStat.def);
-  expect(sortedStat.value).toBeNull();
-  expect(shownStat.value).toBe('elemDef');
+  spellSort.toggle(ElementalStat.def);
+  expect(spellSort.sorted.value).toBe('elemDef');
+  expect(spellSort.shown.value).toBe('elemDef');
+  spellSort.toggle(ElementalStat.def);
+  expect(spellSort.sorted.value).toBeNull();
+  expect(spellSort.shown.value).toBe('elemDef');
 });
 
 it('a different group of stats stops the sort', () => {
-  toggleSort(ElementalStat.def);
+  spellSort.toggle(ElementalStat.def);
   showGroup('elements');
-  expect(sortedStat.value).toBe('elemDef');
+  expect(spellSort.sorted.value).toBe('elemDef');
   showGroup('status');
-  expect(sortedStat.value).toBeNull();
-  expect(shownStat.value).toBe('stAtk');
+  expect(spellSort.sorted.value).toBeNull();
+  expect(spellSort.shown.value).toBe('stAtk');
 });
 
 it('the filter shows all or none', () => {
@@ -154,10 +163,20 @@ it('the filter shows all or none', () => {
   expect(visibleCount.value).toBe(0);
 });
 
+it('the pointer does not change the details that a dialog shows', () => {
+  layout.value = 'phone';
+  spellDetail.lock('ultima');
+  spellDetail.preview('aero');
+  expect(spellDetail.shown.value).toBe('ultima');
+  spellDetail.open.value = false;
+  spellDetail.preview('aero');
+  expect(spellDetail.shown.value).toBe('aero');
+});
+
 describe('connectBrowser', () => {
   let disconnect = () => {};
-  const connect = () => {
-    disconnect = connectBrowser();
+  const connect = (page: Page = 'builder') => {
+    disconnect = connectBrowser(page);
   };
   afterEach(() => {
     disconnect();
@@ -178,12 +197,50 @@ describe('connectBrowser', () => {
     expect(saved().junctions).toEqual({ hp: 'full', str: 'aura' });
   });
 
-  it.each(['{', '7', '{"junctions":3}'])('ignores bad data: %s', (data) => {
-    localStorage.setItem(STORAGE_KEY, data);
+  it('restores and saves the settings of the game', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        spoilers: false,
+        story: 65,
+        party: 100,
+        revealed: [65, 66],
+        levels: { squall: 12, zell: 101, x: 3 },
+        fighters: ['squall', 'x'],
+      }),
+    );
     connect();
-    expect(junctions.value).toEqual({});
-    expect([...hiddenSpells.value]).toEqual(['apocalypse']);
+    expect(situation.value).toEqual({ story: 65, average: 12 });
+    expect(partyLevels.value).toEqual({ squall: 12 });
+    setLevel('zell', 21);
+    expect(situation.value.average).toBe(16);
+    selectStory(117);
+    expect(isEventHidden(65)).toBe(false);
+    expect(isEventHidden(92)).toBe(false);
+    expect(isEventHidden(117)).toBe(true);
+    expect(isEventHidden(122)).toBe(true);
+    revealEvent(117);
+    expect(saved()).toMatchObject({
+      spoilers: false,
+      story: 117,
+      party: null,
+      revealed: [65, 117],
+      levels: { squall: 12, zell: 21 },
+      fighters: ['squall', 'zell'],
+    });
   });
+
+  it.each(['{', '7', '{"junctions":3,"story":25,"levels":7,"fighters":1}'])(
+    'ignores bad data: %s',
+    (data) => {
+      localStorage.setItem(STORAGE_KEY, data);
+      connect();
+      expect(junctions.value).toEqual({});
+      expect([...hiddenSpells.value]).toEqual(['apocalypse']);
+      expect(situation.value).toEqual({ story: 4050, average: null });
+      expect(showSpoilers.value).toBe(true);
+    },
+  );
 
   it('works without storage', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
@@ -202,7 +259,35 @@ describe('connectBrowser', () => {
     expect(location.hash).toBe('');
     disconnect();
     location.hash = '#elemDef';
-    connect();
-    expect(sortedStat.value).toBe('elemDef');
+    connect('spellList');
+    expect(spellSort.sorted.value).toBe('elemDef');
+    disconnect();
+    location.hash = '#ultima';
+    connect('spellList');
+    expect(spellDetail.locked.value).toBe('ultima');
+    disconnect();
+    location.hash = '#ifrit';
+    connect('enemyList');
+    expect(enemyDetail.locked.value).toBe('ifrit');
+  });
+
+  it('has links to hidden enemies that do not show the name', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ spoilers: false, story: 92 }),
+    );
+    connect('enemyList');
+    const hash = enemyHash('tonberry-king');
+    expect(hash).toMatch(/^hidden-\d+$/);
+    expect(enemyHash('bite-bug')).toBe('bite-bug');
+    disconnect();
+    location.hash = `#${hash}`;
+    connect('enemyList');
+    expect(enemyDetail.locked.value).toBe('tonberry-king');
+    disconnect();
+    enemyDetail.reset();
+    location.hash = '#hidden-999';
+    connect('enemyList');
+    expect(enemyDetail.locked.value).toBeNull();
   });
 });

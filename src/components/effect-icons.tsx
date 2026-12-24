@@ -7,6 +7,7 @@ import {
 } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import type { Stat } from '@/models/stat';
+import type { BattleStatus, Status } from '@/models/status';
 import styles from './effect-icons.module.css';
 import { useMessages } from './messages-context';
 
@@ -29,6 +30,17 @@ export function EffectIcon({
     <span role="img" aria-label={label} {...attributes} />
   ) : (
     <span aria-hidden="true" {...attributes} />
+  );
+}
+
+export function StatusIcon({ status }: { status: Status | BattleStatus }) {
+  return (
+    <span
+      aria-hidden="true"
+      class={styles.icon}
+      data-effect={status}
+      data-round
+    />
   );
 }
 

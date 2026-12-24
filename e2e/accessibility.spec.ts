@@ -27,15 +27,10 @@ const isPhone = () => test.info().project.name === 'phone';
 const onlyOn = (...devices: string[]) =>
   test.skip(!devices.includes(test.info().project.name), 'Different device');
 
-const openFilter = async (page: Page) => {
+const openSettings = async (page: Page) => {
   if (isPhone()) await button(page, 'Menu').click();
-  await page
-    .getByRole('button', { name: /^Filter/ })
-    .last()
-    .click();
-  await expect(
-    page.getByRole('dialog', { name: 'Filter spells' }),
-  ).toBeVisible();
+  await page.getByRole('button', { name: 'Settings' }).last().click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
 };
 
 for (const language of LANGUAGES) {
@@ -56,7 +51,7 @@ for (const name of PAGES) {
     await expect(page.getByRole('main')).toHaveCount(1);
     await expect(page.getByRole('banner')).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await expect(page.locator('a[aria-current="page"]')).toHaveCount(1);
+    await expect(page.locator('[aria-current="page"]')).toHaveCount(1);
     const levels = await page
       .getByRole('heading')
       .evaluateAll((all) => all.map(({ tagName }) => Number(tagName[1])));
@@ -84,7 +79,7 @@ for (const name of PAGES) {
 }
 
 test.describe('the states of the pages have no defects', () => {
-  const { builder, all, best } = PATHS.en;
+  const { builder, spellList, best, enemyList } = PATHS.en;
   const state = { junctions: JUNCTIONS };
 
   test.afterEach(async ({ page }) => {
@@ -111,8 +106,8 @@ test.describe('the states of the pages have no defects', () => {
   test('value under the mouse', async ({ page }) => {
     onlyOn('computer');
     await open(page, builder, state);
-    await button(page, 'Holy, HP: 3800').hover();
-    await expect(button(page, /^HP: Holy 3800/)).toBeVisible();
+    await button(page, 'Holy, HP: 3,800').hover();
+    await expect(button(page, /^HP: Holy 3,800/)).toBeVisible();
   });
 
   test('spell under the mouse', async ({ page }) => {
@@ -131,24 +126,198 @@ test.describe('the states of the pages have no defects', () => {
 
   test('menu', async ({ page }) => {
     onlyOn('phone');
-    await open(page, all, state);
+    await open(page, spellList, state);
     await button(page, 'Menu').click();
     await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
   });
 
-  test('filter', async ({ page }) => {
-    await open(page, all, state);
-    await openFilter(page);
+  test('breadcrumb', async ({ page }) => {
+    await open(page, spellList, state);
+    await button(page, 'Spells list').click();
+    await expect(
+      page.getByRole('link', { name: 'Best junctions' }),
+    ).toBeVisible();
   });
+
+  for (const query of ['', 'ultim', 'zzz'])
+    test(`search of "${query}"`, async ({ page }) => {
+      await open(page, spellList, state);
+      await button(page, 'Search').click();
+      await page.getByRole('combobox').fill(query);
+    });
+
+  for (const enemy of [
+    'ifrit',
+    'bite-bug',
+    'omega-weapon',
+    'ultimecia-last-form-lower-part',
+  ])
+    test(`details of ${enemy}`, async ({ page }) => {
+      await open(page, `${enemyList}#${enemy}`);
+      await expect(page.getByRole('heading', { level: 3 })).toBeVisible();
+    });
+
+  test('3D model', async ({ page }) => {
+    await open(page, `${enemyList}#bomb`);
+    await button(page, /^Show the 3D model/).click();
+    await expect(button(page, 'Zoom in')).toBeEnabled();
+  });
+
+  test('settings', async ({ page }) => {
+    await open(page, spellList, state);
+    await openSettings(page);
+  });
+
+  test('bar of the story', async ({ page }) => {
+    onlyOn('computer', 'tablet');
+    await open(page, enemyList, { spoilers: false });
+    await openSettings(page);
+    const bar = page.getByRole('slider', { name: 'Story point' });
+    const box = await bar.boundingBox();
+    if (!box) throw new Error('The bar is not visible');
+    await bar.click({ position: { x: box.width / 2, y: box.height / 2 } });
+    await expect(bar).toHaveValue('22');
+    await expect(button(page, 'Show the name')).toBeVisible();
+  });
+
+  test('parties of a story point', async ({ page }) => {
+    await open(page, enemyList, { spoilers: false, story: 92 });
+    await openSettings(page);
+    await page.getByRole('radio').nth(2).check();
+    await expect(
+      page.getByRole('spinbutton', { name: 'Level of Selphie' }),
+    ).toBeVisible();
+    const portraits = page.getByRole('dialog').locator('img');
+    expect(
+      await portraits.evaluateAll((all) =>
+        all.every((image) => (image as HTMLImageElement).naturalWidth === 32),
+      ),
+    ).toBe(true);
+  });
+
+  test('note about Apocalypse', async ({ page }) => {
+    await open(page, spellList);
+    await openSettings(page);
+    const spell = page.locator('label', { hasText: 'Apocalypse' });
+    if (test.info().project.name === 'computer') await spell.hover();
+    else await spell.tap();
+    const note = page.getByRole('tooltip').filter({ hasText: 'Apocalypse' });
+    await expect(note).toBeVisible();
+    await expect(note).toBeInViewport({ ratio: 1 });
+  });
+
+  test('types of encounter and dim enemies in the table', async ({ page }) => {
+    await open(page, enemyList, { spoilers: false, story: 648 });
+    const table = page.getByRole('table');
+    await expect(
+      table.getByRole('button', { name: 'NORG Pod' }),
+    ).toHaveAccessibleDescription(/^You cannot find/);
+    const icon = table.getByRole('button', { name: 'Boss' }).first();
+    await icon.scrollIntoViewIfNeeded();
+    if (test.info().project.name === 'computer') await icon.hover();
+    else await icon.tap();
+    const note = page
+      .getByRole('tooltip')
+      .filter({ hasText: 'Boss:', visible: true });
+    await expect(note).toHaveCount(1);
+    await expect(note).toBeInViewport({ ratio: 1 });
+    if (test.info().project.name !== 'computer')
+      await expect(page.locator('tr[data-selected]')).toHaveCount(0);
+  });
+
+  for (const title of ['Story points', 'Script'])
+    test(`note about "${title}" of an enemy`, async ({ page }) => {
+      await open(page, `${enemyList}#ifrit`);
+      const icon = button(page, `More information: ${title}`);
+      await icon.scrollIntoViewIfNeeded();
+      if (test.info().project.name === 'computer') await icon.hover();
+      else await icon.tap();
+      const note = page.getByRole('tooltip').filter({ visible: true });
+      await expect(note).toHaveCount(1);
+      await expect(note).toBeInViewport({ ratio: 1 });
+    });
+
+  test('hidden story points of an enemy', async ({ page }) => {
+    await open(page, `${enemyList}#elite-soldier`, {
+      spoilers: false,
+      story: 1750,
+    });
+    await expect(button(page, /^Hidden event/).first()).toBeVisible();
+  });
+
+  test('note about the spoilers', async ({ page }) => {
+    await open(page, spellList);
+    await openSettings(page);
+    const info = button(page, 'More information');
+    const note = page
+      .getByRole('tooltip')
+      .filter({ hasText: 'Without spoilers' });
+    await expect(note).toBeHidden();
+    if (test.info().project.name === 'computer') await info.hover();
+    else await info.tap();
+    await expect(note).toBeVisible();
+    await expect(note).toBeInViewport({ ratio: 1 });
+  });
+
+  for (const [path, spell, type] of [
+    [spellList, 'Cura', 'Story enemy'],
+    [spellList, 'Ultima', 'Optional boss'],
+    [best, 'Ultima', 'Optional boss'],
+  ])
+    test(`${type} in the details of ${spell} in ${path}`, async ({ page }) => {
+      await open(page, path);
+      await button(page, new RegExp(`\\b${spell}\\b`)).click();
+      const icon = button(page, type);
+      if (test.info().project.name === 'computer') await icon.hover();
+      else await icon.tap();
+      const note = page
+        .getByRole('tooltip')
+        .filter({ hasText: `${type}:`, visible: true });
+      await expect(note).toHaveCount(1);
+      await expect(note).toBeInViewport({ ratio: 1 });
+      const [from, to] = [await icon.boundingBox(), await note.boundingBox()];
+      if (!from || !to) throw new Error('The icon or its text has no box');
+      const below = to.y - from.y - from.height;
+      const above = from.y - to.y - to.height;
+      expect(Math.max(below, above)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(below, above)).toBeLessThan(12);
+    });
+
+  test('story points', async ({ page }) => {
+    onlyOn('phone');
+    await open(page, enemyList, { spoilers: false, story: 0 });
+    await openSettings(page);
+    await button(page, /Change$/).click();
+    await button(page, 'Back').click();
+    await button(page, 'Disc 2').click();
+    await button(page, /^Hidden event 1\./).click();
+    await expect(
+      page
+        .getByRole('dialog', { name: 'Story point' })
+        .getByRole('button', { name: /^After/ }),
+    ).toBeVisible();
+  });
+
+  for (const path of [spellList, best])
+    test(`enemies out of the range of the party in ${path}`, async ({
+      page,
+    }) => {
+      const party = { levels: { squall: 10 }, fighters: ['squall'] };
+      await open(page, path, { ...state, ...party, story: 1750 });
+      await button(page, 'Meteor').click();
+      await expect(
+        page.getByText('Out of your level range').filter({ visible: true }),
+      ).toBeVisible();
+    });
 
   for (const name of ['Elements', 'Status'])
     test(`columns of ${name}`, async ({ page }) => {
       onlyOn('tablet');
-      await open(page, all, state);
+      await open(page, spellList, state);
       await button(page, name).click();
     });
 
-  for (const path of [all, best])
+  for (const path of [spellList, best])
     for (const spell of ['Ultima', 'Holy'])
       test(`details of ${spell} in ${path}`, async ({ page }) => {
         await open(page, path, state);
@@ -159,10 +328,10 @@ test.describe('the states of the pages have no defects', () => {
       });
 });
 
-for (const name of ['builder', 'all', 'best'] as const)
+for (const name of ['builder', 'spellList', 'best'] as const)
   test(`${PATHS.en[name]} has no defects without spells`, async ({ page }) => {
     await open(page, PATHS.en[name]);
-    await openFilter(page);
+    await openSettings(page);
     await button(page, 'None').click();
     await button(page, 'Close').click();
     expect(await accessibilityDefects(page)).toEqual([]);
@@ -224,23 +393,23 @@ test.describe('keyboard', () => {
       'aria-pressed',
       'true',
     );
-    await button(page, 'Unlock').focus();
     await page.keyboard.press('Enter');
-    await expect(
-      page.getByRole('link', { name: 'Use in the builder' }),
-    ).toBeFocused();
+    await expect(button(page, 'Ultima')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   });
 
   for (const key of ['Escape', 'Close'])
-    test(`the filter keeps the focus and gives it back (${key})`, async ({
+    test(`the settings keep the focus and give it back (${key})`, async ({
       page,
     }) => {
       onlyOn('computer');
-      await open(page, PATHS.en.all);
-      const opener = button(page, /^Filter spells/);
+      await open(page, PATHS.en.spellList);
+      const opener = button(page, 'Settings');
       await opener.focus();
       await page.keyboard.press('Enter');
-      const dialog = page.getByRole('dialog', { name: 'Filter spells' });
+      const dialog = page.getByRole('dialog', { name: 'Settings' });
       await expect(dialog.locator(':focus')).toHaveCount(1);
       await page.keyboard.press('Shift+Tab');
       const isOutside = await page.evaluate(
@@ -257,13 +426,49 @@ test.describe('keyboard', () => {
       await expect(dialog).toBeHidden();
       await expect(opener).toBeFocused();
     });
+
+  test('moves along the bar of the story', async ({ page }) => {
+    onlyOn('computer');
+    await open(page, PATHS.en.enemyList);
+    await openSettings(page);
+    const bar = page.getByRole('slider', { name: 'Story point' });
+    await bar.focus();
+    await page.keyboard.press('Home');
+    await expect(bar).toHaveAttribute('aria-valuetext', 'Start of disc 1');
+    await page.keyboard.press('ArrowRight');
+    await expect(bar).toHaveValue('1');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('rowheader')).toHaveCount(6);
+  });
+
+  test('selects a point of the story', async ({ page }) => {
+    onlyOn('phone');
+    await open(page, PATHS.en.enemyList);
+    await openSettings(page);
+    const story = button(page, /Change$/);
+    await story.focus();
+    await page.keyboard.press('Enter');
+    const picker = page.getByRole('dialog', { name: 'Story point' });
+    await picker.getByRole('button', { name: 'Disc 1' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(
+      picker.getByRole('button', { name: 'Start of disc 1' }),
+    ).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(picker).toBeHidden();
+    await expect(story).toBeFocused();
+    await expect(story).toContainText('Start of disc 1');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('rowheader')).toHaveCount(6);
+  });
 });
 
 test('a screen reader gets the effect of a junction', async ({ page }) => {
   onlyOn('computer');
   await open(page, PATHS.en.builder, { junctions: { hp: 'full' } });
-  await button(page, 'Ultima, HP: 6000').hover();
+  await button(page, 'Ultima, HP: 6,000').hover();
   await expect(page.locator('[aria-live="polite"]').first()).toContainText(
-    'HP 4800 → 6000',
+    'HP 4,800 → 6,000',
   );
 });

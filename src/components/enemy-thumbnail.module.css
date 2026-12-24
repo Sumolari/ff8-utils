@@ -1,0 +1,10 @@
+.thumbnail {
+  flex: none;
+  filter: brightness(1.4);
+  width: var(--size);
+  height: var(--size);
+  background:
+    url("/models/thumbnails.webp") calc(var(--column) * -1 * var(--size))
+    calc(var(--row) * -1 * var(--size)) / calc(var(--columns) * var(--size))
+    auto no-repeat;
+}

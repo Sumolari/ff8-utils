@@ -1,4 +1,4 @@
-import { filterOpen, visibleCount } from '@/state/store';
+import { settingsOpen, visibleCount } from '@/state/store';
 import { useMessages } from './messages-context';
 import styles from './no-spells.module.css';
 
@@ -12,7 +12,7 @@ export function NoSpells() {
         type="button"
         class="button"
         onClick={() => {
-          filterOpen.value = true;
+          settingsOpen.value = true;
         }}
       >
         {ui.filter}

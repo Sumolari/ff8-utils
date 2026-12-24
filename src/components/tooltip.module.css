@@ -1,0 +1,46 @@
+/* A fixed position goes out of a scrolled area, which would cut the text. */
+.tooltip {
+  position: fixed;
+  position-area: bottom span-right;
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-block flip-inline;
+  z-index: 3;
+  visibility: hidden;
+  width: max-content;
+  max-width: 280px;
+  margin-block: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--selected);
+  background: #141414;
+  color: var(--text);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+
+/* Each text finds its own icon, although all the icons have the same anchor name. */
+.tip {
+  display: flex;
+  anchor-scope: --trigger;
+}
+
+.trigger {
+  color: inherit;
+  anchor-name: --trigger;
+}
+
+.trigger + .tooltip {
+  position-anchor: --trigger;
+}
+
+.trigger:is(:focus-visible, [aria-expanded="true"]) + .tooltip {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .trigger:hover + .tooltip {
+    visibility: visible;
+  }
+}

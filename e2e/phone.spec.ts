@@ -43,13 +43,13 @@ test('a drag shows the totals of the slot and the drop completes', async ({
   await expect(absorption).toBeHidden();
 });
 
-test('the menu opens a page and the list opens the details', async ({
+test('the breadcrumb opens a page and the list opens the details', async ({
   page,
 }) => {
   await page.goto(PATHS.es.builder);
-  await page.getByRole('button', { name: 'Menú' }).tap();
-  await page.getByRole('link', { name: 'Todos los enlaces' }).tap();
-  await expect(page).toHaveURL(PATHS.es.all);
+  await page.getByRole('button', { name: 'Simulador de enlaces' }).tap();
+  await page.getByRole('link', { name: 'Lista de magias' }).tap();
+  await expect(page).toHaveURL(PATHS.es.spellList);
   await page.getByRole('button', { name: 'Tornado' }).tap();
   const dialog = page.getByRole('dialog', { name: 'Magia' });
   await expect(dialog).toContainText('Sin enlazar');
@@ -68,7 +68,7 @@ test('a spell can go to a slot when no slot is selected', async ({ page }) => {
 });
 
 test('the list of a stat can be sorted by name', async ({ page }) => {
-  await page.goto(PATHS.en.all);
+  await page.goto(PATHS.en.spellList);
   const first = page.locator('tbody tr').first();
   const strength = page.getByRole('button', { name: 'STR', exact: true });
   await expect(first).toHaveText(/^Aero.*300$/s, { useInnerText: true });
@@ -76,4 +76,37 @@ test('the list of a stat can be sorted by name', async ({ page }) => {
   await expect(first).toHaveText(/^Ultima.*100$/s, { useInnerText: true });
   await strength.tap();
   await expect(first).toHaveText(/^Aero.*17$/s, { useInnerText: true });
+});
+
+test('two fingers zoom the 3D model above the details of an enemy', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${PATHS.es.enemyList}#bomb`);
+  await page.getByRole('button', { name: /^Mostrar el modelo 3D/ }).tap();
+  const dialog = page.getByRole('dialog', { name: 'Bom' });
+  await expect(dialog.getByRole('button', { name: 'Ampliar' })).toBeEnabled();
+  const canvas = dialog.getByRole('img');
+  const before = await canvas.screenshot();
+  const client = await page.context().newCDPSession(page);
+  const fingers = (type: 'touchStart' | 'touchMove', gap: number) =>
+    client.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: [
+        { x: 195, y: 300 - gap, id: 0 },
+        { x: 195, y: 300 + gap, id: 1 },
+      ],
+    });
+  await fingers('touchStart', 40);
+  for (const gap of [60, 80, 100]) await fingers('touchMove', gap);
+  await client.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  });
+  await expect
+    .poll(async () => (await canvas.screenshot()).equals(before))
+    .toBe(false);
+  await dialog.getByRole('button', { name: 'Cerrar' }).tap();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('dialog', { name: 'Enemigo' })).toBeVisible();
 });

@@ -208,6 +208,10 @@ export const levelRanges = <T>(
   return ranges.filter(({ entries }) => entries.length > 0);
 };
 
+/** The scripts compare the number of the group, from 0 to 2, and not the level. */
+export const levelGroupOf = (enemy: EnemyName, level: number) =>
+  ENEMIES[enemy].levelGroups.findLastIndex((first) => level >= first);
+
 /** The spells and the Guardian Forces that an enemy has at some levels. */
 export const drawsAt = (enemy: EnemyName, levels: number[]): string[] =>
   levelRanges(enemy, ENEMIES[enemy].draw, levels).flatMap(

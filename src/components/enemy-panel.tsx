@@ -181,7 +181,12 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
           </Group>
           {!isHidden && (
             <Group title={script.title} hint={script.hint}>
-              <EnemyScript key={enemy} enemy={enemy} levels={levels} />
+              <EnemyScript
+                key={enemy}
+                enemy={enemy}
+                allLevels={allLevels}
+                levels={levels}
+              />
             </Group>
           )}
         </div>
@@ -222,6 +227,8 @@ function ElementGroups({ resistances, weaknesses }: ElementGroupsProps) {
     if (!element) return;
     const options = columnOptions(resistances.length, weaknesses.length);
     const update = () => {
+      // A dialog that is not open yet has no width.
+      if (!element.clientWidth) return;
       element.dataset.inRow = '';
       const hasSpace = options.some(([left, right]) => {
         element.style.setProperty('--resistance-columns', String(left));
@@ -232,8 +239,9 @@ function ElementGroups({ resistances, weaknesses }: ElementGroupsProps) {
     };
     update();
     document.fonts?.ready.then(update);
-    addEventListener('resize', update);
-    return () => removeEventListener('resize', update);
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
   });
   return (
     <div ref={groups} class={styles.elements}>

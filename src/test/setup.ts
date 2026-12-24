@@ -3,13 +3,20 @@ import { cleanup } from '@testing-library/preact';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { resetStore } from '@/state/store';
 
-// jsdom has no media queries, no modal dialogs and no scroll.
+// jsdom has no media queries, no layout, no modal dialogs and no scroll.
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
     addEventListener: () => {},
     removeEventListener: () => {},
   }));
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
   HTMLDialogElement.prototype.showModal = function showModal() {
     this.open = true;
   };

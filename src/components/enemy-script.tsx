@@ -9,6 +9,7 @@ import {
   type EnemyName,
   isEnemy,
   type LevelRange,
+  levelGroupOf,
   levelRanges,
 } from '@/logic/enemies';
 import { isSpell } from '@/logic/spells';
@@ -79,7 +80,9 @@ const capitalized = (text: string) => text[0].toUpperCase() + text.slice(1);
 
 interface Subject {
   enemy: EnemyName;
-  /** The levels that the enemy can have. */
+  /** The levels at which the enemy can get to this part of the script. */
+  allLevels: number[];
+  /** Those that it can have with the present party. */
   levels: number[];
 }
 interface Place extends Subject {
@@ -88,7 +91,7 @@ interface Place extends Subject {
 }
 
 /** What the enemy does in the battle, from the script of the game. */
-export function EnemyScript({ enemy, levels }: Subject) {
+export function EnemyScript(subject: Subject) {
   const { script } = useMessages();
   useEffect(() => {
     loadScripts();
@@ -97,7 +100,7 @@ export function EnemyScript({ enemy, levels }: Subject) {
   if (all === null || all === 'loading') return <p>{script.loading}</p>;
   if (all === 'failed') return <p>{script.error}</p>;
   const parts = PARTS.flatMap((part) => {
-    const steps = all[enemy][part];
+    const steps = all[subject.enemy][part];
     return steps ? [{ part, steps }] : [];
   });
   return (
@@ -106,7 +109,7 @@ export function EnemyScript({ enemy, levels }: Subject) {
       {parts.map(({ part, steps }) => (
         <section key={part} class={styles.part}>
           <h5>{script.parts[part]}</h5>
-          <Steps steps={steps} enemy={enemy} levels={levels} isLast />
+          <Steps steps={steps} {...subject} isLast />
         </section>
       ))}
     </>
@@ -243,53 +246,118 @@ const COMPARE: Record<Comparison, (a: number, b: number) => boolean> = {
 /** The levels for which a condition on the level group is true. */
 function rangesOf(
   { comparison = '==', value }: Condition,
-  { enemy, levels }: Subject,
+  { enemy, allLevels }: Subject,
 ): LevelRange<string>[] {
   const isTrue = (group: number) => COMPARE[comparison](group, Number(value));
   const entries = (group: number) => (isTrue(group) ? ['level'] : []);
-  return levelRanges(enemy, [entries(0), entries(1), entries(2)], levels);
+  return levelRanges(enemy, [entries(0), entries(1), entries(2)], allLevels);
+}
+
+/** The levels that can get to each branch. A branch with only level conditions takes all of its levels. */
+function levelsOfBranches(
+  branches: Branch[],
+  enemy: EnemyName,
+  levels: number[],
+) {
+  let rest = levels;
+  return branches.map(({ when = [] }) => {
+    const conditions = when.filter(({ type }) => type === 'levelGroup');
+    const own = rest.filter((level) =>
+      conditions.every(({ comparison = '==', value }) =>
+        COMPARE[comparison](levelGroupOf(enemy, level), Number(value)),
+      ),
+    );
+    if (conditions.length === when.length)
+      rest = rest.filter((level) => !own.includes(level));
+    return own;
+  });
+}
+
+/** The look and the note of a part that the present party cannot see. The parts inside it do not repeat them. */
+function useDim(isDim: boolean) {
+  const { ui } = useMessages();
+  if (!isDim) return { props: {}, note: null };
+  return {
+    props: { class: styles.outOfRange, title: ui.outOfRange },
+    note: <span class="visually-hidden"> ({ui.outOfRange})</span>,
+  };
 }
 
 function Branches({ branches, ...place }: Place & { branches: Branch[] }) {
-  const { script } = useMessages();
-  const possible = branches.filter(({ when = [] }) =>
-    when.every(
-      (condition) =>
-        condition.type !== 'levelGroup' || rangesOf(condition, place).length,
-    ),
+  const { enemy, allLevels, levels } = place;
+  const all = levelsOfBranches(branches, enemy, allLevels);
+  const own = levelsOfBranches(branches, enemy, levels);
+  const possible = branches
+    .map((branch, index) => ({
+      branch,
+      place: { ...place, allLevels: all[index], levels: own[index] },
+    }))
+    .filter(({ place }) => place.allLevels.length);
+  return (
+    <>
+      {possible.map(({ branch, place: inside }, index) => (
+        <OneBranch
+          // biome-ignore lint/suspicious/noArrayIndexKey: the branches of a script do not move.
+          key={index}
+          branch={branch}
+          isFirst={index === 0}
+          isDim={levels.length > 0 && !inside.levels.length}
+          outside={place}
+          inside={inside}
+        />
+      ))}
+    </>
   );
-  if (possible.length && !possible[0].when)
+}
+
+interface OneBranchProps {
+  branch: Branch;
+  isFirst: boolean;
+  isDim: boolean;
+  /** The levels before the condition. */
+  outside: Place;
+  /** The levels for which the condition can be true. */
+  inside: Place;
+}
+
+function OneBranch({
+  branch: { when, steps },
+  isFirst,
+  isDim,
+  outside,
+  inside,
+}: OneBranchProps) {
+  const { flow } = useMessages().script;
+  const dim = useDim(isDim);
+  if (isFirst && !when)
     return (
-      <li>
-        <Steps steps={possible[0].steps} {...place} />
+      <li {...dim.props}>
+        {dim.note}
+        <Steps steps={steps} {...inside} />
       </li>
     );
   return (
-    <>
-      {possible.map(({ when, steps }, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: the branches of a script do not move.
-        <li key={index}>
-          <Nested
-            title={
-              <span class={styles.condition}>
-                {when ? (
-                  <RichText
-                    text={index ? script.flow.elseIf : script.flow.if}
-                    values={{
-                      conditions: <Conditions conditions={when} {...place} />,
-                    }}
-                  />
-                ) : (
-                  script.flow.else
-                )}
-              </span>
-            }
-            steps={steps}
-            {...place}
-          />
-        </li>
-      ))}
-    </>
+    <li {...dim.props}>
+      <Nested
+        title={
+          <span class={styles.condition}>
+            {when ? (
+              <RichText
+                text={isFirst ? flow.if : flow.elseIf}
+                values={{
+                  conditions: <Conditions conditions={when} {...outside} />,
+                }}
+              />
+            ) : (
+              flow.else
+            )}
+            {dim.note}
+          </span>
+        }
+        steps={steps}
+        {...inside}
+      />
+    </li>
   );
 }
 
@@ -588,10 +656,10 @@ function Ability({
   use,
   target,
   enemy,
+  allLevels,
   levels,
 }: Subject & { use: Use; target: ScriptTarget }) {
-  const messages = useMessages();
-  const { script } = messages;
+  const { script } = useMessages();
   const entries = (index: number) => {
     const ability = use[index];
     return ability ? [ability] : [];
@@ -599,50 +667,81 @@ function Ability({
   const ranges = levelRanges(
     enemy,
     [entries(0), entries(1), entries(2)],
-    levels,
+    allLevels,
   );
+  const isInRange = ({ from, to }: LevelRange<string>) =>
+    levels.some((level) => level >= from && level <= to);
+  const isDim = levels.length > 0 && !ranges.some(isInRange);
+  const dim = useDim(isDim && ranges.length > 0);
   if (!ranges.length)
     return <span class={styles.nothing}>{script.flow.nothing}</span>;
   const isForAllLevels =
     ranges.length === 1 &&
-    ranges[0].from === levels[0] &&
-    ranges[0].to === levels.at(-1);
+    ranges[0].from === allLevels[0] &&
+    ranges[0].to === allLevels.at(-1);
   return (
-    <span class={styles.ability}>
+    <span {...dim.props}>
+      <span class={styles.ability}>
+        <RichText
+          text={script.flow.action}
+          values={{
+            ability: ranges.map((range, index) => (
+              <Fragment key={range.from}>
+                {index > 0 && ', '}
+                <AbilityAt
+                  range={range}
+                  hasLevels={!isForAllLevels}
+                  isDim={levels.length > 0 && !isDim && !isInRange(range)}
+                />
+              </Fragment>
+            )),
+            target: (
+              <span class={targetColor(target)}>
+                <Target target={target} />
+              </span>
+            ),
+          }}
+        />
+        {dim.note}
+      </span>
+    </span>
+  );
+}
+
+interface AbilityAtProps {
+  range: LevelRange<string>;
+  hasLevels: boolean;
+  isDim: boolean;
+}
+
+function AbilityAt({
+  range: {
+    from,
+    to,
+    entries: [ability],
+  },
+  hasLevels,
+  isDim,
+}: AbilityAtProps) {
+  const messages = useMessages();
+  const dim = useDim(isDim);
+  const name = abilityName(messages, ability);
+  return (
+    <span {...dim.props}>
       <RichText
-        text={script.flow.action}
+        text={hasLevels ? messages.script.flow.levels : '{ability}'}
         values={{
-          ability: ranges.map(({ from, to, entries: [ability] }, index) => (
-            <Fragment key={from}>
-              {index > 0 && ', '}
-              <RichText
-                text={isForAllLevels ? '{ability}' : script.flow.levels}
-                values={{
-                  ability: ability.includes(':') ? (
-                    <Special id={ability.split(':')[1]}>
-                      {abilityName(messages, ability)}
-                    </Special>
-                  ) : (
-                    <b class={ability === 'physical' ? styles.physical : ''}>
-                      {abilityName(messages, ability)}
-                    </b>
-                  ),
-                  levels: (
-                    <Numbers
-                      text={rangeText(messages, from, to).toLowerCase()}
-                    />
-                  ),
-                }}
-              />
-            </Fragment>
-          )),
-          target: (
-            <span class={targetColor(target)}>
-              <Target target={target} />
-            </span>
+          ability: ability.includes(':') ? (
+            <Special id={ability.split(':')[1]}>{name}</Special>
+          ) : (
+            <b class={ability === 'physical' ? styles.physical : ''}>{name}</b>
+          ),
+          levels: (
+            <Numbers text={rangeText(messages, from, to).toLowerCase()} />
           ),
         }}
       />
+      {dim.note}
     </span>
   );
 }

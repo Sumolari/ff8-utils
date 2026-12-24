@@ -114,6 +114,33 @@
   --nothing: #bcbcbc;
 }
 
+/* The parts that the enemy cannot use with the levels of the party. */
+.outOfRange,
+.outOfRange .steps {
+  --dim: #8e8e8e;
+  --text: var(--dim);
+  --text-soft: var(--dim);
+  --text-dim: var(--dim);
+  --stat: var(--dim);
+  --number: var(--dim);
+  --counter: var(--dim);
+  --physical: var(--dim);
+  --special: var(--dim);
+  --enemy: var(--dim);
+  --one: var(--dim);
+  --several: var(--dim);
+  --attacker: var(--dim);
+  --conditional: var(--dim);
+  --other-enemy: var(--dim);
+  --nothing: var(--dim);
+
+  color: var(--dim);
+
+  & :is(.status, .withPicture) > :first-child {
+    opacity: 0.5;
+  }
+}
+
 .stat {
   color: var(--stat);
 }

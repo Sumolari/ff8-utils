@@ -102,6 +102,12 @@
   & .stats {
     grid-template-columns: repeat(2, minmax(min-content, 1fr));
   }
+
+  /* The other stats stay in pairs. */
+  & .level[data-wide],
+  & .level[data-wide] + .stat {
+    grid-column: 1 / -1;
+  }
 }
 
 .stat {

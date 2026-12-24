@@ -898,6 +898,28 @@ describe('script of an enemy', () => {
     );
   });
 
+  it.each([
+    [undefined, []],
+    [10, ['Fire (levels 20–29)', 'Fira (level 30+)']],
+    [20, ['Fira (level 30+)']],
+  ])(
+    'dims the abilities out of the range of a party of level %s',
+    async (level, dim) => {
+      saveState({
+        story: 92,
+        ...(level && { levels: { squall: level }, fighters: ['squall'] }),
+      });
+      const script = await openScript('Geezard');
+      const ability = script.getByText('Fira').closest('li') as HTMLElement;
+      const text = within(ability)
+        .queryAllByTitle('Out of your level range')
+        .map(({ textContent }) => textContent)
+        .join();
+      for (const name of ['Fire (levels 20–29)', 'Fira (level 30+)'])
+        expect(text.includes(name)).toBe((dim as string[]).includes(name));
+    },
+  );
+
   it('has links to the spells, and not to the other attacks', async () => {
     const script = await openScript('Diablos');
     for (const link of script.getAllByRole('link', { name: 'Demi' }))
@@ -1021,7 +1043,7 @@ describe('level of an enemy', () => {
     ['Diablos', 10, 'Lv 10', /^With the levels of your party, .* level 10\.$/],
     ['Grat', 10, 'Lv 8/12', /at level 8 or at level 12, never between them/],
     ['Geezard', 10, 'Lv 1–100', /at a random level from 1 to 100\./],
-    ['Imp', 100, 'Lv 1–100', /one of these levels: 1, 80, 95, or 100\./],
+    ['Imp', 100, 'Lv 1/80/95/100', /one of these levels: 1, 80, 95, or 100\./],
   ])(
     'of %s with a party of level %i is %s',
     async (enemy, level, text, hint) => {

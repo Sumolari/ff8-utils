@@ -6,6 +6,17 @@ import styles from './detail-panel.module.css';
 import { InfoTip } from './info-tip';
 import { useFormats, useMessages } from './messages-context';
 
+/** More levels than this do not fit next to the name, so only the lowest and the highest are visible. */
+const MAX_SEPARATE = 4;
+
+const isContinuous = (levels: number[]) =>
+  Math.max(...levels) - levels[0] + 1 === levels.length;
+
+const levelsText = (levels: number[]) =>
+  levels.length > MAX_SEPARATE || (levels.length > 2 && isContinuous(levels))
+    ? `${levels[0]}–${levels.at(-1)}`
+    : levels.join('/');
+
 /** How the game selects the level of the enemy. */
 function useLevelHint(enemy: EnemyName) {
   const { ui } = useMessages();
@@ -25,11 +36,10 @@ function useLevelHint(enemy: EnemyName) {
     return fill(text, { level: to });
   }
   if (situation.value.average === null) return ui.levelWithoutParty;
-  const isRange = to - from + 1 === levels.length;
   const text =
     levels.length === 2
       ? ui.levelEither
-      : isRange
+      : isContinuous(levels)
         ? ui.levelRandom
         : ui.levelOptions;
   return `${fill(text, { from, to, levels: formatOptions(levels) })} ${fill(ui.levelOfStats, { level: to })}`;
@@ -47,20 +57,20 @@ export function EnemyLevel({ enemy, isInStats }: Props) {
   const id = useId();
   const hint = useLevelHint(enemy);
   const levels = enemyLevels(enemy);
-  const from = levels[0];
-  const to = Math.max(...levels);
-  const hasRange = situation.value.average !== null && from !== to;
+  const text =
+    situation.value.average === null
+      ? String(Math.max(...levels))
+      : levelsText(levels);
+  const isLong = text.split('/').length > 2;
   const level = (
     <InfoTip id={id} text={hint} class={styles.levelTip}>
-      <span>{ui.levelShort}</span>{' '}
-      <span class={styles.value}>
-        {hasRange && `${from}${levels.length === 2 ? '/' : '–'}`}
-        {to}
-      </span>
+      <span>{ui.levelShort}</span> <span class={styles.value}>{text}</span>
     </InfoTip>
   );
   return isInStats ? (
-    <li class={styles.level}>{level}</li>
+    <li class={styles.level} data-wide={isLong || undefined}>
+      {level}
+    </li>
   ) : (
     <div class={styles.level}>{level}</div>
   );

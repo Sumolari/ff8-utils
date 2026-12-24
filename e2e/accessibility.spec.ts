@@ -179,7 +179,7 @@ test.describe('the states of the pages have no defects', () => {
     });
     const spell = page.getByRole('link', { name: 'Thundaga' });
     await spell.scrollIntoViewIfNeeded();
-    await expect(page.getByTitle('Out of your level range')).toHaveCount(6);
+    await expect(page.getByTitle('Out of your level range')).toHaveCount(7);
   });
 
   test('note about the level of an enemy', async ({ page }) => {

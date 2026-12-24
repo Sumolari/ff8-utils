@@ -110,3 +110,28 @@ test('two fingers zoom the 3D model above the details of an enemy', async ({
   await expect(dialog).toBeHidden();
   await expect(page.getByRole('dialog', { name: 'Enemigo' })).toBeVisible();
 });
+
+test('the resistances and the levels of an enemy are not cut', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'ff8-utils.state',
+      '{"story":4000,"levels":{"squall":100},"fighters":["squall"]}',
+    ),
+  );
+  await page.goto(`${PATHS.es.enemyList}#imp`);
+  const dialog = page.getByRole('dialog', { name: 'Enemigo' });
+  await expect(dialog.getByText('1/80/95/100', { exact: true })).toBeVisible();
+  const model = dialog.getByRole('button', { name: /modelo/i }).first();
+  await expect(model).toBeVisible();
+  for (const text of ['debilidad elemental', 'Sacro', '200%'])
+    await expect(
+      dialog.getByText(text, { exact: true }).first(),
+    ).toBeInViewport({
+      ratio: 1,
+    });
+  const hp = await dialog.getByText('11.400').boundingBox();
+  const picture = await model.boundingBox();
+  expect(hp && hp.x + hp.width).toBeLessThan(picture?.x ?? 0);
+});

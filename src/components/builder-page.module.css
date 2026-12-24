@@ -91,7 +91,7 @@
   font-size: 20px;
 }
 
-.toolbar .release {
+.builder .release {
   border-color: var(--remove);
   color: var(--remove);
 }
@@ -160,7 +160,7 @@
 }
 
 @media (hover: hover) {
-  .toolbar .release:hover {
+  .builder .release:hover {
     border-color: var(--remove-hover);
     color: var(--remove-hover);
   }

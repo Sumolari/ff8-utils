@@ -11,7 +11,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  height: 340px;
+  height: 412px;
   max-height: 100%;
   padding: 16px;
   container: panel / inline-size;
@@ -128,6 +128,11 @@
   }
 }
 
+.none {
+  padding: 4px 12px;
+  color: var(--text-dim);
+}
+
 .list li:nth-child(n + 6) {
   display: none;
 }
@@ -149,12 +154,24 @@
   }
 }
 
-/* The window of the spell is the last one of the grid. */
 @media (width >= 1240px) and (pointer: fine) {
+  .spell,
+  .showAll {
+    min-height: 34px;
+  }
+}
+
+/*
+ * All the lists and the spell fit without a scroll, with the spell at the top right. Each list has
+ * 48px and 34px for each spell, so the height of the page gives the number of spells: the grid has
+ * 4 rows of lists, or 3 if the page is wide. If the page is too low, the lists scroll as on the tablet.
+ */
+@media (width >= 1240px) and (pointer: fine) and (height >= 762px),
+  (width >= 1440px) and (pointer: fine) and (height >= 590px) {
   .page {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-content: start;
+    grid-template-columns: repeat(var(--columns, 5), minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: 22px 12px;
   }
 
@@ -169,59 +186,86 @@
   }
 
   .panel {
-    grid-column: span 2;
+    grid-area: 1 / -3 / span var(--panel-rows, 3) / -1;
     align-self: stretch;
     height: 0;
     min-height: 100%;
     max-height: none;
-    padding: 14px 16px 12px;
-    container-name: panel short-panel;
+    padding: 12px 16px 10px;
   }
 
-  .list li:nth-child(n + 6) {
-    display: list-item;
-  }
-
-  .spell,
-  .showAll {
-    min-height: 34px;
+  .list li:nth-child(n + 4) {
+    display: none;
   }
 }
 
-/* The grid does not fit in the page: the lists scroll and the window of the spell does not. */
-@media (width >= 1240px) and (pointer: fine) and (height < 896px),
-  (width >= 1240px) and (width < 1300px) and (pointer: fine) and (
-    height < 948px
-  ) {
+@media (width >= 1440px) and (pointer: fine) {
   .page {
-    display: flex;
-    flex-direction: row;
-    align-content: normal;
-    gap: 18px;
+    --columns: 6;
+    --panel-rows: 2;
   }
+}
 
-  .scroller {
-    display: block;
-    scrollbar-width: auto;
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 898px),
+  (width >= 1440px) and (pointer: fine) and (height >= 692px) {
+  .list li:nth-child(-n + 4) {
+    display: list-item;
   }
+}
 
-  .page .scroller::before,
-  .page .scroller::after {
-    content: "";
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1034px),
+  (width >= 1440px) and (pointer: fine) and (height >= 794px) {
+  .list li:nth-child(-n + 5) {
+    display: list-item;
   }
+}
 
-  .lists {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1170px),
+  (width >= 1440px) and (pointer: fine) and (height >= 896px) {
+  .list li:nth-child(-n + 6) {
+    display: list-item;
   }
+}
 
-  .panel {
-    flex: 0 0 330px;
-    align-self: flex-start;
-    height: auto;
-    min-height: 0;
-    max-height: 100%;
-    padding: 16px;
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1306px),
+  (width >= 1440px) and (pointer: fine) and (height >= 998px) {
+  .list li:nth-child(-n + 7) {
+    display: list-item;
+  }
+}
+
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1442px),
+  (width >= 1440px) and (pointer: fine) and (height >= 1100px) {
+  .list li:nth-child(-n + 8) {
+    display: list-item;
+  }
+}
+
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1578px),
+  (width >= 1440px) and (pointer: fine) and (height >= 1202px) {
+  .list li:nth-child(-n + 9) {
+    display: list-item;
+  }
+}
+
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1714px),
+  (width >= 1440px) and (pointer: fine) and (height >= 1304px) {
+  .list li:nth-child(-n + 10) {
+    display: list-item;
+  }
+}
+
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1850px),
+  (width >= 1440px) and (pointer: fine) and (height >= 1406px) {
+  .list li:nth-child(-n + 11) {
+    display: list-item;
+  }
+}
+
+@media (1240px <= width < 1440px) and (pointer: fine) and (height >= 1986px),
+  (width >= 1440px) and (pointer: fine) and (height >= 1508px) {
+  .list li:nth-child(-n + 12) {
+    display: list-item;
   }
 }
 

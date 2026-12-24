@@ -1,10 +1,24 @@
 import { expect, type Page, test } from '@playwright/test';
 import { LANGUAGES, PAGES, PATHS, REDIRECTS } from '../src/i18n/routes';
 
-const openFromBreadcrumb = async (page: Page, from: string, to: string) => {
+const openFromBreadcrumb = async (
+  page: Page,
+  from: string,
+  ...entries: string[]
+) => {
   const breadcrumb = page.getByRole('banner').getByRole('navigation').first();
-  await breadcrumb.getByRole('button', { name: from, exact: true }).click();
-  await breadcrumb.getByRole('link', { name: to, exact: true }).click();
+  await breadcrumb
+    .getByRole('button', { name: from, exact: true })
+    .first()
+    .click();
+  for (const [index, name] of entries.entries())
+    await breadcrumb
+      .getByRole(index === entries.length - 1 ? 'link' : 'button', {
+        name,
+        exact: true,
+      })
+      .last()
+      .click();
 };
 
 for (const [from, to] of Object.entries(REDIRECTS)) {
@@ -48,7 +62,7 @@ test('the breadcrumb opens each page and the header changes the language', async
     'Simulador de enlaces',
   );
   await expect(page).toHaveURL(PATHS.es.builder);
-  await openFromBreadcrumb(page, 'Magias', 'Enemigos');
+  await openFromBreadcrumb(page, 'Magias', 'Enemigos', 'Lista de enemigos');
   await expect(page).toHaveURL(PATHS.es.enemyList);
 });
 
@@ -202,3 +216,27 @@ for (const [device, viewport] of [
     await page.goBack();
     await expect(page).toHaveURL(PATHS.en.spellList);
   });
+
+test('the breadcrumb opens under the mouse and stays open after a click', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'computer', 'It needs a mouse.');
+  await page.goto(PATHS.en.enemyList);
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  const spells = breadcrumb.getByRole('button', { name: 'Spells' });
+  const link = breadcrumb.getByRole('link', { name: 'Spells list' });
+  await breadcrumb.getByRole('button', { name: 'Enemies' }).first().hover();
+  await spells.hover();
+  await link.hover();
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await page.mouse.move(1000, 600);
+  await expect(spells).toBeHidden();
+
+  await breadcrumb.getByRole('button', { name: 'Enemies' }).first().click();
+  await spells.click();
+  await page.mouse.move(1000, 600);
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(PATHS.en.spellList);
+  await expect(link).toBeHidden();
+});

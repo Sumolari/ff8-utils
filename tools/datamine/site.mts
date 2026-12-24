@@ -7,6 +7,7 @@ import { DISC_STORY } from './access.mts';
 import {
   appearances,
   battleStory,
+  drawPointSpells,
   encounterType,
   PARTIES,
   periodsOf,
@@ -285,6 +286,7 @@ export function siteFiles(): Record<string, object> {
   return {
     'src/data/enemies.json': enemies,
     'src/data/enemy-scripts.json': behaviors,
+    'src/data/draw-points.json': drawPointSpells(),
     'src/data/story.json': {
       points,
       parties: PARTIES.map(({ rule, members }) => ({

@@ -12,6 +12,8 @@ interface Props {
   children?: ComponentChildren;
   /** The trigger is a part of a sentence. */
   isInText?: boolean;
+  /** The action of a click. A finger cannot point at the trigger, so its first tap only shows the text. */
+  onSelect?: () => void;
 }
 
 /** An icon or a text that shows a text while the pointer is over it, or after a click until the next one. */
@@ -22,8 +24,10 @@ export function InfoTip({
   class: look,
   children,
   isInText,
+  onSelect,
 }: Props) {
   const button = useRef<HTMLButtonElement>(null);
+  const isTouch = useRef(false);
   const [isOpen, setOpen] = useState(false);
   useEffect(() => {
     if (!isOpen) return;
@@ -42,7 +46,13 @@ export function InfoTip({
         aria-label={label}
         aria-expanded={isOpen}
         aria-describedby={id}
-        onClick={() => setOpen(!isOpen)}
+        onPointerDown={({ pointerType }) => {
+          isTouch.current = pointerType === 'touch';
+        }}
+        onClick={() => {
+          if (onSelect && (isOpen || !isTouch.current)) onSelect();
+          else setOpen(!isOpen);
+        }}
         onBlur={() => setOpen(false)}
       >
         {children}

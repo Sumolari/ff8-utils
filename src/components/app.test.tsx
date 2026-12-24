@@ -64,6 +64,20 @@ describe('builder', () => {
     expect(button('HP: Empty')).toHaveFocus();
   });
 
+  it.each([
+    ['computer', COMPUTER],
+    ['phone', PHONE],
+  ])('releases all the spells on a %s', async (_, screenSize) => {
+    useScreen(screenSize);
+    save({ hp: 'full', str: 'ultima' });
+    const { user } = renderPage('builder');
+    await user.click(button('Release all'));
+    expect(screen.getAllByRole('button', { name: /: Empty$/ })).toHaveLength(
+      19,
+    );
+    expect(screen.queryByRole('button', { name: 'Release all' })).toBeNull();
+  });
+
   it('shows the effect of the value under the mouse', async () => {
     useScreen(COMPUTER);
     save({ hp: 'full' });
@@ -180,7 +194,7 @@ describe('best junctions', () => {
   it('has a list for each stat', () => {
     renderPage('best');
     const speed = screen.getByRole('region', { name: 'Speed' });
-    expect(within(speed).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(speed).getAllByRole('listitem')).toHaveLength(12);
     expect(within(speed).getAllByRole('listitem')[0]).toHaveTextContent(
       'Triple70',
     );
@@ -188,6 +202,42 @@ describe('best junctions', () => {
       'href',
       '/en/spells/list#spd',
     );
+  });
+
+  it('has only the spells that the player can get', () => {
+    saveState({ story: 0 });
+    renderPage('best');
+    const strength = screen.getByRole('region', { name: 'Strength' });
+    expect(within(strength).queryByText('Ultima')).toBeNull();
+    expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
+  });
+});
+
+describe('a spell that the player cannot get', () => {
+  const hint = /^No enemy at your levels and no draw point/;
+  it.each([
+    ['spellList', COMPUTER],
+    ['builder', COMPUTER],
+    ['builder', PHONE],
+  ] as const)('is dim in the page %s', (page, screenSize) => {
+    useScreen(screenSize);
+    saveState({ story: 0 });
+    renderPage(page);
+    const names = screen
+      .getAllByTitle(hint)
+      .map(({ textContent }) => textContent);
+    expect(names).toContain('Ultima');
+    expect(names).not.toContain('Cure');
+  });
+
+  it('depends on the levels of the party', () => {
+    saveState({ story: 0, levels: { squall: 7 }, fighters: ['squall'] });
+    renderPage('spellList');
+    const low = screen.getAllByTitle(hint).length;
+    cleanup();
+    saveState({ story: 0, levels: { squall: 100 }, fighters: ['squall'] });
+    renderPage('spellList');
+    expect(screen.getAllByTitle(hint).length).toBeLessThan(low);
   });
 });
 
@@ -417,7 +467,8 @@ describe('header', () => {
     const breadcrumb = within(
       screen.getByRole('navigation', { name: 'Breadcrumb' }),
     );
-    const level = (name: string) => breadcrumb.getByRole('button', { name });
+    const level = (name: string) =>
+      breadcrumb.getAllByRole('button', { name })[0];
     const links = () =>
       breadcrumb
         .getAllByRole('link')
@@ -426,9 +477,11 @@ describe('header', () => {
 
     await user.click(level('Spells'));
     expect(level('Spells')).toHaveAttribute('aria-expanded', 'true');
+    expect(links()).toEqual([['About', '/en/about']]);
+    await user.click(level('Enemies'));
+    expect(level('Enemies')).toHaveAttribute('aria-expanded', 'true');
     expect(links()).toEqual([
-      ['Spells', '/en/spells/list'],
-      ['Enemies', '/en/enemies/list'],
+      ['Enemies list', '/en/enemies/list'],
       ['About', '/en/about'],
     ]);
 
@@ -446,6 +499,35 @@ describe('header', () => {
     await user.keyboard('{Escape}');
     expect(breadcrumb.queryByRole('link')).toBeNull();
     expect(level('Best junctions')).toHaveFocus();
+  });
+
+  it('shows a list under the mouse, and locks it with a click', async () => {
+    const { user } = renderPage('best');
+    const [section] = screen.getAllByRole('button', { name: 'Spells' });
+    const about = () => screen.queryByRole('link', { name: 'About' });
+    const child = () => screen.queryByRole('link', { name: 'Enemies list' });
+    const outside = screen.getByRole('main');
+    await user.hover(section);
+    expect(about()).toBeInTheDocument();
+    await user.hover(button('Enemies'));
+    expect(child()).toBeInTheDocument();
+    await user.hover(outside);
+    expect(about()).toBeNull();
+
+    await user.click(section);
+    await user.hover(outside);
+    expect(about()).toBeInTheDocument();
+    expect(child()).toBeNull();
+    await user.click(button('Enemies'));
+    await user.hover(outside);
+    expect(child()).toBeInTheDocument();
+    await user.click(section);
+    await user.hover(outside);
+    expect(about()).toBeNull();
+
+    await user.click(section);
+    await user.click(outside);
+    expect(about()).toBeNull();
   });
 
   it('links to the same page in the other language', () => {
@@ -648,6 +730,33 @@ describe('enemies that come later in the story', () => {
       expect(past?.contains(boss)).toBe(isPast);
     },
   );
+
+  it('show their name after a click, or after a second tap', async () => {
+    useScreen(COMPUTER);
+    saveState({ spoilers: false, story: 92 });
+    const { user } = renderPage('spellList');
+    await user.click(button('Curaga'));
+    const later = screen.getByText('Later in the story').parentElement;
+    const hidden = () =>
+      within(later as HTMLElement).getAllByRole('button', {
+        name: /^Hidden enemy/,
+      });
+    const count = hidden().length;
+    expect(hidden()[0]).toHaveAccessibleDescription(/^Spoiler: press here/);
+    await user.click(hidden()[0]);
+    expect(hidden()).toHaveLength(count - 1);
+    expect(document.activeElement).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/en\/enemies\/list#[a-z]/),
+    );
+
+    const tap = () => user.pointer({ keys: '[TouchA]', target: hidden()[0] });
+    await tap();
+    expect(hidden()).toHaveLength(count - 1);
+    expect(hidden()[0]).toHaveAttribute('aria-expanded', 'true');
+    await tap();
+    expect(hidden()).toHaveLength(count - 2);
+  });
 
   it('are in the sources of a spell with their names when the site shows the spoilers', async () => {
     useScreen(COMPUTER);

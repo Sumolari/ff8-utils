@@ -408,6 +408,10 @@
     color: var(--accent);
     text-decoration-color: currentcolor;
   }
+
+  button.source:hover :global(.hidden-name) {
+    outline: 1px solid var(--accent);
+  }
 }
 
 .sources {
@@ -434,11 +438,11 @@
   min-height: 28px;
 }
 
-.drawSources:has([aria-expanded]) .sources li {
+.drawSources:has([aria-label][aria-expanded]) .sources li {
   padding-left: 19px;
 }
 
-.sources li > :has([aria-expanded]) {
+.sources li > :has([aria-label][aria-expanded]) {
   position: absolute;
   top: calc(50% - 12px);
   left: -5px;
@@ -604,29 +608,6 @@ section:has(> .details[data-locked]) {
 
   .stats {
     row-gap: 12px;
-  }
-}
-
-/* The effects are next to the stats, because this panel has no room below them. */
-@container short-panel (width >= 480px) {
-  .content {
-    display: grid;
-    grid-template:
-      "stats groups" auto
-      "sources sources" auto / 56% minmax(0, 1fr);
-    gap: 10px 20px;
-  }
-
-  .content .group[data-wide] .effects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .content .group {
-    flex-basis: 100%;
-  }
-
-  .drawSources {
-    grid-area: sources;
   }
 }
 

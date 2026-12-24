@@ -120,7 +120,7 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/enemies.json`, `src/data/draw-points.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
 
 `thumbnails.mts` draws `public/models/thumbnails.webp` from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
 
@@ -140,6 +140,8 @@ It writes `src/data/enemies.json`, `src/data/story.json`, `src/i18n/names/*.json
 `battles` has the first story value of each battle in the conditions of the scripts. `isOpen` is for the battles that the player can also find later. They are in `OPEN_BATTLES` of `availability.mts`, a decision of the author.
 
 Some enemies have their own attack for a spell of the player, with the same name and a different power. In the scripts of the site, such an attack is the spell, so its name has a link.
+
+`src/data/draw-points.json` has the parts of the story in which a draw point gives each spell, but not the place. A part stops when the next disc does not have the field. `DRAW_POINT_RULES` of `availability.mts` has the fields that open before their battles. The islands and the region of Winhill use the value at which the Garden can travel (750), because the discs do not prove that the player can go there on foot.
 
 The first story value of a field in `fields.json` is frequently too low. Thus `availability.mts` has a table with the first story value of each group of battles. Each rule has a proof, and a unit test compares the proof with the extracted data:
 

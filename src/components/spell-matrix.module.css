@@ -111,6 +111,16 @@
   color: var(--text-weak);
 }
 
+.table tr[data-gone]:not([data-active], [data-current]) {
+  & th {
+    color: #9e9e9e;
+  }
+
+  & td:not([data-selected], [data-used]) {
+    color: #8e8e8e;
+  }
+}
+
 .table [data-current] th {
   color: var(--junctioned);
 }

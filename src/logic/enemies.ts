@@ -208,6 +208,12 @@ export const levelRanges = <T>(
   return ranges.filter(({ entries }) => entries.length > 0);
 };
 
+/** The spells and the Guardian Forces that an enemy has at some levels. */
+export const drawsAt = (enemy: EnemyName, levels: number[]): string[] =>
+  levelRanges(enemy, ENEMIES[enemy].draw, levels).flatMap(
+    ({ entries }) => entries,
+  );
+
 export interface DrawSource {
   enemy: EnemyName;
   /** The levels at which the enemy has the spell. */

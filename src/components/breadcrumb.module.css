@@ -68,11 +68,11 @@
 }
 
 .level:last-child :is(.present, .only),
-.siblings a[aria-current] {
+.entries [aria-current] {
   color: var(--accent);
 }
 
-.siblings {
+.entries {
   position: absolute;
   z-index: 10;
   top: 100%;
@@ -86,12 +86,48 @@
     0 8px 24px #000;
 }
 
-.siblings a {
+.entries[data-locked] {
+  border-top-color: var(--selected);
+  border-left-color: var(--selected);
+}
+
+.entries > li {
+  position: relative;
+}
+
+/* The first entry of the block is in the same line as its parent. */
+.children {
+  top: -2px;
+  left: 100%;
+  min-width: 200px;
+}
+
+.entries :is(a, .parent) {
   display: flex;
   align-items: center;
+  width: 100%;
   min-height: 46px;
   padding: 0 14px;
   white-space: nowrap;
+}
+
+.parent {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.parent::after {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  content: "";
+  rotate: 45deg;
+}
+
+.parent[aria-expanded="true"] {
+  background: var(--selected-row);
 }
 
 @media (hover: hover) {
@@ -99,7 +135,7 @@
     color: var(--accent);
   }
 
-  .siblings a:hover {
+  .entries :is(a, .parent):hover {
     background: var(--pointed-row);
   }
 }
@@ -117,5 +153,9 @@
   .present,
   .only {
     padding: 0 4px;
+  }
+
+  .entries {
+    min-width: 0;
   }
 }

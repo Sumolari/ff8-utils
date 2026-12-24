@@ -4,7 +4,13 @@ import { statOfSpell } from '@/logic/junctions';
 import { barWidths, hasEffect, isPercentage, RANKING } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, type Stat } from '@/models/stat';
-import { isVisible, junctions, layout, spellDetail } from '@/state/store';
+import {
+  isObtainable,
+  isVisible,
+  junctions,
+  layout,
+  spellDetail,
+} from '@/state/store';
 import { Bar } from './bar';
 import styles from './best-page.module.css';
 import { EffectIcons } from './effect-icons';
@@ -12,8 +18,8 @@ import { useFormats, useMessages, usePage } from './messages-context';
 import { SpellPanel } from './spell-panel';
 import { Window } from './window';
 
-// The computer shows 6 spells, the tablet 5 and the phone 3 (best-page.module.css).
-const MAX_SPELLS = 6;
+// The screen shows fewer, because the number depends on its height (best-page.module.css).
+const MAX_SPELLS = 12;
 
 export function BestPage() {
   const { ui } = useMessages();
@@ -37,10 +43,14 @@ function BestList({ stat }: { stat: Stat }) {
   const { language, messages } = usePage();
   const { stats, ui } = messages;
   const best = RANKING[stat]
-    .filter((spell) => isVisible(spell) && hasEffect(spell, stat))
+    .filter(
+      (spell) =>
+        isVisible(spell) && isObtainable(spell) && hasEffect(spell, stat),
+    )
     .slice(0, MAX_SPELLS);
   return (
     <Window title={stats[stat].full} class={styles.list}>
+      {!best.length && <p class={styles.none}>{ui.noObtainable}</p>}
       <ol>
         {best.map((spell, index) => (
           <BestSpell key={spell} spell={spell} stat={stat} rank={index + 1} />

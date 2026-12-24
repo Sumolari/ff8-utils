@@ -9,6 +9,7 @@ import {
   activeSpell,
   held,
   hover,
+  isObtainable,
   isVisible,
   junctionFromTable,
   junctions,
@@ -113,7 +114,7 @@ interface RowProps {
 }
 
 function MatrixRow({ spell, slot, selectedStat }: RowProps) {
-  const { spells, stats } = useMessages();
+  const { spells, stats, ui } = useMessages();
   const { formatValue } = useFormats();
   // The row renders again only when its own part of these values changes.
   const isActive = useComputed(() => activeSpell.value === spell).value;
@@ -121,16 +122,19 @@ function MatrixRow({ spell, slot, selectedStat }: RowProps) {
   const hoverStat = useComputed(() =>
     hover.value?.spell === spell ? hover.value.stat : undefined,
   ).value;
+  const isGone = useComputed(() => !isObtainable(spell)).value;
   const isCurrent = usedSlot === slot;
 
   return (
     <tr
       data-current={isCurrent || undefined}
+      data-gone={isGone || undefined}
       data-in-other-slot={(usedSlot && !isCurrent) || undefined}
       data-active={isActive || undefined}
     >
       <th
         scope="row"
+        title={isGone ? ui.spellIsGone : undefined}
         onPointerDown={(event) => startDrag(event, spell, null)}
         {...hoverWithMouse(spell)}
       >

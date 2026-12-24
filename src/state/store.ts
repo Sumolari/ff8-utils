@@ -1,11 +1,14 @@
 import { batch, computed, signal } from '@preact/signals';
+import { hasDrawPoint } from '@/logic/draw-points';
 import {
   ALL_ENEMIES,
+  drawsAt,
   type EnemyColumn,
   type EnemyName,
   firstStory,
   isAvailable,
   isEnemy,
+  isPresent,
   levelsOf,
   type Situation,
 } from '@/logic/enemies';
@@ -82,6 +85,7 @@ export const settingsOpen = signal(false);
 export const storyPickerOpen = signal(false);
 /** The events with a name that the user wanted to see. */
 export const revealedEvents = signal<ReadonlySet<number>>(new Set());
+export const revealedEnemies = signal<ReadonlySet<EnemyName>>(new Set());
 export const menuOpen = signal(false);
 export const searchOpen = signal(false);
 export const modelOpen = signal(false);
@@ -118,6 +122,22 @@ const availableLevels = computed(
 export const availableEnemies = computed(() => [
   ...availableLevels.value.keys(),
 ]);
+/** The spells of the enemies and of the draw points, at the point of the story and with the levels of the party. */
+const obtainableSpells = computed(() => {
+  const ofEnemies = new Set(
+    [...availableLevels.value].flatMap(([enemy, levels]) =>
+      isPresent(enemy, situation.value) ? drawsAt(enemy, levels) : [],
+    ),
+  );
+  return new Set(
+    ALL_SPELLS.filter(
+      (spell) => ofEnemies.has(spell) || hasDrawPoint(spell, storyPoint.value),
+    ),
+  );
+});
+export const isObtainable = (spell: SpellName) =>
+  obtainableSpells.value.has(spell);
+
 /** The enemies that come later in the story. The table shows them without names, if there are no spoilers. */
 export const futureEnemies = computed(() =>
   showSpoilers.value
@@ -127,7 +147,12 @@ export const futureEnemies = computed(() =>
       ),
 );
 export const isEnemyHidden = (enemy: EnemyName) =>
-  !showSpoilers.value && !availableLevels.value.has(enemy);
+  !showSpoilers.value &&
+  !availableLevels.value.has(enemy) &&
+  !revealedEnemies.value.has(enemy);
+export const revealEnemy = (enemy: EnemyName) => {
+  revealedEnemies.value = new Set([...revealedEnemies.value, enemy]);
+};
 const HIDDEN_ENEMY = 'hidden-';
 /** The part of a link that names an enemy. The browser shows it, so it does not reveal a hidden enemy. */
 export const enemyHash = (enemy: EnemyName) =>
@@ -236,6 +261,13 @@ export const releaseSlot = (slot: Slot) =>
   batch(() => {
     junctions.value = release(junctions.value, slot);
     hover.value = null;
+  });
+
+export const releaseAll = () =>
+  batch(() => {
+    junctions.value = {};
+    selectedSlot.value = null;
+    cancelMove();
   });
 
 export const selectSlot = (slot: Slot) =>
@@ -368,6 +400,7 @@ export const resetStore = () =>
     partyLevels.value = {};
     fighters.value = [];
     revealedEvents.value = new Set();
+    revealedEnemies.value = new Set();
     selectedSlot.value = null;
     tab.value = 'spells';
     for (const state of [spellDetail, enemyDetail, spellSort, enemySort])

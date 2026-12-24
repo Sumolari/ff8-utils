@@ -14,6 +14,7 @@ import {
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS } from '@/models/stat';
 import {
+  isObtainable,
   isVisible,
   junctions,
   layout,
@@ -98,15 +99,17 @@ function SpellTable() {
 }
 
 function SpellRow({ spell }: { spell: SpellName }) {
-  const { spells } = useMessages();
+  const { spells, ui } = useMessages();
   const { formatValue } = useFormats();
   const sorted = spellSort.sorted.value;
   const isSelected = useComputed(() => spellDetail.shown.value === spell).value;
   const isLocked = useComputed(() => spellDetail.locked.value === spell).value;
   const usedStat = useComputed(() => statOfSpell(junctions.value, spell)).value;
+  const isGone = useComputed(() => !isObtainable(spell)).value;
   return (
     <tr
       data-name={spell}
+      data-gone={isGone || undefined}
       data-selected={isSelected || undefined}
       data-current={usedStat === sorted || undefined}
       data-in-other-slot={(usedStat && usedStat !== sorted) || undefined}
@@ -118,6 +121,7 @@ function SpellRow({ spell }: { spell: SpellName }) {
       <th scope="row">
         <button
           type="button"
+          title={isGone ? ui.spellIsGone : undefined}
           aria-pressed={layout.value === 'phone' ? undefined : isLocked}
         >
           {spells[spell]}

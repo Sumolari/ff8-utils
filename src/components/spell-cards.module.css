@@ -33,6 +33,10 @@
   color: var(--junctioned);
 }
 
+.card[data-gone]:not([data-current], [data-held]) {
+  color: #bcbcbc;
+}
+
 .card[data-held] {
   background: var(--pointed-row);
 }

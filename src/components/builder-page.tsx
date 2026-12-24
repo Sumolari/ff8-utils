@@ -16,6 +16,7 @@ import {
   heldFrom,
   junctions,
   layout,
+  releaseAll,
   releaseSlot,
   selectedSlot,
   tab,
@@ -75,6 +76,7 @@ export function BuilderPage() {
             <div class={styles.footer}>
               <BuilderHelp />
               <PutBackButton />
+              <ReleaseAllButton />
             </div>
           )}
         </div>
@@ -197,6 +199,7 @@ function Toolbar() {
           {isPhone ? ui.releaseShort : releaseLabel}
         </button>
       )}
+      {!spell && <ReleaseAllButton />}
       <PutBackButton />
     </div>
   );
@@ -214,6 +217,20 @@ function TabButton({ name }: { name: BuilderTab }) {
       }}
     >
       {ui[name]}
+    </button>
+  );
+}
+
+function ReleaseAllButton() {
+  const { ui } = useMessages();
+  if (held.value || !Object.values(junctions.value).some(Boolean)) return null;
+  return (
+    <button
+      type="button"
+      class={`button ${styles.release}`}
+      onClick={releaseAll}
+    >
+      {ui.releaseAll}
     </button>
   );
 }

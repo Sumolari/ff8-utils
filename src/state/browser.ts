@@ -1,5 +1,6 @@
 import { batch, effect } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
+import { isEnemy } from '@/logic/enemies';
 import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
 import { isSpell } from '@/logic/spells';
@@ -16,6 +17,7 @@ import {
   layout,
   partyEvent,
   partyLevels,
+  revealedEnemies,
   revealedEvents,
   showSpoilers,
   spellDetail,
@@ -24,6 +26,7 @@ import {
 } from './store';
 
 export const STORAGE_KEY = 'ff8-utils.state';
+export const REVEALED_KEY = 'ff8-utils.revealed';
 
 // The CSS files use the same limits.
 const COMPUTER = '(width >= 1240px) and (pointer: fine)';
@@ -39,8 +42,6 @@ const restore = () => {
     showSpoilers.value = saved.spoilers !== false;
     if (isStoryPoint(saved.story)) storyPoint.value = saved.story;
     if (isEvent(saved.party)) partyEvent.value = saved.party;
-    if (Array.isArray(saved.revealed))
-      revealedEvents.value = new Set(saved.revealed.filter(isEvent));
     const levels = Object(saved.levels);
     partyLevels.value = Object.fromEntries(
       ALL_CHARACTERS.filter((name) => isLevel(levels[name])).map((name) => [
@@ -64,7 +65,6 @@ const save = () => {
     spoilers: showSpoilers.value,
     story: storyPoint.value,
     party: partyEvent.value,
-    revealed: [...revealedEvents.value],
     levels: partyLevels.value,
     fighters: fighters.value,
   });
@@ -72,6 +72,33 @@ const save = () => {
     localStorage.setItem(STORAGE_KEY, state);
   } catch {
     // The storage is full or not available: the page works without it.
+  }
+};
+
+/** The names that the user shows stay until the user closes the tab. */
+const restoreSession = () => {
+  try {
+    const { events, enemies } = Object(
+      JSON.parse(sessionStorage.getItem(REVEALED_KEY) ?? 'null'),
+    );
+    if (Array.isArray(events))
+      revealedEvents.value = new Set(events.filter(isEvent));
+    if (Array.isArray(enemies))
+      revealedEnemies.value = new Set(enemies.filter(isEnemy));
+  } catch {
+    // As in `restore`.
+  }
+};
+
+const saveSession = () => {
+  const revealed = JSON.stringify({
+    events: [...revealedEvents.value],
+    enemies: [...revealedEnemies.value],
+  });
+  try {
+    sessionStorage.setItem(REVEALED_KEY, revealed);
+  } catch {
+    // As in `save`.
   }
 };
 
@@ -118,14 +145,17 @@ export const readHash = (hash: string, page: Page) => {
 export const connectBrowser = (page: Page) => {
   const stopLayout = batch(() => {
     restore();
+    restoreSession();
     const stop = watchLayout();
     // The layout decides how the details open.
     readHash(location.hash, page);
     return stop;
   });
   const stopSave = effect(save);
+  const stopSaveSession = effect(saveSession);
   return () => {
     stopLayout();
     stopSave();
+    stopSaveSession();
   };
 };

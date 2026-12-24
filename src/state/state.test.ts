@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Page } from '@/i18n/routes';
 import { ElementalStat } from '@/models/stat';
-import { connectBrowser, STORAGE_KEY } from './browser';
+import { connectBrowser, REVEALED_KEY, STORAGE_KEY } from './browser';
 import {
   comparedSpell,
   drop,
@@ -204,7 +204,6 @@ describe('connectBrowser', () => {
         spoilers: false,
         story: 65,
         party: 100,
-        revealed: [65, 66],
         levels: { squall: 12, zell: 101, x: 3 },
         fighters: ['squall', 'x'],
       }),
@@ -219,15 +218,32 @@ describe('connectBrowser', () => {
     expect(isEventHidden(92)).toBe(false);
     expect(isEventHidden(117)).toBe(true);
     expect(isEventHidden(122)).toBe(true);
-    revealEvent(117);
     expect(saved()).toMatchObject({
       spoilers: false,
       story: 117,
       party: null,
-      revealed: [65, 117],
       levels: { squall: 12, zell: 21 },
       fighters: ['squall', 'zell'],
     });
+  });
+
+  it('keeps the revealed names only in the session', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ spoilers: false, story: 65, revealed: [92] }),
+    );
+    sessionStorage.setItem(
+      REVEALED_KEY,
+      '{"events":[117,118],"enemies":["bomb","x"]}',
+    );
+    connect();
+    expect(isEventHidden(92)).toBe(true);
+    expect(isEventHidden(117)).toBe(false);
+    revealEvent(92);
+    expect(saved()).not.toHaveProperty('revealed');
+    expect(sessionStorage.getItem(REVEALED_KEY)).toBe(
+      '{"events":[117,92],"enemies":["bomb"]}',
+    );
   });
 
   it.each(['{', '7', '{"junctions":3,"story":25,"levels":7,"fighters":1}'])(

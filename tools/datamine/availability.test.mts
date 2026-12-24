@@ -3,6 +3,8 @@ import { DISC_STORY } from './access.mts';
 import {
   appearances,
   BATTLE_RULES,
+  DRAW_POINT_RULES,
+  drawPointSpells,
   encounterType,
   FIELD_RULES,
   LAST_RULES,
@@ -23,6 +25,7 @@ import type { Encounter } from './tables.mts';
 const RULES: Rule[] = [
   ...BATTLE_RULES,
   ...FIELD_RULES,
+  ...DRAW_POINT_RULES,
   ...REGION_RULES,
   ...LAST_RULES,
   ...PERIODS.flatMap(({ first, last }) => [first, last]),
@@ -65,6 +68,16 @@ describe('the first story values', () => {
   it('are estimates only for the start and for the Ragnarok', () => {
     const estimates = RULES.filter(({ proof }) => 'estimate' in proof);
     expect([...new Set(estimates.map(({ from }) => from))]).toEqual([3500, 0]);
+  });
+});
+
+describe('the draw points', () => {
+  it.each([
+    ['cure', [[0]]],
+    ['aura', [[750]]],
+    ['blind', [[111, 395], [457, 901], [1750]]],
+  ])('give %s in parts of the story', (spell, periods) => {
+    expect(drawPointSpells()[spell]).toEqual(periods);
   });
 });
 

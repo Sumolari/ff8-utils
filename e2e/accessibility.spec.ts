@@ -131,6 +131,20 @@ test.describe('the states of the pages have no defects', () => {
     await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
   });
 
+  test('breadcrumb with a nested list', async ({ page }) => {
+    await open(page, spellList, state);
+    await button(page, 'Spells').first().click();
+    await button(page, 'Enemies').click();
+    await expect(
+      page.getByRole('link', { name: 'Enemies list' }),
+    ).toBeInViewport({ ratio: 1 });
+  });
+
+  for (const path of [spellList, builder, best])
+    test(`spells that the player cannot get in ${path}`, async ({ page }) => {
+      await open(page, path, { ...state, story: 0 });
+    });
+
   test('breadcrumb', async ({ page }) => {
     await open(page, spellList, state);
     await button(page, 'Spells list').click();
@@ -275,6 +289,16 @@ test.describe('the states of the pages have no defects', () => {
       await expect(note).toHaveCount(1);
       await expect(note).toBeInViewport({ ratio: 1 });
     });
+
+  test('hidden enemies of a spell', async ({ page }) => {
+    await open(page, `${spellList}#curaga`, { spoilers: false, story: 92 });
+    const hidden = page.getByRole('button', { name: /^Hidden enemy/ }).first();
+    await hidden.focus();
+    await page.keyboard.press('Shift');
+    await expect(
+      page.getByText('Spoiler: press here').filter({ visible: true }),
+    ).toHaveCount(1);
+  });
 
   test('hidden story points of an enemy', async ({ page }) => {
     await open(page, `${enemyList}#elite-soldier`, {

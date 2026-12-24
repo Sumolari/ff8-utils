@@ -14,6 +14,7 @@ import {
   held,
   hold,
   hover,
+  isObtainable,
   isVisible,
   junctions,
   toggleInSelectedSlot,
@@ -53,6 +54,7 @@ function SpellCard({ spell, slot }: { spell: SpellName; slot: Slot | null }) {
   const stat = slot && statOfSlot(slot);
   const usedSlot = slotOfSpell(junctions.value, spell);
   const isCurrent = usedSlot === slot;
+  const isGone = !isObtainable(spell);
   const otherSlot = isCurrent ? undefined : usedSlot;
   const otherStat = otherSlot && statOfSlot(otherSlot);
   // Two groups of icons do not fit in one line.
@@ -69,6 +71,8 @@ function SpellCard({ spell, slot }: { spell: SpellName; slot: Slot | null }) {
       type="button"
       class={styles.card}
       data-spell={spell}
+      data-gone={isGone || undefined}
+      title={isGone ? ui.spellIsGone : undefined}
       data-current={isCurrent || undefined}
       data-held={held.value === spell || undefined}
       aria-pressed={slot ? isCurrent : held.value === spell}

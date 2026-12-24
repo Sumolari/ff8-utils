@@ -1,9 +1,12 @@
+import { useId, useRef } from 'preact/hooks';
 import { effectText, fill, slotShortName } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
+import { hasDrawPoint } from '@/logic/draw-points';
 import {
   ALL_ENEMIES,
   type DrawSource,
   drawSources,
+  type EnemyName,
   isPresent,
   laterEnemies,
 } from '@/logic/enemies';
@@ -25,8 +28,11 @@ import {
   StatusStat,
 } from '@/models/stat';
 import {
+  isObtainable,
   isVisible,
   junctions,
+  revealEnemy,
+  revealedEnemies,
   showSpoilers,
   situation,
   spellDetail,
@@ -37,6 +43,7 @@ import { EffectIcon } from './effect-icons';
 import { EncounterIcon } from './encounter-icon';
 import { HiddenEnemy } from './enemy-label';
 import { EnemyThumbnail } from './enemy-thumbnail';
+import { InfoTip } from './info-tip';
 import { useFormats, useMessages, usePage } from './messages-context';
 import { useAlphabetical } from './use-alphabetical';
 
@@ -169,6 +176,7 @@ function DrawSources({ spell }: { spell: SpellName }) {
       <h4 class={styles.sectionTitle}>{ui.drawFrom}</h4>
       {!present.length && <p>{ui.noDrawSource}</p>}
       <SourceList sources={near} />
+      {hasDrawPoint(spell, situation.value.story) && <p>{ui.hasDrawPoint}</p>}
       {far.length > 0 && (
         <div class={styles.far}>
           <h5>{ui.outOfRange}</h5>
@@ -193,18 +201,21 @@ function DrawSources({ spell }: { spell: SpellName }) {
 
 interface SourceListProps {
   sources: DrawSource[];
-  /** Without spoilers, all the names are hidden and no enemy has a link, so the list does not tell which of the known enemies come back. */
+  /** Without spoilers, the names are hidden until the user shows them, and these enemies have no link, so the list does not tell which of the known enemies come back. */
   isLater?: boolean;
 }
 
 function SourceList({ sources, isLater }: SourceListProps) {
   const { language, messages } = usePage();
   const { ui } = messages;
+  const id = useId();
+  const revealed = useRef<EnemyName | null>(null);
   if (!sources.length) return null;
-  const isRedacted = isLater && !showSpoilers.value;
   return (
     <ul class={styles.sources}>
       {sources.map(({ enemy, ranges }, index) => {
+        const isRedacted =
+          isLater && !showSpoilers.value && !revealedEnemies.value.has(enemy);
         const levels = (
           <span class={styles.range}>
             ({ui.levelShort}{' '}
@@ -218,13 +229,27 @@ function SourceList({ sources, isLater }: SourceListProps) {
           <li key={enemy}>
             <EncounterIcon enemy={enemy} />
             {isRedacted ? (
-              <span class={styles.source}>
+              <InfoTip
+                id={`${id}-${index}`}
+                text={ui.revealEnemy}
+                class={styles.source}
+                onSelect={() => {
+                  revealed.current = enemy;
+                  revealEnemy(enemy);
+                }}
+              >
                 <span>
                   <HiddenEnemy number={index + 1} /> {levels}
                 </span>
-              </span>
+              </InfoTip>
             ) : (
               <a
+                // The link replaces the button that had the focus.
+                ref={(link) => {
+                  if (!link || revealed.current !== enemy) return;
+                  revealed.current = null;
+                  link.focus();
+                }}
                 class={styles.source}
                 href={`${PATHS[language].enemyList}#${enemy}`}
               >
@@ -246,7 +271,10 @@ function StatValue({ spell, stat }: { spell: SpellName; stat: Stat }) {
   const { stats } = useMessages();
   const { formatValue } = useFormats();
   const isJunctioned = statOfSpell(junctions.value, spell) === stat;
-  const rank = RANKING[stat].filter(isVisible).indexOf(spell) + 1;
+  const rank =
+    RANKING[stat]
+      .filter((other) => isVisible(other) && isObtainable(other))
+      .indexOf(spell) + 1;
   return (
     <li class={styles.stat} data-junctioned={isJunctioned || undefined}>
       <span>{stats[stat].short}</span>

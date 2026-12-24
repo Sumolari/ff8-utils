@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!public"]
+    "includes": ["**", "!public", "!tools/datamine/output"]
   },
   "formatter": {
     "indentStyle": "space"

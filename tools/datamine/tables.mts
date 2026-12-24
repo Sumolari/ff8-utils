@@ -1,0 +1,427 @@
+// Decode the tables of names, refinements, shops, draw points, enemies and encounters.
+import type { SpellName } from '../../src/models/spell.ts';
+import { type FileEntry, fileEntry, findFileTables } from './disc.mts';
+import {
+  type EnemyScript,
+  enteredSlots,
+  findTargetable,
+  type Targetable,
+} from './enemy-scripts.mts';
+import { decode, splitTexts } from './text.mts';
+
+export const ROOT_FILE = {
+  placeTexts: 4,
+  menuCode: 9,
+  menuData: 21,
+  cardGame: 23,
+  battleCode: 25,
+  kernel: 128,
+  names: 131,
+};
+const SPELL_COUNT = 57;
+const BATTLE_ITEM_COUNT = 33;
+const OTHER_ITEM_COUNT = 166;
+const ENEMY_ATTACK_COUNT = 384;
+export const CARD_COUNT = 110;
+const CARD_SEARCH_OFFSET = 961983;
+const CARD_STRATEGY_OFFSET = 962056;
+const CARD_PROFILE_COUNT = 8;
+const CARD_SEARCH_DEPTHS = 9;
+/** The game stores a weight of 1 as this number. */
+const CARD_WEIGHT_UNIT = 4096;
+const CARD_WEIGHTS = [
+  'tile',
+  'cardPower',
+  'randomness',
+  'ownTurn',
+  'hand',
+] as const;
+const DRAW_POINT_OFFSET = 291189;
+const DRAW_POINT_COUNT = 256;
+const CARD_TEXT_OFFSET = 326214;
+const PLACE_TEXT_OFFSET = 38697;
+const PLACE_COUNT = 251;
+const SHOP_COUNT = 20;
+const SHOP_SLOTS = 16;
+const SHOP_START = Buffer.from('24ff25ff27ff22ff37ff38ff39ff3aff', 'hex');
+export const FIRST_MONSTER_FILE = 167;
+export const MONSTER_COUNT = 144;
+const MONSTER_INFO_SIZE = 380;
+const ENCOUNTER_SIZE = 128;
+const ENCOUNTER_SLOTS = 8;
+/** The empty slots of a battle contain this enemy. */
+const DUMMY_ENEMY = 0;
+const NO_CARD = 255;
+const ABILITY_COUNT = 16;
+const ABILITY_TYPES = new Map<number, Ability['type']>([
+  [2, 'spell'],
+  [4, 'item'],
+  [8, 'attack'],
+  [236, 'attack'],
+]);
+
+/** The order of the enemy data. */
+const ENEMY_STATUSES =
+  'death poison petrify darkness silence berserk zombie sleep haste slow stop regen reflect doom slowPetrify float confuse drain eject'.split(
+    ' ',
+  );
+
+/** The order of the game. The other spells cannot be junctioned. */
+export const SPELL_KEYS =
+  'fire fira firaga blizzard blizzara blizzaga thunder tundara thundaga water aero bio demi holy flare meteor quake tornado ultima apocalypse cure cura curaga life full regen esuna dispel protect shell reflect aura double triple haste slow stop blind confuse sleep silence break death drain pain berserk float zombie meltdown scan'.split(
+    ' ',
+  ) as SpellName[];
+const STATS = 'hp str vit mag spr spd eva hit luck'.split(' ');
+const ENEMY_STATS = STATS.slice(0, 7);
+const ELEMENTS = 'fire ice thunder earth poison wind water holy'.split(' ');
+const STATUSES =
+  'death poison petrify darkness silence berserk zombie sleep slow stop curse confuse drain'.split(
+    ' ',
+  );
+export const LEVELS = ['low', 'medium', 'high'] as const;
+
+type Level = (typeof LEVELS)[number];
+export type ItemEntry = [item: number, amount: number];
+type Source = 'item' | 'spell' | 'card';
+export interface Refinement {
+  ability: string;
+  from: { type: Source; id: number; amount: number };
+  to: { type: 'item' | 'spell'; id: number; amount: number };
+}
+export interface ShopEntry {
+  item: number;
+  familiarOnly: boolean;
+}
+export interface DrawPoint {
+  spell: number;
+  refills: boolean;
+  highYield: boolean;
+}
+export interface Ability {
+  type: 'spell' | 'item' | 'attack';
+  id: number;
+}
+export interface Monster {
+  name: string;
+  stats: Record<string, number[]>;
+  mediumLevel: number;
+  highLevel: number;
+  cards: Record<'drop' | 'card' | 'rareCard', number | null>;
+  draw: Record<Level, number[]>;
+  mug: Record<Level, ItemEntry[]>;
+  drop: Record<Level, ItemEntry[]>;
+  mugRate: number;
+  dropRate: number;
+  /** The damage of each element, in percent. Below 0, the enemy absorbs it. */
+  elements: Record<string, number>;
+  /** The resistance to each status, in percent. From 100, the enemy is immune. */
+  statuses: Record<string, number>;
+  /** The operation "use" of the scripts refers to the position in this list. */
+  abilities: Record<Level, (Ability | null)[]>;
+}
+export interface Encounter {
+  stage: number;
+  flags: number;
+  enemies: {
+    slot: number;
+    enemy: number;
+    level: number;
+    joinsLater: boolean;
+    targetable: Targetable;
+  }[];
+}
+
+/** Each group is the entries of one refinement ability. */
+const REFINEMENTS: {
+  sector: number;
+  from: Source;
+  to: 'item' | 'spell';
+  groups: [ability: string, entries: number][];
+}[] = [
+  {
+    sector: 1105,
+    from: 'item',
+    to: 'spell',
+    groups: [
+      ['T Mag-RF', 7],
+      ['I Mag-RF', 7],
+      ['F Mag-RF', 10],
+      ['L Mag-RF', 21],
+      ['Time Mag-RF', 14],
+      ['ST Mag-RF', 17],
+      ['Supt Mag-RF', 20],
+      ['Forbid Mag-RF', 6],
+    ],
+  },
+  {
+    sector: 1106,
+    from: 'item',
+    to: 'item',
+    groups: [
+      ['Recov Med-RF', 9],
+      ['ST Med-RF', 12],
+      ['Ammo-RF', 16],
+      ['Forbid Med-RF', 20],
+      ['GFRecov Med-RF', 12],
+      ['GFAbl Med-RF', 42],
+      ['Tool-RF', 32],
+    ],
+  },
+  {
+    sector: 1107,
+    from: 'spell',
+    to: 'spell',
+    groups: [
+      ['Mid Mag-RF', 4],
+      ['High Mag-RF', 6],
+    ],
+  },
+  { sector: 1108, from: 'item', to: 'item', groups: [['Med LV Up', 12]] },
+  { sector: 1109, from: 'card', to: 'item', groups: [['Card Mod', 110]] },
+];
+
+export function kernelNames(kernel: Buffer) {
+  const count = kernel.readUInt32LE(0);
+  const section = (i: number) =>
+    kernel.subarray(
+      kernel.readUInt32LE(4 + 4 * i),
+      i + 1 < count ? kernel.readUInt32LE(8 + 4 * i) : kernel.length,
+    );
+  const names = (data: number, texts: number, size: number, amount: number) =>
+    Array.from({ length: amount }, (_, i) =>
+      decode(section(texts), section(data).readUInt16LE(size * i)),
+    );
+  return {
+    spells: names(1, 32, 60, SPELL_COUNT),
+    items: [
+      ...names(7, 38, 24, BATTLE_ITEM_COUNT),
+      ...names(8, 39, 4, OTHER_ITEM_COUNT),
+    ],
+    enemyAttacks: names(3, 34, 20, ENEMY_ATTACK_COUNT),
+  };
+}
+
+/** Return the junction values of 100 spells as the game stores them (HP is divided by 100). */
+export function junctions(kernel: Buffer) {
+  const start = kernel.readUInt32LE(8);
+  const flags = (names: string[], mask: number, value: number) =>
+    Object.fromEntries(
+      names.filter((_, bit) => (mask >> bit) & 1).map((name) => [name, value]),
+    );
+  return Object.fromEntries(
+    SPELL_KEYS.map((key, i) => {
+      const entry = kernel.subarray(start + 60 * (i + 1));
+      return [
+        key,
+        {
+          ...Object.fromEntries(
+            STATS.map((stat, j) => [stat, entry[0x17 + j]]),
+          ),
+          elemAtk: flags(ELEMENTS, entry[0x20], entry[0x21]),
+          elemDef: flags(ELEMENTS, entry[0x22], entry[0x23]),
+          stAtk: flags(STATUSES, entry.readUInt16LE(0x26), entry[0x24]),
+          stDef: flags(STATUSES, entry.readUInt16LE(0x28), entry[0x25]),
+        },
+      ];
+    }),
+  );
+}
+
+export function cardNames(executable: Buffer): string[] {
+  const texts = executable.subarray(CARD_TEXT_OFFSET);
+  return splitTexts(texts, CARD_COUNT).map((text) => decode(text));
+}
+
+/** Return the profiles that the computer uses to play cards. */
+export function cardAi(cardGame: Buffer) {
+  const search = Array.from({ length: CARD_PROFILE_COUNT }, (_, profile) => {
+    const offset = CARD_SEARCH_OFFSET + profile * CARD_SEARCH_DEPTHS;
+    return [...cardGame.subarray(offset, offset + CARD_SEARCH_DEPTHS)];
+  });
+  const strategy = Array.from({ length: CARD_PROFILE_COUNT }, (_, profile) => {
+    const row = CARD_STRATEGY_OFFSET + profile * CARD_WEIGHTS.length * 4;
+    return Object.fromEntries(
+      CARD_WEIGHTS.map((weight, i) => [
+        weight,
+        cardGame.readInt32LE(row + 4 * i) / CARD_WEIGHT_UNIT,
+      ]),
+    );
+  });
+  return { search, strategy };
+}
+
+/** The texts of places contain references to the names file, for example "Balamb". */
+export function placeNames(texts: Buffer, namesFile: Buffer): string[] {
+  const names = Array.from({ length: namesFile.readUInt16LE(0) }, (_, i) =>
+    decode(namesFile, namesFile.readUInt16LE(2 + 2 * i)),
+  );
+  return splitTexts(texts.subarray(PLACE_TEXT_OFFSET), PLACE_COUNT).map(
+    (text) => decode(text, 0, names).replaceAll('\n', ' '),
+  );
+}
+
+export function refinements(menu: Buffer): Refinement[] {
+  return REFINEMENTS.flatMap(({ sector, from, to, groups }) => {
+    let offset = sector * 2048;
+    return groups.flatMap(([ability, entries]) =>
+      Array.from({ length: entries }, (): Refinement => {
+        const [received, , , ingredient, required, result] = menu.subarray(
+          offset + 2,
+        );
+        offset += 8;
+        return {
+          ability,
+          from: { type: from, id: ingredient, amount: required },
+          to: { type: to, id: result, amount: received },
+        };
+      }),
+    );
+  });
+}
+
+export function shops(code: Buffer) {
+  const start = code.indexOf(SHOP_START);
+  const stock = Array.from({ length: SHOP_COUNT }, (_, shop) =>
+    Array.from({ length: SHOP_SLOTS }, (_, slot): ShopEntry => {
+      const offset = start + (shop * SHOP_SLOTS + slot) * 2;
+      return { item: code[offset], familiarOnly: code[offset + 1] === 0 };
+    }).filter(({ item }) => item),
+  );
+  const prices = start + SHOP_COUNT * SHOP_SLOTS * 2;
+  const price = (id: number) => ({
+    id,
+    price: 10 * code.readUInt16LE(prices + 4 * id),
+    sellRate: code.readUInt16LE(prices + 4 * id + 2),
+  });
+  return { stock, price };
+}
+
+export function drawPoints(executable: Buffer): Map<number, DrawPoint> {
+  const table = executable.subarray(
+    DRAW_POINT_OFFSET,
+    DRAW_POINT_OFFSET + DRAW_POINT_COUNT,
+  );
+  return new Map(
+    Array.from(table, (byte, i) => [
+      i + 1,
+      {
+        spell: byte & 63,
+        refills: Boolean(byte & 64),
+        highYield: Boolean(byte & 128),
+      },
+    ]),
+  );
+}
+
+export function battleFiles(code: Buffer): FileEntry[] {
+  const tables = findFileTables(code, 100);
+  const count = tables.reduce((sum, { files }) => sum + files.length, 0);
+  return Array.from({ length: count }, (_, i) =>
+    fileEntry(code, tables[0].offset + 8 * i),
+  );
+}
+
+function byLevel<T>(read: (index: number) => T): Record<Level, T> {
+  return { low: read(0), medium: read(1), high: read(2) };
+}
+
+function abilities(info: Buffer, start: number): (Ability | null)[] {
+  const list = Array.from({ length: ABILITY_COUNT }, (_, i) => {
+    const type = ABILITY_TYPES.get(info[start + 4 * i]);
+    return type ? { type, id: info.readUInt16LE(start + 4 * i + 2) } : null;
+  });
+  return list.slice(0, list.findLastIndex(Boolean) + 1);
+}
+
+export function monster(data: Buffer): Monster | null {
+  const count = data.readUInt32LE(0);
+  // A complete enemy has 11 sections. The last form of the last enemy has only 2.
+  const section = count === 11 ? 6 : 0;
+  const info = data.subarray(
+    data.readUInt32LE(4 + 4 * section),
+    data.readUInt32LE(8 + 4 * section),
+  );
+  if (info.length < MONSTER_INFO_SIZE) {
+    return null;
+  }
+  const pairs = (offset: number) =>
+    byLevel((level) =>
+      Array.from({ length: 4 }, (_, i): ItemEntry => {
+        const start = offset + 8 * level + 2 * i;
+        return [info[start], info[start + 1]];
+      }).filter(([id]) => id),
+    );
+  const draw = pairs(0x104);
+  const card = (offset: number) =>
+    info[offset] === NO_CARD ? null : info[offset];
+  return {
+    name: decode(info.subarray(0, 24)),
+    stats: Object.fromEntries(
+      ENEMY_STATS.map((stat, i) => [
+        stat,
+        [...info.subarray(24 + 4 * i, 28 + 4 * i)],
+      ]),
+    ),
+    mediumLevel: info[0xf4],
+    highLevel: info[0xf5],
+    cards: { drop: card(0xf8), card: card(0xf9), rareCard: card(0xfa) },
+    draw: byLevel((level) => draw[LEVELS[level]].map(([spell]) => spell)),
+    mug: pairs(0x11c),
+    drop: pairs(0x134),
+    mugRate: info[0x14c],
+    dropRate: info[0x14d],
+    elements: Object.fromEntries(
+      ELEMENTS.map((element, i) => [element, 900 - 10 * info[0x160 + i]]),
+    ),
+    statuses: Object.fromEntries(
+      ENEMY_STATUSES.map((status, i) => [status, info[0x168 + i] - 100]),
+    ),
+    abilities: byLevel((level) => abilities(info, 0x34 + 64 * level)),
+  };
+}
+
+export function encounters(
+  data: Buffer,
+  scripts: Map<number, EnemyScript>,
+): Encounter[] {
+  return Array.from({ length: data.length / ENCOUNTER_SIZE }, (_, number) => {
+    const record = data.subarray(number * ENCOUNTER_SIZE);
+    const [hidden, unloaded, untargetable, enabled] = record.subarray(4, 8);
+    const all = Array.from({ length: ENCOUNTER_SLOTS }, (_, slot) => ({
+      slot,
+      bit: 128 >> slot,
+      enemy: record[56 + slot] - 16,
+      level: record[120 + slot],
+    }));
+    const active = all.filter(({ bit }) => (hidden | unloaded | enabled) & bit);
+    const entered = enteredSlots(
+      active.flatMap(({ enemy }) => scripts.get(enemy) ?? []),
+    );
+    const slots = all.filter(
+      (item) =>
+        active.includes(item) ||
+        (entered.has(item.slot) && item.enemy !== DUMMY_ENEMY),
+    );
+    const targetable = findTargetable(
+      slots.map(({ slot, bit, enemy }) => ({
+        slot,
+        enabled: Boolean(enabled & bit),
+        visible: !(hidden & bit),
+        loaded: !(unloaded & bit),
+        targetable: !(untargetable & bit),
+        script: scripts.get(enemy),
+      })),
+    );
+    return {
+      stage: record[0],
+      flags: record[1],
+      enemies: slots.map(({ slot, bit, enemy, level }, i) => ({
+        slot,
+        enemy,
+        level,
+        joinsLater: !(enabled & bit),
+        targetable: targetable[i],
+      })),
+    };
+  });
+}

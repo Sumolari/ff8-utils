@@ -1,0 +1,113 @@
+{
+  "points": {
+    "1": [0, 22, 24, 65, 92, 117, 122, 170, 205, 216, 255, 290, 315, 385, 390],
+    "2": [
+      395, 427, 429, 457, 470, 473, 479, 498, 525, 541, 610, 648, 750, 858, 893,
+      894, 895
+    ],
+    "3": [901, 1715, 1750, 3007, 3150, 3500, 3800, 3802, 3850, 3855],
+    "4": [3860, 4000, 4050]
+  },
+  "parties": [
+    { "from": 0, "members": ["squall"] },
+    { "from": 20, "members": ["squall", "quistis"] },
+    { "from": 33, "members": ["squall"] },
+    { "from": 38, "members": ["squall", "zell", "seifer"] },
+    { "from": 100, "members": ["squall", "zell"] },
+    { "from": 110, "members": ["squall", "zell", "selphie"] },
+    { "from": 142, "members": ["squall"] },
+    { "from": 155, "members": ["squall", "quistis"] },
+    { "from": 177, "members": ["squall"] },
+    { "from": 205, "members": ["squall", "zell", "selphie"] },
+    { "from": 245, "members": ["squall", "zell", "selphie", "rinoa"] },
+    { "from": 275, "members": ["squall", "zell", "selphie"] },
+    {
+      "from": 290,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa"]
+    },
+    {
+      "from": 345,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    {
+      "from": 357,
+      "members": ["squall", "quistis", "zell", "selphie", "irvine"]
+    },
+    { "from": 385, "members": ["squall", "irvine"] },
+    { "from": 388, "members": ["quistis", "zell", "selphie"] },
+    { "from": 390, "members": ["squall", "rinoa", "irvine"] },
+    { "from": 395, "members": [] },
+    { "from": 421, "members": ["zell"] },
+    { "from": 430, "members": ["quistis", "zell", "selphie"] },
+    {
+      "from": 436,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    {
+      "from": 456,
+      "members": ["quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    {
+      "from": 498,
+      "members": ["squall", "quistis", "zell", "rinoa", "irvine"]
+    },
+    { "from": 575, "members": ["squall"] },
+    {
+      "from": 600,
+      "members": ["squall", "quistis", "zell", "rinoa", "irvine"]
+    },
+    { "from": 616, "members": ["squall"] },
+    {
+      "from": 639,
+      "members": ["squall", "quistis", "zell", "rinoa", "irvine"]
+    },
+    { "from": 651, "members": ["squall"] },
+    {
+      "from": 750,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    { "from": 850, "members": ["squall", "quistis", "selphie", "irvine"] },
+    {
+      "from": 860,
+      "members": ["quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    { "from": 868, "members": ["quistis", "zell", "selphie", "irvine"] },
+    { "from": 874, "members": ["squall", "quistis", "selphie", "irvine"] },
+    { "from": 886, "members": ["squall"] },
+    {
+      "from": 893,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    {
+      "from": 901,
+      "members": ["squall", "quistis", "zell", "selphie", "irvine"]
+    },
+    {
+      "from": 1650,
+      "members": ["squall", "quistis", "zell", "selphie", "irvine", "edea"]
+    },
+    {
+      "from": 2130,
+      "members": ["quistis", "zell", "selphie", "irvine", "edea"]
+    },
+    { "from": 2502, "members": [] },
+    { "from": 3007, "members": ["squall", "rinoa"] },
+    { "from": 3150, "members": ["squall"] },
+    {
+      "from": 3167,
+      "members": ["squall", "quistis", "zell", "selphie", "irvine"]
+    },
+    {
+      "from": 3250,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
+    },
+    {
+      "from": 3855,
+      "members": ["squall", "quistis", "zell", "selphie", "irvine"]
+    },
+    {
+      "from": 4000,
+      "members": ["squall", "quistis", "zell", "selphie", "rinoa", "irvine"]
+    }
+  ]
+}

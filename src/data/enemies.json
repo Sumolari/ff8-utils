@@ -1,0 +1,4305 @@
+{
+  "gim52a": {
+    "stats": {
+      "hp": [30, 40, 0, 1],
+      "str": [53, 5, 50, 130],
+      "vit": [2, 40, 2, 1],
+      "mag": [40, 2, 18, 100],
+      "spr": [1, 8, 120, 1],
+      "spd": [0, 4, 5, 8],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[427, 254], [427, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 150, "earth": 150, "poison": 0, "water": 150 },
+    "statuses": { "slow": 10, "stop": 50 },
+    "draw": [
+      ["haste", "slow"],
+      ["haste", "slow", "dispel"],
+      ["haste", "slow", "esuna", "dispel"]
+    ],
+    "mug": [[[132, 1, 1]], [[132, 1, 1]], [[132, 2, 2]]],
+    "drop": [
+      [[118, 4, 4], [132, 1, 1], [152, 1, 1], [162, 2, 2]],
+      [[118, 8, 8], [132, 1, 1], [152, 1, 1], [162, 6, 6]],
+      [[132, 2, 2], [162, 3, 6], [152, 2, 2]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[427, 454], [858, 895], [2300, 2502], [3800, 3860]],
+    "hasModel": true
+  },
+  "blobra": {
+    "stats": {
+      "hp": [6, 24, 0, 0],
+      "str": [28, 5, 30, 150],
+      "vit": [1, 20, 240, 1],
+      "mag": [55, 2, 33, 250],
+      "spr": [1, 9, 170, 1],
+      "spd": [0, 14, 6, 28],
+      "eva": [0, 5, 0, 10]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 0,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 60,
+      "drain": 0
+    },
+    "draw": [
+      ["shell"],
+      ["shell", "blind", "berserk"],
+      ["shell", "reflect", "blind", "confuse"]
+    ],
+    "mug": [
+      [[109, 2, 4], [83, 1, 1]],
+      [[110, 4, 4], [83, 1, 1]],
+      [[111, 8, 8], [83, 1, 1]]
+    ],
+    "drop": [
+      [[109, 2, 6], [83, 1, 1]],
+      [[110, 2, 4], [83, 1, 1]],
+      [[111, 3, 5], [83, 1, 1]]
+    ],
+    "cards": [4, 58],
+    "hasModel": true
+  },
+  "thrustaevis": {
+    "stats": {
+      "hp": [10, 30, 0, 0],
+      "str": [38, 5, 30, 130],
+      "vit": [1, 32, 5, 2],
+      "mag": [12, 6, 4, 100],
+      "spr": [1, 16, 12, 1],
+      "spd": [0, 3, 20, 15],
+      "eva": [0, 6, 20, 12]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 0,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard", "scan", "float"],
+      ["blizzara", "aero", "scan", "float"],
+      ["blizzaga", "aero", "tornado", "float"]
+    ],
+    "mug": [
+      [[147, 1, 2], [152, 1, 1]],
+      [[147, 2, 3], [152, 2, 3]],
+      [[152, 2, 4]]
+    ],
+    "drop": [
+      [[147, 1, 1], [109, 2, 2], [152, 1, 1]],
+      [[147, 2, 2], [152, 2, 2]],
+      [[147, 4, 4], [152, 2, 4]]
+    ],
+    "cards": [16, 69],
+    "hasModel": true
+  },
+  "geezard": {
+    "stats": {
+      "hp": [3, 4, 0, 0],
+      "str": [28, 5, 18, 90],
+      "vit": [1, 32, 4, 1],
+      "mag": [22, 22, 4, 100],
+      "spr": [1, 6, 1, 1],
+      "spd": [0, 6, 3, 12],
+      "eva": [0, 7, 0, 14]
+    },
+    "appearances": [[92, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 0,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "cure"],
+      ["thunder", "tundara", "cure", "cura"],
+      ["thunder", "tundara", "cure", "cura"]
+    ],
+    "mug": [[[118, 8, 8]], [[118, 12, 12]], [[118, 16, 16]]],
+    "drop": [
+      [[118, 2, 4], [113, 1, 1]],
+      [[118, 4, 4], [110, 1, 1], [113, 2, 2]],
+      [[118, 6, 6], [111, 1, 1], [113, 2, 2]]
+    ],
+    "cards": [0],
+    "hasModel": true
+  },
+  "belhelmel": {
+    "stats": {
+      "hp": [9, 36, 0, 0],
+      "str": [34, 1, 14, 180],
+      "vit": [1, 32, 30, 1],
+      "mag": [38, 20, 18, 250],
+      "spr": [1, 8, 10, 1],
+      "spd": [0, 3, 10, 6],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 50, "holy": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "zombie": 30,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["sleep", "thunder"],
+      ["berserk", "tundara"],
+      ["confuse", "thundaga"]
+    ],
+    "mug": [[[119, 1, 1]], [[119, 2, 2]], [[119, 6, 6]]],
+    "drop": [
+      [[109, 1, 1], [119, 1, 1]],
+      [[110, 1, 2], [119, 1, 2]],
+      [[111, 3, 3], [119, 4, 6], [138, 1, 1]]
+    ],
+    "cards": [15, 68],
+    "hasModel": true
+  },
+  "glacial-eye": {
+    "stats": {
+      "hp": [5, 20, 0, 0],
+      "str": [18, 1, 10, 50],
+      "vit": [1, 3, 12, 1],
+      "mag": [30, 4, 18, 200],
+      "spr": [1, 16, 100, 1],
+      "spd": [0, 12, 10, 24],
+      "eva": [0, 15, 0, 30]
+    },
+    "appearances": [[0, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 150, "ice": 0 },
+    "statuses": {
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 70,
+      "berserk": 50,
+      "zombie": 30,
+      "sleep": 0,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard", "cure", "scan"],
+      ["blizzara", "cura", "scan"],
+      ["blizzara", "cura", "scan"]
+    ],
+    "mug": [
+      [[121, 1, 1], [144, 1, 1]],
+      [[121, 1, 1], [145, 1, 1]],
+      [[121, 2, 2], [145, 2, 3]]
+    ],
+    "drop": [
+      [[109, 1, 2], [121, 1, 1], [144, 1, 1]],
+      [[121, 1, 1], [145, 1, 1], [144, 2, 3]],
+      [[121, 2, 2], [145, 1, 2]]
+    ],
+    "cards": [14, 67],
+    "hasModel": true
+  },
+  "sam08g": {
+    "stats": {
+      "hp": [45, 70, 0, 0],
+      "str": [58, 5, 33, 50],
+      "vit": [1, 4, 25, 1],
+      "mag": [25, 8, 30, 105],
+      "spr": [1, 25, 15, 1],
+      "spd": [0, 10, 8, 20],
+      "eva": [0, 7, 0, 14]
+    },
+    "appearances": [[457, 255], [2300, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 130, "poison": 200 },
+    "statuses": {
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 70,
+      "slow": 10,
+      "stop": 50
+    },
+    "draw": [
+      ["shell", "protect"],
+      ["shell", "protect", "life"],
+      ["shell", "protect", "reflect", "life"]
+    ],
+    "mug": [[[134, 1, 1]], [[134, 1, 2]], [[134, 3, 4]]],
+    "drop": [
+      [[109, 2, 2], [134, 1, 1], [155, 1, 1], [126, 1, 1]],
+      [[155, 1, 1], [134, 1, 1], [126, 1, 1]],
+      [[155, 2, 2], [134, 2, 2], [126, 2, 2]]
+    ],
+    "cards": [28, 57],
+    "encounter": "story",
+    "periods": [[457, 483], [643, 651], [858, 895], [2300, 2502], [3800, 3860]],
+    "hasModel": true
+  },
+  "gim47n": {
+    "stats": {
+      "hp": [10, 30, 0, 0],
+      "str": [45, 5, 40, 50],
+      "vit": [1, 16, 40, 1],
+      "mag": [5, 6, 8, 250],
+      "spr": [1, 8, 6, 1],
+      "spd": [0, 8, 2, 16],
+      "eva": [0, 8, 0, 16]
+    },
+    "appearances": [[427, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 150, "earth": 150, "poison": 0, "water": 200 },
+    "statuses": {
+      "darkness": 40,
+      "berserk": 50,
+      "sleep": 60,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40
+    },
+    "draw": [["esuna", "cure"], ["esuna", "life"], ["esuna", "curaga", "life"]],
+    "mug": [[[149, 2, 2]], [[149, 3, 3]], [[149, 6, 6]]],
+    "drop": [
+      [[149, 1, 1], [118, 4, 4], [66, 1, 1]],
+      [[149, 2, 2], [118, 6, 6], [66, 1, 1], [146, 2, 2]],
+      [[149, 4, 4], [118, 8, 8], [146, 3, 3]]
+    ],
+    "cards": [49, 63],
+    "encounter": "story",
+    "periods": [[427, 454], [643, 651]],
+    "hasModel": true
+  },
+  "mesmerize": {
+    "stats": {
+      "hp": [10, 45, 0, 0],
+      "str": [22, 1, 20, 200],
+      "vit": [1, 10, 10, 2],
+      "mag": [31, 1, 22, 180],
+      "spr": [1, 3, 25, 2],
+      "spd": [0, 2, 12, 8],
+      "eva": [0, 7, 0, 14]
+    },
+    "appearances": [[750, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "zombie": 30,
+      "slow": 10,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["cure", "esuna"],
+      ["cura", "esuna", "life"],
+      ["curaga", "esuna", "dispel", "life"]
+    ],
+    "mug": [[[120, 1, 1]], [[120, 2, 2]], [[120, 6, 6]]],
+    "drop": [
+      [[125, 1, 1], [120, 1, 1], [113, 2, 3]],
+      [[125, 1, 1], [120, 2, 2], [70, 2, 3]],
+      [[120, 4, 4], [125, 2, 2], [74, 2, 2], [70, 6, 6]]
+    ],
+    "cards": [13, 66],
+    "hasModel": true
+  },
+  "buel": {
+    "stats": {
+      "hp": [3, 4, 0, 0],
+      "str": [20, 64, 4, 150],
+      "vit": [1, 16, 1, 1],
+      "mag": [88, 2, 4, 200],
+      "spr": [1, 8, 200, 1],
+      "spd": [0, 7, 10, 14],
+      "eva": [0, 14, 0, 28]
+    },
+    "appearances": [[22, 5], [315, 255], [3500, 210], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200, "holy": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga"]
+    ],
+    "mug": [
+      [[109, 2, 3]],
+      [[110, 2, 3], [86, 1, 1]],
+      [[111, 2, 2], [86, 1, 1]]
+    ],
+    "drop": [[[109, 1, 3]], [[110, 1, 3]], [[111, 1, 3]]],
+    "cards": [12, 65],
+    "hasModel": true
+  },
+  "sphinxaur": {
+    "stats": {
+      "hp": [0, 0, 0, 10],
+      "str": [60, 5, 12, 150],
+      "vit": [1, 15, 8, 1],
+      "mag": [40, 60, 10, 250],
+      "spr": [1, 4, 60, 3],
+      "spd": [0, 2, 6, 10],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 150]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "holy": 200 },
+    "statuses": { "slow": 30 },
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fira", "tundara", "blizzara", "cura"],
+      ["firaga", "thundaga", "blizzaga", "curaga"]
+    ],
+    "mug": [[[9, 1, 1]], [[9, 1, 1]], [[9, 1, 1]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "sphinxara": {
+    "stats": {
+      "hp": [0, 0, 0, 10],
+      "str": [60, 5, 12, 150],
+      "vit": [1, 15, 8, 1],
+      "mag": [40, 60, 10, 250],
+      "spr": [1, 4, 60, 3],
+      "spd": [0, 2, 4, 8],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 150]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "holy": 200 },
+    "statuses": { "slow": 30 },
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fira", "tundara", "blizzara", "cura"],
+      ["firaga", "thundaga", "blizzaga", "curaga"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[10, 1, 2]], [[10, 1, 2]], [[10, 1, 2]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "snow-lion": {
+    "stats": {
+      "hp": [60, 0, 10, 0],
+      "str": [62, 5, 60, 120],
+      "vit": [1, 3, 25, 1],
+      "mag": [50, 2, 0, 140],
+      "spr": [1, 6, 8, 1],
+      "spd": [0, 4, 10, 8],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[750, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 250, "ice": -100, "earth": 150, "wind": 150 },
+    "statuses": {
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "sleep": 20,
+      "slow": 10,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard", "berserk"],
+      ["blizzard", "blizzara", "berserk"],
+      ["blizzard", "blizzara", "blizzaga", "berserk"]
+    ],
+    "mug": [[[70, 1, 2]], [[70, 3, 4]], [[70, 8, 8]]],
+    "drop": [
+      [[145, 2, 2], [70, 2, 2]],
+      [[145, 4, 4], [70, 4, 4], [71, 1, 1]],
+      [[145, 6, 6], [71, 1, 2]]
+    ],
+    "cards": [26, 54],
+    "hasModel": true
+  },
+  "anacondaur": {
+    "stats": {
+      "hp": [40, 80, 0, 0],
+      "str": [50, 10, 70, 180],
+      "vit": [1, 2, 10, 1],
+      "mag": [48, 4, 4, 240],
+      "spr": [1, 3, 1, 2],
+      "spd": [0, 5, 10, 10],
+      "eva": [0, 9, 0, 18]
+    },
+    "appearances": [[92, 255], [3500, 210], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 50, "ice": 200, "poison": -50 },
+    "statuses": {
+      "death": 50,
+      "petrify": 60,
+      "darkness": 30,
+      "silence": 60,
+      "berserk": 60,
+      "sleep": 60,
+      "slow": 60,
+      "stop": 60,
+      "confuse": 60,
+      "drain": 60
+    },
+    "draw": [["fire", "cure"], ["fira", "cura"], ["firaga", "curaga", "bio"]],
+    "mug": [[[148, 2, 2]], [[148, 4, 4]], [[148, 8, 8]]],
+    "drop": [
+      [[109, 4, 4], [148, 1, 2], [153, 2, 2]],
+      [[148, 2, 4], [153, 2, 2]],
+      [[153, 4, 8], [67, 1, 1]]
+    ],
+    "cards": [17, 70],
+    "hasModel": true
+  },
+  "grat": {
+    "stats": {
+      "hp": [9, 20, 0, 0],
+      "str": [44, 2, 8, 200],
+      "vit": [1, 16, 3, 1],
+      "mag": [44, 4, 4, 170],
+      "spr": [1, 10, 8, 1],
+      "spd": [0, 6, 8, 12],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [[0, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 130, "ice": 130 },
+    "statuses": { "poison": 50, "petrify": 60, "sleep": 30, "confuse": 30 },
+    "draw": [
+      ["sleep", "silence"],
+      ["sleep", "silence", "berserk"],
+      ["sleep", "silence", "berserk", "confuse"]
+    ],
+    "mug": [[[156, 2, 2]], [[156, 4, 4]], [[156, 8, 8]]],
+    "drop": [
+      [[124, 1, 1], [156, 1, 1], [157, 1, 1]],
+      [[124, 2, 2], [156, 2, 2], [157, 2, 3]],
+      [[124, 6, 6], [156, 6, 6], [157, 8, 8]]
+    ],
+    "cards": [11, 64],
+    "hasModel": true
+  },
+  "cockatrice": {
+    "stats": {
+      "hp": [7, 100, 0, 0],
+      "str": [38, 5, 35, 100],
+      "vit": [1, 5, 8, 2],
+      "mag": [77, 5, 52, 100],
+      "spr": [1, 20, 90, 3],
+      "spd": [0, 3, 12, 6],
+      "eva": [0, 4, 2, 12]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 0, "poison": 0, "wind": 250 },
+    "statuses": {
+      "death": 40,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 30,
+      "drain": 0
+    },
+    "draw": [["thunder"], ["tundara", "break"], ["thundaga", "break"]],
+    "mug": [[[114, 1, 1]], [[114, 2, 2]], [[114, 4, 4]]],
+    "drop": [
+      [[128, 1, 1], [114, 1, 1]],
+      [[114, 1, 1], [128, 1, 1], [146, 1, 1]],
+      [[114, 2, 3], [146, 2, 3]]
+    ],
+    "cards": [10, 63],
+    "hasModel": true
+  },
+  "caterchipillar": {
+    "stats": {
+      "hp": [12, 16, 0, 0],
+      "str": [26, 1, 40, 150],
+      "vit": [1, 32, 1, 3],
+      "mag": [60, 1, 24, 200],
+      "spr": [1, 20, 18, 1],
+      "spd": [0, 7, 4, 14],
+      "eva": [0, 14, 0, 28]
+    },
+    "appearances": [[0, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 150, "ice": 200, "earth": 50 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "cure"],
+      ["tundara", "cura", "slow"],
+      ["thundaga", "curaga", "slow", "stop"]
+    ],
+    "mug": [[[127, 1, 1]], [[127, 2, 2]], [[127, 4, 4]]],
+    "drop": [
+      [[127, 1, 1], [109, 1, 2]],
+      [[127, 2, 2], [110, 1, 2]],
+      [[127, 4, 4], [111, 8, 8]]
+    ],
+    "cards": [9, 62],
+    "hasModel": true
+  },
+  "red-bat": {
+    "stats": {
+      "hp": [3, 2, 0, 0],
+      "str": [38, 2, 2, 22],
+      "vit": [1, 20, 1, 2],
+      "mag": [14, 2, 3, 150],
+      "spr": [1, 5, 4, 1],
+      "spd": [0, 4, 6, 8],
+      "eva": [0, 3, 10, 6]
+    },
+    "appearances": [[22, 4], [385, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "scan"],
+      ["tundara", "scan", "drain"],
+      ["tundara", "scan", "drain"]
+    ],
+    "mug": [[[121, 1, 1]], [[121, 1, 2]], [[121, 2, 2]]],
+    "drop": [
+      [[109, 1, 1], [121, 1, 1]],
+      [[110, 1, 2], [121, 1, 2]],
+      [[111, 1, 2], [121, 1, 2]]
+    ],
+    "cards": [3, 57],
+    "hasModel": true
+  },
+  "blitz": {
+    "stats": {
+      "hp": [11, 60, 0, 0],
+      "str": [40, 5, 33, 130],
+      "vit": [1, 24, 35, 1],
+      "mag": [10, 24, 230, 250],
+      "spr": [1, 16, 25, 1],
+      "spd": [0, 4, 2, 12],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[750, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": -100 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder"],
+      ["thunder", "tundara"],
+      ["thunder", "tundara", "thundaga"]
+    ],
+    "mug": [[[123, 2, 2]], [[123, 4, 4]], [[123, 8, 8], [140, 1, 1]]],
+    "drop": [
+      [[109, 1, 1], [123, 1, 1], [128, 1, 1]],
+      [[110, 2, 3], [123, 1, 2]],
+      [[146, 1, 4]]
+    ],
+    "cards": [37, 66],
+    "hasModel": true
+  },
+  "fastitocalon": {
+    "stats": {
+      "hp": [15, 20, 0, 0],
+      "str": [40, 2, 20, 180],
+      "vit": [1, 3, 40, 1],
+      "mag": [60, 8, 140, 180],
+      "spr": [1, 5, 58, 1],
+      "spd": [0, 4, 3, 12],
+      "eva": [0, 5, 5, 10]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 80, "thunder": 200, "earth": 250, "water": -100 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard", "sleep", "scan"],
+      ["blizzara", "sleep", "scan"],
+      ["blizzaga", "scan", "water"]
+    ],
+    "mug": [[[131, 1, 1]], [[131, 4, 4]], [[131, 8, 8]]],
+    "drop": [
+      [[154, 3, 8], [131, 1, 2]],
+      [[154, 6, 8], [131, 2, 4]],
+      [[154, 8, 8], [131, 4, 8]]
+    ],
+    "cards": [25, 53],
+    "hasModel": true
+  },
+  "fastitocalon-f": {
+    "stats": {
+      "hp": [15, 20, 0, 0],
+      "str": [40, 2, 20, 180],
+      "vit": [1, 3, 40, 1],
+      "mag": [60, 8, 140, 180],
+      "spr": [1, 5, 58, 1],
+      "spd": [0, 4, 3, 12],
+      "eva": [0, 5, 5, 10]
+    },
+    "appearances": [[0, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 80, "thunder": 200, "earth": 250, "water": -100 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard", "sleep", "scan"],
+      ["blizzara", "sleep", "scan"],
+      ["blizzaga", "scan", "water"]
+    ],
+    "mug": [[[154, 2, 2]], [[154, 4, 4]], [[154, 8, 8]]],
+    "drop": [
+      [[154, 1, 3]],
+      [[154, 1, 2], [131, 1, 1]],
+      [[154, 2, 3], [131, 1, 2]]
+    ],
+    "cards": [7],
+    "hasModel": true
+  },
+  "gesper": {
+    "stats": {
+      "hp": [24, 50, 0, 0],
+      "str": [44, 30, 20, 200],
+      "vit": [1, 12, 10, 1],
+      "mag": [50, 7, 200, 140],
+      "spr": [1, 10, 60, 1],
+      "spd": [0, 2, 4, 4],
+      "eva": [0, 15, 3, 30]
+    },
+    "appearances": [[290, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["shell", "protect"],
+      ["shell", "protect", "float"],
+      ["shell", "protect", "confuse", "float"]
+    ],
+    "mug": [[[130, 1, 1]], [[130, 2, 2]], [[130, 2, 2]]],
+    "drop": [
+      [[130, 1, 1], [109, 4, 4], [16, 1, 1]],
+      [[130, 2, 2], [16, 2, 2]],
+      [[130, 1, 1], [111, 4, 4], [16, 2, 4]]
+    ],
+    "cards": [6, 60],
+    "encounter": "story",
+    "periods": [[290, 315], [1750, 1900]],
+    "hasModel": true
+  },
+  "creeps": {
+    "stats": {
+      "hp": [10, 20, 0, 0],
+      "str": [25, 2, 24, 200],
+      "vit": [1, 18, 3, 1],
+      "mag": [40, 20, 24, 200],
+      "spr": [1, 128, 170, 2],
+      "spd": [0, 4, 25, 8],
+      "eva": [0, 5, 30, 10]
+    },
+    "appearances": [[385, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 0, "holy": 250 },
+    "statuses": { "death": 40, "silence": 60, "sleep": 20, "slow": 10 },
+    "draw": [
+      ["thunder", "life"],
+      ["tundara", "life"],
+      ["thundaga", "death", "life"]
+    ],
+    "mug": [[[128, 1, 2]], [[128, 4, 4]], [[128, 8, 8]]],
+    "drop": [
+      [[109, 1, 2], [128, 1, 1]],
+      [[129, 1, 1], [128, 1, 1], [146, 1, 1]],
+      [[146, 1, 2], [129, 1, 2]]
+    ],
+    "cards": [18, 71],
+    "hasModel": true
+  },
+  "hexadragon": {
+    "stats": {
+      "hp": [50, 0, 0, 10],
+      "str": [70, 1, 200, 180],
+      "vit": [1, 14, 70, 2],
+      "mag": [80, 20, 180, 150],
+      "spr": [1, 30, 50, 3],
+      "spd": [0, 6, 10, 12],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[1750, 255], [3500, 100], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": -100, "poison": -100, "water": 200 },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["fire", "shell", "protect"],
+      ["fira", "shell", "protect"],
+      ["firaga", "dispel", "shell", "protect"]
+    ],
+    "mug": [[[143, 2, 2]], [[143, 4, 4]], [[143, 8, 8]]],
+    "drop": [
+      [[126, 2, 2], [143, 2, 2], [153, 2, 2]],
+      [[126, 6, 6], [143, 3, 3], [135, 2, 2]],
+      [[143, 6, 6], [135, 4, 4], [67, 1, 2]]
+    ],
+    "cards": [43, 72],
+    "hasModel": true
+  },
+  "blood-soul": {
+    "stats": {
+      "hp": [10, 50, 0, 0],
+      "str": [25, 5, 15, 100],
+      "vit": [1, 16, 6, 2],
+      "mag": [44, 3, 37, 150],
+      "spr": [1, 3, 150, 1],
+      "spd": [0, 4, 8, 8],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [[315, 255], [3500, 210], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 200, "poison": 50, "holy": 300 },
+    "statuses": {
+      "death": 0,
+      "sleep": 20,
+      "slow": 10,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["zombie", "float"],
+      ["zombie", "float", "silence"],
+      ["zombie", "float", "silence", "dispel"]
+    ],
+    "mug": [[[115, 1, 1]], [[115, 2, 2]], [[115, 4, 4]]],
+    "drop": [
+      [[109, 1, 1], [115, 1, 1]],
+      [[115, 1, 1], [109, 2, 2]],
+      [[115, 2, 2], [110, 4, 4]]
+    ],
+    "cards": [8, 61],
+    "hasModel": true
+  },
+  "elastoid": {
+    "stats": {
+      "hp": [30, 50, 0, 0],
+      "str": [55, 5, 33, 130],
+      "vit": [1, 100, 130, 1],
+      "mag": [70, 6, 35, 250],
+      "spr": [1, 8, 120, 1],
+      "spd": [0, 4, 3, 12],
+      "eva": [0, 6, 4, 12]
+    },
+    "appearances": [[290, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 150, "poison": 0 },
+    "statuses": { "slow": 10, "stop": 50 },
+    "draw": [["dispel"], ["dispel", "stop"], ["dispel", "stop", "meltdown"]],
+    "mug": [[[146, 1, 2]], [[146, 2, 4]], [[138, 1, 1]]],
+    "drop": [
+      [[109, 4, 8]],
+      [[110, 4, 8], [138, 1, 1]],
+      [[111, 4, 4], [138, 1, 1]]
+    ],
+    "cards": [48, 76],
+    "encounter": "story",
+    "periods": [[290, 315], [1750, 1900]],
+    "hasModel": true
+  },
+  "armadodo": {
+    "stats": {
+      "hp": [30, 70, 0, 0],
+      "str": [42, 2, 45, 100],
+      "vit": [1, 12, 120, 1],
+      "mag": [35, 8, 4, 100],
+      "spr": [1, 8, 4, 1],
+      "spd": [0, 5, 4, 10],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [["protect"], ["protect", "shell"], ["protect", "shell", "quake"]],
+    "mug": [[[80, 1, 1]], [[80, 2, 2]], [[80, 3, 3]]],
+    "drop": [
+      [[109, 2, 2], [117, 1, 2]],
+      [[110, 3, 3], [117, 2, 2], [80, 2, 2]],
+      [[80, 1, 2], [117, 2, 3]]
+    ],
+    "cards": [23, 75],
+    "hasModel": true
+  },
+  "bite-bug": {
+    "stats": {
+      "hp": [4, 11, 0, 0],
+      "str": [30, 5, 6, 130],
+      "vit": [1, 50, 4, 1],
+      "mag": [24, 5, 2, 100],
+      "spr": [1, 6, 2, 1],
+      "spd": [0, 10, 4, 20],
+      "eva": [0, 10, 2, 30]
+    },
+    "appearances": [[0, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "ice": 200, "wind": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [["fire", "scan"], ["fira", "scan"], ["fira", "scan"]],
+    "mug": [[[109, 2, 2]], [[110, 2, 2]], [[111, 2, 2]]],
+    "drop": [[[109, 1, 2]], [[109, 4, 4], [110, 1, 2]], [[111, 1, 2]]],
+    "cards": [2, 56],
+    "hasModel": true
+  },
+  "jelleye": {
+    "stats": {
+      "hp": [10, 50, 0, 0],
+      "str": [20, 3, 20, 180],
+      "vit": [1, 3, 6, 1],
+      "mag": [75, 4, 80, 250],
+      "spr": [1, 2, 80, 1],
+      "spd": [0, 8, 10, 16],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [[750, 255], [4050, 252], [4050, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 150, "holy": 300 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga"]
+    ],
+    "mug": [[[113, 1, 2]], [[113, 2, 4]], [[113, 4, 8]]],
+    "drop": [[[109, 1, 4]], [[110, 1, 4]], [[111, 1, 4]]],
+    "cards": [20, 55],
+    "hasModel": true
+  },
+  "tri-point": {
+    "stats": {
+      "hp": [0, 0, 4, 2],
+      "str": [80, 2, 12, 130],
+      "vit": [1, 20, 35, 2],
+      "mag": [100, 4, 8, 250],
+      "spr": [1, 10, 1, 1],
+      "spd": [0, 2, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 151]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 400, "ice": 400, "thunder": -100 },
+    "statuses": {},
+    "draw": [
+      ["haste", "tornado", "blind", "siren"],
+      ["haste", "tornado", "blind", "siren"],
+      ["haste", "tornado", "blind", "siren"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[90, 1, 1]], [[90, 1, 1]], [[90, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "turtapod": {
+    "stats": {
+      "hp": [5, 120, 0, 0],
+      "str": [35, 2, 35, 80],
+      "vit": [1, 4, 110, 1],
+      "mag": [15, 10, 20, 150],
+      "spr": [1, 8, 8, 1],
+      "spd": [0, 8, 10, 16],
+      "eva": [0, 17, 0, 34]
+    },
+    "appearances": [[3150, 255], [3800, 1], [4050, 252]],
+    "levelGroups": [1, 30, 40],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["cure", "esuna", "dispel"],
+      ["cura", "esuna", "dispel"],
+      ["cura", "esuna", "dispel"]
+    ],
+    "mug": [[[111, 2, 2]], [[111, 4, 4]], [[111, 8, 8]]],
+    "drop": [
+      [[111, 1, 1], [125, 1, 1]],
+      [[125, 2, 2], [70, 1, 1], [74, 1, 2]],
+      [[125, 6, 6], [70, 3, 3], [74, 2, 3]]
+    ],
+    "cards": [33, 62],
+    "hasModel": true
+  },
+  "wendigo": {
+    "stats": {
+      "hp": [25, 100, 0, 0],
+      "str": [55, 4, 24, 50],
+      "vit": [1, 11, 2, 2],
+      "mag": [11, 5, 12, 200],
+      "spr": [1, 8, 4, 1],
+      "spd": [0, 2, 12, 4],
+      "eva": [0, 12, 1, 24]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [["berserk"], ["berserk", "protect"], ["berserk", "protect"]],
+    "mug": [[[66, 1, 1]], [[66, 2, 2]], [[66, 4, 4]]],
+    "drop": [
+      [[149, 1, 1], [66, 1, 1]],
+      [[149, 2, 3], [66, 2, 2], [77, 1, 1]],
+      [[149, 6, 6], [77, 1, 1], [130, 2, 3]]
+    ],
+    "cards": [38, 67],
+    "hasModel": true
+  },
+  "gayla": {
+    "stats": {
+      "hp": [20, 100, 0, 0],
+      "str": [36, 4, 20, 150],
+      "vit": [1, 2, 15, 1],
+      "mag": [42, 4, 27, 230],
+      "spr": [1, 18, 33, 3],
+      "spd": [0, 2, 10, 4],
+      "eva": [0, 6, 1, 12]
+    },
+    "appearances": [[750, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["sleep", "thunder"],
+      ["sleep", "tundara"],
+      ["sleep", "thundaga", "meltdown"]
+    ],
+    "mug": [[[133, 1, 1]], [[133, 1, 2]], [[133, 3, 4]]],
+    "drop": [
+      [[109, 2, 2], [133, 1, 1]],
+      [[110, 1, 2], [133, 1, 2]],
+      [[111, 3, 3], [133, 2, 4]]
+    ],
+    "cards": [5, 59],
+    "hasModel": true
+  },
+  "gerogero": {
+    "stats": {
+      "hp": [0, 5, 3, 0],
+      "str": [25, 5, 140, 130],
+      "vit": [2, 2, 15, 2],
+      "mag": [60, 6, 240, 100],
+      "spr": [1, 20, 35, 2],
+      "spd": [1, 8, 8, 16],
+      "eva": [0, 10, 5, 20]
+    },
+    "appearances": [[255, 112]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 200, "earth": 200, "poison": 0, "holy": 300 },
+    "statuses": { "death": 0, "slow": 10 },
+    "draw": [
+      ["esuna", "double", "berserk", "zombie"],
+      ["esuna", "double", "berserk", "zombie"],
+      ["esuna", "double", "berserk", "zombie"]
+    ],
+    "mug": [[[7, 2, 2]], [[7, 2, 2]], [[7, 2, 2]]],
+    "drop": [[[115, 8, 8]], [[115, 8, 8]], [[115, 8, 8]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[255, 265]],
+    "hasModel": true
+  },
+  "death-claw": {
+    "stats": {
+      "hp": [30, 20, 0, 4],
+      "str": [53, 5, 40, 100],
+      "vit": [1, 8, 45, 1],
+      "mag": [40, 4, 40, 100],
+      "spr": [1, 6, 8, 1],
+      "spd": [0, 2, 4, 4],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[750, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [["aero"], ["aero", "dispel"], ["aero", "dispel", "reflect"]],
+    "mug": [[[147, 2, 2]], [[147, 4, 4]], [[147, 6, 6], [132, 3, 3]]],
+    "drop": [
+      [[109, 2, 2], [117, 1, 1], [152, 1, 1]],
+      [[117, 1, 1], [147, 1, 1], [152, 1, 1]],
+      [[117, 2, 2], [147, 2, 2], [152, 1, 2]]
+    ],
+    "cards": [29, 58],
+    "hasModel": true
+  },
+  "tri-face": {
+    "stats": {
+      "hp": [26, 0, 0, 6],
+      "str": [60, 2, 60, 100],
+      "vit": [1, 24, 40, 2],
+      "mag": [100, 3, 32, 100],
+      "spr": [1, 18, 20, 1],
+      "spd": [0, 2, 5, 4],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [
+      [525, 255],
+      [3500, 100],
+      [3500, 215],
+      [4050, 252],
+      [4050, 254]
+    ],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 250, "poison": -100, "holy": 300 },
+    "statuses": {
+      "death": 60,
+      "darkness": 60,
+      "zombie": 40,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 80,
+      "drain": 0
+    },
+    "draw": [
+      ["silence", "blind"],
+      ["silence", "blind", "slow", "bio"],
+      ["stop", "bio", "pain", "flare"]
+    ],
+    "mug": [[[129, 1, 2]], [[129, 2, 3]], [[129, 6, 8]]],
+    "drop": [
+      [[157, 3, 3], [158, 2, 2], [129, 2, 2]],
+      [[157, 6, 6], [158, 4, 4], [129, 2, 3]],
+      [[157, 8, 8], [129, 8, 8], [67, 3, 3]]
+    ],
+    "cards": [24, 76],
+    "hasModel": true
+  },
+  "grand-mantis": {
+    "stats": {
+      "hp": [13, 20, 0, 5],
+      "str": [40, 5, 30, 80],
+      "vit": [1, 4, 150, 1],
+      "mag": [5, 6, 8, 250],
+      "spr": [1, 20, 1, 2],
+      "spd": [0, 5, 3, 10],
+      "eva": [0, 14, 0, 28]
+    },
+    "appearances": [[385, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "ice": 200, "thunder": 200, "water": 50 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["water", "esuna"],
+      ["water", "esuna"],
+      ["water", "esuna", "life"]
+    ],
+    "mug": [[[117, 2, 2]], [[117, 4, 4]], [[117, 8, 8]]],
+    "drop": [
+      [[117, 1, 2], [129, 1, 1], [131, 1, 1]],
+      [[117, 3, 4], [129, 2, 2], [131, 2, 2]],
+      [[117, 6, 6], [131, 2, 4]]
+    ],
+    "cards": [21, 73],
+    "hasModel": true
+  },
+  "krysta": {
+    "stats": {
+      "hp": [0, 0, 2, 5],
+      "str": [80, 3, 200, 100],
+      "vit": [1, 20, 200, 2],
+      "mag": [250, 1, 255, 250],
+      "spr": [0, 1, 0, 1],
+      "spd": [0, 1, 5, 1],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 155]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "ice": 0 },
+    "statuses": { "slow": 10 },
+    "draw": [
+      ["holy", "carbuncle"],
+      ["holy", "carbuncle"],
+      ["holy", "carbuncle"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[51, 1, 1]], [[51, 1, 1]], [[51, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "lefty": {
+    "stats": {
+      "hp": [20, 80, 0, 1],
+      "str": [20, 10, 4, 130],
+      "vit": [1, 11, 1, 1],
+      "mag": [80, 3, 125, 240],
+      "spr": [1, 7, 180, 1],
+      "spd": [0, 5, 2, 10],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[315, 255], [4050, 252], [4050, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "holy": 200 },
+    "statuses": { "poison": 20, "darkness": 20, "silence": 20, "drain": 0 },
+    "draw": [
+      ["blind", "drain"],
+      ["blind", "drain", "slow"],
+      ["bio", "demi", "quake", "regen"]
+    ],
+    "mug": [[[125, 1, 1]], [[125, 1, 1]], [[125, 2, 2]]],
+    "drop": [
+      [[109, 3, 4], [125, 1, 1]],
+      [[125, 1, 1], [110, 4, 6], [74, 1, 1]],
+      [[125, 2, 2], [111, 4, 4], [74, 1, 2]]
+    ],
+    "cards": [34],
+    "hasModel": true
+  },
+  "righty": {
+    "stats": {
+      "hp": [20, 80, 0, 1],
+      "str": [50, 2, 44, 250],
+      "vit": [1, 4, 80, 1],
+      "mag": [10, 2, 4, 180],
+      "spr": [1, 16, 5, 1],
+      "spd": [0, 5, 2, 10],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[315, 255], [4050, 252], [4050, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "holy": 200 },
+    "statuses": {
+      "poison": 20,
+      "darkness": 20,
+      "silence": 20,
+      "zombie": 30,
+      "drain": 0
+    },
+    "draw": [["shell", "protect"], ["shell", "protect"], ["shell", "protect"]],
+    "mug": [[[110, 4, 4]], [[111, 4, 4]], [[83, 1, 1]]],
+    "drop": [
+      [[109, 3, 6], [83, 1, 1]],
+      [[110, 3, 6], [83, 1, 1]],
+      [[111, 3, 5], [83, 1, 2]]
+    ],
+    "cards": [34],
+    "hasModel": true
+  },
+  "blue-dragon": {
+    "stats": {
+      "hp": [35, 0, 2, 0],
+      "str": [61, 4, 55, 210],
+      "vit": [1, 8, 70, 2],
+      "mag": [80, 2, 100, 100],
+      "spr": [1, 2, 120, 1],
+      "spd": [0, 2, 5, 4],
+      "eva": [0, 8, 0, 16]
+    },
+    "appearances": [[750, 255], [3500, 100], [3500, 215], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "ice": 200, "poison": -100 },
+    "statuses": {
+      "death": 50,
+      "petrify": 40,
+      "darkness": 30,
+      "silence": 30,
+      "berserk": 40,
+      "zombie": 40,
+      "slow": 10,
+      "confuse": 40
+    },
+    "draw": [
+      ["blind"],
+      ["blind", "drain", "bio"],
+      ["drain", "break", "death", "bio"]
+    ],
+    "mug": [[[122, 1, 2]], [[122, 1, 2]], [[122, 1, 2]]],
+    "drop": [
+      [[126, 4, 4], [153, 3, 3], [122, 1, 2]],
+      [[126, 6, 6], [153, 6, 6], [122, 2, 2]],
+      [[126, 8, 8], [153, 8, 8], [122, 4, 6]]
+    ],
+    "cards": [41, 70],
+    "hasModel": true
+  },
+  "forbidden": {
+    "stats": {
+      "hp": [20, 10, 1, 0],
+      "str": [60, 4, 50, 250],
+      "vit": [1, 8, 25, 1],
+      "mag": [53, 5, 2, 250],
+      "spr": [1, 8, 200, 1],
+      "spd": [0, 1, 10, 2],
+      "eva": [0, 4, 2, 12]
+    },
+    "appearances": [[315, 255], [4050, 252], [4050, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 200, "poison": 0, "holy": 300 },
+    "statuses": { "death": 0, "sleep": 30, "slow": 10, "stop": 80 },
+    "draw": [
+      ["zombie"],
+      ["zombie", "blind", "stop"],
+      ["zombie", "blind", "stop", "death"]
+    ],
+    "mug": [[[158, 1, 1]], [[158, 2, 2]], [[158, 3, 3]]],
+    "drop": [
+      [[123, 1, 1], [158, 1, 1], [115, 1, 2]],
+      [[158, 2, 2], [115, 3, 3], [129, 1, 2]],
+      [[129, 2, 3], [115, 5, 5], [84, 1, 1]]
+    ],
+    "cards": [22, 74],
+    "hasModel": true
+  },
+  "bomb": {
+    "stats": {
+      "hp": [8, 28, 0, 0],
+      "str": [31, 1, 4, 100],
+      "vit": [1, 16, 1, 2],
+      "mag": [48, 1, 1, 100],
+      "spr": [2, 34, 3, 1],
+      "spd": [0, 4, 2, 8],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [[22, 5], [498, 210], [498, 255], [3500, 215], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": -100, "ice": 300, "wind": 150 },
+    "statuses": {
+      "poison": 20,
+      "petrify": 60,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["fire"],
+      ["fire", "fira"],
+      ["fire", "fira", "firaga", "meltdown"]
+    ],
+    "mug": [[[142, 1, 2]], [[142, 2, 3]], [[142, 2, 2], [63, 1, 1]]],
+    "drop": [
+      [[109, 1, 2], [142, 1, 2]],
+      [[142, 1, 2], [110, 2, 2]],
+      [[142, 2, 3]]
+    ],
+    "cards": [36, 65],
+    "hasModel": true
+  },
+  "abyss-worm": {
+    "stats": {
+      "hp": [10, 0, 2, 0],
+      "str": [48, 1, 40, 130],
+      "vit": [1, 8, 1, 2],
+      "mag": [25, 16, 13, 150],
+      "spr": [1, 8, 8, 1],
+      "spd": [0, 4, 3, 8],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "earth": 0, "wind": 200, "water": 220 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "sleep": 20,
+      "drain": 0
+    },
+    "draw": [["aero"], ["aero"], ["aero", "tornado", "quake"]],
+    "mug": [[[110, 3, 3], [152, 1, 1]], [[152, 2, 2]], [[152, 4, 4]]],
+    "drop": [
+      [[109, 6, 6], [110, 3, 3], [152, 1, 1]],
+      [[110, 6, 6], [111, 4, 4], [152, 2, 2]],
+      [[152, 1, 4]]
+    ],
+    "cards": [32, 61],
+    "hasModel": true
+  },
+  "ochu": {
+    "stats": {
+      "hp": [50, 0, 1, 0],
+      "str": [70, 5, 70, 130],
+      "vit": [1, 5, 20, 1],
+      "mag": [80, 1, 30, 200],
+      "spr": [1, 16, 16, 1],
+      "spd": [0, 5, 4, 10],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[315, 255], [3500, 100], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 150, "ice": 150, "earth": 0 },
+    "statuses": { "slow": 10, "drain": 0 },
+    "draw": [
+      ["silence", "blind"],
+      ["silence", "blind", "confuse"],
+      ["silence", "blind", "confuse", "pain"]
+    ],
+    "mug": [[[112, 2, 2]], [[112, 4, 4]], [[112, 8, 8]]],
+    "drop": [
+      [[110, 2, 3], [112, 1, 2]],
+      [[112, 3, 4], [110, 6, 8]],
+      [[112, 8, 8], [111, 8, 8], [84, 1, 1]]
+    ],
+    "cards": [27, 56],
+    "hasModel": true
+  },
+  "adamantoise": {
+    "stats": {
+      "hp": [70, 50, 0, 0],
+      "str": [57, 5, 50, 250],
+      "vit": [1, 200, 210, 1],
+      "mag": [32, 20, 8, 100],
+      "spr": [1, 28, 150, 2],
+      "spd": [0, 7, 3, 14],
+      "eva": [0, 10, 3, 10]
+    },
+    "appearances": [[315, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 200, "earth": 200 },
+    "statuses": {
+      "darkness": 20,
+      "berserk": 40,
+      "slow": 10,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard"],
+      ["blizzara", "shell", "protect"],
+      ["blizzaga", "shell", "protect", "reflect"]
+    ],
+    "mug": [[[137, 1, 1]], [[137, 1, 2]], [[81, 3, 3], [137, 3, 4]]],
+    "drop": [
+      [[80, 1, 2], [137, 1, 1], [81, 1, 1]],
+      [[80, 2, 2], [81, 1, 1], [82, 1, 1]],
+      [[82, 1, 1]]
+    ],
+    "cards": [42, 71],
+    "hasModel": true
+  },
+  "chimera": {
+    "stats": {
+      "hp": [50, 0, 3, 0],
+      "str": [70, 5, 80, 130],
+      "vit": [1, 4, 40, 3],
+      "mag": [85, 4, 100, 250],
+      "spr": [1, 12, 88, 6],
+      "spd": [0, 4, 5, 20],
+      "eva": [0, 8, 2, 16]
+    },
+    "appearances": [[315, 255], [3500, 100], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {
+      "thunder": -100,
+      "poison": 0,
+      "wind": -100,
+      "water": -100,
+      "holy": 150
+    },
+    "statuses": { "darkness": 20, "slow": 50, "drain": 50 },
+    "draw": [
+      ["water", "thunder", "esuna"],
+      ["water", "bio", "tundara", "esuna"],
+      ["water", "bio", "thundaga", "esuna"]
+    ],
+    "mug": [[[143, 2, 2]], [[143, 4, 4]], [[143, 8, 8]]],
+    "drop": [
+      [[131, 1, 2], [143, 2, 2]],
+      [[131, 2, 2], [143, 4, 4], [67, 1, 2]],
+      [[131, 6, 6], [143, 6, 6], [74, 3, 3], [67, 3, 3]]
+    ],
+    "cards": [46, 74],
+    "hasModel": true
+  },
+  "malboro": {
+    "stats": {
+      "hp": [10, 0, 14, 0],
+      "str": [55, 5, 100, 130],
+      "vit": [1, 8, 10, 1],
+      "mag": [100, 6, 8, 250],
+      "spr": [1, 8, 8, 1],
+      "spd": [0, 5, 4, 15],
+      "eva": [0, 9, 0, 18]
+    },
+    "appearances": [[1750, 255], [3500, 100], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 200, "ice": 150, "earth": 0, "poison": -100 },
+    "statuses": { "drain": 0 },
+    "draw": [["bio"], ["bio", "demi"], ["bio", "demi", "quake"]],
+    "mug": [[[136, 1, 2]], [[136, 1, 4]], [[136, 2, 4]]],
+    "drop": [
+      [[136, 1, 1], [129, 2, 4]],
+      [[136, 2, 2], [129, 3, 5]],
+      [[136, 8, 8], [129, 10, 10], [87, 1, 2]]
+    ],
+    "cards": [50, 53],
+    "hasModel": true
+  },
+  "iron-giant": {
+    "stats": {
+      "hp": [30, 0, 6, 0],
+      "str": [80, 250, 50, 250],
+      "vit": [1, 16, 120, 1],
+      "mag": [8, 6, 12, 200],
+      "spr": [1, 8, 1, 1],
+      "spd": [0, 4, 7, 8],
+      "eva": [0, 11, 0, 22]
+    },
+    "appearances": [[3150, 255], [3500, 215], [3800, 1], [4050, 252]],
+    "levelGroups": [1, 30, 40],
+    "elements": { "thunder": 150, "poison": 0 },
+    "statuses": { "darkness": 40, "sleep": 20, "slow": 10, "drain": 0 },
+    "draw": [
+      ["haste", "shell", "reflect"],
+      ["haste", "quake", "shell", "reflect"],
+      ["haste", "quake", "shell", "reflect"]
+    ],
+    "mug": [[[67, 1, 1]], [[67, 1, 3]], [[67, 2, 4]]],
+    "drop": [
+      [[111, 3, 3], [67, 1, 1]],
+      [[134, 4, 4], [67, 1, 3]],
+      [[134, 8, 8], [67, 2, 4]]
+    ],
+    "cards": [44, 55],
+    "hasModel": true
+  },
+  "behemoth": {
+    "stats": {
+      "hp": [20, 0, 2, 35],
+      "str": [77, 250, 250, 250],
+      "vit": [1, 16, 12, 1],
+      "mag": [100, 5, 4, 100],
+      "spr": [2, 2, 1, 4],
+      "spd": [0, 8, 3, 16],
+      "eva": [0, 8, 0, 16]
+    },
+    "appearances": [[3150, 255], [3500, 215], [3800, 1], [4050, 252]],
+    "levelGroups": [1, 30, 40],
+    "elements": {},
+    "statuses": {
+      "death": 60,
+      "poison": 60,
+      "petrify": 30,
+      "darkness": 30,
+      "silence": 60,
+      "berserk": 60,
+      "zombie": 60,
+      "sleep": 60,
+      "slow": 60,
+      "drain": 0
+    },
+    "draw": [
+      ["regen", "tornado"],
+      ["regen", "tornado"],
+      ["regen", "tornado", "flare"]
+    ],
+    "mug": [[[139, 1, 1]], [[139, 1, 1]], [[139, 2, 2]]],
+    "drop": [
+      [[111, 3, 3], [139, 1, 1]],
+      [[139, 1, 1], [75, 1, 1], [68, 1, 2]],
+      [[139, 2, 2], [75, 1, 1], [68, 2, 3]]
+    ],
+    "cards": [45, 73],
+    "hasModel": true
+  },
+  "t-rexaur": {
+    "stats": {
+      "hp": [60, 0, 3, 10],
+      "str": [90, 5, 60, 210],
+      "vit": [1, 8, 6, 1],
+      "mag": [12, 2, 4, 60],
+      "spr": [1, 24, 35, 1],
+      "spd": [0, 5, 3, 10],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[0, 255], [498, 130], [3500, 100], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "ice": 250, "poison": 50 },
+    "statuses": {
+      "death": 70,
+      "poison": 20,
+      "petrify": 60,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 50,
+      "slow": 10,
+      "stop": 80,
+      "confuse": 60,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder"],
+      ["fira", "tundara"],
+      ["firaga", "thundaga", "quake"]
+    ],
+    "mug": [[[151, 1, 2]], [[151, 3, 4]], [[151, 8, 10]]],
+    "drop": [
+      [[151, 1, 2], [109, 8, 8], [110, 4, 4]],
+      [[151, 2, 4], [126, 6, 6]],
+      [[151, 6, 8], [67, 2, 6]]
+    ],
+    "cards": [35, 64],
+    "hasModel": true
+  },
+  "ruby-dragon": {
+    "stats": {
+      "hp": [65, 10, 5, 0],
+      "str": [92, 250, 100, 250],
+      "vit": [1, 4, 80, 4],
+      "mag": [70, 4, 255, 250],
+      "spr": [1, 22, 150, 3],
+      "spd": [0, 4, 2, 8],
+      "eva": [0, 8, 0, 16]
+    },
+    "appearances": [
+      [750, 255],
+      [1220, 129],
+      [3500, 100],
+      [3500, 210],
+      [3500, 215],
+      [4050, 252]
+    ],
+    "levelGroups": [1, 35, 45],
+    "elements": { "fire": -100, "ice": 150, "wind": -100, "holy": 150 },
+    "statuses": { "petrify": 80, "sleep": 80, "slow": 50, "drain": 0 },
+    "draw": [
+      ["aero", "fira"],
+      ["aero", "firaga", "demi"],
+      ["firaga", "reflect", "flare", "meteor"]
+    ],
+    "mug": [[[135, 1, 2]], [[135, 2, 3]], [[135, 4, 5]]],
+    "drop": [
+      [[135, 1, 2], [122, 2, 2], [67, 1, 1]],
+      [[135, 2, 2], [122, 2, 2], [67, 1, 1], [68, 1, 1]],
+      [[122, 2, 4], [68, 2, 2]]
+    ],
+    "cards": [51],
+    "hasModel": true
+  },
+  "grendel": {
+    "stats": {
+      "hp": [30, 100, 1, 1],
+      "str": [84, 18, 80, 240],
+      "vit": [1, 10, 50, 3],
+      "mag": [80, 40, 200, 100],
+      "spr": [1, 18, 120, 3],
+      "spd": [0, 5, 10, 10],
+      "eva": [0, 7, 2, 14]
+    },
+    "appearances": [
+      [315, 255],
+      [498, 130],
+      [3500, 100],
+      [3500, 215],
+      [4050, 252]
+    ],
+    "levelGroups": [1, 20, 30],
+    "elements": { "earth": 150, "wind": 150, "holy": 150 },
+    "statuses": {
+      "death": 70,
+      "petrify": 80,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "blizzard", "double"],
+      ["fira", "blizzara", "double"],
+      ["firaga", "blizzaga", "double"]
+    ],
+    "mug": [[[155, 1, 1]], [[155, 2, 2]], [[155, 4, 4], [78, 1, 1]]],
+    "drop": [
+      [[126, 1, 2], [155, 1, 1], [153, 1, 1]],
+      [[155, 2, 2], [126, 2, 2], [122, 1, 1]],
+      [[155, 2, 4], [122, 2, 2]]
+    ],
+    "cards": [19, 72],
+    "hasModel": true
+  },
+  "vysage": {
+    "stats": {
+      "hp": [30, 0, 0, 3],
+      "str": [48, 50, 46, 100],
+      "vit": [1, 5, 18, 1],
+      "mag": [40, 32, 55, 240],
+      "spr": [1, 2, 15, 1],
+      "spd": [0, 6, 5, 12],
+      "eva": [0, 8, 0, 16]
+    },
+    "appearances": [[315, 255], [4050, 252], [4050, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "holy": 150 },
+    "statuses": {
+      "poison": 20,
+      "darkness": 20,
+      "silence": 20,
+      "zombie": 30,
+      "drain": 0
+    },
+    "draw": [["esuna", "haste"], ["esuna", "haste"], ["esuna", "haste", "bio"]],
+    "mug": [[[116, 1, 1]], [[116, 2, 2]], [[116, 6, 8]]],
+    "drop": [
+      [[109, 6, 6], [116, 2, 2]],
+      [[110, 6, 6], [116, 2, 2]],
+      [[111, 5, 5], [116, 4, 8]]
+    ],
+    "cards": [34],
+    "hasModel": true
+  },
+  "cactuar": {
+    "stats": {
+      "hp": [2, 20, 0, 0],
+      "str": [5, 1, 8, 100],
+      "vit": [2, 4, 14, 2],
+      "mag": [55, 3, 18, 80],
+      "spr": [1, 240, 254, 1],
+      "spd": [0, 4, 8, 8],
+      "eva": [0, 44, 100, 44]
+    },
+    "appearances": [[1750, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "water": 290 },
+    "statuses": {
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [["haste"], ["haste"], ["haste"]],
+    "mug": [[[160, 2, 2]], [[160, 2, 3]], [[160, 3, 4]]],
+    "drop": [
+      [[160, 1, 3], [116, 2, 2]],
+      [[160, 1, 4], [116, 4, 4]],
+      [[160, 2, 4], [89, 1, 1]]
+    ],
+    "cards": [30, 59],
+    "hasModel": true
+  },
+  "tonberry": {
+    "stats": {
+      "hp": [0, 0, 2, 15],
+      "str": [75, 8, 70, 130],
+      "vit": [2, 4, 30, 2],
+      "mag": [80, 10, 25, 140],
+      "spr": [2, 4, 35, 2],
+      "spd": [0, 2, 12, 4],
+      "eva": [0, 1, 1, 1]
+    },
+    "appearances": [[750, 254], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["death"], ["death"], ["death"]],
+    "mug": [[[159, 1, 1]], [[159, 1, 1]], [[159, 1, 1]]],
+    "drop": [[[159, 1, 1]], [[159, 1, 1]], [[159, 1, 1]]],
+    "cards": [31, 60],
+    "hasModel": true
+  },
+  "torama": {
+    "stats": {
+      "hp": [20, 0, 2, 0],
+      "str": [40, 5, 40, 130],
+      "vit": [1, 8, 38, 2],
+      "mag": [70, 50, 250, 250],
+      "spr": [1, 12, 110, 2],
+      "spd": [0, 4, 10, 8],
+      "eva": [0, 2, 10, 4]
+    },
+    "appearances": [[3150, 255], [3500, 215], [3800, 1], [4050, 252]],
+    "levelGroups": [1, 30, 40],
+    "elements": {},
+    "statuses": {
+      "petrify": 80,
+      "darkness": 80,
+      "zombie": 80,
+      "sleep": 20,
+      "slow": 10,
+      "drain": 0
+    },
+    "draw": [
+      ["death", "demi", "life"],
+      ["death", "demi", "life"],
+      ["death", "demi", "life"]
+    ],
+    "mug": [[[74, 1, 1]], [[74, 2, 2]], [[74, 4, 4]]],
+    "drop": [
+      [[111, 2, 2], [125, 2, 2]],
+      [[74, 1, 2], [150, 1, 2]],
+      [[74, 2, 3], [150, 1, 2]]
+    ],
+    "cards": [39, 68],
+    "hasModel": true
+  },
+  "funguar": {
+    "stats": {
+      "hp": [3, 30, 0, 0],
+      "str": [26, 5, 18, 100],
+      "vit": [1, 20, 1, 2],
+      "mag": [30, 5, 3, 150],
+      "spr": [1, 20, 1, 2],
+      "spd": [0, 8, 2, 16],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[216, 255], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": -20,
+      "poison": 20,
+      "petrify": 30,
+      "zombie": 30,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["sleep", "scan"],
+      ["sleep", "scan", "silence"],
+      ["sleep", "scan", "silence", "confuse"]
+    ],
+    "mug": [[[124, 1, 1]], [[124, 2, 2]], [[124, 6, 6]]],
+    "drop": [
+      [[109, 1, 1], [124, 1, 1]],
+      [[110, 1, 1], [124, 2, 2]],
+      [[111, 1, 1], [124, 1, 4]]
+    ],
+    "cards": [1, 54],
+    "hasModel": true
+  },
+  "imp": {
+    "stats": {
+      "hp": [12, 20, 0, 4],
+      "str": [30, 5, 22, 130],
+      "vit": [1, 4, 8, 1],
+      "mag": [48, 6, 35, 150],
+      "spr": [1, 10, 120, 2],
+      "spd": [0, 1, 3, 2],
+      "eva": [0, 5, 30, 20]
+    },
+    "appearances": [[3150, 255], [3500, 215], [3800, 1], [4050, 252]],
+    "levelGroups": [1, 30, 40],
+    "elements": { "earth": 0, "poison": 50, "holy": 200 },
+    "statuses": { "petrify": 80, "slow": 50, "drain": 0 },
+    "draw": [
+      ["blind", "silence", "confuse", "break"],
+      ["blind", "silence", "confuse", "break"],
+      ["blind", "silence", "confuse", "break"]
+    ],
+    "mug": [[[157, 4, 4]], [[157, 8, 8]], [[157, 12, 12]]],
+    "drop": [
+      [[158, 2, 2], [129, 2, 2]],
+      [[158, 4, 6], [129, 4, 4]],
+      [[158, 4, 4], [129, 4, 4], [150, 2, 2]]
+    ],
+    "cards": [40, 69],
+    "hasModel": true
+  },
+  "pupu": {
+    "stats": {
+      "hp": [0, 1, 0, 0],
+      "str": [30, 5, 12, 130],
+      "vit": [1, 20, 1, 2],
+      "mag": [5, 6, 8, 250],
+      "spr": [1, 20, 1, 2],
+      "spd": [0, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[1750, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fira", "tundara", "blizzara", "cura"],
+      ["firaga", "thundaga", "blizzaga", "curaga"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "ifrit": {
+    "stats": {
+      "hp": [60, 60, 0, 0],
+      "str": [28, 2, 130, 100],
+      "vit": [1, 5, 40, 2],
+      "mag": [20, 4, 26, 200],
+      "spr": [1, 11, 180, 2],
+      "spd": [0, 5, 2, 10],
+      "eva": [0, 11, 0, 33]
+    },
+    "appearances": [[24, 6]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": -100, "ice": 200 },
+    "statuses": {},
+    "draw": [
+      ["fire", "cure", "scan"],
+      ["fira", "cure", "scan"],
+      ["firaga", "curaga", "scan"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[39, 3, 6]], [[39, 3, 6]], [[39, 3, 6]]],
+    "cards": [84],
+    "encounter": "boss",
+    "periods": [[24, 28]],
+    "hasModel": true
+  },
+  "minotaur": {
+    "stats": {
+      "hp": [100, 75, 0, 0],
+      "str": [100, 5, 40, 100],
+      "vit": [1, 8, 60, 1],
+      "mag": [48, 2, 140, 160],
+      "spr": [2, 20, 30, 1],
+      "spd": [0, 2, 10, 16],
+      "eva": [0, 8, 0, 24]
+    },
+    "appearances": [[315, 175]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "earth": -100, "poison": 200, "wind": 200 },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["shell", "protect", "berserk", "double"],
+      ["shell", "protect", "berserk", "double"],
+      ["shell", "protect", "berserk", "double"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[39, 8, 8]], [[39, 8, 8]], [[39, 8, 8]]],
+    "cards": [86],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "sacred": {
+    "stats": {
+      "hp": [75, 50, 0, 0],
+      "str": [80, 5, 30, 100],
+      "vit": [1, 20, 40, 1],
+      "mag": [48, 2, 100, 160],
+      "spr": [1, 20, 30, 2],
+      "spd": [0, 2, 10, 16],
+      "eva": [0, 9, 0, 27]
+    },
+    "appearances": [[315, 175]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "earth": 0, "poison": 200, "wind": 200 },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["shell", "protect", "berserk", "life"],
+      ["shell", "protect", "berserk", "life"],
+      ["shell", "protect", "berserk", "life"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[37, 8, 8]], [[37, 8, 8]], [[37, 8, 8]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "base-leader": {
+    "stats": {
+      "hp": [6, 80, 0, 0],
+      "str": [65, 5, 21, 130],
+      "vit": [1, 30, 30, 3],
+      "mag": [65, 4, 30, 200],
+      "spr": [1, 30, 44, 2],
+      "spd": [0, 7, 6, 14],
+      "eva": [0, 6, 2, 12]
+    },
+    "appearances": [[473, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150 },
+    "statuses": {
+      "darkness": 20,
+      "silence": 0,
+      "sleep": 20,
+      "slow": 10,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "confuse", "slow", "reflect"],
+      ["tundara", "confuse", "slow", "reflect"],
+      ["thundaga", "confuse", "slow", "reflect"]
+    ],
+    "mug": [
+      [[33, 1, 1], [35, 1, 1]],
+      [[33, 1, 1], [35, 1, 1]],
+      [[33, 1, 1], [35, 1, 1]]
+    ],
+    "drop": [
+      [[1, 2, 2], [7, 1, 1], [102, 8, 8], [35, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [3, 1, 1], [35, 1, 1]],
+      [[1, 3, 3], [3, 1, 1], [35, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[473, 474]],
+    "hasModel": true
+  },
+  "cerberus": {
+    "stats": {
+      "hp": [0, 200, 1, 5],
+      "str": [100, 4, 100, 40],
+      "vit": [1, 2, 10, 2],
+      "mag": [200, 2, 200, 80],
+      "spr": [1, 2, 100, 4],
+      "spd": [0, 1, 10, 12],
+      "eva": [0, 8, 5, 24]
+    },
+    "appearances": [[893, 130]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": -50, "wind": 0 },
+    "statuses": { "drain": 20 },
+    "draw": [
+      ["quake", "double"],
+      ["quake", "double", "triple"],
+      ["quake", "double", "triple"]
+    ],
+    "mug": [[[47, 1, 1]], [[47, 1, 1]], [[47, 1, 1]]],
+    "drop": [[[39, 8, 8]], [[39, 8, 8]], [[39, 8, 8]]],
+    "cards": [93],
+    "encounter": "optional",
+    "periods": [[893, 901]],
+    "hasModel": true
+  },
+  "diablos": {
+    "stats": {
+      "hp": [0, 80, 8, 0],
+      "str": [180, 100, 50, 100],
+      "vit": [1, 8, 50, 2],
+      "mag": [100, 5, 12, 40],
+      "spr": [1, 1, 75, 2],
+      "spd": [0, 2, 15, 32],
+      "eva": [0, 8, 0, 24]
+    },
+    "appearances": [[205, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 150 },
+    "statuses": { "darkness": 50, "slow": 10, "drain": 50 },
+    "draw": [
+      ["cure", "demi"],
+      ["cura", "demi"],
+      ["curaga", "demi", "holy", "flare"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[39, 8, 8]], [[39, 8, 8]], [[19, 4, 4]]],
+    "cards": [89],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "bahamut": {
+    "stats": {
+      "hp": [0, 0, 8, 10],
+      "str": [180, 3, 220, 130],
+      "vit": [1, 2, 70, 2],
+      "mag": [90, 3, 240, 30],
+      "spr": [2, 18, 15, 1],
+      "spd": [0, 2, 10, 10],
+      "eva": [0, 4, 0, 12]
+    },
+    "appearances": [[3500, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 0, "poison": 50, "wind": 0 },
+    "statuses": { "darkness": 50, "slow": 10 },
+    "draw": [
+      ["flare", "curaga", "full", "dispel"],
+      ["flare", "curaga", "full", "dispel"],
+      ["flare", "curaga", "full", "dispel"]
+    ],
+    "mug": [[[79, 1, 1]], [[79, 1, 1]], [[79, 1, 1]]],
+    "drop": [[[79, 1, 1]], [[79, 1, 1]], [[79, 1, 1]]],
+    "cards": [96],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "norg-pod": {
+    "stats": {
+      "hp": [0, 0, 0, 2],
+      "str": [8, 200, 4, 200],
+      "vit": [1, 4, 150, 1],
+      "mag": [20, 2, 4, 250],
+      "spr": [1, 20, 170, 4],
+      "spd": [0, 1, 55, 10],
+      "eva": [0, 15, 1, 15]
+    },
+    "appearances": [[610, 127]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 50, "poison": 0 },
+    "statuses": {},
+    "draw": [["cure"], ["cura"], ["curaga"]],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[610, 612]],
+    "hasModel": true
+  },
+  "garden-faculty": {
+    "stats": {
+      "hp": [0, 1, 0, 0],
+      "str": [30, 5, 12, 130],
+      "vit": [1, 20, 1, 2],
+      "mag": [5, 6, 8, 250],
+      "spr": [1, 20, 1, 2],
+      "spd": [0, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[498, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fira", "tundara", "blizzara", "cura"],
+      ["firaga", "thundaga", "blizzaga", "curaga"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[498, 525]],
+    "hasModel": true
+  },
+  "odin": {
+    "stats": {
+      "hp": [0, 0, 3, 1],
+      "str": [60, 100, 13, 125],
+      "vit": [1, 15, 120, 12],
+      "mag": [75, 2, 100, 100],
+      "spr": [1, 16, 150, 4],
+      "spd": [0, 2, 1, 16],
+      "eva": [0, 4, 0, 20]
+    },
+    "appearances": [[750, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["stop", "death", "double", "triple"],
+      ["stop", "death", "double", "triple"],
+      ["stop", "death", "double", "triple"]
+    ],
+    "mug": [[[48, 1, 1]], [[48, 1, 1]], [[48, 1, 1]]],
+    "drop": [[[38, 8, 8]], [[38, 8, 8]], [[38, 8, 8]]],
+    "cards": [91],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "g-soldier": {
+    "stats": {
+      "hp": [5, 4, 0, 0],
+      "str": [30, 5, 12, 130],
+      "vit": [1, 8, 1, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 8, 2, 1],
+      "spd": [0, 7, 4, 14],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[65, 255], [479, 122], [750, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fira", "tundara", "blizzara", "cura"],
+      ["firaga", "thundaga", "blizzaga", "curaga"]
+    ],
+    "mug": [
+      [[1, 1, 1], [7, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [3, 1, 1]],
+      [[3, 1, 1], [7, 2, 2]]
+    ],
+    "drop": [
+      [[1, 1, 1], [101, 8, 8], [7, 1, 1]],
+      [[1, 1, 1], [7, 1, 1]],
+      [[1, 2, 2], [7, 2, 2]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [
+      [65, 125],
+      [245, 290],
+      [457, 483],
+      [643, 651],
+      [750, 760],
+      [858, 895],
+      [2300, 2502],
+      [3800, 3860]
+    ],
+    "hasModel": true
+  },
+  "elite-soldier": {
+    "stats": {
+      "hp": [8, 14, 0, 0],
+      "str": [52, 5, 7, 130],
+      "vit": [1, 8, 36, 1],
+      "mag": [45, 2, 20, 200],
+      "spr": [1, 32, 38, 1],
+      "spd": [0, 6, 6, 12],
+      "eva": [0, 6, 2, 12]
+    },
+    "appearances": [[92, 255], [427, 254], [479, 122]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150 },
+    "statuses": {
+      "death": 40,
+      "poison": 40,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 65,
+      "berserk": 65,
+      "zombie": 65,
+      "sleep": 65,
+      "slow": 65,
+      "stop": 65,
+      "confuse": 80,
+      "drain": 65
+    },
+    "draw": [
+      ["fire", "thunder", "blizzard", "scan"],
+      ["fira", "tundara", "blizzara", "scan"],
+      ["firaga", "thundaga", "blizzaga", "dispel"]
+    ],
+    "mug": [[[33, 1, 1], [35, 1, 1]], [[33, 1, 1], [35, 1, 1]], [[35, 1, 1]]],
+    "drop": [
+      [[1, 2, 2], [7, 1, 1], [102, 8, 8], [35, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [3, 1, 1], [35, 1, 1]],
+      [[1, 3, 3], [3, 1, 1], [35, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [
+      [92, 125],
+      [245, 290],
+      [427, 454],
+      [457, 483],
+      [643, 651],
+      [858, 895],
+      [2300, 2502],
+      [3800, 3860]
+    ],
+    "hasModel": true
+  },
+  "wedge-1st-battle": {
+    "stats": {
+      "hp": [16, 40, 0, 0],
+      "str": [30, 5, 27, 130],
+      "vit": [1, 30, 22, 3],
+      "mag": [30, 5, 12, 200],
+      "spr": [1, 30, 32, 2],
+      "spd": [0, 7, 5, 14],
+      "eva": [0, 7, 1, 14]
+    },
+    "appearances": [[117, 110]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 0 },
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fire", "thunder", "blizzard", "cure"]
+    ],
+    "mug": [[[35, 3, 3]], [[35, 3, 3]], [[35, 3, 3]]],
+    "drop": [[[35, 2, 2]], [[35, 2, 2]], [[35, 2, 2]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[117, 120]],
+    "hasModel": true
+  },
+  "biggs-1st-battle": {
+    "stats": {
+      "hp": [17, 45, 0, 0],
+      "str": [50, 5, 21, 130],
+      "vit": [1, 30, 30, 3],
+      "mag": [37, 4, 30, 200],
+      "spr": [1, 30, 44, 2],
+      "spd": [0, 7, 6, 14],
+      "eva": [0, 6, 2, 12]
+    },
+    "appearances": [[117, 110]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard", "esuna"],
+      ["fire", "thunder", "blizzard", "esuna"],
+      ["fire", "thunder", "blizzard", "esuna"]
+    ],
+    "mug": [[[9, 3, 3]], [[9, 3, 3]], [[9, 3, 3]]],
+    "drop": [[[9, 2, 2]], [[9, 2, 2]], [[9, 2, 2]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[117, 120]],
+    "hasModel": true
+  },
+  "fake-president": {
+    "stats": {
+      "hp": [40, 1, 0, 0],
+      "str": [80, 5, 12, 130],
+      "vit": [1, 20, 45, 2],
+      "mag": [50, 6, 100, 250],
+      "spr": [1, 12, 50, 2],
+      "spd": [0, 3, 6, 6],
+      "eva": [0, 8, 0, 16]
+    },
+    "appearances": [[255, 112]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": { "slow": 10 },
+    "draw": [["cure"], ["cure"], ["cure"]],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[255, 265]],
+    "hasModel": true
+  },
+  "guard": {
+    "stats": {
+      "hp": [5, 4, 0, 0],
+      "str": [30, 5, 12, 130],
+      "vit": [1, 8, 1, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 8, 2, 1],
+      "spd": [0, 7, 5, 14],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[427, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["sleep", "silence", "blind", "cure"],
+      ["sleep", "silence", "blind", "cura"],
+      ["sleep", "silence", "blind", "curaga"]
+    ],
+    "mug": [
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]]
+    ],
+    "drop": [
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]],
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[427, 454]],
+    "hasModel": true
+  },
+  "norg": {
+    "stats": {
+      "hp": [0, 10, 3, 4],
+      "str": [100, 4, 60, 150],
+      "vit": [1, 6, 4, 1],
+      "mag": [80, 4, 200, 250],
+      "spr": [1, 80, 10, 4],
+      "spd": [0, 2, 5, 16],
+      "eva": [0, 4, 0, 8]
+    },
+    "appearances": [[610, 127]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 0, "wind": 200 },
+    "statuses": { "slow": 10, "drain": 0 },
+    "draw": [
+      ["shell", "protect", "esuna", "leviathan"],
+      ["shell", "protect", "esuna", "leviathan"],
+      ["shell", "protect", "esuna", "leviathan"]
+    ],
+    "mug": [[[86, 1, 1]], [[86, 1, 1]], [[86, 1, 1]]],
+    "drop": [[[111, 8, 8]], [[111, 8, 8]], [[111, 8, 8]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[610, 612]],
+    "hasModel": true
+  },
+  "esthar-soldier": {
+    "stats": {
+      "hp": [8, 9, 0, 0],
+      "str": [38, 5, 12, 130],
+      "vit": [1, 16, 2, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 8, 5, 1],
+      "spd": [0, 4, 5, 12],
+      "eva": [0, 4, 0, 8]
+    },
+    "appearances": [[290, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 200 },
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder", "blizzard", "cure"],
+      ["fira", "tundara", "blizzara", "cura"],
+      ["firaga", "thundaga", "blizzaga", "curaga"]
+    ],
+    "mug": [[[1, 1, 1]], [[1, 1, 2]], [[3, 1, 1]]],
+    "drop": [
+      [[1, 1, 1], [7, 1, 1]],
+      [[1, 1, 1], [7, 1, 1]],
+      [[1, 1, 1], [3, 1, 1], [7, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[290, 315], [1750, 1900]],
+    "hasModel": true
+  },
+  "esthar-soldier-terminator": {
+    "stats": {
+      "hp": [13, 15, 0, 0],
+      "str": [55, 5, 30, 130],
+      "vit": [1, 32, 44, 1],
+      "mag": [48, 2, 20, 200],
+      "spr": [1, 20, 30, 2],
+      "spd": [0, 2, 6, 10],
+      "eva": [0, 9, 0, 18]
+    },
+    "appearances": [[290, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 200, "poison": 0 },
+    "statuses": { "darkness": 20, "silence": 0, "slow": 10, "stop": 80 },
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga"]
+    ],
+    "mug": [[[7, 1, 1]], [[7, 1, 2]], [[7, 2, 2]]],
+    "drop": [
+      [[1, 2, 2], [7, 1, 1], [33, 1, 1], [35, 1, 1]],
+      [[1, 2, 2], [7, 1, 1], [33, 1, 1], [35, 1, 1]],
+      [[1, 2, 2], [3, 1, 1], [33, 1, 1], [35, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[290, 315], [1750, 1900]],
+    "hasModel": true
+  },
+  "right-orb": {
+    "stats": {
+      "hp": [45, 1, 0, 0],
+      "str": [66, 5, 40, 150],
+      "vit": [0, 1, 255, 1],
+      "mag": [80, 6, 8, 200],
+      "spr": [0, 1, 255, 1],
+      "spd": [0, 1, 5, 3],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[610, 127]],
+    "levelGroups": [1, 20, 30],
+    "elements": {
+      "fire": 0,
+      "ice": 0,
+      "thunder": 0,
+      "earth": 0,
+      "poison": 0,
+      "wind": 0,
+      "water": 0,
+      "holy": 0
+    },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["dispel", "confuse", "slow"],
+      ["dispel", "confuse", "slow"],
+      ["dispel", "confuse", "slow"]
+    ],
+    "mug": [[[173, 1, 4]], [[173, 1, 4]], [[173, 1, 4]]],
+    "drop": [[[111, 8, 8]], [[111, 8, 8]], [[111, 8, 8]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[610, 612]],
+    "hasModel": true
+  },
+  "left-orb": {
+    "stats": {
+      "hp": [45, 1, 0, 0],
+      "str": [66, 5, 40, 150],
+      "vit": [0, 1, 255, 1],
+      "mag": [80, 6, 8, 200],
+      "spr": [0, 1, 255, 1],
+      "spd": [0, 1, 10, 3],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[610, 127]],
+    "levelGroups": [1, 20, 30],
+    "elements": {
+      "fire": 0,
+      "ice": 0,
+      "thunder": 0,
+      "earth": 0,
+      "poison": 0,
+      "wind": 0,
+      "water": 0,
+      "holy": 0
+    },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["thunder", "life"],
+      ["tundara", "life", "bio"],
+      ["thundaga", "life", "bio"]
+    ],
+    "mug": [[[172, 1, 4]], [[172, 1, 4]], [[172, 1, 4]]],
+    "drop": [[[111, 8, 8]], [[111, 8, 8]], [[111, 8, 8]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[610, 612]],
+    "hasModel": true
+  },
+  "tonberry-king": {
+    "stats": {
+      "hp": [0, 0, 25, 0],
+      "str": [85, 2, 20, 100],
+      "vit": [1, 4, 80, 2],
+      "mag": [90, 12, 75, 40],
+      "spr": [1, 4, 20, 1],
+      "spd": [0, 2, 2, 4],
+      "eva": [0, 15, 0, 30]
+    },
+    "appearances": [[750, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["death", "cure", "life"],
+      ["death", "cura", "life"],
+      ["death", "curaga", "full"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[88, 1, 1]], [[88, 1, 1]], [[88, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "jumbo-cactuar": {
+    "stats": {
+      "hp": [0, 0, 30, 30],
+      "str": [60, 4, 80, 80],
+      "vit": [1, 15, 25, 2],
+      "mag": [45, 6, 48, 250],
+      "spr": [1, 2, 12, 5],
+      "spd": [0, 4, 5, 8],
+      "eva": [0, 16, 0, 32]
+    },
+    "appearances": [[3500, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "water": 290 },
+    "statuses": { "slow": 50 },
+    "draw": [
+      ["meltdown", "demi", "tornado"],
+      ["meltdown", "demi", "tornado"],
+      ["meltdown", "demi", "tornado"]
+    ],
+    "mug": [[[160, 3, 4]], [[160, 3, 4]], [[160, 3, 4]]],
+    "drop": [[[76, 1, 1]], [[76, 1, 1]], [[76, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "seifer-1st-battle": {
+    "stats": {
+      "hp": [25, 15, 0, 0],
+      "str": [20, 5, 70, 200],
+      "vit": [1, 1, 80, 3],
+      "mag": [90, 100, 50, 100],
+      "spr": [1, 4, 120, 3],
+      "spd": [0, 3, 5, 12],
+      "eva": [0, 10, 2, 30]
+    },
+    "appearances": [[390, 120]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150 },
+    "statuses": { "slow": 10, "drain": 0 },
+    "draw": [
+      ["fire", "cure", "life"],
+      ["fira", "cura", "life"],
+      ["firaga", "curaga", "life"]
+    ],
+    "mug": [[[19, 1, 1]], [[19, 1, 1]], [[19, 1, 1]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[390, 392]],
+    "hasModel": true
+  },
+  "seifer-2nd-battle": {
+    "stats": {
+      "hp": [0, 0, 3, 1],
+      "str": [65, 1, 120, 50],
+      "vit": [2, 2, 12, 2],
+      "mag": [85, 80, 100, 150],
+      "spr": [1, 5, 135, 4],
+      "spd": [0, 1, 30, 10],
+      "eva": [0, 8, 2, 24]
+    },
+    "appearances": [[894, 131]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150 },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["fire", "thunder", "dispel", "haste"],
+      ["fira", "tundara", "dispel", "haste"],
+      ["firaga", "thundaga", "dispel", "haste"]
+    ],
+    "mug": [[[8, 8, 8]], [[8, 8, 8]], [[8, 8, 8]]],
+    "drop": [[[6, 8, 8]], [[6, 8, 8]], [[6, 8, 8]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[894, 895]],
+    "hasModel": true
+  },
+  "seifer-3rd-battle": {
+    "stats": {
+      "hp": [0, 0, 2, 1],
+      "str": [75, 5, 60, 40],
+      "vit": [2, 20, 80, 1],
+      "mag": [88, 80, 100, 150],
+      "spr": [1, 6, 130, 4],
+      "spd": [0, 1, 8, 24],
+      "eva": [0, 6, 4, 18]
+    },
+    "appearances": [[895, 132]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150 },
+    "statuses": { "slow": 10, "drain": 0 },
+    "draw": [
+      ["fire", "thunder", "dispel", "haste"],
+      ["fira", "tundara", "dispel", "haste"],
+      ["firaga", "thundaga", "dispel", "haste"]
+    ],
+    "mug": [
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]]
+    ],
+    "drop": [
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[895, 901]],
+    "hasModel": true
+  },
+  "edea-1st-battle": {
+    "stats": {
+      "hp": [0, 0, 3, 1],
+      "str": [35, 10, 10, 50],
+      "vit": [1, 2, 15, 2],
+      "mag": [20, 10, 180, 100],
+      "spr": [1, 15, 75, 8],
+      "spd": [0, 1, 5, 12],
+      "eva": [0, 8, 1, 16]
+    },
+    "appearances": [[390, 120]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["cura", "dispel", "life", "double"],
+      ["cura", "dispel", "life", "double"],
+      ["cura", "dispel", "life", "double"]
+    ],
+    "mug": [[[9, 1, 1]], [[9, 1, 1]], [[9, 1, 1]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[390, 392]],
+    "hasModel": true
+  },
+  "propagator-purple": {
+    "stats": {
+      "hp": [0, 0, 1, 1],
+      "str": [80, 3, 160, 140],
+      "vit": [1, 8, 36, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 32, 38, 1],
+      "spd": [0, 6, 76, 12],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[3007, 142]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "cure", "esuna", "life"],
+      ["tundara", "cura", "esuna", "life"],
+      ["thundaga", "curaga", "esuna", "life"]
+    ],
+    "mug": [[[111, 6, 12]], [[111, 6, 12]], [[111, 6, 12]]],
+    "drop": [
+      [[22, 1, 1], [23, 1, 1], [24, 1, 1], [25, 1, 1]],
+      [[22, 1, 1], [23, 1, 1], [24, 1, 1], [25, 1, 1]],
+      [[22, 1, 1], [23, 1, 1], [24, 1, 1], [25, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[3007, 3100]],
+    "hasModel": true
+  },
+  "ultima-weapon": {
+    "stats": {
+      "hp": [0, 0, 11, 50],
+      "str": [100, 5, 150, 33],
+      "vit": [2, 30, 10, 4],
+      "mag": [80, 2, 25, 250],
+      "spr": [1, 3, 127, 1],
+      "spd": [1, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[3500, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [
+      ["regen", "dispel", "ultima", "eden"],
+      ["regen", "dispel", "ultima", "eden"],
+      ["regen", "dispel", "ultima", "eden"]
+    ],
+    "mug": [[[99, 1, 1]], [[99, 1, 1]], [[99, 1, 1]]],
+    "drop": [[[29, 100, 100]], [[29, 100, 100]], [[29, 100, 100]]],
+    "cards": [98],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "elvoret": {
+    "stats": {
+      "hp": [60, 40, 1, 1],
+      "str": [42, 5, 65, 130],
+      "vit": [1, 5, 2, 1],
+      "mag": [70, 5, 36, 250],
+      "spr": [1, 3, 127, 1],
+      "spd": [0, 5, 8, 40],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[117, 111]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 0 },
+    "statuses": { "darkness": 40, "slow": 10, "drain": 0 },
+    "draw": [
+      ["thunder", "cure", "double", "siren"],
+      ["tundara", "cura", "double", "siren"],
+      ["thundaga", "curaga", "double", "siren"]
+    ],
+    "mug": [[[39, 6, 6]], [[39, 6, 6]], [[39, 6, 6]]],
+    "drop": [[[39, 3, 6]], [[39, 3, 6]], [[39, 3, 6]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[117, 120]],
+    "hasModel": true
+  },
+  "x-atm092": {
+    "stats": {
+      "hp": [50, 2, 0, 5],
+      "str": [40, 8, 50, 130],
+      "vit": [1, 9, 50, 1],
+      "mag": [27, 6, 8, 200],
+      "spr": [1, 3, 12, 1],
+      "spd": [0, 7, 8, 14],
+      "eva": [0, 15, 0, 30]
+    },
+    "appearances": [[122, 111]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 150, "poison": 0 },
+    "statuses": {},
+    "draw": [
+      ["fire", "blizzard", "cure", "protect"],
+      ["fira", "blizzara", "cura", "protect"],
+      ["firaga", "blizzaga", "curaga", "protect"]
+    ],
+    "mug": [[[9, 2, 2]], [[9, 2, 2]], [[9, 2, 2]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[122, 125]],
+    "hasModel": true
+  },
+  "iguion": {
+    "stats": {
+      "hp": [45, 8, 0, 0],
+      "str": [30, 5, 55, 100],
+      "vit": [3, 25, 50, 1],
+      "mag": [30, 15, 38, 80],
+      "spr": [1, 2, 10, 1],
+      "spd": [0, 3, 3, 15],
+      "eva": [0, 14, 0, 28]
+    },
+    "appearances": [[385, 119]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 0, "earth": 200, "poison": 0, "holy": 250 },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["cure", "esuna", "break", "carbuncle"],
+      ["cure", "esuna", "break", "carbuncle"],
+      ["cura", "esuna", "break", "carbuncle"]
+    ],
+    "mug": [[[39, 6, 6]], [[39, 6, 6]], [[39, 6, 6]]],
+    "drop": [[[39, 4, 4]], [[39, 4, 4]], [[39, 4, 4]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[385, 387]],
+    "hasModel": true
+  },
+  "gargantua": {
+    "stats": {
+      "hp": [0, 0, 1, 10],
+      "str": [65, 80, 100, 200],
+      "vit": [0, 1, 180, 1],
+      "mag": [150, 7, 5, 8],
+      "spr": [0, 1, 0, 1],
+      "spd": [0, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 154]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": { "death": 80, "zombie": 50 },
+    "draw": [
+      ["bio", "quake", "reflect", "cerberus"],
+      ["bio", "quake", "reflect", "cerberus"],
+      ["bio", "quake", "reflect", "cerberus"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[85, 1, 1]], [[85, 1, 1]], [[85, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "granaldo": {
+    "stats": {
+      "hp": [14, 30, 0, 1],
+      "str": [47, 2, 5, 100],
+      "vit": [3, 2, 1, 1],
+      "mag": [80, 6, 2, 75],
+      "spr": [3, 8, 1, 1],
+      "spd": [0, 4, 10, 8],
+      "eva": [0, 3, 0, 6]
+    },
+    "appearances": [[170, 111], [498, 255], [3500, 215], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200 },
+    "statuses": {
+      "death": 90,
+      "poison": 60,
+      "sleep": 60,
+      "slow": 10,
+      "stop": 90,
+      "drain": 0
+    },
+    "draw": [
+      ["sleep", "blind", "shell"],
+      ["sleep", "blind", "shell"],
+      ["silence", "confuse", "shell", "pain"]
+    ],
+    "mug": [[[111, 8, 8]], [[111, 8, 8]], [[111, 8, 8]]],
+    "drop": [[[111, 4, 4]], [[111, 4, 4]], [[111, 4, 4]]],
+    "cards": [],
+    "hasModel": true
+  },
+  "raldo": {
+    "stats": {
+      "hp": [11, 10, 0, 0],
+      "str": [20, 1, 5, 44],
+      "vit": [2, 2, 30, 8],
+      "mag": [85, 6, 2, 250],
+      "spr": [2, 20, 55, 8],
+      "spd": [0, 3, 30, 6],
+      "eva": [0, 16, 0, 32]
+    },
+    "appearances": [[170, 111], [3500, 215], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 80,
+      "poison": 60,
+      "darkness": 40,
+      "slow": 10,
+      "stop": 90,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder", "protect"],
+      ["fira", "tundara", "protect"],
+      ["firaga", "thundaga", "protect"]
+    ],
+    "mug": [[[111, 8, 8]], [[111, 8, 8]], [[111, 8, 8]]],
+    "drop": [[[111, 4, 4]], [[111, 4, 4]], [[111, 4, 4]]],
+    "cards": [],
+    "hasModel": true
+  },
+  "propagator-green": {
+    "stats": {
+      "hp": [0, 0, 1, 1],
+      "str": [80, 3, 160, 140],
+      "vit": [1, 8, 36, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 32, 38, 1],
+      "spd": [0, 6, 76, 12],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[3007, 142]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "cure", "esuna", "life"],
+      ["tundara", "cura", "esuna", "life"],
+      ["thundaga", "curaga", "esuna", "life"]
+    ],
+    "mug": [[[111, 6, 12]], [[111, 6, 12]], [[111, 6, 12]]],
+    "drop": [
+      [[25, 1, 1], [26, 1, 1], [29, 1, 1]],
+      [[25, 1, 1], [26, 1, 1], [29, 1, 1]],
+      [[25, 1, 1], [26, 1, 1], [29, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[3007, 3100]],
+    "hasModel": true
+  },
+  "propagator-yellow": {
+    "stats": {
+      "hp": [0, 0, 1, 1],
+      "str": [80, 3, 160, 140],
+      "vit": [1, 8, 36, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 32, 38, 1],
+      "spd": [0, 6, 76, 12],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[3007, 142]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "cure", "esuna", "life"],
+      ["tundara", "cura", "esuna", "life"],
+      ["thundaga", "curaga", "esuna", "life"]
+    ],
+    "mug": [[[111, 6, 12]], [[111, 6, 12]], [[111, 6, 12]]],
+    "drop": [
+      [[27, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [28, 1, 1], [29, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[3007, 3100]],
+    "hasModel": true
+  },
+  "oilboyle": {
+    "stats": {
+      "hp": [6, 3, 1, 2],
+      "str": [80, 6, 140, 200],
+      "vit": [2, 20, 45, 2],
+      "mag": [48, 2, 100, 150],
+      "spr": [1, 20, 75, 2],
+      "spd": [0, 2, 6, 2],
+      "eva": [0, 7, 0, 14]
+    },
+    "appearances": [[541, 126], [3500, 215], [4050, 252]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 200, "water": 0 },
+    "statuses": {
+      "poison": 50,
+      "silence": 20,
+      "sleep": 20,
+      "slow": 10,
+      "drain": 0
+    },
+    "draw": [
+      ["esuna", "blind", "cure", "confuse"],
+      ["esuna", "blind", "cura", "confuse"],
+      ["esuna", "curaga", "confuse", "dispel"]
+    ],
+    "mug": [[[162, 4, 4]], [[162, 4, 4]], [[162, 8, 8], [81, 2, 2]]],
+    "drop": [[[111, 8, 8]], [[111, 8, 8]], [[111, 8, 8], [81, 1, 2]]],
+    "cards": [],
+    "hasModel": true
+  },
+  "edea-2nd-battle": {
+    "stats": {
+      "hp": [0, 0, 5, 0],
+      "str": [10, 5, 20, 130],
+      "vit": [1, 12, 40, 4],
+      "mag": [70, 10, 250, 250],
+      "spr": [1, 4, 150, 2],
+      "spd": [0, 4, 20, 8],
+      "eva": [0, 2, 0, 4]
+    },
+    "appearances": [[895, 132]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": { "darkness": 20, "sleep": 20, "slow": 10, "drain": 0 },
+    "draw": [
+      ["blizzard", "demi", "esuna", "alexander"],
+      ["blizzara", "demi", "esuna", "alexander"],
+      ["blizzaga", "demi", "esuna", "alexander"]
+    ],
+    "mug": [[[88, 1, 1]], [[88, 1, 1]], [[88, 1, 1]]],
+    "drop": [[[84, 1, 1]], [[84, 1, 1]], [[84, 1, 1]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[895, 901]],
+    "hasModel": true
+  },
+  "bgh251f2": {
+    "stats": {
+      "hp": [0, 100, 2, 3],
+      "str": [100, 5, 150, 34],
+      "vit": [2, 25, 50, 2],
+      "mag": [75, 10, 255, 100],
+      "spr": [1, 8, 130, 1],
+      "spd": [0, 2, 7, 2],
+      "eva": [0, 4, 0, 8]
+    },
+    "appearances": [[479, 122]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 150, "earth": 150, "poison": 0, "water": 150 },
+    "statuses": { "darkness": 50, "slow": 10 },
+    "draw": [
+      ["shell", "protect", "stop"],
+      ["shell", "protect", "stop"],
+      ["shell", "protect", "stop"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[479, 480]],
+    "hasModel": true
+  },
+  "bgh251f2-damaged": {
+    "stats": {
+      "hp": [0, 0, 1, 5],
+      "str": [90, 60, 100, 130],
+      "vit": [2, 25, 50, 2],
+      "mag": [90, 100, 50, 100],
+      "spr": [1, 8, 130, 1],
+      "spd": [0, 5, 20, 10],
+      "eva": [0, 4, 0, 8]
+    },
+    "appearances": [[648, 128]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 150, "earth": 150, "poison": 0, "water": 200 },
+    "statuses": { "darkness": 50, "slow": 10 },
+    "draw": [
+      ["shell", "protect", "stop"],
+      ["shell", "protect", "stop"],
+      ["shell", "protect", "stop"]
+    ],
+    "mug": [[[82, 1, 1]], [[82, 1, 1]], [[82, 1, 1]]],
+    "drop": [
+      [[134, 8, 8], [132, 8, 8]],
+      [[134, 8, 8], [132, 8, 8]],
+      [[134, 8, 8], [132, 8, 8]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[648, 650]],
+    "hasModel": true
+  },
+  "abadon": {
+    "stats": {
+      "hp": [0, 1, 5, 0],
+      "str": [60, 60, 150, 50],
+      "vit": [0, 1, 140, 2],
+      "mag": [40, 75, 240, 50],
+      "spr": [1, 64, 40, 2],
+      "spd": [0, 4, 16, 16],
+      "eva": [0, 4, 8, 8]
+    },
+    "appearances": [[1715, 134]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 200, "holy": 200 },
+    "statuses": { "darkness": 60 },
+    "draw": [
+      ["cure", "esuna", "dispel"],
+      ["cura", "esuna", "dispel"],
+      ["curaga", "esuna", "dispel", "flare"]
+    ],
+    "mug": [[[78, 1, 1]], [[78, 1, 1]], [[78, 1, 1]]],
+    "drop": [[[27, 10, 10]], [[27, 10, 10]], [[27, 10, 10]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[1715, 1725]],
+    "hasModel": true
+  },
+  "mobile-type-8": {
+    "stats": {
+      "hp": [0, 0, 3, 30],
+      "str": [75, 100, 85, 130],
+      "vit": [1, 20, 10, 1],
+      "mag": [65, 2, 250, 250],
+      "spr": [1, 50, 10, 1],
+      "spd": [0, 3, 30, 6],
+      "eva": [0, 18, 0, 36]
+    },
+    "appearances": [[3802, 141]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 200 },
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard", "flare"],
+      ["fira", "tundara", "blizzara", "flare"],
+      ["firaga", "thundaga", "blizzaga", "flare"]
+    ],
+    "mug": [[[138, 2, 4]], [[138, 1, 4]], [[138, 1, 4]]],
+    "drop": [[[138, 1, 4]], [[138, 1, 4]], [[138, 1, 4]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3802, 3810]],
+    "hasModel": true
+  },
+  "left-probe": {
+    "stats": {
+      "hp": [0, 0, 1, 5],
+      "str": [50, 4, 45, 200],
+      "vit": [0, 1, 255, 1],
+      "mag": [90, 2, 30, 100],
+      "spr": [0, 1, 255, 1],
+      "spd": [0, 3, 30, 6],
+      "eva": [0, 4, 15, 12]
+    },
+    "appearances": [[3802, 141]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["cure", "esuna"], ["cura", "esuna"], ["curaga", "esuna"]],
+    "mug": [[[171, 2, 4]], [[171, 2, 4]], [[171, 2, 4]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3802, 3810]],
+    "hasModel": true
+  },
+  "right-probe": {
+    "stats": {
+      "hp": [0, 0, 1, 5],
+      "str": [50, 4, 45, 200],
+      "vit": [0, 1, 255, 1],
+      "mag": [90, 2, 30, 100],
+      "spr": [0, 1, 255, 1],
+      "spd": [0, 3, 30, 6],
+      "eva": [0, 4, 15, 12]
+    },
+    "appearances": [[3802, 141]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["cure", "demi"], ["cura", "demi"], ["curaga", "demi"]],
+    "mug": [[[170, 2, 4]], [[170, 2, 4]], [[170, 2, 4]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3802, 3810]],
+    "hasModel": true
+  },
+  "paratrooper": {
+    "stats": {
+      "hp": [7, 60, 0, 0],
+      "str": [70, 5, 40, 130],
+      "vit": [1, 8, 36, 1],
+      "mag": [75, 2, 40, 200],
+      "spr": [1, 32, 45, 1],
+      "spd": [0, 6, 11, 12],
+      "eva": [0, 6, 5, 18]
+    },
+    "appearances": [[858, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 200 },
+    "statuses": {
+      "death": 0,
+      "poison": 0,
+      "petrify": 0,
+      "darkness": 20,
+      "silence": 0,
+      "berserk": 0,
+      "zombie": 0,
+      "sleep": 0,
+      "slow": 10,
+      "stop": 50,
+      "drain": 65
+    },
+    "draw": [
+      ["aero", "water", "esuna"],
+      ["aero", "water", "esuna"],
+      ["aero", "water", "esuna"]
+    ],
+    "mug": [[[16, 1, 1]], [[16, 1, 1]], [[16, 1, 1]]],
+    "drop": [
+      [[1, 1, 1], [7, 1, 1], [16, 1, 1]],
+      [[3, 1, 1], [7, 1, 1], [16, 1, 1]],
+      [[3, 1, 1], [7, 1, 1], [16, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[858, 895]],
+    "hasModel": true
+  },
+  "trauma": {
+    "stats": {
+      "hp": [5, 5, 5, 5],
+      "str": [80, 10, 80, 130],
+      "vit": [0, 1, 180, 1],
+      "mag": [101, 20, 40, 150],
+      "spr": [0, 1, 36, 1],
+      "spd": [0, 1, 24, 1],
+      "eva": [0, 18, 3, 18]
+    },
+    "appearances": [[4050, 156]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200 },
+    "statuses": { "slow": 10, "drain": 0 },
+    "draw": [
+      ["meltdown", "leviathan"],
+      ["meltdown", "leviathan"],
+      ["meltdown", "leviathan"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[50, 1, 1]], [[50, 1, 1]], [[50, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "droma": {
+    "stats": {
+      "hp": [10, 100, 0, 0],
+      "str": [50, 4, 45, 150],
+      "vit": [0, 2, 8, 2],
+      "mag": [80, 20, 40, 250],
+      "spr": [0, 2, 5, 2],
+      "spd": [0, 10, 50, 20],
+      "eva": [0, 2, 10, 4]
+    },
+    "appearances": [[4050, 156]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 200 },
+    "statuses": { "slow": 10, "drain": 0 },
+    "draw": [["esuna", "dispel"], ["esuna", "dispel"], ["esuna", "dispel"]],
+    "mug": [[[28, 2, 2]], [[28, 2, 2]], [[28, 2, 2]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "propagator-red": {
+    "stats": {
+      "hp": [0, 0, 1, 1],
+      "str": [80, 3, 160, 140],
+      "vit": [1, 8, 36, 1],
+      "mag": [30, 5, 2, 250],
+      "spr": [1, 32, 38, 1],
+      "spd": [0, 6, 76, 12],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[3007, 142]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "drain": 0
+    },
+    "draw": [
+      ["thunder", "cure", "esuna", "life"],
+      ["tundara", "cura", "esuna", "life"],
+      ["thundaga", "curaga", "esuna", "life"]
+    ],
+    "mug": [[[111, 6, 12]], [[111, 6, 12]], [[111, 6, 12]]],
+    "drop": [
+      [[24, 1, 1], [25, 1, 1], [29, 1, 1]],
+      [[24, 1, 1], [25, 1, 1], [29, 1, 1]],
+      [[24, 1, 1], [25, 1, 1], [29, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[3007, 3100]],
+    "hasModel": true
+  },
+  "adel": {
+    "stats": {
+      "hp": [0, 0, 10, 5],
+      "str": [75, 5, 180, 100],
+      "vit": [2, 4, 30, 2],
+      "mag": [80, 2, 230, 36],
+      "spr": [2, 10, 40, 100],
+      "spd": [0, 2, 35, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[3855, 146]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "wind": 150, "holy": -100 },
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga"]
+    ],
+    "mug": [[[69, 1, 1]], [[69, 1, 1]], [[69, 1, 1]]],
+    "drop": [[[69, 1, 1]], [[69, 1, 1]], [[69, 1, 1]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3855, 3860]],
+    "hasModel": true
+  },
+  "rinoa": {
+    "stats": {
+      "hp": [20, 0, 0, 6],
+      "str": [10, 3, 16, 130],
+      "vit": [0, 1, 1, 1],
+      "mag": [75, 3, 255, 250],
+      "spr": [1, 8, 1, 1],
+      "spd": [0, 4, 20, 4],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[3855, 146]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": { "poison": 20, "darkness": 20, "silence": 20, "drain": 0 },
+    "draw": [
+      ["esuna", "dispel", "regen"],
+      ["esuna", "dispel", "regen"],
+      ["esuna", "dispel", "regen"]
+    ],
+    "mug": [[[10, 8, 8]], [[10, 8, 8]], [[10, 8, 8]]],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3855, 3860]],
+    "hasModel": true
+  },
+  "omega-weapon": {
+    "stats": {
+      "hp": [100, 100, 100, 100],
+      "str": [200, 5, 250, 130],
+      "vit": [1, 30, 60, 2],
+      "mag": [250, 1, 255, 250],
+      "spr": [1, 20, 120, 2],
+      "spd": [0, 4, 61, 4],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 100]],
+    "levelGroups": [1, 20, 30],
+    "elements": {
+      "fire": -100,
+      "ice": -100,
+      "thunder": -100,
+      "earth": -100,
+      "poison": -100,
+      "wind": -100,
+      "water": -100,
+      "holy": -100
+    },
+    "statuses": {},
+    "draw": [
+      ["flare", "holy", "meteor", "ultima"],
+      ["flare", "holy", "meteor", "ultima"],
+      ["flare", "holy", "meteor", "ultima"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[99, 1, 1]], [[99, 1, 1]], [[99, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "sorceress-1st-form": {
+    "stats": {
+      "hp": [16, 5, 0, 1],
+      "str": [50, 4, 60, 250],
+      "vit": [0, 1, 10, 1],
+      "mag": [180, 7, 5, 100],
+      "spr": [0, 1, 1, 1],
+      "spd": [0, 4, 50, 4],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4000, 145]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 20,
+      "poison": 20,
+      "darkness": 20,
+      "silence": 60,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 0,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga"]
+    ],
+    "mug": [
+      [[28, 1, 1], [29, 1, 1]],
+      [[28, 1, 1], [29, 1, 1]],
+      [[28, 1, 1], [29, 1, 1]]
+    ],
+    "drop": [
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[4000, 4050]],
+    "hasModel": true
+  },
+  "sorceress-2nd-form": {
+    "stats": {
+      "hp": [17, 1, 0, 2],
+      "str": [70, 4, 70, 250],
+      "vit": [0, 1, 10, 1],
+      "mag": [190, 3, 5, 6],
+      "spr": [0, 1, 1, 1],
+      "spd": [0, 4, 40, 4],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4000, 145]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 20,
+      "poison": 20,
+      "darkness": 20,
+      "silence": 60,
+      "zombie": 30,
+      "sleep": 20,
+      "drain": 0
+    },
+    "draw": [["haste", "double"], ["haste", "double"], ["haste", "double"]],
+    "mug": [
+      [[28, 1, 1], [29, 1, 1]],
+      [[28, 1, 1], [29, 1, 1]],
+      [[28, 1, 1], [29, 1, 1]]
+    ],
+    "drop": [
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[4000, 4050]],
+    "hasModel": true
+  },
+  "sorceress-3rd-form": {
+    "stats": {
+      "hp": [0, 0, 5, 10],
+      "str": [90, 4, 90, 250],
+      "vit": [1, 14, 80, 5],
+      "mag": [200, 1, 250, 8],
+      "spr": [0, 1, 30, 1],
+      "spd": [0, 4, 50, 4],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4000, 145]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["flare", "holy"], ["flare", "holy"], ["flare", "holy"]],
+    "mug": [
+      [[28, 1, 1], [29, 1, 1]],
+      [[28, 1, 1], [29, 1, 1]],
+      [[28, 1, 1], [29, 1, 1]]
+    ],
+    "drop": [
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]],
+      [[27, 1, 1], [26, 1, 1], [28, 1, 1], [29, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[4000, 4050]],
+    "hasModel": true
+  },
+  "ufo": {
+    "stats": {
+      "hp": [20, 10, 0, 0],
+      "str": [30, 5, 12, 130],
+      "vit": [1, 20, 1, 2],
+      "mag": [5, 6, 8, 250],
+      "spr": [1, 20, 1, 2],
+      "spd": [0, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[1750, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["demi"], ["demi"], ["demi"]],
+    "mug": [[], [], []],
+    "drop": [[[49, 1, 1]], [[49, 1, 1]], [[49, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "fujin-1st-battle": {
+    "stats": {
+      "hp": [0, 0, 3, 0],
+      "str": [65, 5, 60, 130],
+      "vit": [1, 40, 5, 2],
+      "mag": [80, 2, 25, 250],
+      "spr": [1, 3, 120, 2],
+      "spd": [0, 2, 15, 4],
+      "eva": [0, 6, 10, 18]
+    },
+    "appearances": [[750, 129]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150, "wind": -100 },
+    "statuses": { "darkness": 40, "sleep": 40, "slow": 40, "drain": 60 },
+    "draw": [
+      ["aero", "cura", "life", "pandemona"],
+      ["aero", "cura", "life", "pandemona"],
+      ["aero", "cura", "life", "pandemona"]
+    ],
+    "mug": [
+      [[10, 1, 1], [19, 1, 1]],
+      [[10, 1, 1], [19, 1, 1]],
+      [[10, 1, 1], [19, 1, 1]]
+    ],
+    "drop": [[[10, 1, 1]], [[10, 1, 1]], [[10, 1, 1]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[750, 760]],
+    "hasModel": true
+  },
+  "raijin-1st-battle": {
+    "stats": {
+      "hp": [0, 0, 4, 0],
+      "str": [80, 5, 110, 130],
+      "vit": [2, 4, 40, 2],
+      "mag": [45, 10, 8, 200],
+      "spr": [1, 4, 1, 1],
+      "spd": [0, 3, 10, 6],
+      "eva": [0, 10, 2, 20]
+    },
+    "appearances": [[750, 129], [750, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": -100, "poison": 150 },
+    "statuses": {
+      "darkness": 40,
+      "silence": 80,
+      "sleep": 40,
+      "slow": 40,
+      "drain": 60
+    },
+    "draw": [
+      ["thunder", "tundara", "shell", "protect"],
+      ["thunder", "tundara", "shell", "protect"],
+      ["thunder", "tundara", "shell", "protect"]
+    ],
+    "mug": [[[170, 2, 2]], [[170, 2, 2]], [[170, 2, 2]]],
+    "drop": [[[170, 1, 1]], [[170, 1, 1]], [[170, 1, 1]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[750, 760]],
+    "hasModel": true
+  },
+  "ultimecia-1st-form": {
+    "stats": {
+      "hp": [0, 0, 6, 4],
+      "str": [50, 1, 190, 180],
+      "vit": [1, 20, 80, 2],
+      "mag": [180, 2, 200, 10],
+      "spr": [1, 20, 80, 2],
+      "spd": [0, 4, 110, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 251]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 200, "holy": 0 },
+    "statuses": {},
+    "draw": [
+      ["haste", "slow", "reflect", "demi"],
+      ["haste", "slow", "reflect", "demi"],
+      ["haste", "slow", "reflect", "demi"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "hasModel": true
+  },
+  "griever": {
+    "stats": {
+      "hp": [50, 20, 15, 15],
+      "str": [55, 5, 110, 200],
+      "vit": [2, 5, 20, 2],
+      "mag": [200, 1, 200, 10],
+      "spr": [1, 30, 18, 2],
+      "spd": [0, 4, 95, 20],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 251]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "ice": 150, "poison": -100, "wind": 200, "holy": 250 },
+    "statuses": {},
+    "draw": [
+      ["bio", "quake", "tornado"],
+      ["bio", "quake", "tornado"],
+      ["bio", "quake", "tornado"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "hasModel": true
+  },
+  "ultimecia-with-griever": {
+    "stats": {
+      "hp": [50, 50, 25, 10],
+      "str": [65, 80, 100, 80],
+      "vit": [1, 30, 50, 2],
+      "mag": [240, 2, 100, 4],
+      "spr": [1, 40, 3, 3],
+      "spd": [0, 4, 85, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 251]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": 200, "poison": 0, "water": 300, "holy": -100 },
+    "statuses": {},
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "hasModel": true
+  },
+  "helix": {
+    "stats": {
+      "hp": [0, 0, 4, 4],
+      "str": [80, 4, 60, 100],
+      "vit": [1, 4, 80, 1],
+      "mag": [233, 1, 250, 4],
+      "spr": [1, 2, 200, 1],
+      "spd": [0, 4, 255, 4],
+      "eva": [0, 5, 120, 10]
+    },
+    "appearances": [[4050, 251]],
+    "levelGroups": [1, 20, 30],
+    "elements": {
+      "fire": 50,
+      "ice": 50,
+      "thunder": 50,
+      "earth": 50,
+      "poison": 50,
+      "wind": 50,
+      "water": 50,
+      "holy": 50
+    },
+    "statuses": {},
+    "draw": [["esuna", "dispel"], ["esuna", "dispel"], ["esuna", "dispel"]],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "hasModel": true
+  },
+  "ultimecia-last-form": {
+    "stats": {
+      "hp": [100, 40, 40, 12],
+      "str": [35, 4, 100, 200],
+      "vit": [1, 1, 1, 1],
+      "mag": [90, 10, 90, 150],
+      "spr": [1, 50, 3, 2],
+      "spd": [0, 4, 85, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 251]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["flare", "holy"], ["flare", "holy"], ["flare", "holy"]],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "hasModel": true
+  },
+  "ultimecia-last-form-lower-part": {
+    "stats": {
+      "hp": [0, 0, 3, 2],
+      "str": [50, 1, 190, 180],
+      "vit": [1, 1, 1, 1],
+      "mag": [180, 2, 200, 6],
+      "spr": [1, 50, 3, 2],
+      "spd": [0, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 251]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {},
+    "draw": [["apocalypse"], ["apocalypse"], ["apocalypse"]],
+    "mug": [[], [], []],
+    "drop": [[], [], []],
+    "cards": [],
+    "encounter": "boss",
+    "hasModel": false
+  },
+  "seifer-4th-battle": {
+    "stats": {
+      "hp": [0, 0, 7, 3],
+      "str": [80, 5, 145, 60],
+      "vit": [1, 20, 100, 2],
+      "mag": [190, 1, 19, 5],
+      "spr": [1, 20, 120, 2],
+      "spd": [0, 4, 46, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[3850, 145]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150 },
+    "statuses": { "drain": 0 },
+    "draw": [
+      ["fire", "thunder", "blizzard"],
+      ["fira", "tundara", "blizzara"],
+      ["firaga", "thundaga", "blizzaga", "aura"]
+    ],
+    "mug": [
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]]
+    ],
+    "drop": [
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]],
+      [[19, 1, 1], [21, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3850, 3855]],
+    "hasModel": true
+  },
+  "slapper": {
+    "stats": {
+      "hp": [14, 3, 0, 0],
+      "str": [52, 5, 30, 130],
+      "vit": [1, 8, 36, 1],
+      "mag": [50, 2, 25, 200],
+      "spr": [1, 32, 40, 1],
+      "spd": [0, 4, 20, 20],
+      "eva": [0, 6, 20, 18]
+    },
+    "appearances": [[893, 255]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "death": 30,
+      "poison": 20,
+      "petrify": 30,
+      "darkness": 20,
+      "silence": 20,
+      "berserk": 40,
+      "zombie": 30,
+      "sleep": 20,
+      "slow": 10,
+      "stop": 50,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard"],
+      ["blizzard", "blizzara", "water"],
+      ["blizzard", "blizzara", "blizzaga", "water"]
+    ],
+    "mug": [[[3, 2, 2]], [[3, 2, 2]], [[3, 2, 2]]],
+    "drop": [[[3, 1, 2]], [[3, 1, 2]], [[3, 1, 2]]],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[893, 901]],
+    "hasModel": true
+  },
+  "red-giant": {
+    "stats": {
+      "hp": [0, 0, 0, 30],
+      "str": [75, 4, 100, 130],
+      "vit": [0, 1, 255, 1],
+      "mag": [5, 6, 8, 250],
+      "spr": [0, 1, 255, 1],
+      "spd": [0, 4, 4, 8],
+      "eva": [0, 12, 0, 24]
+    },
+    "appearances": [[4050, 152]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": { "darkness": 20, "slow": 70 },
+    "draw": [
+      ["demi", "pandemona"],
+      ["demi", "pandemona"],
+      ["demi", "pandemona"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[73, 1, 1]], [[73, 1, 1]], [[73, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "elnoyle": {
+    "stats": {
+      "hp": [20, 0, 4, 30],
+      "str": [78, 80, 250, 200],
+      "vit": [1, 15, 10, 3],
+      "mag": [77, 200, 250, 250],
+      "spr": [1, 2, 80, 2],
+      "spd": [0, 8, 10, 16],
+      "eva": [0, 18, 0, 36]
+    },
+    "appearances": [[3150, 255], [3500, 215], [3800, 1], [4050, 252]],
+    "levelGroups": [1, 30, 40],
+    "elements": { "wind": 200 },
+    "statuses": {
+      "death": 80,
+      "poison": 70,
+      "darkness": 80,
+      "zombie": 80,
+      "sleep": 80,
+      "slow": 50
+    },
+    "draw": [
+      ["pain", "double"],
+      ["pain", "double"],
+      ["pain", "double", "holy"]
+    ],
+    "mug": [[[150, 1, 2]], [[150, 1, 2]], [[150, 2, 4]]],
+    "drop": [
+      [[111, 6, 6], [150, 1, 2]],
+      [[111, 8, 8], [150, 1, 1], [68, 1, 2]],
+      [[68, 2, 4]]
+    ],
+    "cards": [52, 75],
+    "hasModel": true
+  },
+  "tiamat": {
+    "stats": {
+      "hp": [0, 0, 12, 20],
+      "str": [80, 3, 220, 130],
+      "vit": [1, 2, 80, 2],
+      "mag": [90, 3, 240, 30],
+      "spr": [3, 35, 2, 1],
+      "spd": [0, 2, 20, 2],
+      "eva": [0, 4, 0, 8]
+    },
+    "appearances": [[4050, 158]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "fire": 50, "thunder": 50, "wind": 0 },
+    "statuses": { "slow": 80 },
+    "draw": [["flare", "eden"], ["flare", "eden"], ["flare", "eden"]],
+    "mug": [[], [], []],
+    "drop": [[[53, 1, 1]], [[53, 1, 1]], [[53, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "catoblepas": {
+    "stats": {
+      "hp": [0, 0, 5, 10],
+      "str": [95, 3, 20, 200],
+      "vit": [1, 10, 3, 3],
+      "mag": [68, 1, 255, 255],
+      "spr": [1, 20, 1, 2],
+      "spd": [0, 4, 26, 16],
+      "eva": [0, 10, 0, 20]
+    },
+    "appearances": [[4050, 157]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": -100, "earth": 200, "water": 200 },
+    "statuses": { "darkness": 40, "slow": 80 },
+    "draw": [
+      ["meteor", "alexander"],
+      ["meteor", "alexander"],
+      ["meteor", "alexander"]
+    ],
+    "mug": [[], [], []],
+    "drop": [[[52, 1, 1]], [[52, 1, 1]], [[52, 1, 1]]],
+    "cards": [],
+    "encounter": "optional",
+    "hasModel": true
+  },
+  "wedge-2nd-battle": {
+    "stats": {
+      "hp": [16, 40, 0, 1],
+      "str": [45, 5, 27, 130],
+      "vit": [1, 30, 22, 3],
+      "mag": [45, 5, 12, 200],
+      "spr": [1, 30, 32, 2],
+      "spd": [0, 7, 5, 14],
+      "eva": [0, 7, 1, 14]
+    },
+    "appearances": [[429, 122]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "poison": 20,
+      "darkness": 20,
+      "silence": 20,
+      "zombie": 30,
+      "slow": 10,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["fire", "shell", "protect", "reflect"],
+      ["fira", "shell", "protect", "reflect"],
+      ["firaga", "shell", "protect", "reflect"]
+    ],
+    "mug": [[[77, 1, 1]], [[77, 1, 1]], [[77, 1, 1]]],
+    "drop": [[[16, 8, 8]], [[16, 8, 8]], [[16, 8, 8]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[429, 430]],
+    "hasModel": true
+  },
+  "biggs-2nd-battle": {
+    "stats": {
+      "hp": [17, 45, 0, 1],
+      "str": [65, 5, 21, 130],
+      "vit": [1, 30, 30, 3],
+      "mag": [65, 4, 30, 200],
+      "spr": [1, 30, 44, 2],
+      "spd": [0, 7, 6, 14],
+      "eva": [0, 6, 2, 12]
+    },
+    "appearances": [[429, 122]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "poison": 20,
+      "darkness": 20,
+      "silence": 20,
+      "zombie": 30,
+      "slow": 10,
+      "confuse": 40,
+      "drain": 0
+    },
+    "draw": [
+      ["cure", "haste", "slow", "regen"],
+      ["cura", "haste", "slow", "regen"],
+      ["curaga", "haste", "slow", "regen"]
+    ],
+    "mug": [[[74, 1, 1]], [[74, 1, 1]], [[74, 1, 1]]],
+    "drop": [[[9, 3, 3]], [[9, 3, 3]], [[9, 3, 3]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[429, 430]],
+    "hasModel": true
+  },
+  "fujin-2nd-battle": {
+    "stats": {
+      "hp": [0, 0, 3, 5],
+      "str": [65, 5, 60, 130],
+      "vit": [1, 40, 30, 3],
+      "mag": [80, 2, 25, 250],
+      "spr": [1, 3, 120, 2],
+      "spd": [0, 2, 30, 4],
+      "eva": [0, 6, 10, 18]
+    },
+    "appearances": [[3800, 143]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "poison": 150, "wind": -100 },
+    "statuses": { "darkness": 60, "sleep": 50, "slow": 60, "drain": 30 },
+    "draw": [
+      ["aero", "cure", "life"],
+      ["aero", "cura", "life"],
+      ["aero", "curaga", "full", "tornado"]
+    ],
+    "mug": [[[10, 2, 2]], [[10, 2, 2]], [[10, 2, 2]]],
+    "drop": [[[10, 1, 1]], [[10, 1, 1]], [[10, 1, 1]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3800, 3802]],
+    "hasModel": true
+  },
+  "raijin-2nd-battle": {
+    "stats": {
+      "hp": [0, 0, 4, 5],
+      "str": [80, 5, 110, 130],
+      "vit": [2, 5, 50, 3],
+      "mag": [45, 10, 8, 200],
+      "spr": [1, 4, 1, 1],
+      "spd": [0, 3, 30, 6],
+      "eva": [0, 10, 2, 20]
+    },
+    "appearances": [[3800, 143]],
+    "levelGroups": [1, 20, 30],
+    "elements": { "thunder": -100, "poison": 150 },
+    "statuses": { "darkness": 60, "sleep": 50, "slow": 60, "drain": 30 },
+    "draw": [
+      ["thunder", "protect", "shell"],
+      ["thunder", "tundara", "shell", "protect"],
+      ["tundara", "thundaga", "protect", "shell"]
+    ],
+    "mug": [[[78, 1, 1]], [[78, 1, 1]], [[78, 1, 1]]],
+    "drop": [[[170, 3, 6]], [[170, 3, 6]], [[170, 3, 6]]],
+    "cards": [],
+    "encounter": "boss",
+    "periods": [[3800, 3802]],
+    "hasModel": true
+  },
+  "base-soldier": {
+    "stats": {
+      "hp": [17, 20, 0, 0],
+      "str": [45, 5, 27, 130],
+      "vit": [1, 30, 22, 3],
+      "mag": [40, 5, 12, 200],
+      "spr": [1, 30, 32, 1],
+      "spd": [0, 7, 4, 14],
+      "eva": [0, 6, 0, 12]
+    },
+    "appearances": [[470, 255], [473, 254]],
+    "levelGroups": [1, 20, 30],
+    "elements": {},
+    "statuses": {
+      "poison": 20,
+      "darkness": 20,
+      "silence": 20,
+      "sleep": 20,
+      "slow": 10,
+      "drain": 0
+    },
+    "draw": [
+      ["blizzard", "silence", "confuse"],
+      ["blizzara", "silence", "confuse"],
+      ["blizzaga", "silence", "confuse"]
+    ],
+    "mug": [[[3, 1, 8]], [[3, 1, 8]], [[3, 1, 8]]],
+    "drop": [
+      [[1, 1, 1], [101, 8, 8], [7, 1, 1]],
+      [[1, 1, 1], [101, 8, 8], [7, 1, 1]],
+      [[1, 1, 1], [101, 8, 8], [7, 1, 1]]
+    ],
+    "cards": [],
+    "encounter": "story",
+    "periods": [[470, 483]],
+    "hasModel": true
+  }
+}

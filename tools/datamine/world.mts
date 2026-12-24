@@ -1,0 +1,191 @@
+// Decode the world map: encounters, draw points and entrances to fields.
+import type { Disc } from './disc.mts';
+import { readWords } from './field.mts';
+import { ANY, atLeast, below, type StorySet } from './story.mts';
+
+const WORLD_FILE_SECTOR = 32175;
+const WORLD_FILE_SIZE = 1017740;
+const WORLD_SECTION_COUNT = 47;
+export const ENTRANCE_FILE = 3;
+const ENTRANCE_SIZE = 24;
+const REGION_COLUMNS = 32;
+const TILE_COLUMNS = 128;
+const TILES_PER_REGION = 4;
+const FIRST_WORLD_DRAW_POINT = 129;
+const DRAW_POINT_BLOCKS = 5;
+const ESTHAR_REGION = 10;
+const LUNAR_CRY_FIRST_GROUP = 80;
+const SLOTS = 8;
+const GROUP_SIZE = 2 * SLOTS;
+
+const STORY_AT_LEAST = 0xff02;
+const STORY_BELOW = 0xff03;
+const END = 0xff05;
+const TILE = 0xff07;
+const PLACE = 0xff06;
+const WARP = 0xff08;
+const IF_BLOCK = 0xff0a;
+const ELSE_IF = 0xff0c;
+const ELSE = 0xff0d;
+const RETURN = 0xff16;
+const BATTLE = 0xff2b;
+const ENTRY_SCRIPTS = [7, 9, 11, 36];
+const BATTLE_SCRIPTS = 36;
+
+interface BattleGroup {
+  rate: number;
+  encounters: number[];
+}
+export interface WorldBattles extends BattleGroup {
+  region: number;
+  ground: number;
+  afterLunarCry?: BattleGroup;
+}
+export interface WorldDrawPoint {
+  tile: number;
+  place: number;
+  region: number;
+  block: number;
+}
+export interface Entrance {
+  field: number;
+  tile: number | null;
+  story: StorySet;
+}
+
+export interface WorldScriptBattle {
+  encounter: number;
+  /** Without it, the script does not name the place. */
+  region: number | null;
+}
+
+export function loadWorld(disc: Disc): Buffer[] {
+  const data = disc.read(WORLD_FILE_SECTOR, WORLD_FILE_SIZE);
+  const offset = (i: number) =>
+    i < WORLD_SECTION_COUNT ? data.readUInt32LE(4 * i) : data.length;
+  return Array.from({ length: WORLD_SECTION_COUNT }, (_, i) =>
+    data.subarray(offset(i), offset(i + 1)),
+  );
+}
+
+/** Return the index of a map tile in the tables of regions and places. */
+function regionIndex(tile: number): number {
+  const column = Math.floor((tile % TILE_COLUMNS) / TILES_PER_REGION);
+  const row = Math.floor(tile / TILE_COLUMNS / TILES_PER_REGION);
+  return row * REGION_COLUMNS + column;
+}
+
+export function worldEncounters(sections: Buffer[]): WorldBattles[] {
+  const table = sections[0].subarray(4);
+  return Array.from({ length: table.length >> 2 }, (_, i) => {
+    const [region, ground, group] = table.subarray(4 * i);
+    const battles: WorldBattles = {
+      region,
+      ground,
+      rate: sections[2][group],
+      encounters: readWords(sections[3], group * GROUP_SIZE, SLOTS),
+    };
+    const late = group - LUNAR_CRY_FIRST_GROUP;
+    if (
+      region === ESTHAR_REGION &&
+      late >= 0 &&
+      late < sections[5].length >> 4
+    ) {
+      battles.afterLunarCry = {
+        rate: sections[4][late],
+        encounters: readWords(sections[5], late * GROUP_SIZE, SLOTS),
+      };
+    }
+    return battles;
+  });
+}
+
+export function worldDrawPoints(
+  sections: Buffer[],
+): Map<number, WorldDrawPoint> {
+  const table = sections[34];
+  const first = table.readUInt32LE(8 * DRAW_POINT_BLOCKS);
+  const out = new Map<number, WorldDrawPoint>();
+  for (let block = 0; block < DRAW_POINT_BLOCKS; block++) {
+    const end = table.readUInt32LE(8 * block + 4);
+    for (
+      let offset = table.readUInt32LE(8 * block);
+      offset < end;
+      offset += 4
+    ) {
+      const tile = table.readUInt16LE(offset);
+      out.set(FIRST_WORLD_DRAW_POINT + (offset - first) / 4, {
+        tile,
+        place: sections[18][regionIndex(tile)],
+        region: sections[1][regionIndex(tile)],
+        block,
+      });
+    }
+  }
+  return out;
+}
+
+function scriptEntrances(
+  section: Buffer,
+  start: number,
+  fields: number[],
+): Entrance[] {
+  const out: Entrance[] = [];
+  const saved: StorySet[] = [];
+  let story = ANY;
+  let tile: number | null = null;
+  for (let offset = start; offset < section.length - 3; offset += 4) {
+    const [opcode, value] = readWords(section, offset, 2);
+    if (opcode === STORY_AT_LEAST) {
+      story &= atLeast(value);
+    } else if (opcode === STORY_BELOW) {
+      story &= below(value);
+    } else if (opcode === TILE) {
+      tile = value;
+    } else if (opcode === IF_BLOCK) {
+      saved.push(story);
+    } else if (opcode === END || opcode === ELSE_IF || opcode === ELSE) {
+      story = saved.at(-1) ?? story;
+    } else if (opcode === WARP && value < fields.length) {
+      out.push({ field: fields[value], tile, story });
+    } else if (opcode === RETURN) {
+      break;
+    }
+  }
+  return out;
+}
+
+/** Return the scripts of the world map that go to a field. */
+export function worldEntrances(sections: Buffer[], table: Buffer): Entrance[] {
+  const fields = Array.from({ length: table.length / ENTRANCE_SIZE }, (_, i) =>
+    table.readInt16LE(i * ENTRANCE_SIZE + 6),
+  );
+  return ENTRY_SCRIPTS.flatMap((number) => {
+    const section = sections[number];
+    const out: Entrance[] = [];
+    for (let i = 0; section.readUInt32LE(i); i += 4) {
+      out.push(...scriptEntrances(section, section.readUInt32LE(i), fields));
+    }
+    return out;
+  });
+}
+
+/** Return the battles that the scripts of the world map start in a fixed place. */
+export function worldScriptBattles(sections: Buffer[]): WorldScriptBattle[] {
+  const section = sections[BATTLE_SCRIPTS];
+  const out: WorldScriptBattle[] = [];
+  for (let i = 0; section.readUInt32LE(i); i += 4) {
+    let region: number | null = null;
+    for (
+      let offset = section.readUInt32LE(i);
+      offset < section.length - 3;
+      offset += 4
+    ) {
+      const [opcode, value] = readWords(section, offset, 2);
+      if (opcode === PLACE) region = sections[1][value];
+      else if (opcode === BATTLE) out.push({ encounter: value, region });
+      else if (opcode === RETURN) break;
+    }
+  }
+  return out;
+}

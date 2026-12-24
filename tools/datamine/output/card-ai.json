@@ -1,0 +1,4 @@
+{
+"search":[[0,1,1,1,1,1,1,1,1],[1,1,2,2,2,1,1,1,1],[1,1,2,2,2,2,2,2,2],[2,1,2,3,3,3,2,2,2],[2,1,2,3,3,3,3,3,2],[2,1,2,3,4,3,3,3,2],[2,1,2,3,4,4,3,3,3],[3,1,2,3,4,4,4,4,3]],
+"strategy":[{"tile":1,"cardPower":0,"randomness":0,"ownTurn":1,"hand":1},{"tile":0.5,"cardPower":1,"randomness":0,"ownTurn":1,"hand":4},{"tile":1,"cardPower":4,"randomness":0,"ownTurn":1,"hand":0.5},{"tile":1,"cardPower":0,"randomness":1,"ownTurn":1,"hand":1},{"tile":1,"cardPower":0,"randomness":0,"ownTurn":2,"hand":1},{"tile":1,"cardPower":0,"randomness":0,"ownTurn":4,"hand":1},{"tile":1,"cardPower":0,"randomness":0,"ownTurn":1,"hand":1},{"tile":1,"cardPower":0,"randomness":0,"ownTurn":1,"hand":1}]
+}

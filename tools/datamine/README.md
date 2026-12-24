@@ -1,0 +1,159 @@
+# Data mining tool
+
+This tool reads the four disc images of Final Fantasy VIII (PlayStation, Spain, `SLES-02084`) and writes the game data to JSON files, the 3D models to glTF files and the textures to PNG files. Node runs it directly, without a build step or external packages.
+
+```bash
+node tools/datamine/extract.mts "<folder with the .bin files>" tools/datamine/output
+```
+
+The offsets are correct only for the Spanish version. The disc images are not part of this repository.
+
+## Story values
+
+The game keeps the progress of the story in one variable (256). Its value goes from 0 to 5000. In the output, `story` is a list of `[first, last]` story values:
+
+- In a field: the values for which the player can be there.
+- In an event (item, card, battle, shop, draw point): the values for which the script can run.
+- `null`: the analysis found no path to the field or to the event. Use `setsStory` and `discs` as an alternative.
+
+The analysis follows the exits, the scripts and the world map entrances. It does not know the vehicles, the party or the other game variables. Thus the first value is an estimate, and it is frequently too low. For example, it shows the Tomb of the Unknown King from value 0, because the entrance on the world map has no story condition. Do a check of the first value before you show it to a player.
+
+| Disc | Story values |
+| ---- | ------------ |
+| 1    | 0 to 394     |
+| 2    | 395 to 900   |
+| 3    | 901 to 3859  |
+| 4    | 3860 to 5000 |
+
+### Names of the story values
+
+The game has no names for the story values. The names in `story-names.json` are written by hand, in English and Spanish, from the dialogue, the battles and the scene changes near each value. They are descriptions, not official texts. The game usually sets a value when the event starts or stops, thus some names are off by one scene.
+
+A name with `uncertain: true` has weak evidence: the scene has no clear dialogue, and the name comes from the place and from the values before and after it. Do a check in the game before you show it to a player.
+
+If the extraction finds a value without a name, it stops with an error.
+
+## Output
+
+| File                 | Contents                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| `sources.json`       | All the sources of each spell, item and card, and the locations of each enemy.       |
+| `names.json`         | Spanish names of spells, items, cards and places. The position is the ID.            |
+| `junctions.json`     | Junction values. HP is divided by 100. EVA is not the value that the menu shows.     |
+| `draw-points.json`   | Spell, refill and yield of each draw point, with its fields or world map tile.       |
+| `enemies.json`       | Statistics, abilities, draw, mug, drop and cards of each enemy for each level group. |
+| `encounters.json`    | Enemies of each battle, and when the player can select them (`targetable`).          |
+| `enemy-scripts.json` | The scripts that control each enemy, and their texts.                                |
+| `refinements.json`   | All the refinements, with the ability that they use.                                 |
+| `items.json`         | Price and sell rate of each item.                                                    |
+| `shops.json`         | Stock of each shop and the fields that open it.                                      |
+| `fields.json`        | Discs, places, story values and random battles of each field.                        |
+| `field-rewards.json` | Items, cards, spells and battles that the scripts give.                              |
+| `card-players.json`  | Card players, their levels and the first owner of each rare card.                    |
+| `card-ai.json`       | Search and strategy profiles of the card players.                                    |
+| `world.json`         | World map battles (by region and ground) and entrances.                              |
+| `timeline.json`      | Each story value, its name and the fields that set it.                               |
+| `models/*.glb`       | The 3D model of each enemy, with its textures and one animation.                     |
+| `portraits/*.png`    | The portrait of each member of the party, from the menu file.                        |
+| `textures/*.png`     | The textures of each model, one below the other.                                     |
+
+A draw entry with an ID of 64 or more is a Guardian Force.
+
+## 3D models
+
+The name of each file is the ID of the enemy. The files are glTF 2.0, and most 3D programs can open them. The enemy 127 (the lower part of the last enemy) has no model on the disc.
+
+- The animation is the one that repeats while the enemy waits for its turn. The disc has more animations, but the tool does not write them.
+- The enemies look at the camera (+Z). In the files of the disc they look at the opposite side.
+- The game adds the color of some faces to the color behind them, for example the lantern of the Tonberry. glTF does not have this mode, so these faces have a material with the name `additive`. A viewer must select the mode from this name.
+- The game shows only the front of each face, and the files do the same.
+- The scripts of the animations can hide parts of a model. The tool does not read this, and it writes all the parts.
+
+## Enemies that the player can select
+
+Some enemies in the battle data are not real enemies. For example, the gunblade of Seifer (82 and 142) is a part of his model. The game does not let the player select it, but it has spells and items. `sources.json` does not include the spells, items and cards of these enemies. In `encounters.json`, `targetable` has one of these values:
+
+- `start`: the player can select the enemy when the battle starts.
+- `later`: a script makes the enemy enter or become targetable, or the enemy waits until another enemy shows it.
+- `never`: nothing makes the enemy targetable.
+
+The battle record and the scripts give the values. There is one inference: an enemy that is enabled, but not visible and not loaded, has the value `later`. This is correct for NORG and Gerogero, but the operation that shows them is not known.
+
+## Enemy scripts
+
+Each enemy has five scripts: `init` (it enters the battle), `turn`, `counter` (after an attack), `death` and `beforeHit` (during an attack). `goTo` is the index of the next instruction after a `jump`, or after an `if` that is false. The arguments of an `if` are the subject, its parameter, the comparison and the value. The page `Battle/ai_info.md` of the [FF8 Modding Wiki](https://github.com/HobbitDur/FF8ModdingWiki) explains the numbers.
+
+- `use` and `useRandom` refer to positions in `abilities` of `enemies.json`. The names of the attacks are in `names.json`, and many attacks have no name.
+- `enter`, `enable` and `leave` refer to `slot` in `encounters.json`.
+- `giveItem` and `giveCard` are in `sources.json` with the key `enemyScripts`.
+
+## Card players
+
+The card players do not have scripts, as the enemies do. All of them use the same algorithm (minimax): it tries the possible moves, looks some moves ahead and gives a score to each result. `card-players.json` selects two profiles of `card-ai.json` for each player:
+
+- `search`: how far the player looks ahead. The low 3 bits (`search & 7`) are the profile. Each profile has nine depths, and the game selects one from the number of cards that are not played. If the bit 16 is set, the player does not guess your hidden cards.
+- `strategy`: the weights of the score.
+
+| Weight       | A high value makes the player...              |
+| ------------ | --------------------------------------------- |
+| `tile`       | want more tiles.                              |
+| `cardPower`  | want strong cards on the board. 0 ignores it. |
+| `randomness` | make moves that are not the best.             |
+| `ownTurn`    | prefer the results of their own moves.        |
+| `hand`       | keep strong cards in their hand.              |
+
+The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDur/FF8ModdingWiki) of the FF8 Modding Wiki (opcode `13A`) gives their meaning, and it describes the PC version.
+
+## Data of the site
+
+`site.mts` makes the enemy data, the 3D models, the portraits and the names that the site uses, from the files in `output`:
+
+```bash
+node tools/datamine/site.mts
+```
+
+It writes `src/data/enemies.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+
+`thumbnails.mts` draws `public/models/thumbnails.webp` from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
+
+- The disc has only the Spanish names. The English names are in `english-names.json`. They come from [IfritEnhanced](https://github.com/HobbitDur/IfritEnhanced), and some have a note to make them different, for example "(1st battle)".
+- The site does not show the enemies that the player can never select.
+- `appearances` has the first story value of each level code of the enemy.
+- `encounter` is the type of an enemy that the player cannot always find in a random battle:
+  - `story`: the player can meet it several times, but only in parts of the story. Its random battles are only in fields that disc 4 does not have, or it is in `REPEATED_ENEMIES` of `availability.mts`. That list comes from the scripts that start its battles, which were read by hand.
+  - `optional`: a boss that the player can miss. It is in `OPTIONAL_BOSSES` of `availability.mts`, with the reason. A unit test makes sure that no script of its field sets a later story value.
+- `periods` are the parts of the story with the enemy: the first story value, and the first value after the part. They come from `PERIODS` and `LAST_RULES` of `availability.mts`. When no script proves an earlier end, it is the start of the first disc that does not have the fields of the enemy.
+  - `boss`: only a script starts its battles, and each one occurs one time.
+
+## Story points
+
+`src/data/story.json` has the story values that add an enemy, and the start of each disc. A value that changes only the party or the levels of the enemies is not a story point. If the party changes between a point and the next one, the site asks the player for the party.
+
+The first story value of a field in `fields.json` is frequently too low. Thus `availability.mts` has a table with the first story value of each group of battles. Each rule has a proof, and a unit test compares the proof with the extracted data:
+
+- `event`: a script of the field sets the story to this value.
+- `entrance`: the world map opens the entrance to the field at this value.
+- `item`: a script gives the item that starts the battle.
+- `disc`: the disc starts at this value.
+- `estimate`: the discs do not prove the value.
+
+`PARTIES` in the same file has the members that can be together in a battle in each part of the story. It comes from the scripts that change the party (opcodes `ADDPARTY`, `SUBPARTY`, `SETPARTY`, `ADDMEMBER` and `SUBMEMBER`) and from the scripts that let the player change it (`PHSENABLE`, `PHSPOWER` and `MENUPHS`). The site uses it only for the level of the enemies, so it does not have the parts without battles.
+
+Limits of the proofs:
+
+- The proof of a party is that its event occurs at this value. The author read the members from the scripts, and no test compares them.
+- The proof is that the event occurs at this value. The link between the event and the battles of an area is a decision of the author.
+- The value of each region of the world map is the event that gives access to it: the arrival in Galbadia (315), the mobile Garden (750) or Esthar (1750). The discs prove the events, but the tool does not calculate the paths on the map.
+- The places that need the Ragnarok (3500) are estimates.
+- No table or script that the tool reads has the battle of the Jumbo Cactuar (712). Its place is an estimate.
+
+## Levels of the enemies
+
+`src/logic/levels.ts` has the formula. It comes from the code of the battle file on the disc (root file 25, offsets `0xed04` to `0xf080`), not from a wiki.
+
+## Sources of the file formats
+
+- [FF8 Modding Wiki](https://github.com/HobbitDur/FF8ModdingWiki)
+- [Deling](https://github.com/myst6re/deling)
+- [Hyne](https://github.com/myst6re/hyne)
+- [OpenVIII](https://github.com/MaKiPL/OpenVIII-monogame)

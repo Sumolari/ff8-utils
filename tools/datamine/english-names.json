@@ -1,0 +1,782 @@
+{
+  "enemies": {
+    "1": {
+      "en": "GIM52A"
+    },
+    "2": {
+      "en": "Blobra"
+    },
+    "3": {
+      "en": "Thrustaevis"
+    },
+    "4": {
+      "en": "Geezard"
+    },
+    "5": {
+      "en": "Belhelmel"
+    },
+    "6": {
+      "en": "Glacial Eye"
+    },
+    "7": {
+      "en": "SAM08G"
+    },
+    "8": {
+      "en": "GIM47N"
+    },
+    "9": {
+      "en": "Mesmerize"
+    },
+    "10": {
+      "en": "Buel"
+    },
+    "11": {
+      "en": "Sphinxaur"
+    },
+    "12": {
+      "en": "Sphinxara"
+    },
+    "13": {
+      "en": "Snow Lion"
+    },
+    "14": {
+      "en": "Anacondaur"
+    },
+    "15": {
+      "en": "Grat"
+    },
+    "16": {
+      "en": "Cockatrice"
+    },
+    "17": {
+      "en": "Caterchipillar"
+    },
+    "18": {
+      "en": "Red Bat"
+    },
+    "19": {
+      "en": "Blitz"
+    },
+    "20": {
+      "en": "Fastitocalon"
+    },
+    "21": {
+      "en": "Fastitocalon-F",
+      "es": "Focarrol falso"
+    },
+    "22": {
+      "en": "Gesper"
+    },
+    "23": {
+      "en": "Creeps"
+    },
+    "24": {
+      "en": "Hexadragon"
+    },
+    "25": {
+      "en": "Blood Soul"
+    },
+    "26": {
+      "en": "Elastoid"
+    },
+    "27": {
+      "en": "Armadodo"
+    },
+    "28": {
+      "en": "Bite Bug"
+    },
+    "29": {
+      "en": "Jelleye"
+    },
+    "30": {
+      "en": "Tri-Point"
+    },
+    "31": {
+      "en": "Turtapod"
+    },
+    "32": {
+      "en": "Wendigo"
+    },
+    "33": {
+      "en": "Gayla"
+    },
+    "34": {
+      "en": "Gerogero"
+    },
+    "35": {
+      "en": "Death Claw"
+    },
+    "36": {
+      "en": "Tri-Face"
+    },
+    "37": {
+      "en": "Grand Mantis"
+    },
+    "38": {
+      "en": "Krysta"
+    },
+    "39": {
+      "en": "Lefty"
+    },
+    "40": {
+      "en": "Righty"
+    },
+    "41": {
+      "en": "Blue Dragon"
+    },
+    "42": {
+      "en": "Forbidden"
+    },
+    "43": {
+      "en": "Bomb"
+    },
+    "44": {
+      "en": "Abyss Worm"
+    },
+    "45": {
+      "en": "Ochu"
+    },
+    "46": {
+      "en": "Adamantoise"
+    },
+    "47": {
+      "en": "Chimera"
+    },
+    "48": {
+      "en": "Malboro"
+    },
+    "49": {
+      "en": "Iron Giant"
+    },
+    "50": {
+      "en": "Behemoth"
+    },
+    "51": {
+      "en": "T-Rexaur"
+    },
+    "52": {
+      "en": "Ruby Dragon"
+    },
+    "53": {
+      "en": "Grendel"
+    },
+    "54": {
+      "en": "Vysage"
+    },
+    "55": {
+      "en": "Cactuar"
+    },
+    "56": {
+      "en": "Tonberry"
+    },
+    "57": {
+      "en": "Torama"
+    },
+    "58": {
+      "en": "Funguar"
+    },
+    "59": {
+      "en": "Imp"
+    },
+    "60": {
+      "en": "PuPu"
+    },
+    "61": {
+      "en": "Ifrit"
+    },
+    "62": {
+      "en": "Minotaur"
+    },
+    "63": {
+      "en": "Sacred"
+    },
+    "64": {
+      "en": "Base Leader"
+    },
+    "65": {
+      "en": "Cerberus"
+    },
+    "66": {
+      "en": "Diablos"
+    },
+    "67": {
+      "en": "Bahamut"
+    },
+    "68": {
+      "en": "NORG Pod"
+    },
+    "69": {
+      "en": "Garden Faculty"
+    },
+    "70": {
+      "en": "Odin"
+    },
+    "71": {
+      "en": "G-Soldier"
+    },
+    "72": {
+      "en": "Elite Soldier"
+    },
+    "73": {
+      "en": "Wedge (1st battle)",
+      "es": "Wedge (1.er combate)"
+    },
+    "74": {
+      "en": "Biggs (1st battle)",
+      "es": "Biggs (1.er combate)"
+    },
+    "75": {
+      "en": "Fake President"
+    },
+    "76": {
+      "en": "Guard"
+    },
+    "77": {
+      "en": "NORG"
+    },
+    "78": {
+      "en": "Esthar Soldier"
+    },
+    "79": {
+      "en": "Esthar Soldier (Terminator)",
+      "es": "Soldado E. (Terminator)"
+    },
+    "80": {
+      "en": "Right Orb"
+    },
+    "81": {
+      "en": "Left Orb"
+    },
+    "83": {
+      "en": "Tonberry King"
+    },
+    "84": {
+      "en": "Jumbo Cactuar"
+    },
+    "85": {
+      "en": "Seifer (1st battle)",
+      "es": "Seifer (1.er combate)"
+    },
+    "86": {
+      "en": "Seifer (2nd battle)",
+      "es": "Seifer (2.º combate)"
+    },
+    "87": {
+      "en": "Seifer (3rd battle)",
+      "es": "Seifer (3.er combate)"
+    },
+    "88": {
+      "en": "Edea (1st battle)",
+      "es": "Edea (1.er combate)"
+    },
+    "89": {
+      "en": "Propagator (purple)",
+      "es": "Gestalt (morado)"
+    },
+    "90": {
+      "en": "Ultima Weapon"
+    },
+    "91": {
+      "en": "Elvoret"
+    },
+    "92": {
+      "en": "X-ATM092"
+    },
+    "93": {
+      "en": "Iguion"
+    },
+    "94": {
+      "en": "Gargantua"
+    },
+    "95": {
+      "en": "Granaldo"
+    },
+    "96": {
+      "en": "Raldo"
+    },
+    "97": {
+      "en": "Propagator (green)",
+      "es": "Gestalt (verde)"
+    },
+    "98": {
+      "en": "Propagator (yellow)",
+      "es": "Gestalt (amarillo)"
+    },
+    "99": {
+      "en": "Oilboyle"
+    },
+    "100": {
+      "en": "Edea (2nd battle)",
+      "es": "Edea (2.º combate)"
+    },
+    "101": {
+      "en": "BGH251F2"
+    },
+    "102": {
+      "en": "BGH251F2 (damaged)",
+      "es": "BGH251F2 (dañado)"
+    },
+    "103": {
+      "en": "Abadon"
+    },
+    "105": {
+      "en": "Mobile Type 8"
+    },
+    "106": {
+      "en": "Left Probe"
+    },
+    "107": {
+      "en": "Right Probe"
+    },
+    "108": {
+      "en": "Paratrooper"
+    },
+    "109": {
+      "en": "Trauma"
+    },
+    "110": {
+      "en": "Droma"
+    },
+    "111": {
+      "en": "Propagator (red)",
+      "es": "Gestalt (rojo)"
+    },
+    "112": {
+      "en": "Adel"
+    },
+    "113": {
+      "en": "Rinoa",
+      "es": "Rinoa"
+    },
+    "114": {
+      "en": "Omega Weapon"
+    },
+    "115": {
+      "en": "Sorceress (1st form)",
+      "es": "Bruja (1.ª forma)"
+    },
+    "116": {
+      "en": "Sorceress (2nd form)",
+      "es": "Bruja (2.ª forma)"
+    },
+    "117": {
+      "en": "Sorceress (3rd form)",
+      "es": "Bruja (3.ª forma)"
+    },
+    "118": {
+      "en": "UFO?",
+      "es": "OVNI"
+    },
+    "119": {
+      "en": "Fujin (1st battle)",
+      "es": "Viento (1.er combate)"
+    },
+    "120": {
+      "en": "Raijin (1st battle)",
+      "es": "Trueno (1.er combate)"
+    },
+    "121": {
+      "en": "Ultimecia (1st form)",
+      "es": "Artemisa (1.ª forma)"
+    },
+    "122": {
+      "en": "Griever",
+      "es": "Griever"
+    },
+    "124": {
+      "en": "Ultimecia (with Griever)",
+      "es": "Artemisa (con Griever)"
+    },
+    "125": {
+      "en": "Helix"
+    },
+    "126": {
+      "en": "Ultimecia (last form)",
+      "es": "Artemisa (última forma)"
+    },
+    "127": {
+      "en": "Ultimecia (last form, lower part)",
+      "es": "Artemisa (última forma, parte inferior)"
+    },
+    "128": {
+      "en": "Seifer (4th battle)",
+      "es": "Seifer (4.º combate)"
+    },
+    "129": {
+      "en": "Slapper"
+    },
+    "130": {
+      "en": "Red Giant"
+    },
+    "131": {
+      "en": "Elnoyle"
+    },
+    "132": {
+      "en": "Tiamat"
+    },
+    "133": {
+      "en": "Catoblepas"
+    },
+    "134": {
+      "en": "Wedge (2nd battle)",
+      "es": "Wedge (2.º combate)"
+    },
+    "135": {
+      "en": "Biggs (2nd battle)",
+      "es": "Biggs (2.º combate)"
+    },
+    "136": {
+      "en": "Fujin (2nd battle)",
+      "es": "Viento (2.º combate)"
+    },
+    "137": {
+      "en": "Raijin (2nd battle)",
+      "es": "Trueno (2.º combate)"
+    },
+    "143": {
+      "en": "Base Soldier"
+    }
+  },
+  "guardianForces": {
+    "67": {
+      "en": "Siren",
+      "es": "Sirena"
+    },
+    "70": {
+      "en": "Carbuncle",
+      "es": "Rubí"
+    },
+    "71": {
+      "en": "Leviathan",
+      "es": "Leviatán"
+    },
+    "72": {
+      "en": "Pandemona",
+      "es": "Eolo"
+    },
+    "73": {
+      "en": "Cerberus",
+      "es": "Cerbero"
+    },
+    "74": {
+      "en": "Alexander",
+      "es": "Alejandro"
+    },
+    "79": {
+      "en": "Eden",
+      "es": "Edén"
+    }
+  },
+  "items": {
+    "1": "Potion",
+    "2": "Potion+",
+    "3": "Hi-Potion",
+    "4": "Hi-Potion+",
+    "5": "X-Potion",
+    "6": "Mega-Potion",
+    "7": "Phoenix Down",
+    "8": "Mega Phoenix",
+    "9": "Elixir",
+    "10": "Megalixir",
+    "11": "Antidote",
+    "12": "Soft",
+    "13": "Eye Drops",
+    "14": "Echo Screen",
+    "15": "Holy Water",
+    "16": "Remedy",
+    "17": "Remedy&",
+    "18": "Hero-trial",
+    "19": "Hero",
+    "20": "Holy War-trial",
+    "21": "Holy War",
+    "22": "Shell Stone",
+    "23": "Protect Stone",
+    "24": "Aura Stone",
+    "25": "Death Stone",
+    "26": "Holy Stone",
+    "27": "Flare Stone",
+    "28": "Meteor Stone",
+    "29": "Ultima Stone",
+    "30": "Gysahl Greens",
+    "31": "Phoenix Pinion",
+    "32": "Friendship",
+    "33": "Tent",
+    "34": "Pet House",
+    "35": "Cottage",
+    "36": "G-Potion",
+    "37": "G-Hi-Potion",
+    "38": "G-Mega-Potion",
+    "39": "G-Returner",
+    "40": "Rename Card",
+    "41": "Amnesia Greens",
+    "42": "HP-J Scroll",
+    "43": "Str-J Scroll",
+    "44": "Vit-J Scroll",
+    "45": "Mag-J Scroll",
+    "46": "Spr-J Scroll",
+    "47": "Spd-J Scroll",
+    "48": "Luck-J Scroll",
+    "49": "Aegis Amulet",
+    "50": "Elem Atk",
+    "51": "Elem Guard",
+    "52": "Status Atk",
+    "53": "Status Guard",
+    "54": "Rosetta Stone",
+    "55": "Magic Scroll",
+    "56": "GF Scroll",
+    "57": "Draw Scroll",
+    "58": "Item Scroll",
+    "59": "Gambler Spirit",
+    "60": "Healing Ring",
+    "61": "Phoenix Spirit",
+    "62": "Med Kit",
+    "63": "Bomb Spirit",
+    "64": "Hungry Cookpot",
+    "65": "Mog's Amulet",
+    "66": "Steel Pipe",
+    "67": "Star Fragment",
+    "68": "Energy Crystal",
+    "69": "Samantha Soul",
+    "70": "Healing Mail",
+    "71": "Silver Mail",
+    "72": "Gold Armor",
+    "73": "Diamond Armor",
+    "74": "Regen Ring",
+    "75": "Giant's Ring",
+    "76": "Gaea's Ring",
+    "77": "Strength Love",
+    "78": "Power Wrist",
+    "79": "Hyper Wrist",
+    "80": "Turtle Shell",
+    "81": "Orihalcon",
+    "82": "Adamantine",
+    "83": "Rune Armlet",
+    "84": "Force Armlet",
+    "85": "Magic Armlet",
+    "86": "Circlet",
+    "87": "Hypno Crown",
+    "88": "Royal Crown",
+    "89": "Jet Engine",
+    "90": "Rocket Engine",
+    "91": "Moon Curtain",
+    "92": "Steel Curtain",
+    "93": "Glow Curtain",
+    "94": "Accelerator",
+    "95": "Monk's Code",
+    "96": "Knight's Code",
+    "97": "Doc's Code",
+    "98": "Hundred Needles",
+    "99": "Three Stars",
+    "100": "Ribbon",
+    "101": "Normal Ammo",
+    "102": "Shotgun Ammo",
+    "103": "Dark Ammo",
+    "104": "Fire Ammo",
+    "105": "Demolition Ammo",
+    "106": "Fast Ammo",
+    "107": "AP Ammo",
+    "108": "Pulse Ammo",
+    "109": "M-Stone Piece",
+    "110": "Magic Stone",
+    "111": "Wizard Stone",
+    "112": "Ochu Tentacle",
+    "113": "Healing Water",
+    "114": "Cockatrice Pinion",
+    "115": "Zombie Powder",
+    "116": "Lightweight",
+    "117": "Sharp Spike",
+    "118": "Screw",
+    "119": "Saw Blade",
+    "120": "Mesmerize Blade",
+    "121": "Vampire Fang",
+    "122": "Fury Fragment",
+    "123": "Betrayal Sword",
+    "124": "Sleep Powder",
+    "125": "Life Ring",
+    "126": "Dragon Fang",
+    "127": "Spider Web",
+    "128": "Coral Fragment",
+    "129": "Curse Spike",
+    "130": "Black Hole",
+    "131": "Water Crystal",
+    "132": "Missile",
+    "133": "Mystery Fluid",
+    "134": "Running Fire",
+    "135": "Inferno Fang",
+    "136": "Malboro Tentacle",
+    "137": "Whisper",
+    "138": "Laser Cannon",
+    "139": "Barrier",
+    "140": "Power Generator",
+    "141": "Dark Matter",
+    "142": "Bomb Fragment",
+    "143": "Red Fang",
+    "144": "Arctic Wind",
+    "145": "North Wind",
+    "146": "Dynamo Stone",
+    "147": "Shear Feather",
+    "148": "Venom Fang",
+    "149": "Steel Orb",
+    "150": "Moon Stone",
+    "151": "Dino Bone",
+    "152": "Windmill",
+    "153": "Dragon Skin",
+    "154": "Fish Fin",
+    "155": "Dragon Fin",
+    "156": "Silence Powder",
+    "157": "Poison Powder",
+    "158": "Dead Spirit",
+    "159": "Chef's Knife",
+    "160": "Cactus Thorn",
+    "161": "Shaman Stone",
+    "162": "Fuel",
+    "163": "Girl Next Door",
+    "164": "Sorceress' Letter",
+    "165": "Chocobo's Tag",
+    "166": "Pet Nametag",
+    "167": "Solomon Ring",
+    "168": "Magical Lamp",
+    "169": "HP Up",
+    "170": "Str Up",
+    "171": "Vit Up",
+    "172": "Mag Up",
+    "173": "Spr Up",
+    "174": "Spd Up",
+    "175": "Luck Up",
+    "176": "LuvLuv G",
+    "177": "Weapons Mon 1st",
+    "178": "Weapons Mon Mar",
+    "179": "Weapons Mon Apr",
+    "180": "Weapons Mon May",
+    "181": "Weapons Mon Jun",
+    "182": "Weapons Mon Jul",
+    "183": "Weapons Mon Aug",
+    "184": "Combat King 001",
+    "185": "Combat King 002",
+    "186": "Combat King 003",
+    "187": "Combat King 004",
+    "188": "Combat King 005",
+    "189": "Pet Pals Vol.1",
+    "190": "Pet Pals Vol.2",
+    "191": "Pet Pals Vol.3",
+    "192": "Pet Pals Vol.4",
+    "193": "Pet Pals Vol.5",
+    "194": "Pet Pals Vol.6",
+    "195": "Occult Fan I",
+    "196": "Occult Fan II",
+    "197": "Occult Fan III",
+    "198": "Occult Fan IV"
+  },
+  "cards": {
+    "0": "Geezard",
+    "1": "Funguar",
+    "2": "Bite Bug",
+    "3": "Red Bat",
+    "4": "Blobra",
+    "5": "Gayla",
+    "6": "Gesper",
+    "7": "Fastitocalon-F",
+    "8": "Blood Soul",
+    "9": "Caterchipillar",
+    "10": "Cockatrice",
+    "11": "Grat",
+    "12": "Buel",
+    "13": "Mesmerize",
+    "14": "Glacial Eye",
+    "15": "Belhelmel",
+    "16": "Thrustaevis",
+    "17": "Anacondaur",
+    "18": "Creeps",
+    "19": "Grendel",
+    "20": "Jelleye",
+    "21": "Grand Mantis",
+    "22": "Forbidden",
+    "23": "Armadodo",
+    "24": "Tri-Face",
+    "25": "Fastitocalon",
+    "26": "Snow Lion",
+    "27": "Ochu",
+    "28": "SAM08G",
+    "29": "Death Claw",
+    "30": "Cactuar",
+    "31": "Tonberry",
+    "32": "Abyss Worm",
+    "33": "Turtapod",
+    "34": "Vysage",
+    "35": "T-Rexaur",
+    "36": "Bomb",
+    "37": "Blitz",
+    "38": "Wendigo",
+    "39": "Torama",
+    "40": "Imp",
+    "41": "Blue Dragon",
+    "42": "Adamantoise",
+    "43": "Hexadragon",
+    "44": "Iron Giant",
+    "45": "Behemoth",
+    "46": "Chimera",
+    "47": "PuPu",
+    "48": "Elastoid",
+    "49": "GIM47N",
+    "50": "Malboro",
+    "51": "Ruby Dragon",
+    "52": "Elnoyle",
+    "53": "Tonberry King",
+    "54": "Wedge, Biggs",
+    "55": "Fujin, Raijin",
+    "56": "Elvoret",
+    "57": "X-ATM092",
+    "58": "Granaldo",
+    "59": "Gerogero",
+    "60": "Iguion",
+    "61": "Abadon",
+    "62": "Trauma",
+    "63": "Oilboyle",
+    "64": "Shumi Tribe",
+    "65": "Krysta",
+    "66": "Propagator",
+    "67": "Jumbo Cactuar",
+    "68": "Tri-Point",
+    "69": "Gargantua",
+    "70": "Mobile Type 8",
+    "71": "Sphinxara",
+    "72": "Tiamat",
+    "73": "BGH251F2",
+    "74": "Red Giant",
+    "75": "Catoblepas",
+    "76": "Ultima Weapon",
+    "77": "Chubby Chocobo",
+    "78": "Angelo",
+    "79": "Gilgamesh",
+    "80": "MiniMog",
+    "81": "Chicobo",
+    "82": "Quezacotl",
+    "83": "Shiva",
+    "84": "Ifrit",
+    "85": "Siren",
+    "86": "Sacred",
+    "87": "Minotaur",
+    "88": "Carbuncle",
+    "89": "Diablos",
+    "90": "Leviathan",
+    "91": "Odin",
+    "92": "Pandemona",
+    "93": "Cerberus",
+    "94": "Alexander",
+    "95": "Phoenix",
+    "96": "Bahamut",
+    "97": "Doomtrain",
+    "98": "Eden",
+    "99": "Ward",
+    "100": "Kiros",
+    "101": "Laguna",
+    "102": "Selphie",
+    "103": "Quistis",
+    "104": "Irvine",
+    "105": "Zell",
+    "106": "Rinoa",
+    "107": "Edea",
+    "108": "Seifer",
+    "109": "Squall"
+  }
+}

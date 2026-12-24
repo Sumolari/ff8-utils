@@ -1,0 +1,311 @@
+// Extract the data of Final Fantasy VIII (PlayStation, Spain) to JSON, glTF and PNG files.
+// Usage: node extract.mts <folder with the four .bin files> <output folder>
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import {
+  DISC_STORY,
+  findAccess,
+  loadAllFields,
+  type Result,
+} from './access.mts';
+import { Disc, unlzs } from './disc.mts';
+import { enemyScript } from './enemy-scripts.mts';
+import { readWords } from './field.mts';
+import { portraits } from './images.mts';
+import { modelFile, readModel, textureImage } from './models.mts';
+import {
+  buildSources,
+  createEvent,
+  EVENT_KINDS,
+  type Events,
+  FIRST_RARE_CARD,
+  fieldEvents,
+  RARE_CARD_DECK_OFFSET,
+} from './sources.mts';
+import {
+  ANY,
+  POP_WORD,
+  PUSH,
+  ranges,
+  STORY_VARIABLE,
+  type StoryRange,
+} from './story.mts';
+import storyNames from './story-names.json' with { type: 'json' };
+import {
+  battleFiles,
+  CARD_COUNT,
+  cardAi,
+  cardNames,
+  drawPoints,
+  FIRST_MONSTER_FILE,
+  junctions,
+  kernelNames,
+  MONSTER_COUNT,
+  monster,
+  placeNames,
+  ROOT_FILE,
+  encounters as readEncounters,
+  refinements as readRefinements,
+  shops,
+} from './tables.mts';
+import {
+  ENTRANCE_FILE,
+  loadWorld,
+  worldDrawPoints,
+  worldEncounters,
+  worldEntrances,
+  worldScriptBattles,
+} from './world.mts';
+
+interface StoryName {
+  en: string;
+  es: string;
+  uncertain?: boolean;
+}
+
+const STORY_NAMES: Record<string, StoryName> = storyNames;
+const POP_BYTE = 0x0b;
+const WORLD_PHASE_VARIABLE = 266;
+
+const byNumber = (a: number, b: number) => a - b;
+const sortUnique = (values: Iterable<number>) =>
+  [...new Set(values)].sort(byNumber);
+
+/** Return the values that the scripts of a field give to a variable. */
+function* assignments(results: Result[], pop: number, variable: number) {
+  for (const { code, masks } of results) {
+    for (const [index, story] of masks) {
+      const { opcode, argument } = code[index];
+      if (opcode === pop && argument === variable && index) {
+        yield { ...code[index - 1], story };
+      }
+    }
+  }
+}
+
+function analyseFields(
+  source: string,
+  entrances: ReturnType<typeof worldEntrances>,
+) {
+  const fields = loadAllFields(source);
+  const { access, world } = findAccess(fields, entrances);
+  const out = new Map<number, unknown>();
+  const randomEncounters = new Map<number, number[]>();
+  const timeline = new Map<number, number[]>();
+  const phases: unknown[] = [];
+  const events = Object.fromEntries(
+    EVENT_KINDS.map((kind) => [kind, [] as unknown[]]),
+  );
+  for (const [id, field] of [...fields].sort(([a], [b]) => a - b)) {
+    const story = access.get(id);
+    const everything = field.analyse(ANY);
+    const results = story ? field.analyse(story) : everything;
+    const found = fieldEvents(results);
+    // An event without story values is in the scripts, but the analysis found no path to it.
+    for (const [key, event] of fieldEvents(everything).events) {
+      if (!found.events.has(key)) {
+        found.events.set(key, { ...event, story: 0n });
+      }
+    }
+    for (const event of found.events.values()) {
+      const values = story && event.story ? ranges(event.story) : null;
+      events[event.kind].push(createEvent(event, id, values));
+    }
+    const setsStory = sortUnique(
+      [...assignments(results, POP_WORD, STORY_VARIABLE)]
+        .filter(({ opcode }) => opcode === PUSH)
+        .map(({ argument }) => argument ?? 0),
+    );
+    for (const value of setsStory) {
+      timeline.set(value, [...(timeline.get(value) ?? []), id]);
+    }
+    for (const change of assignments(results, POP_BYTE, WORLD_PHASE_VARIABLE)) {
+      phases.push({
+        phase: change.argument,
+        field: id,
+        story: ranges(change.story),
+      });
+    }
+    const hasBattles = field.parts.rat.subarray(0, 4).some(Boolean);
+    randomEncounters.set(
+      id,
+      hasBattles ? sortUnique(readWords(field.parts.mrt, 0, 4)) : [],
+    );
+    out.set(id, {
+      name: field.name,
+      discs: field.discs,
+      places: sortUnique(found.places),
+      story: story ? ranges(story) : null,
+      randomEncounters: randomEncounters.get(id),
+      setsStory,
+    });
+  }
+  return {
+    fields: out,
+    randomEncounters,
+    phases,
+    events: events as Events,
+    worldStory: ranges(world) as StoryRange[],
+    timeline: [...timeline]
+      .sort(([a], [b]) => a - b)
+      .map(([story, ids]) => ({
+        story,
+        disc: DISC_STORY.find(({ last }) => story <= last)?.disc,
+        name: storyName(story),
+        fields: ids,
+      })),
+  };
+}
+
+function storyName(story: number): StoryName {
+  const name = STORY_NAMES[story];
+  if (!name) {
+    throw new Error(`Story value ${story} has no name in story-names.json`);
+  }
+  return name;
+}
+
+/** Write one entry on each line, so that a change is easy to see. */
+function toLines(content: object): string {
+  if (Array.isArray(content)) {
+    return `[\n${content.map((value) => JSON.stringify(value)).join(',\n')}\n]\n`;
+  }
+  const entries =
+    content instanceof Map ? [...content] : Object.entries(content);
+  const lines = entries.map(
+    ([key, value]) => `${JSON.stringify(String(key))}:${JSON.stringify(value)}`,
+  );
+  return `{\n${lines.join(',\n')}\n}\n`;
+}
+
+function modelFiles(monsterFiles: Buffer[]): Record<string, Buffer> {
+  return Object.fromEntries(
+    monsterFiles.flatMap((file, i) => {
+      const model = readModel(file);
+      return model
+        ? [
+            [`models/${i}.glb`, modelFile(model)],
+            [`textures/${i}.png`, textureImage(model)],
+          ]
+        : [];
+    }),
+  );
+}
+
+/** Return the content of each file: data for a JSON file, or the bytes of a different type. */
+export function extract(source: string): Record<string, object> {
+  const disc = new Disc(source, 1);
+  const executable = disc.executable();
+  const kernel = disc.rootFile(ROOT_FILE.kernel);
+  const names = kernelNames(kernel);
+  const { stock, price } = shops(disc.rootFile(ROOT_FILE.menuCode));
+  const refinements = readRefinements(disc.rootFile(ROOT_FILE.menuData));
+
+  const worldSections = loadWorld(disc);
+  const worldBattles = worldEncounters(worldSections);
+  const entrances = worldEntrances(worldSections, disc.rootFile(ENTRANCE_FILE));
+  const analysis = analyseFields(source, entrances);
+  const { events, randomEncounters } = analysis;
+
+  const files = battleFiles(disc.rootFile(ROOT_FILE.battleCode));
+  const monsterFiles = Array.from({ length: MONSTER_COUNT }, (_, i) =>
+    disc.read(...files[FIRST_MONSTER_FILE + i]),
+  );
+  const monsters = new Map(
+    monsterFiles.flatMap((file, i) => {
+      const found = monster(file);
+      return found ? [[i, found] as const] : [];
+    }),
+  );
+  const scripts = new Map(
+    monsterFiles.map((file, i) => [i, enemyScript(file)]),
+  );
+  const encounters = readEncounters(disc.read(...files[0]), scripts);
+  const onWorld = worldDrawPoints(worldSections);
+  const points = new Map(
+    [...drawPoints(executable)].map(([number, point]) => [
+      number,
+      {
+        ...point,
+        world: onWorld.get(number) ?? null,
+        fields: events.drawPoints.filter(
+          ({ drawPoint }) => drawPoint === number,
+        ),
+      },
+    ]),
+  );
+  return {
+    names: {
+      ...names,
+      cards: cardNames(executable),
+      places: placeNames(
+        disc.rootFile(ROOT_FILE.placeTexts),
+        disc.rootFile(ROOT_FILE.names),
+      ),
+    },
+    refinements,
+    items: names.items.map((_, id) => price(id)),
+    shops: { stock, fields: events.shops },
+    'draw-points': points,
+    enemies: monsters,
+    'enemy-scripts': scripts,
+    encounters: new Map(encounters.entries()),
+    world: {
+      encounters: worldBattles,
+      scriptBattles: worldScriptBattles(worldSections),
+      story: analysis.worldStory,
+      phaseChanges: analysis.phases,
+      entrances: entrances.map((entrance) => ({
+        ...entrance,
+        story: ranges(entrance.story),
+      })),
+    },
+    fields: analysis.fields,
+    'field-rewards': {
+      items: events.items,
+      cards: events.cards,
+      spells: events.spells,
+      battles: events.battles,
+    },
+    'card-players': {
+      players: events.cardPlayers,
+      moves: events.cardMoves,
+      rareCards: Array.from(
+        { length: CARD_COUNT - FIRST_RARE_CARD },
+        (_, i) => ({
+          card: FIRST_RARE_CARD + i,
+          deck: FIRST_RARE_CARD + i + RARE_CARD_DECK_OFFSET,
+        }),
+      ),
+    },
+    'card-ai': cardAi(unlzs(disc.rootFile(ROOT_FILE.cardGame))),
+    junctions: junctions(kernel),
+    sources: buildSources({
+      points,
+      monsters,
+      scripts,
+      refinements,
+      stock,
+      events,
+      randomEncounters,
+      worldBattles,
+      encounters,
+    }),
+    timeline: analysis.timeline,
+    ...modelFiles(monsterFiles),
+    ...portraits(disc),
+  };
+}
+
+const [source, target] = process.argv.slice(2);
+if (!source || !target) {
+  throw new Error(
+    'Usage: node extract.mts <folder with the .bin files> <output folder>',
+  );
+}
+for (const [name, content] of Object.entries(extract(source))) {
+  const isBinary = Buffer.isBuffer(content);
+  const path = join(target, isBinary ? name : `${name}.json`);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, isBinary ? content : toLines(content));
+}

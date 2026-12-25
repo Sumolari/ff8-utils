@@ -1,4 +1,7 @@
-/* A fixed position goes out of a scrolled area, which would cut the text. */
+/*
+ * A fixed position goes out of a scrolled area, which would cut the text. A hidden text has no box,
+ * because many fixed boxes make a long list expensive to draw.
+ */
 .tooltip {
   position: fixed;
   position-area: bottom span-right;
@@ -7,7 +10,7 @@
     flip-block,
     flip-block flip-inline;
   z-index: 3;
-  visibility: hidden;
+  display: none;
   width: max-content;
   max-width: 280px;
   margin-block: 6px;
@@ -15,6 +18,8 @@
   border: 1px solid var(--selected);
   background: #141414;
   color: var(--text);
+  font-size: 17px;
+  line-height: 22px;
   text-align: left;
   white-space: normal;
   pointer-events: none;
@@ -40,11 +45,11 @@
 }
 
 .trigger:is(:focus-visible, [aria-expanded="true"]) + .tooltip {
-  visibility: visible;
+  display: block;
 }
 
 @media (hover: hover) {
   .trigger:hover + .tooltip {
-    visibility: visible;
+    display: block;
   }
 }

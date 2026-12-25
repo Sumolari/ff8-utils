@@ -2,6 +2,17 @@ import { useMessages } from '@/components/messages-context';
 import { discOf, isDiscStart, LAST_POINT, STORY_POINTS } from '@/logic/story';
 import { fill } from './format';
 
+/** Returns a function that gives the name of the event itself, for a text that already has a preposition. */
+export const useEventName = () => {
+  const storyName = useStoryName();
+  const { events } = useMessages();
+  return (story: number) =>
+    (story !== LAST_POINT &&
+      !isDiscStart(story) &&
+      (events as Record<string, string>)[story]) ||
+    storyName(story);
+};
+
 /** Returns a function that gives the name of a point of the story. */
 export const useStoryName = () => {
   const { events, ui } = useMessages();

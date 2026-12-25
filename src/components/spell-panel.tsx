@@ -1,7 +1,6 @@
 import { useId, useRef } from 'preact/hooks';
 import { effectText, fill, slotShortName } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
-import { hasDrawPoint } from '@/logic/draw-points';
 import {
   ALL_ENEMIES,
   type DrawSource,
@@ -45,6 +44,7 @@ import { HiddenEnemy } from './enemy-label';
 import { EnemyThumbnail } from './enemy-thumbnail';
 import { InfoTip } from './info-tip';
 import { useFormats, useMessages, usePage } from './messages-context';
+import { SpellPoints } from './spell-points';
 import { useAlphabetical } from './use-alphabetical';
 
 /** The details of the spell that the user points at or touches. */
@@ -101,6 +101,7 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
             ))}
           </div>
           <DrawSources spell={spell} />
+          <SpellPoints key={spell} spell={spell} />
         </div>
       </section>
       <div class={styles.actions}>
@@ -173,10 +174,12 @@ function DrawSources({ spell }: { spell: SpellName }) {
   );
   return (
     <div class={styles.drawSources}>
-      <h4 class={styles.sectionTitle}>{ui.drawFrom}</h4>
+      <h4 class={styles.sectionTitle}>
+        {ui.drawFrom}
+        <small class={styles.count}>{near.length}</small>
+      </h4>
       {!present.length && <p>{ui.noDrawSource}</p>}
       <SourceList sources={near} />
-      {hasDrawPoint(spell, situation.value.story) && <p>{ui.hasDrawPoint}</p>}
       {far.length > 0 && (
         <div class={styles.far}>
           <h5>{ui.outOfRange}</h5>

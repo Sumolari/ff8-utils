@@ -604,5 +604,9 @@
     "3855": "Seifer takes Rinoa to Adel (end of disc 3)",
     "4000": "Time compression starts",
     "4050": "Entry into Ultimecia's castle"
+  },
+  "places": {
+    "1": "Placeholder zone",
+    "65": "Placeholder place"
   }
 }

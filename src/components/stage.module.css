@@ -1,0 +1,108 @@
+/*
+ * A frame shows a part of an image: --cx and --cy are the point of the image in the middle of the
+ * frame, and --unit is the size of a pixel of the image. All the elements in a frame use the pixels
+ * of the image (--x, --y), so only these three values change when the user moves the image.
+ */
+.frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+/*
+ * An element at a position of the image. The formula is the one of pixelOf in view.ts: --sin, --cos
+ * and --near are the camera of a map with a 3D model, and --height is the height of the ground.
+ */
+.placed {
+  --distance: max(
+    0.05,
+    1 -
+    (
+      (var(--y) - var(--cy)) *
+      var(--sin, 0) +
+      var(--height, 0) *
+      var(--cos, 1)
+    ) *
+    var(--near, 0)
+  );
+
+  position: absolute;
+  top: calc(
+    50% +
+    (
+      (var(--y) - var(--cy)) *
+      var(--cos, 1) -
+      var(--height, 0) *
+      var(--sin, 0)
+    ) *
+    var(--unit) /
+    var(--distance)
+  );
+  left: calc(50% + (var(--x) - var(--cx)) * var(--unit) / var(--distance));
+  translate: -50% -50%;
+}
+
+.moving {
+  height: 100%;
+  container-type: size;
+  cursor: grab;
+  touch-action: none;
+}
+
+.moving:active {
+  cursor: grabbing;
+}
+
+.moving:focus-visible {
+  outline-offset: -3px;
+}
+
+.image {
+  position: absolute;
+  top: calc(50% - var(--cy) * var(--unit));
+  left: calc(50% - var(--cx) * var(--unit));
+  display: block;
+  width: calc(var(--w) * var(--unit));
+  max-width: none;
+  height: calc(var(--h) * var(--unit));
+  -webkit-user-drag: none;
+}
+
+.buttons {
+  position: absolute;
+  z-index: 6;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.group {
+  display: grid;
+  border: 2px solid;
+  border-color: var(--window-border);
+  background: var(--window);
+}
+
+.group button {
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  text-align: center;
+}
+
+.group button + button {
+  border-top: 1px solid #1a1a1a;
+}
+
+.group button[aria-disabled="true"] {
+  background: #242424;
+  color: #a6a6a6;
+  cursor: default;
+}

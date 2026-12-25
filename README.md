@@ -8,13 +8,17 @@ This website is a reference for Final Fantasy VIII. You can use it in English an
   - **Junction builder**: junction spells to your stats and see the result. A button releases all the spells.
   - **Spells list**: compare the values of all the spells.
   - **Best junctions**: find the best spells for each stat, from the spells that you can get at the story point.
+  - **Draw points**: find all the draw points of the game, with their place, visibility, amount and time in the story. The details show the point on a picture of its place or on the map. The details of a spell also show its draw points.
 - **Enemies**
   - **Enemies list**: compare the stats of the enemies, and see their weaknesses, items, cards, 3D models and scripts. A script tells what the enemy does on its turn, after an attack and when it dies. If a script has the number of a battle, a note tells its story point. The names of the characters and of the enemies have a small picture.
+- **World**
+  - **Map**: move and enlarge the map of the world. When you are near, the map shows the 3D model of the game. It has layers for the zones, the draw points, the entrances to places and the enemies of each region.
+  - **Zones list**: see the draw points, enemies, items, card players and shops of each zone, and when you can go there. If you disable the spoilers, the names and the pictures of the zones that come later stay hidden until you show them.
 - **Settings**
   - **Story point**: the site shows only the enemies that you can find until this point. A bar has a mark for each point and a segment for each disc. On a phone, select the disc and then the point. If you disable the spoilers, the names of the events before the selected point are visible, and the names of the other events stay hidden until you show them. A name that you show stays visible until you close the tab. The details of each spell have one group for the enemies that you found earlier and one group for the enemies that come later. An enemy that comes back is in the two groups. If you disable the spoilers, the names in the second group stay hidden until you select them, also for the enemies that come back, and these enemies have no links until then. Select an enemy to open it in the enemies list. The spells that no enemy and no draw point gives at this point, with the levels of your party, are dim in the tables. The site does not include the spells that you can refine from items or cards. The enemies that you found before, but that you cannot find at this point, are dim in the enemies list. If you disable the spoilers, the details of an enemy that you did not find yet have no name and no picture.
   - **Party levels**: enter the levels of the members that you have at that point. If the party changes before the next story point, first select your present party from the list of portraits. The site calculates the level of the enemies with the formula of the game, and shows the enemies from which you can draw each spell. In the details of an enemy, the magic, the items and the parts of the script that are out of your level range are dim. A note on the level of the enemy tells how the game selects it.
   - **Spells**: hide the spells that you do not want to see.
-- **Search**: find a page, a spell or an enemy. The keys `/` and `Ctrl+K` (`⌘K` on a Mac) open it.
+- **Search**: find a page, a spell, an enemy or a zone. The keys `/` and `Ctrl+K` (`⌘K` on a Mac) open it.
 
 ## 🚀 Start
 
@@ -37,6 +41,8 @@ pnpm dev
 | `pnpm typecheck` | Do a check of the types.                |
 | `pnpm test`      | Run the unit tests.                     |
 | `pnpm test:e2e`  | Build the site and test it in Chromium. |
+
+Other devices of the local network can open the development server with the `Network` address that `pnpm dev` shows.
 
 Before you run the browser tests for the first time, install Chromium:
 

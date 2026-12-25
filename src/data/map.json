@@ -1,0 +1,30 @@
+{
+  "scenes": {
+    "bggate_2": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "marks": [[300, 112]]
+        }
+      ]
+    }
+  },
+  "regions": [
+    {
+      "id": 0,
+      "cells": [273],
+      "center": [1120, 544],
+      "enemies": {
+        "bite-bug": ["plain"]
+      }
+    }
+  ],
+  "entrances": [
+    {
+      "x": 1120,
+      "y": 544,
+      "zone": 65,
+      "period": [0]
+    }
+  ]
+}

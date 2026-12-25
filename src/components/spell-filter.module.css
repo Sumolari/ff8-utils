@@ -75,13 +75,13 @@
 }
 
 .spell:is(:hover, :has(:focus-visible)) + .note {
-  visibility: visible;
+  display: block;
 }
 
 /* A touch has no pointer over the spell, so the last touched spell shows its note. */
 @media (hover: none) {
   .spell:has(:focus) + .note {
-    visibility: visible;
+    display: block;
   }
 }
 

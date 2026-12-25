@@ -1,0 +1,317 @@
+/* The type gives the value in pixels to the code that moves the map. */
+@property --panel-cover {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* The panel is over the map, in the space between the layers, the zoom buttons and the small map. */
+.page {
+  --panel-width: 440px;
+  --panel-right: 76px;
+  --panel-cover: calc(var(--panel-width) + var(--panel-right));
+
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  z-index: 8;
+  top: 18px;
+  right: var(--panel-right);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--panel-width), 100% - 350px);
+  max-height: calc(100% - 206px);
+  padding: 16px;
+  box-shadow: 0 6px 24px #000;
+  container: panel / inline-size;
+}
+
+@media (width < 1240px) {
+  .page {
+    --panel-width: 340px;
+  }
+}
+
+.mapWindow.mapWindow {
+  padding: 0;
+}
+
+.map {
+  flex: 1;
+  min-height: 0;
+  background: #122434;
+}
+
+.layers {
+  position: absolute;
+  z-index: 6;
+  top: 14px;
+  left: 14px;
+}
+
+.layers .layersButton {
+  display: none;
+}
+
+.layerList {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px 12px;
+  border: 2px solid;
+  border-color: var(--window-border);
+  background: var(--window);
+}
+
+.layerList legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--text-dim);
+}
+
+.layerList > div {
+  clear: both;
+}
+
+.layerList label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.legend {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 8px 28px;
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.entranceIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #111;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.67);
+}
+
+.entranceIcon::before {
+  width: 16px;
+  height: 16px;
+  background: #111;
+  content: "";
+  mask: var(--image, url("./icons/door.svg")) center / contain no-repeat;
+}
+
+[data-forest] > .entranceIcon {
+  --image: url("./icons/tree.svg");
+
+  border-radius: 50%;
+  background: #7be08a;
+}
+
+[data-dim] > .entranceIcon {
+  background: #8c8c8c;
+}
+
+.entrance {
+  composes: placed from "./stage.module.css";
+
+  z-index: 1;
+}
+
+.entrance > span {
+  position: absolute;
+  top: 50%;
+  left: 26px;
+  translate: 0 -50%;
+  padding: 0 5px;
+  background: rgb(0 0 0 / 0.8);
+  font-size: 15px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.entrance[data-side="left"] > span {
+  right: 26px;
+  left: auto;
+}
+
+.entrance[data-side="top"] > span {
+  top: -13px;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.entrance[data-side="bottom"] > span {
+  top: 33px;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.entrance[data-side="bottom-left"] > span {
+  top: 33px;
+  right: 0;
+  left: auto;
+}
+
+.entrance[data-side="bottom-right"] > span {
+  top: 33px;
+  left: 0;
+}
+
+.entrance[data-dim] > span {
+  color: #a8a8a8;
+}
+
+.entrance[data-chosen] {
+  z-index: 2;
+
+  & .entranceIcon {
+    outline: 3px solid var(--selected);
+    outline-offset: 2px;
+  }
+
+  & > span {
+    color: var(--selected);
+  }
+}
+
+@media (hover: hover) {
+  .entrance:hover {
+    z-index: 3;
+
+    & .entranceIcon {
+      outline: 3px solid var(--selected);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.zoneLines {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.28;
+  stroke-width: 1px;
+}
+
+.region {
+  --line-strength: 0.8;
+  --line-width: 1.5px;
+}
+
+.region[data-tint="0"] {
+  --tint: #ff9d4d;
+}
+
+.region[data-tint="1"] {
+  --tint: #5ad1ff;
+}
+
+.region[data-tint="2"] {
+  --tint: #c98bff;
+}
+
+.region[data-tint="3"] {
+  --tint: #7be08a;
+}
+
+.region[data-tint="4"] {
+  --tint: #ffe25a;
+}
+
+.region[data-tint="5"] {
+  --tint: #ff7fa8;
+}
+
+.regionEnemies {
+  --size: 32px;
+
+  composes: placed from "./stage.module.css";
+
+  display: grid;
+  grid-template-columns: repeat(var(--in-row), var(--size));
+  padding: 2px;
+  background: rgb(0 0 0 / 0.72);
+  pointer-events: none;
+}
+
+.regionEnemies b {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.card {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  width: 330px;
+  max-width: calc(100% - 28px);
+  max-height: calc(100% - 28px);
+  padding: 10px 14px;
+  border: 1px solid #8a8a8a;
+  background: #111;
+  box-shadow: 0 6px 18px #000;
+  pointer-events: none;
+}
+
+.card[data-fixed] {
+  border-color: var(--selected);
+  pointer-events: auto;
+}
+
+.card h3:not(:first-child) {
+  margin-top: 14px;
+}
+
+.card h3 small,
+.card p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.card ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 8px;
+  row-gap: 8px;
+}
+
+@media (width < 700px) {
+  .layers .layersButton {
+    display: flex;
+    background: #2c2c2c;
+  }
+
+  .layers:not([data-open]) .layerList {
+    display: none;
+  }
+
+  .layerList {
+    margin-top: 6px;
+  }
+
+  .layerList label {
+    min-height: 40px;
+  }
+}

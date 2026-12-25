@@ -3,10 +3,13 @@ import { useRef } from 'preact/hooks';
 import type { Detail } from '@/state/detail';
 
 /** Scrolls the table to the locked entry, because a link can lock an entry that is out of view. */
-export const useRevealLocked = <Name extends string>({
+export const useRevealLocked = <
+  Name extends string | number,
+  Element extends HTMLElement = HTMLTableSectionElement,
+>({
   locked,
 }: Detail<Name>) => {
-  const ref = useRef<HTMLTableSectionElement>(null);
+  const ref = useRef<Element>(null);
   useSignalEffect(() => {
     if (!locked.value) return;
     ref.current

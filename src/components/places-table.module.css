@@ -1,0 +1,322 @@
+/* The lists of draw points and of zones, with the entries of each area together. */
+.tabs {
+  display: flex;
+  flex: none;
+  background: #222;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.tabs small {
+  color: var(--text-weak);
+  font-size: 14px;
+}
+
+.tabs [aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  color: var(--accent);
+}
+
+.scroller {
+  --head: 44px;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: #242424;
+}
+
+.table {
+  width: 100%;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+
+.table thead th {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  height: var(--head);
+  padding: 0 10px;
+  background: #222;
+  color: var(--text-weak);
+  font-size: 16px;
+  text-align: left;
+}
+
+.area th {
+  position: sticky;
+  z-index: 2;
+  top: var(--head);
+  height: 40px;
+  padding: 6px 10px 0;
+  background: #1b1b1b;
+  font-size: 19px;
+  text-align: left;
+}
+
+.area small {
+  margin-left: 4px;
+  color: var(--text-weak);
+  font-size: 15px;
+}
+
+.table tr[data-name] {
+  cursor: pointer;
+  scroll-margin: calc(var(--head) + 40px) 0 24px;
+}
+
+.table tr[data-name] th {
+  padding: 0;
+  background: #333;
+}
+
+.table th button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 10px;
+}
+
+.table td {
+  padding: 0 10px;
+  color: var(--text-dim);
+}
+
+.table td > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoneTable :is(td, thead th:not(:first-child)) {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.zoneTable td[data-none] {
+  color: #8e8e8e;
+}
+
+.state[data-state="now"] {
+  color: var(--text);
+}
+
+.zoneTable [data-name] small,
+.refill i {
+  display: none;
+}
+
+.table [data-dim]:not([data-selected], :hover) {
+  & :is(button, td) {
+    color: #9e9e9e;
+  }
+
+  & [aria-hidden][class] {
+    opacity: 0.6;
+  }
+}
+
+.table :is([data-selected], tr[data-name]:hover) :is(th, td) {
+  background: var(--selected-row);
+  color: var(--text);
+}
+
+.table tr[data-name]:hover th {
+  background: var(--pointed-row);
+}
+
+.table th:has([aria-pressed="true"]) {
+  box-shadow: inset 4px 0 0 var(--selected);
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .table th button {
+    min-height: 36px;
+  }
+}
+
+/* The phone shows each entry as a block, without the headers of the columns. */
+@media (width < 700px) {
+  .scroller {
+    --head: 0px;
+
+    background: none;
+    scrollbar-width: none;
+  }
+
+  .tabs small,
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .area,
+  .area th {
+    display: block;
+  }
+
+  .area th {
+    height: auto;
+    padding: 12px 14px 6px;
+    font-size: 20px;
+  }
+
+  .table tr[data-name] {
+    --place-width: 48px;
+
+    display: grid;
+    align-items: center;
+    min-height: 58px;
+    padding: 4px 14px;
+    border-bottom: 1px solid #2c2c2c;
+    line-height: 22px;
+    white-space: normal;
+  }
+
+  .table tr[data-name]:is([data-selected], :hover) :is(th, td) {
+    background: none;
+  }
+
+  .table tr[data-name] th {
+    position: static;
+    background: none;
+    font-size: 19px;
+  }
+
+  .table tr[data-name] {
+    position: relative;
+  }
+
+  .table th button {
+    min-height: 24px;
+    padding: 0;
+  }
+
+  /* All the block is the target of the finger. */
+  .table th button::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .table tr[data-name] td {
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .table [data-dim]:not([data-selected], :hover) :is(button, td) {
+    color: #bcbcbc;
+  }
+
+  .pointTable tr[data-name] {
+    grid-template:
+      "picture spell icons" auto
+      "picture place state" auto / 48px minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .pointTable tr[data-name] th {
+    grid-area: spell;
+  }
+
+  .place,
+  .pointTable .place > span {
+    display: contents;
+  }
+
+  .place > span > :first-child {
+    grid-area: picture;
+  }
+
+  .place > span > :last-child {
+    grid-area: place;
+  }
+
+  .visibility,
+  .refill {
+    grid-area: icons;
+  }
+
+  .visibility {
+    justify-self: end;
+  }
+
+  .refill[data-on] {
+    justify-self: end;
+  }
+
+  .visibility:has(+ td + .refill[data-on]) {
+    margin-right: 26px;
+  }
+
+  .visibility span span,
+  .refill span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .refill[data-on] i {
+    display: block;
+  }
+
+  .state,
+  .extra {
+    grid-area: state;
+    justify-self: end;
+  }
+
+  .extra,
+  .amount {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .zoneTable tr[data-name] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .zoneTable tr[data-name] th {
+    grid-row: 1 / 3;
+  }
+
+  .zoneTable th button {
+    gap: 12px;
+    min-height: 48px;
+  }
+
+  .zoneTable .zoneName small {
+    display: block;
+    color: inherit;
+    font-size: 16px;
+  }
+
+  .zoneTable td {
+    grid-column: 2;
+  }
+
+  .zoneTable td:not([data-short]) {
+    display: none;
+  }
+
+  .zoneTable [data-name] td small {
+    display: inline;
+  }
+}

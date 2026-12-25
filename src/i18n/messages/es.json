@@ -10,33 +10,38 @@
   "sections": {
     "spells": "Magias",
     "enemies": "Enemigos",
+    "world": "Mundo",
     "about": "Acerca de"
   },
   "pages": {
     "builder": "Simulador de enlaces",
     "spellList": "Lista de magias",
     "best": "Mejores por atributo",
+    "pointList": "Puntos de extracción",
     "enemyList": "Lista de enemigos",
+    "map": "Mapa",
+    "zoneList": "Lista de zonas",
     "about": "Acerca de"
   },
   "about": {
     "tool": "La herramienta",
-    "purpose": "Esta herramienta es una referencia para Final Fantasy VIII. Puedes comparar todas las magias, encontrar la mejor para cada atributo, preparar un conjunto completo de enlaces y ver los datos de los enemigos.",
+    "purpose": "Esta herramienta es una referencia para Final Fantasy VIII. Puedes comparar todas las magias, encontrar la mejor para cada atributo, preparar un conjunto completo de enlaces, ver los datos de los enemigos y explorar el mapa, las zonas y los puntos de extracción.",
     "fanProject": "Es un proyecto hecho por fans. Su código fuente está en {repository}.",
     "sourceCode": "Código fuente",
     "credits": "Créditos",
-    "gameData": "Datos y modelos 3D",
+    "gameData": "Datos, imágenes y modelos 3D",
     "gameDataSource": "Discos originales de PlayStation (SLES-02084)",
     "thanks": "Gracias a",
     "redditTable": "Tabla de enlaces de FlickMasher en Reddit",
     "redditComment": "Versión ordenada de esa tabla",
     "moddingWiki": "FF8 Modding Wiki, por los formatos de los archivos",
     "englishNames": "IfritEnhanced, por los nombres en inglés",
+    "placeNames": "Hyne, por los nombres de los lugares en inglés",
     "viewer": "Visor 3D",
     "font": "Tipografía",
     "legal": "Licencia y aviso legal",
     "license": "Licencia",
-    "legalNote": "Final Fantasy VIII, sus nombres, sus modelos 3D y sus texturas son propiedad de Square Enix. Este proyecto no tiene relación oficial con Square Enix."
+    "legalNote": "Final Fantasy VIII, sus nombres, sus imágenes, sus modelos 3D y sus texturas son propiedad de Square Enix. Este proyecto no tiene relación oficial con Square Enix."
   },
   "encounters": {
     "boss": {
@@ -99,7 +104,7 @@
     "helpPhone": "Toca un atributo y después una magia. Mantén pulsada una magia para comparar.",
     "breadcrumb": "Ruta de navegación",
     "search": "Buscar",
-    "searchHint": "Busca una página, una magia o un enemigo",
+    "searchHint": "Busca una página, una magia, un enemigo o una zona",
     "searchResults": "Resultados",
     "searchCount": "{count} resultados",
     "noResults": "No hay resultados para «{query}».",
@@ -148,7 +153,7 @@
     "spoilers": "Mostrar destripes",
     "moreInformation": "Más información",
     "moreInformationAbout": "Más información: {title}",
-    "spoilersHint": "Sin destripes, los nombres de los sucesos de la historia y de los enemigos que aparecen más adelante están ocultos.",
+    "spoilersHint": "Sin destripes, los nombres de los sucesos de la historia, de los enemigos y de los lugares que aparecen más adelante están ocultos.",
     "story": "Punto de la historia",
     "storyHint": "La página solo muestra lo que puedes encontrar hasta este punto.",
     "lastBattle": "Antes del combate final",
@@ -175,10 +180,9 @@
     "levelOf": "Nivel de {name}",
     "averageLevel": "Nivel medio: {level}",
     "noAverage": "Sin niveles, la página muestra todos los niveles.",
-    "drawFrom": "Extraer de",
+    "drawFrom": "Extraer de enemigos",
     "enemyIsGone": "No puedes encontrar a este enemigo en este punto de la historia.",
     "spellIsGone": "Ningún enemigo de tu rango de niveles ni ningún punto de extracción da esta magia en este punto de la historia.",
-    "hasDrawPoint": "También hay algún punto de extracción con esta magia.",
     "noObtainable": "No puedes conseguir magias para este atributo en este punto de la historia.",
     "outOfRange": "Fuera de tu rango de niveles",
     "earlierInStory": "Antes en la historia",
@@ -534,5 +538,180 @@
       "weakestToThunder": "la resistencia al Rayo más baja",
       "weakestToHoly": "la resistencia a Sacro más baja"
     }
+  },
+  "zoneTexts": {
+    "point": "Punto de extracción",
+    "points": "Puntos de extracción",
+    "place": "Lugar",
+    "zone": "Zona",
+    "position": "Posición",
+    "positionOf": "Columna {column}, fila {row}",
+    "positionSize": "de {columns} × {rows}",
+    "visibility": "Visibilidad",
+    "amount": "Cantidad",
+    "refill": "Recarga",
+    "yes": "Sí",
+    "no": "No",
+    "once": "Una sola vez",
+    "available": "Disponible",
+    "states": {
+      "now": "Ahora",
+      "later": "Más tarde",
+      "gone": "Ya no"
+    },
+    "longStates": {
+      "now": "Disponible ahora",
+      "later": "Disponible más tarde",
+      "gone": "Ya no está disponible"
+    },
+    "visibilities": {
+      "visible": {
+        "name": "Visible",
+        "hint": "Puedes ver este punto sin ninguna habilidad."
+      },
+      "hidden": {
+        "name": "Oculto",
+        "hint": "Para ver este punto, un personaje del grupo debe llevar equipada la habilidad Ojo observador de los G. F."
+      },
+      "invisible": {
+        "name": "Invisible",
+        "hint": "Este punto no se ve en el mapa del mundo. La habilidad Ojo observador de los G. F. solo muestra los puntos ocultos de los lugares."
+      }
+    },
+    "amountHint": "Número de magias que obtienes cada vez en este punto.",
+    "halfHint": "Si está a medio recargar, obtienes aproximadamente la mitad.",
+    "pointFilters": {
+      "all": "Todos",
+      "places": "Lugares",
+      "map": "Mapa",
+      "hidden": "Ocultos",
+      "available": "Disponibles ahora"
+    },
+    "zoneFilters": {
+      "all": "Todas",
+      "map": "Mapa",
+      "places": "Lugares"
+    },
+    "filter": "Filtrar la lista",
+    "columns": {
+      "points": "Extracción",
+      "enemies": "Enemigos",
+      "items": "Objetos",
+      "cards": "Cartas",
+      "shops": "Tiendas"
+    },
+    "shortColumns": {
+      "points": "extr.",
+      "enemies": "enem.",
+      "items": "obj.",
+      "cards": "cart.",
+      "shops": "tdas."
+    },
+    "noPoint": "Ningún punto seleccionado",
+    "noPointMouse": "Apunta a un punto para ver aquí sus detalles.",
+    "noPointTouch": "Toca un punto para ver aquí sus detalles.",
+    "noZone": "Ninguna zona seleccionada",
+    "noZoneMouse": "Apunta a una zona para ver aquí sus detalles.",
+    "noZoneTouch": "Toca una zona para ver aquí sus detalles.",
+    "noEntries": "No hay ningún punto en esta lista en este punto de la historia.",
+    "data": "Datos",
+    "story": "Puntos de la historia",
+    "from": "Desde: {event}",
+    "until": "Hasta: {event}",
+    "fromStart": "Desde el principio",
+    "untilEnd": "Hasta el combate final",
+    "startOfDisc": "inicio del disco {disc}",
+    "otherPoints": "Otros puntos en {area}",
+    "showZone": "Ver la zona",
+    "showOnMap": "Ver en el mapa",
+    "showInList": "Ver en la lista",
+    "showSpell": "Ver la magia",
+    "visit": "Cuándo se puede visitar",
+    "enemies": "Enemigos",
+    "noEnemies": "En esta zona no hay enemigos.",
+    "items": "Objetos",
+    "shopsAndCards": "Tiendas y cartas",
+    "shopCount": {
+      "one": "{count} pantalla con tienda",
+      "other": "{count} pantallas con tienda"
+    },
+    "playerCount": {
+      "one": "{count} jugador de cartas",
+      "other": "{count} jugadores de cartas"
+    },
+    "spells": "{amount} magias",
+    "refills": "se recarga",
+    "onlyOnce": "una sola vez",
+    "pointCount": "{count} puntos",
+    "noneNow": "Ninguno en este punto de la historia.",
+    "spellPoints": "{spell}, puntos de extracción",
+    "pointAt": "{spell}, {place}",
+    "hiddenPlace": "Lugar oculto {number}",
+    "revealPlace": "Destripe: pulsa aquí para mostrar este lugar.",
+    "showPlace": "Mostrar este lugar",
+    "hiddenArea": "Zona oculta",
+    "picture": "Imagen: {place}",
+    "worldMap": "Mapa del mundo",
+    "enlargePicture": "Ampliar la imagen",
+    "enlargeMap": "Ampliar el mapa",
+    "parts": "Partes de la zona",
+    "part": "Parte {number}",
+    "here": "Aquí",
+    "exit": "Salida {letter}",
+    "mapCell": "Mapa",
+    "miniMap": "Minimapa",
+    "stageHint": "Usa las flechas para mover la imagen, y las teclas + y − para ampliarla o reducirla.",
+    "layers": "Capas",
+    "layerNames": {
+      "zones": "Zonas",
+      "points": "Puntos de extracción",
+      "entrances": "Entradas a lugares",
+      "enemies": "Enemigos por región"
+    },
+    "legend": {
+      "place": "Lugar",
+      "forest": "Bosque de los chocobos",
+      "closed": "No disponible ahora"
+    },
+    "approximate": "{place} (posición aproximada)",
+    "regionEnemies": "Enemigos de esta región",
+    "newEnemies": "Más adelante en la historia",
+    "newEnemiesHint": "Desde: {event}. Sustituyen a los demás, excepto en la roca.",
+    "selection": "Selección"
+  },
+  "areas": {
+    "balambGarden": "Jardín de Balamb",
+    "balamb": "Balamb",
+    "dollet": "Dollet",
+    "timber": "Timber",
+    "galbadia": "Galbadia",
+    "galbadiaGarden": "Jardín de Galbadia",
+    "deling": "Deling",
+    "fishermansHorizon": "Fisherman's Horizon",
+    "winhill": "Winhill",
+    "trabia": "Trabia",
+    "trabiaGarden": "Jardín de Trabia",
+    "shumi": "Pueblo Shumi",
+    "centra": "Centra",
+    "edeaHouse": "Casa de Edea",
+    "seedShip": "Buque de los Seeds blancos",
+    "esthar": "Esthar",
+    "lunarBase": "Base Lunaside",
+    "ragnarok": "Lagunamov",
+    "lunaticPandora": "Lunatic Pandora",
+    "researchCenter": "Isla de investigación submarina",
+    "ultimeciaCastle": "Castillo de Artemisa",
+    "other": "Otras zonas"
+  },
+  "grounds": {
+    "forest": "bosque",
+    "plain": "llanura",
+    "desert": "desierto",
+    "snow": "nieve",
+    "beach": "playa",
+    "city": "ciudad",
+    "rock": "roca",
+    "slope": "ladera",
+    "track": "vía"
   }
 }

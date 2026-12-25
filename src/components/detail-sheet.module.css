@@ -3,10 +3,28 @@
   flex-direction: column;
   gap: 12px;
   max-height: calc(100dvh - 40px);
+  --panel-space: 14px;
+
   padding: 14px 14px max(16px, env(safe-area-inset-bottom));
 }
 
-.window > div {
+/* The area and its shadows reach the edges of the window, through its padding. */
+.body {
+  --scroll-top: var(--panel-space);
+
   min-height: 0;
+  margin: calc(-1 * var(--panel-space)) calc(-1 * var(--panel-space)) 0;
+  padding: var(--panel-space) var(--panel-space) 0;
   overflow-y: auto;
+}
+
+.body::before,
+.body::after {
+  margin-inline: calc(-1 * var(--panel-space));
+}
+
+/* All the details scroll together, so their parts have no shadows. */
+.body [data-scroll="y"]::before,
+.body [data-scroll="y"]::after {
+  content: none;
 }

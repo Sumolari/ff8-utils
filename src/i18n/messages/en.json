@@ -10,33 +10,38 @@
   "sections": {
     "spells": "Spells",
     "enemies": "Enemies",
+    "world": "World",
     "about": "About"
   },
   "pages": {
     "builder": "Junction builder",
     "spellList": "Spells list",
     "best": "Best junctions",
+    "pointList": "Draw points",
     "enemyList": "Enemies list",
+    "map": "Map",
+    "zoneList": "Zones list",
     "about": "About"
   },
   "about": {
     "tool": "The tool",
-    "purpose": "This tool is a reference for Final Fantasy VIII. You can compare all the spells, find the best spell for each stat, build a full set of junctions, and see the data of the enemies.",
+    "purpose": "This tool is a reference for Final Fantasy VIII. You can compare all the spells, find the best spell for each stat, build a full set of junctions, see the data of the enemies, and explore the map, the zones and the draw points.",
     "fanProject": "It is a fan project. Its source code is on {repository}.",
     "sourceCode": "Source code",
     "credits": "Credits",
-    "gameData": "Data and 3D models",
+    "gameData": "Data, pictures and 3D models",
     "gameDataSource": "Original PlayStation discs (SLES-02084)",
     "thanks": "Thanks to",
     "redditTable": "FlickMasher's junction table on Reddit",
     "redditComment": "Sorted version of that table",
     "moddingWiki": "FF8 Modding Wiki, for the file formats",
     "englishNames": "IfritEnhanced, for the English names",
+    "placeNames": "Hyne, for the English names of the places",
     "viewer": "3D viewer",
     "font": "Font",
     "legal": "License and legal",
     "license": "License",
-    "legalNote": "Final Fantasy VIII, its names, its 3D models and its textures are property of Square Enix. This project has no official relation with Square Enix."
+    "legalNote": "Final Fantasy VIII, its names, its pictures, its 3D models and its textures are property of Square Enix. This project has no official relation with Square Enix."
   },
   "encounters": {
     "boss": {
@@ -99,7 +104,7 @@
     "helpPhone": "Touch a stat, then a spell. Hold a spell to compare.",
     "breadcrumb": "Breadcrumb",
     "search": "Search",
-    "searchHint": "Search for a page, a spell or an enemy",
+    "searchHint": "Search for a page, a spell, an enemy or a zone",
     "searchResults": "Results",
     "searchCount": "{count} results",
     "noResults": "There are no results for “{query}”.",
@@ -148,7 +153,7 @@
     "spoilers": "Show spoilers",
     "moreInformation": "More information",
     "moreInformationAbout": "More information: {title}",
-    "spoilersHint": "Without spoilers, the names of the story events and of the enemies that come later are hidden.",
+    "spoilersHint": "Without spoilers, the names of the story events, of the enemies and of the places that come later are hidden.",
     "story": "Story point",
     "storyHint": "The site shows only what you can find until this point.",
     "lastBattle": "Before the last battle",
@@ -175,10 +180,9 @@
     "levelOf": "Level of {name}",
     "averageLevel": "Average level: {level}",
     "noAverage": "Without levels, the site shows all the levels.",
-    "drawFrom": "Draw from",
+    "drawFrom": "Draw from enemies",
     "enemyIsGone": "You cannot find this enemy at this point of the story.",
     "spellIsGone": "No enemy at your levels and no draw point gives this spell at this point of the story.",
-    "hasDrawPoint": "There is also a draw point with this spell.",
     "noObtainable": "You cannot get spells for this stat at this point of the story.",
     "outOfRange": "Out of your level range",
     "earlierInStory": "Earlier in the story",
@@ -534,5 +538,180 @@
       "weakestToThunder": "the lowest Thunder resistance",
       "weakestToHoly": "the lowest Holy resistance"
     }
+  },
+  "zoneTexts": {
+    "point": "Draw point",
+    "points": "Draw points",
+    "place": "Place",
+    "zone": "Zone",
+    "position": "Position",
+    "positionOf": "Column {column}, row {row}",
+    "positionSize": "of {columns} × {rows}",
+    "visibility": "Visibility",
+    "amount": "Amount",
+    "refill": "Refills",
+    "yes": "Yes",
+    "no": "No",
+    "once": "One time only",
+    "available": "Available",
+    "states": {
+      "now": "Now",
+      "later": "Later",
+      "gone": "No longer"
+    },
+    "longStates": {
+      "now": "Available now",
+      "later": "Available later",
+      "gone": "No longer available"
+    },
+    "visibilities": {
+      "visible": {
+        "name": "Visible",
+        "hint": "You can see this point without an ability."
+      },
+      "hidden": {
+        "name": "Hidden",
+        "hint": "To see this point, a member of the party must have the GF ability Move-Find."
+      },
+      "invisible": {
+        "name": "Invisible",
+        "hint": "You cannot see this point on the world map. The GF ability Move-Find shows only the hidden points of the places."
+      }
+    },
+    "amountHint": "The number of spells that you get each time from this point.",
+    "halfHint": "If it is only partly refilled, you get about half.",
+    "pointFilters": {
+      "all": "All",
+      "places": "Places",
+      "map": "Map",
+      "hidden": "Hidden",
+      "available": "Available now"
+    },
+    "zoneFilters": {
+      "all": "All",
+      "map": "Map",
+      "places": "Places"
+    },
+    "filter": "Filter the list",
+    "columns": {
+      "points": "Draw points",
+      "enemies": "Enemies",
+      "items": "Items",
+      "cards": "Cards",
+      "shops": "Shops"
+    },
+    "shortColumns": {
+      "points": "draw",
+      "enemies": "enem.",
+      "items": "items",
+      "cards": "cards",
+      "shops": "shops"
+    },
+    "noPoint": "No draw point selected",
+    "noPointMouse": "Point at a draw point to see its details here.",
+    "noPointTouch": "Touch a draw point to see its details here.",
+    "noZone": "No zone selected",
+    "noZoneMouse": "Point at a zone to see its details here.",
+    "noZoneTouch": "Touch a zone to see its details here.",
+    "noEntries": "This list has no draw points at this point of the story.",
+    "data": "Data",
+    "story": "Points of the story",
+    "from": "From: {event}",
+    "until": "Until: {event}",
+    "fromStart": "From the start",
+    "untilEnd": "Until the last battle",
+    "startOfDisc": "start of disc {disc}",
+    "otherPoints": "Other draw points in {area}",
+    "showZone": "Show the zone",
+    "showOnMap": "Show on the map",
+    "showInList": "Show in the list",
+    "showSpell": "Show the spell",
+    "visit": "When you can go there",
+    "enemies": "Enemies",
+    "noEnemies": "There are no enemies in this zone.",
+    "items": "Items",
+    "shopsAndCards": "Shops and cards",
+    "shopCount": {
+      "one": "{count} screen with a shop",
+      "other": "{count} screens with a shop"
+    },
+    "playerCount": {
+      "one": "{count} card player",
+      "other": "{count} card players"
+    },
+    "spells": "{amount} spells",
+    "refills": "refills",
+    "onlyOnce": "one time only",
+    "pointCount": "{count} points",
+    "noneNow": "None at this point of the story.",
+    "spellPoints": "{spell}, draw points",
+    "pointAt": "{spell}, {place}",
+    "hiddenPlace": "Hidden place {number}",
+    "revealPlace": "Spoiler: press here to show this place.",
+    "showPlace": "Show this place",
+    "hiddenArea": "Hidden area",
+    "picture": "Picture: {place}",
+    "worldMap": "Map of the world",
+    "enlargePicture": "Enlarge the picture",
+    "enlargeMap": "Enlarge the map",
+    "parts": "Parts of the zone",
+    "part": "Part {number}",
+    "here": "Here",
+    "exit": "Exit {letter}",
+    "mapCell": "Map",
+    "miniMap": "Minimap",
+    "stageHint": "Use the arrow keys to move the image, and the keys + and − to zoom.",
+    "layers": "Layers",
+    "layerNames": {
+      "zones": "Zones",
+      "points": "Draw points",
+      "entrances": "Entrances to places",
+      "enemies": "Enemies by region"
+    },
+    "legend": {
+      "place": "Place",
+      "forest": "Chocobo Forest",
+      "closed": "Not available now"
+    },
+    "approximate": "{place} (approximate position)",
+    "regionEnemies": "Enemies in this region",
+    "newEnemies": "Later in the story",
+    "newEnemiesHint": "From: {event}. They replace the other enemies, except on rock.",
+    "selection": "Selection"
+  },
+  "areas": {
+    "balambGarden": "Balamb Garden",
+    "balamb": "Balamb",
+    "dollet": "Dollet",
+    "timber": "Timber",
+    "galbadia": "Galbadia",
+    "galbadiaGarden": "Galbadia Garden",
+    "deling": "Deling City",
+    "fishermansHorizon": "Fishermans Horizon",
+    "winhill": "Winhill",
+    "trabia": "Trabia",
+    "trabiaGarden": "Trabia Garden",
+    "shumi": "Shumi Village",
+    "centra": "Centra",
+    "edeaHouse": "Edea's House",
+    "seedShip": "White SeeD Ship",
+    "esthar": "Esthar",
+    "lunarBase": "Lunar Base",
+    "ragnarok": "Ragnarok",
+    "lunaticPandora": "Lunatic Pandora",
+    "researchCenter": "Deep Sea Research Center",
+    "ultimeciaCastle": "Ultimecia Castle",
+    "other": "Other zones"
+  },
+  "grounds": {
+    "forest": "forest",
+    "plain": "plain",
+    "desert": "desert",
+    "snow": "snow",
+    "beach": "beach",
+    "city": "city",
+    "rock": "rock",
+    "slope": "slope",
+    "track": "railway"
   }
 }

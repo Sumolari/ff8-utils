@@ -5,6 +5,7 @@ import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
 import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
+import { isPeriodEnd, isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import {
   enemyDetail,
@@ -17,12 +18,19 @@ import {
   layout,
   partyEvent,
   partyLevels,
+  pointDetail,
+  pointFilter,
   revealedEnemies,
   revealedEvents,
+  revealedZones,
+  setLayer,
+  showOnMap,
   showSpoilers,
   spellDetail,
   spellSort,
   storyPoint,
+  zoneDetail,
+  zoneFilter,
 } from './store';
 
 export const STORAGE_KEY = 'ff8-utils.state';
@@ -78,13 +86,17 @@ const save = () => {
 /** The names that the user shows stay until the user closes the tab. */
 const restoreSession = () => {
   try {
-    const { events, enemies } = Object(
+    const { events, enemies, zones } = Object(
       JSON.parse(sessionStorage.getItem(REVEALED_KEY) ?? 'null'),
     );
     if (Array.isArray(events))
-      revealedEvents.value = new Set(events.filter(isEvent));
+      revealedEvents.value = new Set(
+        events.filter((story) => isEvent(story) || isPeriodEnd(story)),
+      );
     if (Array.isArray(enemies))
       revealedEnemies.value = new Set(enemies.filter(isEnemy));
+    if (Array.isArray(zones))
+      revealedZones.value = new Set(zones.filter(isZone));
   } catch {
     // As in `restore`.
   }
@@ -94,6 +106,7 @@ const saveSession = () => {
   const revealed = JSON.stringify({
     events: [...revealedEvents.value],
     enemies: [...revealedEnemies.value],
+    zones: [...revealedZones.value],
   });
   try {
     sessionStorage.setItem(REVEALED_KEY, revealed);
@@ -122,9 +135,29 @@ const watchLayout = () => {
   };
 };
 
+/** The filter of the list can hide the entry of a link. */
+const readEntry = (name: string, page: Page) => {
+  const entry = parseEntry(name);
+  if (!entry) return;
+  const { kind, id } = entry;
+  if (page === 'pointList' && kind === 'point') {
+    pointFilter.value = 'all';
+    pointDetail.lock(id);
+  }
+  if (page === 'zoneList' && kind === 'zone') {
+    zoneFilter.value = 'all';
+    zoneDetail.lock(id);
+  }
+  if (page === 'map') {
+    if (kind === 'point') setLayer('points', true);
+    else setLayer(zoneOf(id).cells ? 'zones' : 'entrances', true);
+    showOnMap(name);
+  }
+};
+
 /**
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
- * or an enemy to show (enemies list).
+ * an enemy to show (enemies list), or a draw point or a zone (their lists and the map).
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
@@ -138,6 +171,7 @@ export const readHash = (hash: string, page: Page) => {
     const enemy = enemyOfHash(name);
     if (enemy) enemyDetail.lock(enemy);
   }
+  readEntry(name, page);
   history.replaceState(history.state, '', location.pathname);
 };
 

@@ -429,6 +429,30 @@
   line-height: 20px;
 }
 
+.count {
+  margin-left: 8px;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+/* The draw points of a spell. */
+.points {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.entryText {
+  display: grid;
+  min-width: 0;
+}
+
+.note {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 18px;
+}
+
 /* The names stay aligned, and the icons are to the left of them. */
 .sources li {
   --size: 26px;
@@ -436,15 +460,21 @@
   position: relative;
 }
 
-/* All the row is the target of the pointer. */
+/* The target of the pointer is the picture, the name and the level. */
 .source {
   display: flex;
   align-items: center;
   gap: 6px;
+  width: fit-content;
+  max-width: 100%;
   min-height: 28px;
 }
 
-.drawSources:has([aria-label][aria-expanded]) .sources li {
+:is(
+    .drawSources:has([aria-label][aria-expanded]) .sources,
+    .sources[data-icons]
+  )
+  li {
   padding-left: 19px;
 }
 
@@ -585,7 +615,7 @@ section:has(> .details[data-locked]) {
 }
 
 @container panel (width >= 660px) {
-  .details[data-long]:not([data-spell]) {
+  .details[data-long]:not([data-spell], [data-single]) {
     display: grid;
     grid-template: "overview groups" 1fr / max(42%, 290px) minmax(0, 1fr);
     column-gap: 26px;
@@ -599,7 +629,8 @@ section:has(> .details[data-locked]) {
     display: grid;
     grid-template:
       "stats groups" auto
-      "sources sources" auto / 40% minmax(0, 1fr);
+      "sources sources" auto
+      "points points" auto / 40% minmax(0, 1fr);
     gap: 10px 26px;
   }
 
@@ -612,19 +643,11 @@ section:has(> .details[data-locked]) {
     grid-area: sources;
   }
 
+  .points {
+    grid-area: points;
+  }
+
   .stats {
     row-gap: 12px;
-  }
-}
-
-/* The dialog of the phone scrolls, but the action stays in view. */
-@media (width < 700px) {
-  .actions {
-    position: sticky;
-    bottom: 0;
-  }
-
-  .actions a {
-    background: #333;
   }
 }

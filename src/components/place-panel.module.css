@@ -1,0 +1,203 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@container panel (width >= 660px) {
+  .content:has(> .content:nth-child(2)) {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    column-gap: 26px;
+    align-items: start;
+  }
+}
+
+.content small {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.state {
+  color: var(--text-dim);
+  text-align: right;
+
+  &:not([data-state="now"]) {
+    color: var(--down);
+  }
+}
+
+.map {
+  position: relative;
+  border: 1px solid #8a8a8a;
+}
+
+.where {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+}
+
+.where dt,
+.facts dt {
+  color: var(--text-dim);
+}
+
+.where dd,
+.facts dd {
+  margin: 0;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 16px;
+}
+
+.facts dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.facts dd > :last-child:not(i) {
+  margin-left: -6px;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentcolor;
+  mask: var(--image) center / contain no-repeat;
+
+  &[data-icon="visible"] {
+    --image: url("./icons/eye.svg");
+  }
+
+  &:is([data-icon="hidden"], [data-icon="invisible"]) {
+    --image: url("./icons/eye-off.svg");
+  }
+
+  &[data-icon="refill"] {
+    --image: url("./icons/refill.svg");
+  }
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-dim);
+  cursor: help;
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 6px 10px;
+  margin-top: 4px;
+}
+
+.entries li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  line-height: 21px;
+}
+
+.entries li > div {
+  min-width: 0;
+}
+
+/* The links have space for a finger. */
+.entries li > div > a,
+.points a,
+.place a {
+  display: inline-block;
+  min-height: 24px;
+  min-width: 24px;
+  line-height: 24px;
+}
+
+.entries small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.entries small .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr));
+  gap: 2px 14px;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.entries[data-dim],
+.points [data-dim] {
+  color: #bcbcbc;
+}
+
+/* The pictures of the spell preview. */
+.thumbnail {
+  flex: none;
+  overflow: hidden;
+  width: 56px;
+  border: 1px solid #6e6e6e;
+  background: #0c0c0c;
+}
+
+.thumbnail:empty {
+  height: 46px;
+}
+
+.entries[data-dim] .thumbnail img {
+  opacity: 0.6;
+}
+
+.dot {
+  position: absolute;
+  top: calc(50% + (var(--y) - var(--cy)) * var(--unit));
+  left: calc(50% + (var(--x) - var(--cx)) * var(--unit));
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #a24bff;
+  box-shadow: 0 0 0 1.5px #160c2c;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 400;
+}

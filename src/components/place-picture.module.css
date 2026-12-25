@@ -1,0 +1,209 @@
+.picture {
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #8a8a8a;
+  background: #000;
+}
+
+.hidden {
+  aspect-ratio: 5 / 3;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  border: 1px solid #6e6e6e;
+  background: #0c0c0c;
+  color: var(--text-soft);
+  align-items: start;
+
+  &::before {
+    align-self: end;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+    background: currentcolor;
+    mask: url("./icons/eye.svg") center / contain no-repeat;
+    content: "";
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+}
+
+.enlarge {
+  position: absolute;
+  z-index: 4;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  background: rgb(0 0 0 / 0.67);
+}
+
+.enlarge::before {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 7px;
+  background: currentcolor;
+  content: "";
+  mask: url("./icons/expand.svg") center / contain no-repeat;
+}
+
+@media (hover: hover) {
+  .enlarge:hover {
+    color: var(--accent);
+  }
+}
+
+/* The line reaches the edges of the panel, through its padding. */
+.strips {
+  position: relative;
+  margin: 6px calc(-1 * var(--panel-space, 0px)) 0;
+  timeline-scope: --strip;
+}
+
+.strip {
+  display: flex;
+  gap: 6px;
+  padding: 2px var(--panel-space, 0px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-timeline: --strip inline;
+  scrollbar-width: none;
+}
+
+.strip li {
+  position: relative;
+  flex: none;
+  width: var(--cell-width, 86px);
+  text-align: center;
+}
+
+/* These entries are not exits, so they are apart from the pictures. */
+.strip li:not([data-separate]) + [data-separate] {
+  margin-left: 18px;
+}
+
+.strip [data-map] {
+  margin-left: auto;
+  padding-left: 18px;
+  box-sizing: content-box;
+}
+
+.strip :is(a, button) {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.strip small {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.strip small :global(.hidden-name) {
+  width: 70px;
+}
+
+.strip li > span[aria-hidden] {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 21px;
+  height: 21px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.cell {
+  display: block;
+  overflow: hidden;
+  height: var(--cell-height, 56px);
+  border: 1px solid #1a1a1a;
+  background: #0c0c0c;
+}
+
+.cell > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip [aria-current] {
+  & .cell {
+    border: 2px solid var(--selected);
+  }
+
+  & small {
+    color: var(--selected);
+  }
+}
+
+@media (hover: hover) {
+  .strip :is(a, button):hover {
+    & .cell {
+      border-color: var(--accent);
+    }
+
+    & small {
+      color: var(--accent);
+    }
+  }
+}
+
+@supports (animation-timeline: --strip) {
+  .strips::before,
+  .strips::after {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: 44px;
+    opacity: 0;
+    animation: strip-shadow linear both;
+    animation-timeline: --strip;
+    content: "";
+    pointer-events: none;
+  }
+
+  .strips::before {
+    left: 0;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.87), transparent);
+    animation-range: 0 40px;
+  }
+
+  .strips::after {
+    right: 0;
+    background: linear-gradient(to left, rgb(0 0 0 / 0.87), transparent);
+    animation-range: calc(100% - 40px) 100%;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes strip-shadow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@container panel (width > 0) {
+  .strips {
+    --panel-space: 16px;
+  }
+}

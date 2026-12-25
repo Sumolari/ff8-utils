@@ -1,0 +1,48 @@
+.dialog {
+  width: min(1272px, 100% - 36px);
+  margin: auto;
+}
+
+.dialog:has(.picture) {
+  width: min(996px, 100% - 36px);
+}
+
+.window {
+  --panel-space: 16px;
+  --cell-width: 112px;
+  --cell-height: 72px;
+
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 40px);
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+}
+
+.map,
+.picture {
+  flex: 1 1 auto;
+  min-height: 160px;
+  border: 1px solid #8a8a8a;
+  background: #122434;
+}
+
+.map {
+  height: 730px;
+}
+
+.picture {
+  height: 640px;
+  background: #000;
+}
+
+@media (width < 700px) {
+  .dialog.dialog {
+    width: 100%;
+    margin: auto 0 0;
+  }
+
+  .window {
+    --cell-width: 86px;
+    --cell-height: 56px;
+  }
+}

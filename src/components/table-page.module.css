@@ -374,10 +374,6 @@
     padding: 0 14px 0 10px;
   }
 
-  .table thead [data-shown]:not([data-sorted]) {
-    box-shadow: inset 0 -3px 0 var(--text);
-  }
-
   .table tbody td[data-shown] {
     --bar: #d8d8d8;
     --bar-track: transparent;

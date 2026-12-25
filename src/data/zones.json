@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "area": "balamb",
+    "periods": [[0]],
+    "cells": [273],
+    "center": [1120, 544],
+    "points": [2],
+    "enemies": ["bite-bug"],
+    "items": [],
+    "cards": 0,
+    "shops": 0
+  },
+  {
+    "id": 65,
+    "area": "balambGarden",
+    "periods": [[0]],
+    "scenes": ["bggate_2"],
+    "center": [1120, 544],
+    "points": [1],
+    "enemies": [],
+    "items": [],
+    "cards": 0,
+    "shops": 0
+  }
+]

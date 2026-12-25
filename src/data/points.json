@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "spell": "cure",
+    "zone": 65,
+    "periods": [[0]],
+    "refills": true,
+    "pictures": [
+      {
+        "scene": "bggate_2",
+        "mark": [160, 112]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "spell": "fire",
+    "zone": 1,
+    "periods": [[0]],
+    "refills": true,
+    "tile": [70, 34]
+  }
+]

@@ -1,5 +1,5 @@
 import { batch, computed, signal } from '@preact/signals';
-import { hasDrawPoint } from '@/logic/draw-points';
+import { hasDrawPoint, type PointFilter } from '@/logic/draw-points';
 import {
   ALL_ENEMIES,
   drawsAt,
@@ -37,6 +37,13 @@ import {
   PARTY_SIZE,
   partiesAt,
 } from '@/logic/story';
+import {
+  type Area,
+  isAreaLater,
+  stateOfZone,
+  type ZoneFilter,
+  zoneOf,
+} from '@/logic/zones';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, BaseStat, type Stat } from '@/models/stat';
 import { createDetail, createSort } from './detail';
@@ -78,6 +85,16 @@ const dragTab = signal<BuilderTab | null>(null);
 
 export const spellDetail = createDetail<SpellName>(layout);
 export const enemyDetail = createDetail<EnemyName>(layout);
+export const pointDetail = createDetail<number>(layout);
+export const zoneDetail = createDetail<number>(layout);
+/** The map shows points and zones, for example "point-10" and "zone-93". */
+export const mapDetail = createDetail<string>(layout);
+export const pointFilter = signal<PointFilter>('all');
+export const zoneFilter = signal<ZoneFilter>('all');
+export const MAP_LAYERS = ['zones', 'points', 'entrances', 'enemies'] as const;
+export type MapLayer = (typeof MAP_LAYERS)[number];
+const FIRST_LAYERS: MapLayer[] = ['zones', 'points'];
+export const mapLayers = signal<ReadonlySet<MapLayer>>(new Set(FIRST_LAYERS));
 /** The tablet shows only the group of the shown stat. */
 export const spellSort = createSort<Stat>(BaseStat.hp);
 export const enemySort = createSort<EnemyColumn>(BaseStat.hp);
@@ -86,10 +103,18 @@ export const storyPickerOpen = signal(false);
 /** The events with a name that the user wanted to see. */
 export const revealedEvents = signal<ReadonlySet<number>>(new Set());
 export const revealedEnemies = signal<ReadonlySet<EnemyName>>(new Set());
+export const revealedZones = signal<ReadonlySet<number>>(new Set());
 export const menuOpen = signal(false);
 export const searchOpen = signal(false);
 export const modelOpen = signal(false);
 export const modelEnemy = signal<EnemyName | null>(null);
+
+/** A large picture of a place, or a large map of the world with some points. */
+export type Viewer =
+  | { type: 'picture'; scene: string; zone: number; points: number[] }
+  | { type: 'map'; title: string; points: number[]; zone?: number };
+export const viewer = signal<Viewer | null>(null);
+export const viewerOpen = signal(false);
 
 export const isVisible = (spell: SpellName) => !hiddenSpells.value.has(spell);
 export const visibleCount = computed(() => ALL_SPELLS.filter(isVisible).length);
@@ -152,6 +177,17 @@ export const isEnemyHidden = (enemy: EnemyName) =>
   !revealedEnemies.value.has(enemy);
 export const revealEnemy = (enemy: EnemyName) => {
   revealedEnemies.value = new Set([...revealedEnemies.value, enemy]);
+};
+export const isZoneHidden = (id: number) =>
+  !showSpoilers.value &&
+  !revealedZones.value.has(id) &&
+  stateOfZone(zoneOf(id), storyPoint.value) === 'later';
+export const isAreaHidden = (area: Area) =>
+  !showSpoilers.value &&
+  isAreaLater(area, storyPoint.value) &&
+  ![...revealedZones.value].some((id) => zoneOf(id).area === area);
+export const revealZone = (id: number) => {
+  revealedZones.value = new Set([...revealedZones.value, id]);
 };
 const HIDDEN_ENEMY = 'hidden-';
 /** The part of a link that names an enemy. The browser shows it, so it does not reveal a hidden enemy. */
@@ -223,6 +259,10 @@ export const closeTemporary = () =>
     cancelMove();
     spellDetail.open.value = false;
     enemyDetail.open.value = false;
+    pointDetail.open.value = false;
+    zoneDetail.open.value = false;
+    mapDetail.open.value = false;
+    viewerOpen.value = false;
     settingsOpen.value = false;
     storyPickerOpen.value = false;
     menuOpen.value = false;
@@ -241,6 +281,29 @@ export const openModel = (enemy: EnemyName) =>
     modelEnemy.value = enemy;
     modelOpen.value = true;
   });
+
+export const openViewer = (next: Viewer) =>
+  batch(() => {
+    viewer.value = next;
+    viewerOpen.value = true;
+  });
+
+export const setLayer = (layer: MapLayer, isShown: boolean) => {
+  const next = new Set(mapLayers.value);
+  if (isShown) next.add(layer);
+  else next.delete(layer);
+  mapLayers.value = next;
+};
+
+/** Shows an entry of the map without the dialog of the phone, which covers the map. */
+export const showOnMap = (key: string) =>
+  batch(() => {
+    mapDetail.shown.value = key;
+    mapDetail.locked.value = layout.value === 'phone' ? null : key;
+    mapTarget.value = key;
+  });
+/** The entry that a link puts in the middle of the map. */
+export const mapTarget = signal<string | null>(null);
 
 export const junction = (spell: SpellName, target: Target) =>
   batch(() => {
@@ -401,9 +464,22 @@ export const resetStore = () =>
     fighters.value = [];
     revealedEvents.value = new Set();
     revealedEnemies.value = new Set();
+    revealedZones.value = new Set();
+    pointFilter.value = 'all';
+    zoneFilter.value = 'all';
+    mapLayers.value = new Set(FIRST_LAYERS);
+    mapTarget.value = null;
     selectedSlot.value = null;
     tab.value = 'spells';
-    for (const state of [spellDetail, enemyDetail, spellSort, enemySort])
+    for (const state of [
+      spellDetail,
+      enemyDetail,
+      pointDetail,
+      zoneDetail,
+      mapDetail,
+      spellSort,
+      enemySort,
+    ])
       state.reset();
     closeTemporary();
     layout.value = 'computer';

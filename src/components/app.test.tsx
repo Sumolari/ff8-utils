@@ -478,6 +478,12 @@ describe('header', () => {
     await user.click(level('Spells'));
     expect(level('Spells')).toHaveAttribute('aria-expanded', 'true');
     expect(links()).toEqual([['About', '/en/about']]);
+    await user.click(level('World'));
+    expect(links()).toEqual([
+      ['Map', '/en/world/map'],
+      ['Zones list', '/en/world/zones'],
+      ['About', '/en/about'],
+    ]);
     await user.click(level('Enemies'));
     expect(level('Enemies')).toHaveAttribute('aria-expanded', 'true');
     expect(links()).toEqual([
@@ -491,6 +497,7 @@ describe('header', () => {
       ['Junction builder', '/en/spells/junction-builder'],
       ['Spells list', '/en/spells/list'],
       ['Best junctions', '/en/spells/best-junctions'],
+      ['Draw points', '/en/spells/draw-points'],
     ]);
     expect(
       breadcrumb.getByRole('link', { name: 'Best junctions' }),
@@ -563,7 +570,7 @@ describe('search', () => {
   it('shows the pages first, and then the results', async () => {
     const { user } = renderPage('about');
     await user.click(button('Search'));
-    expect(options()).toHaveLength(5);
+    expect(options()).toHaveLength(8);
     await user.type(screen.getByRole('combobox'), 'bomb');
     expect(options()).toEqual(['BombEnemies']);
     expect(screen.getByRole('option')).toHaveAttribute(
@@ -706,7 +713,7 @@ describe('enemies that come later in the story', () => {
     );
     const { user } = renderPage('spellList');
     await user.click(button('Curaga'));
-    const later = screen.getByText('Later in the story').parentElement;
+    const later = screen.getAllByText('Later in the story')[0].parentElement;
     if (!later) throw new Error('The list has no parent.');
     const items = within(later).getAllByRole('listitem');
     for (const item of items)
@@ -736,7 +743,7 @@ describe('enemies that come later in the story', () => {
     saveState({ spoilers: false, story: 92 });
     const { user } = renderPage('spellList');
     await user.click(button('Curaga'));
-    const later = screen.getByText('Later in the story').parentElement;
+    const later = screen.getAllByText('Later in the story')[0].parentElement;
     const hidden = () =>
       within(later as HTMLElement).getAllByRole('button', {
         name: /^Hidden enemy/,
@@ -763,7 +770,7 @@ describe('enemies that come later in the story', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ story: 92 }));
     const { user } = renderPage('spellList');
     await user.click(button('Curaga'));
-    const later = screen.getByText('Later in the story').parentElement;
+    const later = screen.getAllByText('Later in the story')[0].parentElement;
     expect(later).toHaveTextContent('Tonberry King');
     expect(later).not.toHaveTextContent('Hidden enemy');
   });
@@ -779,7 +786,7 @@ describe('enemies that come later in the story', () => {
       const { user } = renderPage('spellList');
       await user.click(button('Cura'));
       const past = screen.getByText('Earlier in the story').parentElement;
-      const later = screen.getByText('Later in the story').parentElement;
+      const later = screen.getAllByText('Later in the story')[0].parentElement;
       expect(past).toHaveTextContent('G-Soldier');
       expect(later?.textContent?.includes('G-Soldier')).toBe(spoilers);
       expect(later?.innerHTML.includes('g-soldier')).toBe(spoilers);

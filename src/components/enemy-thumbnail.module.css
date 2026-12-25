@@ -1,6 +1,5 @@
 .thumbnail {
   flex: none;
-  filter: brightness(1.4);
   width: var(--size);
   height: var(--size);
   background:

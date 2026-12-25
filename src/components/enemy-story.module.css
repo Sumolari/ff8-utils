@@ -49,6 +49,11 @@
   margin-block: -2px;
 }
 
+.before {
+  flex: none;
+  white-space: pre;
+}
+
 @media (hover: hover) {
   .hidden:hover :global(.hidden-name) {
     outline: 1px solid var(--accent);

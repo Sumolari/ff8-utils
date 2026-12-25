@@ -4,7 +4,7 @@ import { batch, type ReadonlySignal, signal } from '@preact/signals';
  * The entry of a list that the details show. An entry under the pointer is only a preview. A locked
  * entry stays when the pointer is on a different one. The phone shows the details in a dialog.
  */
-export const createDetail = <Name extends string>(
+export const createDetail = <Name extends string | number>(
   layout: ReadonlySignal<'computer' | 'tablet' | 'phone'>,
 ) => {
   const shown = signal<Name | null>(null);
@@ -37,7 +37,9 @@ export const createDetail = <Name extends string>(
     });
   return { shown, locked, open, preview, lock, unlock, toggleLock, reset };
 };
-export type Detail<Name extends string> = ReturnType<typeof createDetail<Name>>;
+export type Detail<Name extends string | number> = ReturnType<
+  typeof createDetail<Name>
+>;
 
 /** The column that sorts a table from the highest value, and the one that the phone shows. */
 export const createSort = <Column extends string>(first: Column) => {

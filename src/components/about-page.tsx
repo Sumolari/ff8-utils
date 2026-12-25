@@ -11,6 +11,7 @@ const REDDIT_COMMENT =
 const WIKI = 'https://finalfantasy.fandom.com/wiki/Junction_system';
 const MODDING_WIKI = 'https://github.com/HobbitDur/FF8ModdingWiki';
 const IFRIT_ENHANCED = 'https://github.com/HobbitDur/IfritEnhanced';
+const HYNE = 'https://github.com/myst6re/hyne';
 const THREE = 'https://threejs.org';
 const FONT = 'https://fonts.google.com/specimen/Share+Tech';
 
@@ -46,6 +47,7 @@ export function AboutPage() {
               <ExternalLink href={IFRIT_ENHANCED}>
                 {about.englishNames}
               </ExternalLink>
+              <ExternalLink href={HYNE}>{about.placeNames}</ExternalLink>
             </Row>
             <Row name={about.viewer}>
               <ExternalLink href={THREE}>three.js</ExternalLink>

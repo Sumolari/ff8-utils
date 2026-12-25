@@ -10,10 +10,12 @@ import {
   search,
 } from '@/logic/search';
 import { ALL_SPELLS } from '@/logic/spells';
-import { availableEnemies, searchOpen } from '@/state/store';
+import { ZONES } from '@/logic/zones';
+import { availableEnemies, isZoneHidden, searchOpen } from '@/state/store';
 import { Dialog } from './dialog';
 import { EnemyThumbnail } from './enemy-thumbnail';
 import { useMessages, usePage } from './messages-context';
+import { ZoneThumbnail } from './place-name';
 import styles from './search-dialog.module.css';
 import { Window } from './window';
 
@@ -21,8 +23,9 @@ const MAX_RESULTS = 30;
 
 const entriesOf = (
   language: Language,
-  { enemies, pages, sections, spells }: Messages,
+  { areas, enemies, pages, places, sections, spells }: Messages,
   enemyNames: EnemyName[],
+  zones: typeof ZONES,
 ): { pages: SearchEntry[]; all: SearchEntry[] } => {
   const paths = PATHS[language];
   const pageEntries = PAGES.map((page) => ({
@@ -45,6 +48,12 @@ const entriesOf = (
         href: `${paths.enemyList}#${enemy}`,
         enemy,
       })),
+      ...zones.map(({ area, id }) => ({
+        text: (places as Record<string, string>)[id],
+        place: areas[area],
+        href: `${paths.zoneList}#zone-${id}`,
+        zone: id,
+      })),
     ],
   };
 };
@@ -54,21 +63,29 @@ export function SearchDialog() {
   return (
     <Dialog open={searchOpen} label={ui.search} class={styles.dialog}>
       <Window title={ui.search} class={styles.window}>
-        <Search enemyNames={availableEnemies.value} />
+        <Search
+          enemyNames={availableEnemies.value}
+          zones={ZONES.filter(({ id }) => !isZoneHidden(id))}
+        />
       </Window>
     </Dialog>
   );
 }
 
-function Search({ enemyNames }: { enemyNames: EnemyName[] }) {
+interface SearchProps {
+  enemyNames: EnemyName[];
+  zones: typeof ZONES;
+}
+
+function Search({ enemyNames, zones }: SearchProps) {
   const { language, messages } = usePage();
   const { ui } = messages;
   const id = useId();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const entries = useMemo(
-    () => entriesOf(language, messages, enemyNames),
-    [language, messages, enemyNames],
+    () => entriesOf(language, messages, enemyNames, zones),
+    [language, messages, enemyNames, zones],
   );
   const hasQuery = query.trim() !== '';
   const results: (SearchEntry | SearchResult<SearchEntry>)[] = useMemo(
@@ -137,7 +154,7 @@ function Search({ enemyNames }: { enemyNames: EnemyName[] }) {
         aria-label={ui.searchResults}
         class={styles.results}
       >
-        {results.map(({ enemy, href, place, text, ...result }, index) => (
+        {results.map(({ enemy, href, place, text, zone, ...result }, index) => (
           <a
             key={href}
             id={optionId(index)}
@@ -149,6 +166,7 @@ function Search({ enemyNames }: { enemyNames: EnemyName[] }) {
           >
             <span class={styles.name}>
               {enemy && <EnemyThumbnail enemy={enemy} />}
+              {zone !== undefined && <ZoneThumbnail zone={zone} />}
               <span>
                 {'matches' in result ? (
                   <Highlighted text={text} matches={result.matches} />

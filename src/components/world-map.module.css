@@ -1,0 +1,67 @@
+.drawing {
+  position: absolute;
+  top: calc(50% - var(--cy) * var(--unit));
+  left: calc(50% - var(--cx) * var(--unit));
+  width: calc(2048 * var(--unit));
+  height: calc(1536 * var(--unit));
+  pointer-events: none;
+}
+
+.drawing path {
+  vector-effect: non-scaling-stroke;
+}
+
+.fill {
+  fill: var(--tint, transparent);
+  fill-opacity: 0.22;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--tint, #fff);
+  stroke-opacity: var(--line-strength, 0.28);
+  stroke-width: var(--line-width, 1px);
+}
+
+[data-pointed] > .area .edge {
+  stroke: var(--selected);
+  stroke-opacity: 1;
+  stroke-width: 3px;
+}
+
+[data-selected] > .area {
+  & .fill {
+    fill: var(--selected);
+    fill-opacity: 0.24;
+  }
+
+  & .edge {
+    stroke: var(--selected);
+    stroke-opacity: 1;
+    stroke-width: 2.5px;
+  }
+}
+
+.name {
+  composes: placed from "./stage.module.css";
+
+  width: max-content;
+  max-width: 120px;
+  font-size: 15px;
+  line-height: 16px;
+  text-align: center;
+  text-shadow:
+    0 0 3px #000,
+    0 0 3px #000,
+    0 0 5px #000,
+    1px 1px 0 #000;
+  pointer-events: none;
+}
+
+.name[data-selected] {
+  color: var(--selected);
+}
+
+.small {
+  background: #122434;
+}

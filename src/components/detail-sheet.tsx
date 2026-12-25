@@ -5,14 +5,14 @@ import { Dialog } from './dialog';
 import { useMessages } from './messages-context';
 import { Window } from './window';
 
-interface Props<Name extends string> {
+interface Props<Name extends string | number> {
   detail: Detail<Name>;
   title: string;
   children: (name: Name) => ComponentChildren;
 }
 
 /** The details of an entry on the phone. */
-export function DetailSheet<Name extends string>({
+export function DetailSheet<Name extends string | number>({
   detail,
   title,
   children,
@@ -23,7 +23,9 @@ export function DetailSheet<Name extends string>({
   return (
     <Dialog open={detail.open} label={title} class="sheet">
       <Window title={title} class={styles.window}>
-        {children(name)}
+        <div class={styles.body} data-scroll="y">
+          {children(name)}
+        </div>
         <button
           type="button"
           autofocus

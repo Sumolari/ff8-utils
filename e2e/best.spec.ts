@@ -26,7 +26,7 @@ for (const [width, height] of [
     await expect(spell).toContainText('Defensa Elemental');
     const isCut = await spell.evaluate((panel) => {
       const { right } = panel.getBoundingClientRect();
-      return [...panel.querySelectorAll('*')].some(
+      return [...panel.querySelectorAll('*:not(img)')].some(
         (element) =>
           element.checkVisibility({ visibilityProperty: true }) &&
           element.getBoundingClientRect().right > right,

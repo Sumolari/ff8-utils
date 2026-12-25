@@ -41,6 +41,16 @@
       "status": 308
     },
     {
+      "from": "/en/world",
+      "to": "/en/world/map",
+      "status": 308
+    },
+    {
+      "from": "/es/mundo",
+      "to": "/es/mundo/mapa",
+      "status": 308
+    },
+    {
       "from": "/en/spells/best-in-slot",
       "to": "/en/spells/best-junctions",
       "status": 308
@@ -128,6 +138,16 @@
       "value": "public, max-age=86400"
     },
     {
+      "path": "/terrain/*",
+      "name": "Cache-Control",
+      "value": "public, max-age=86400"
+    },
+    {
+      "path": "/pictures/*",
+      "name": "Cache-Control",
+      "value": "public, max-age=86400"
+    },
+    {
       "path": "/es*",
       "name": "Cache-Control",
       "value": "no-cache"
@@ -141,6 +161,6 @@
   "languageRedirect": {
     "languages": ["en", "es"],
     "defaultLanguage": "es",
-    "excludePrefixes": ["/_astro", "/models"]
+    "excludePrefixes": ["/_astro", "/models", "/pictures", "/terrain"]
   }
 }

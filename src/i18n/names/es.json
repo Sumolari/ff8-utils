@@ -604,5 +604,9 @@
     "3855": "Seifer lleva a Rinoa ante Adel (fin del disco 3)",
     "4000": "Empieza la compresión del tiempo",
     "4050": "Entrada en el castillo de Artemisa"
+  },
+  "places": {
+    "1": "Zona provisional",
+    "65": "Lugar provisional"
   }
 }

@@ -3,8 +3,9 @@ export type Language = (typeof LANGUAGES)[number];
 
 /** The pages of each section, in the order of the navigation. */
 export const PAGES_OF = {
-  spells: ['builder', 'spellList', 'best'],
+  spells: ['builder', 'spellList', 'best', 'pointList'],
   enemies: ['enemyList'],
+  world: ['map', 'zoneList'],
   about: ['about'],
 } as const;
 export type Section = keyof typeof PAGES_OF;
@@ -22,6 +23,7 @@ export const sectionOf = (page: Page) =>
 export const FIRST_PAGE: Record<Section, Page> = {
   spells: 'spellList',
   enemies: 'enemyList',
+  world: 'map',
   about: 'about',
 };
 
@@ -30,14 +32,20 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     builder: '/en/spells/junction-builder',
     spellList: '/en/spells/list',
     best: '/en/spells/best-junctions',
+    pointList: '/en/spells/draw-points',
     enemyList: '/en/enemies/list',
+    map: '/en/world/map',
+    zoneList: '/en/world/zones',
     about: '/en/about',
   },
   es: {
     builder: '/es/magias/simulador',
     spellList: '/es/magias/lista',
     best: '/es/magias/mejores',
+    pointList: '/es/magias/puntos-de-extraccion',
     enemyList: '/es/enemigos/lista',
+    map: '/es/mundo/mapa',
+    zoneList: '/es/mundo/zonas',
     about: '/es/acerca-de',
   },
 };
@@ -54,6 +62,8 @@ export const REDIRECTS: Record<string, string> = {
   '/es/magias': PATHS.es.spellList,
   '/en/enemies': PATHS.en.enemyList,
   '/es/enemigos': PATHS.es.enemyList,
+  '/en/world': PATHS.en.map,
+  '/es/mundo': PATHS.es.map,
   // The addresses of the previous versions of the site.
   '/en/spells/best-in-slot': PATHS.en.best,
   '/junctions': PATHS.en.spellList,

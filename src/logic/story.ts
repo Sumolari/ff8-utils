@@ -36,6 +36,22 @@ export const isStoryPoint = (value: unknown): value is number =>
 export const nextPoint = (story: number) =>
   ALL_POINTS.find((point) => point > story) ?? Number.POSITIVE_INFINITY;
 
+/** A part of the story. It ends immediately before the second value, or at the end of the game. */
+export type Period = [from: number, until?: number];
+export type StoryState = 'now' | 'later' | 'gone';
+
+/** If the player can find something between the story point and the next one. */
+export const stateAt = (periods: Period[], story: number): StoryState => {
+  const next = nextPoint(story);
+  const isNow = periods.some(
+    ([from, until = Infinity]) => from < next && until > story,
+  );
+  if (isNow) return 'now';
+  return periods.some(([from]) => from >= next) || !periods.length
+    ? 'later'
+    : 'gone';
+};
+
 interface BattleStory {
   /** The point of the story with the battle. */
   point: number;

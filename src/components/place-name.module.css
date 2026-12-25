@@ -1,0 +1,45 @@
+.thumbnail {
+  --width: var(--place-width, 48px);
+
+  flex: none;
+  width: var(--width);
+  aspect-ratio: 8 / 5;
+  background:
+    url("/pictures/zones.webp") calc(var(--column) * -1 * var(--width))
+    calc(var(--row) * -0.625 * var(--width)) /
+    calc(var(--columns) * var(--width)) auto no-repeat #0c0c0c;
+  box-shadow: 0 0 0 1px #6e6e6e;
+}
+
+.thumbnail[data-hidden] {
+  background: #0c0c0c;
+}
+
+:global(.hidden-name).hidden {
+  display: inline-block;
+  width: 126px;
+  vertical-align: middle;
+}
+
+.reveal {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--text-dim);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: currentcolor;
+  }
+
+  .reveal:hover .hidden {
+    outline: 1px solid var(--accent);
+  }
+}

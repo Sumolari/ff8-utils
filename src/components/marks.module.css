@@ -1,0 +1,115 @@
+.exit[data-placed] {
+  position: absolute;
+  top: calc(50% + (var(--y) - var(--cy)) * var(--unit));
+  left: calc(50% + (var(--x) - var(--cx)) * var(--unit));
+  translate: -50% -50%;
+}
+
+.marks {
+  composes: placed from "./stage.module.css";
+
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  width: max-content;
+}
+
+.marks:has([data-selected]) {
+  z-index: 3;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.mark::before {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #160c2c;
+  border-radius: 50%;
+  background: #d9b8ff;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 0 8px 3px #b67bff99;
+  content: "";
+}
+
+.mark[data-dim]::before {
+  background: #8c8c8c;
+  box-shadow: 0 0 0 1px #d2d2d2;
+}
+
+.mark[data-selected]::before {
+  background: var(--selected);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px #000,
+    0 0 0 7px var(--selected);
+}
+
+/* A map of all the world has space for one mark in each square. */
+[data-far] .marks:not(:has([data-selected])) > :not(:first-child),
+[data-far] .marks:has([data-selected]) > :not([data-selected]) {
+  display: none;
+}
+
+.name {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 28px;
+  translate: 0 -50%;
+  padding: 2px 8px;
+  border: 1px solid var(--selected);
+  background: rgb(0 0 0 / 0.87);
+  white-space: nowrap;
+
+  &[data-flipped] {
+    right: 28px;
+    left: auto;
+  }
+}
+
+.mark:not([data-selected][data-named], :hover) > .name {
+  visibility: hidden;
+}
+
+.mark:hover {
+  z-index: 2;
+}
+
+.marks:hover {
+  z-index: 4;
+}
+
+/* A letter at the edge of a picture that does not move is always complete. */
+[data-still] > .exit[data-placed] {
+  top: clamp(14px, 50% + (var(--y) - var(--cy)) * var(--unit), 100% - 14px);
+  left: clamp(14px, 50% + (var(--x) - var(--cx)) * var(--unit), 100% - 14px);
+}
+
+.exit {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #111;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+  color: #111;
+  font-size: 17px;
+  line-height: 1;
+  text-shadow: none;
+}
+
+@media (hover: hover) {
+  .mark:hover::before {
+    outline: 2px solid var(--selected);
+    outline-offset: 3px;
+  }
+}

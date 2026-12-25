@@ -135,3 +135,20 @@ test('the resistances and the levels of an enemy are not cut', async ({
   const picture = await model.boundingBox();
   expect(hp && hp.x + hp.width).toBeLessThan(picture?.x ?? 0);
 });
+
+for (const path of [PATHS.en.spellList, PATHS.en.enemyList])
+  test(`only the sorted column of ${path} has a line`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    const lines = () =>
+      page
+        .getByRole('columnheader')
+        .evaluateAll(
+          (all) =>
+            all.filter((cell) => getComputedStyle(cell).boxShadow !== 'none')
+              .length,
+        );
+    expect(await lines()).toBe(0);
+    await page.getByRole('button', { name: 'STR' }).tap();
+    expect(await lines()).toBe(1);
+  });

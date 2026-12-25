@@ -1,0 +1,105 @@
+.table {
+  width: 100%;
+  margin-top: 4px;
+  border-spacing: 0;
+}
+
+.table thead th {
+  color: var(--text-dim);
+  font-size: 16px;
+  text-align: left;
+}
+
+.table :is(th, td) {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid #5a5a5a;
+  vertical-align: top;
+}
+
+.table :is(td, thead th):last-child {
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table td:nth-child(2) {
+  color: var(--text-dim);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid #8a8a8a;
+  color: var(--text-dim);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.weapons {
+  --weapon-size: 56px;
+}
+
+.table tr[data-current] td {
+  background: var(--selected-row);
+}
+
+/* The name of the character stays at the top while its weapons scroll. */
+.character th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 0;
+  background: #1b1b1b;
+  text-align: left;
+}
+
+.character th > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.character small {
+  color: var(--text-weak);
+  font-size: 15px;
+}
+
+.portrait,
+.noPortrait {
+  width: 24px;
+  height: 36px;
+}
+
+.noPortrait {
+  flex: none;
+  border: 1px solid #4a4a4a;
+  background: #0c0c0c;
+}
+
+.show {
+  margin-left: auto;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid #8a8a8a;
+  font-size: 16px;
+}
+
+@media (width < 480px) {
+  .weapons {
+    --weapon-size: 40px;
+  }
+
+  .table:not(.weapons) :is(td, th):nth-child(2) {
+    display: none;
+  }
+}

@@ -20,7 +20,7 @@ import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import spanishNames from './output/names.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
 import { GIVER_MODELS, itemNames, siteItems } from './site-items.mts';
-import { sitePlaces } from './site-places.mts';
+import { enemyPlaces, sitePlaces } from './site-places.mts';
 import storyNames from './story-names.json' with { type: 'json' };
 import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
@@ -247,6 +247,15 @@ export function siteFiles(): Record<string, object> {
     ids.map((id) => [slug(ENEMY_NAMES[id].en), siteEnemy(id)]),
   );
   const all = Object.values(enemies);
+  const places = Object.fromEntries(
+    ids.map((id) => {
+      const { appearances: found, periods } = siteEnemy(id);
+      return [
+        slug(ENEMY_NAMES[id].en),
+        found.length ? enemyPlaces(id, periods ?? [[found[0][0]]]) : [],
+      ];
+    }),
+  );
   const behaviors = siteScripts();
   const inScripts = scriptObjects(Object.values(behaviors));
   const {
@@ -261,6 +270,7 @@ export function siteFiles(): Record<string, object> {
     ...shops.shops,
     ...gifts.gifts,
     ...gifts.gifts.flatMap((gift) => gift.items),
+    ...Object.values(places).flat(),
   ].flatMap((entry) => entry.periods ?? []);
   const cards = new Set([
     ...all.flatMap((enemy) => enemy.cards),
@@ -322,6 +332,7 @@ export function siteFiles(): Record<string, object> {
   });
   return {
     'src/data/enemies.json': enemies,
+    'src/data/enemy-places.json': places,
     'src/data/enemy-scripts.json': behaviors,
     'src/data/zones.json': zones,
     'src/data/points.json': drawPoints,

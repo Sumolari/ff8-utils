@@ -1,0 +1,133 @@
+.kind {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+}
+
+.later {
+  color: var(--text-dim);
+}
+
+.facts dd::first-letter {
+  text-transform: uppercase;
+}
+
+.facts dd {
+  display: block;
+}
+
+.facts > :nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  & i {
+    width: 18px;
+    height: 18px;
+    color: var(--text-soft);
+  }
+
+  & small {
+    margin-left: 2px;
+    font-size: 15px;
+  }
+}
+
+.gifts {
+  display: grid;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.gifts small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.gifts > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.gifts dl {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 2px 8px;
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 21px;
+}
+
+.gifts dt {
+  color: var(--text-dim);
+}
+
+.gifts dd {
+  margin: 0;
+}
+
+.when ul {
+  margin: 0;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.others {
+  min-height: 24px;
+}
+
+@media (hover: hover) {
+  .who:hover > :last-child,
+  .others:hover {
+    color: var(--accent);
+    text-decoration-color: currentcolor;
+  }
+}
+
+.refinements {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.refinements li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+}
+
+.refinements small {
+  grid-column: 1 / -1;
+}
+
+.arrow::before {
+  content: "→";
+}
+
+.portrait {
+  width: 22px;
+  height: 24px;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+.noWeapon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  background: #0c0c0c;
+}

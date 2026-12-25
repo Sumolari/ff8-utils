@@ -7,6 +7,7 @@ export interface SearchEntry {
   href: string;
   enemy?: EnemyName;
   zone?: number;
+  item?: number;
 }
 
 /** The kinds of match, from the best one. */

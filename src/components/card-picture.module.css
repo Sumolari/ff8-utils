@@ -1,0 +1,15 @@
+.card {
+  --size: 24px;
+
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  background:
+    url("/pictures/cards.webp") calc(var(--column) * -1 * var(--size))
+    calc(var(--row) * -1 * var(--size)) / calc(11 * var(--size)) auto no-repeat,
+    linear-gradient(#c0e0ff, #304080);
+}
+
+.card[data-hidden] {
+  background: #0c0c0c;
+}

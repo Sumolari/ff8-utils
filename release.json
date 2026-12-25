@@ -41,6 +41,16 @@
       "status": 308
     },
     {
+      "from": "/en/items",
+      "to": "/en/items/list",
+      "status": 308
+    },
+    {
+      "from": "/es/objetos",
+      "to": "/es/objetos/lista",
+      "status": 308
+    },
+    {
       "from": "/en/world",
       "to": "/en/world/map",
       "status": 308

@@ -1,0 +1,74 @@
+.table thead th:not(:first-child, :last-child) {
+  padding: 0;
+  text-align: right;
+}
+
+.table thead button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  justify-content: end;
+}
+
+.table thead [data-sorted] {
+  color: var(--selected-slot);
+  box-shadow: inset 0 -3px 0 var(--selected-slot);
+}
+
+.table tr[data-name] th button {
+  min-height: 56px;
+  white-space: normal;
+}
+
+.name small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.table [data-dim]:not([data-selected], :hover) small {
+  color: inherit;
+}
+
+.table td:not([data-column="ways"]) {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ways {
+  --way: 18px;
+
+  color: var(--text-soft);
+
+  & i {
+    width: var(--way);
+    height: var(--way);
+  }
+}
+
+@media (hover: hover) {
+  .ways > :hover {
+    color: var(--accent);
+  }
+}
+
+@media (width < 700px) {
+  .table tr[data-name] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .table tr[data-name] th button {
+    gap: 12px;
+    min-height: 48px;
+  }
+
+  .table td:not([data-column="price"]) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

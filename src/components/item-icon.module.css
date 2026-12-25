@@ -1,0 +1,105 @@
+/* The icons of the types of items and of the ways to get them. */
+.icon {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentcolor;
+  mask: var(--image) center / contain no-repeat;
+}
+
+.icon[data-icon="recovery"] {
+  --image: url("./icons/item-recovery.svg");
+
+  color: #7ee0a0;
+}
+
+.icon[data-icon="battle"] {
+  --image: url("./icons/item-battle.svg");
+
+  color: #ff9d8a;
+}
+
+.icon[data-icon="gf"] {
+  --image: url("./icons/item-gf.svg");
+
+  color: #c9a2ff;
+}
+
+.icon[data-icon="gfAbility"] {
+  --image: url("./icons/item-gf-ability.svg");
+
+  color: #c9a2ff;
+}
+
+.icon[data-icon="ammo"] {
+  --image: url("./icons/item-ammo.svg");
+
+  color: #ffd27a;
+}
+
+.icon[data-icon="material"] {
+  --image: url("./icons/item-material.svg");
+
+  color: #d9b48a;
+}
+
+.icon[data-icon="blueMagic"] {
+  --image: url("./icons/item-blue-magic.svg");
+
+  color: #7fb8ff;
+}
+
+.icon[data-icon="compatibility"] {
+  --image: url("./icons/item-compatibility.svg");
+
+  color: #ff9ecb;
+}
+
+.icon[data-icon="attribute"] {
+  --image: url("./icons/item-attribute.svg");
+
+  color: #9fe0f0;
+}
+
+.icon[data-icon="magazine"] {
+  --image: url("./icons/item-magazine.svg");
+
+  color: #e6e6e6;
+}
+
+.icon[data-icon="special"] {
+  --image: url("./icons/item-special.svg");
+
+  color: #ffe25a;
+}
+
+.icon[data-icon="spell"] {
+  --image: url("./icons/item-spell.svg");
+
+  color: #a6e3ff;
+}
+
+.icon[data-icon="shop"] {
+  --image: url("./icons/source-shop.svg");
+}
+
+.icon[data-icon="mug"] {
+  --image: url("./icons/source-mug.svg");
+}
+
+.icon[data-icon="drop"] {
+  --image: url("./icons/source-drop.svg");
+}
+
+.icon[data-icon="refine"] {
+  --image: url("./icons/source-refine.svg");
+}
+
+.icon[data-icon="gift"] {
+  --image: url("./icons/source-gift.svg");
+}
+
+.icon[data-icon="weapons"] {
+  --image: url("./icons/source-weapons.svg");
+}

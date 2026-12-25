@@ -123,13 +123,14 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
 
 `thumbnails.mts` draws `public/models/thumbnails.webp` and `public/models/characters.webp` from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
 
 `pictures.mts` makes the WebP images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, a small version of it, the world map and one image each for the thumbnails of the zones, the weapons and the cards. `extract.mts` must run first, because Git ignores its pictures. A unit test compares the names and the sizes of the images.
 
 - `item-sources.mts` has the shops, the persons and the places that give items: the field, the periods and the texts. The scripts of the discs are the source of these data. `site-items.mts` joins them with the prices, the refinements and the weapons, and makes `items.json`, `shops.json` and `gifts.json`. `site.mts` also makes a 3D model for each person in `public/models/characters`, with `characters.mts`.
+- `enemy-places.mts` finds the zones and the parts of the story in which each enemy appears in random battles. `random-battles.mts` gives the story values of each field with random battles: the scripts start them with the instruction `0x6b` and stop them with `0x6c`. A field without these instructions always has battles. In Balamb Garden, the variable 479 also starts and stops them.
 - The filter **Available** of the items uses the shops, the enemies and the gifts. It does not include the refinement, because that needs an ability.
 - The English descriptions of the items are translations of the Spanish texts. The English names of the weapons and of the menu abilities are not checked on an English disc.
 - The disc has only the Spanish names. The English names are in `english-names.json`. They come from [IfritEnhanced](https://github.com/HobbitDur/IfritEnhanced), and some have a note to make them different, for example "(1st battle)".

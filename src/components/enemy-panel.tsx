@@ -28,9 +28,11 @@ import { EffectIcon } from './effect-icons';
 import { EnemyLabel } from './enemy-label';
 import { EnemyLevel } from './enemy-level';
 import { EnemyModel, NoEnemyModel } from './enemy-model';
+import { EnemyPlacesList } from './enemy-places';
 import { EnemyScript } from './enemy-script';
 import { EnemyStory } from './enemy-story';
 import { InfoTip } from './info-tip';
+import { ItemLink } from './item-name';
 import { useFormats, useMessages, usePage } from './messages-context';
 
 /** The details of the enemy that the user points at or touches. The phone shows them in a dialog. */
@@ -52,7 +54,7 @@ export function EnemyPanel() {
 export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
   const { language, messages } = usePage();
   const { formatNumber } = useFormats();
-  const { cards, guardianForces, items, script, spells, stats, ui } = messages;
+  const { cards, guardianForces, script, spells, stats, ui } = messages;
   const data = ENEMIES[enemy];
   const levels = enemyLevels(enemy);
   const allLevels = enemyLevelsForAnyParty(enemy);
@@ -72,7 +74,11 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
     );
   const nameOfItem = ([item, smallest, largest]: [number, number, number]) => {
     const amount = smallest === largest ? smallest : `${smallest}–${largest}`;
-    return `${(items as Record<string, string>)[item]} ×${amount}`;
+    return (
+      <>
+        <ItemLink id={item} /> ×{amount}
+      </>
+    );
   };
   const nameOfCard = (card: number) => (cards as Record<string, string>)[card];
   const elements = Object.entries(data.elements) as [Element, number][];
@@ -179,6 +185,11 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
           <Group title={ui.enemyStory} hint={ui.enemyStoryHint}>
             <EnemyStory enemy={enemy} />
           </Group>
+          {!isHidden && (
+            <Group title={ui.enemyPlaces} hint={ui.enemyPlacesHint}>
+              <EnemyPlacesList key={enemy} enemy={enemy} />
+            </Group>
+          )}
           {!isHidden && (
             <Group title={script.title} hint={script.hint}>
               <EnemyScript

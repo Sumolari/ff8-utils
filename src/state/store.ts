@@ -13,6 +13,14 @@ import {
   type Situation,
 } from '@/logic/enemies';
 import {
+  type Gift,
+  type ItemColumn,
+  type ItemFilter,
+  isCardLater,
+  isItemLater,
+  type StorySource,
+} from '@/logic/items';
+import {
   type Junctions,
   place,
   release,
@@ -20,6 +28,7 @@ import {
   type Target,
 } from '@/logic/junctions';
 import { averageLevel } from '@/logic/levels';
+import { type Shop, type ShopFilter, shopOf } from '@/logic/shops';
 import {
   type BuilderTab,
   groupOfStat,
@@ -32,10 +41,13 @@ import {
 import { ALL_SPELLS } from '@/logic/spells';
 import {
   type Character,
+  isCharacterLater,
   isDiscStart,
   LAST_POINT,
   PARTY_SIZE,
+  type Period,
   partiesAt,
+  stateAt,
 } from '@/logic/story';
 import {
   type Area,
@@ -87,12 +99,19 @@ export const spellDetail = createDetail<SpellName>(layout);
 export const enemyDetail = createDetail<EnemyName>(layout);
 export const pointDetail = createDetail<number>(layout);
 export const zoneDetail = createDetail<number>(layout);
+export const itemDetail = createDetail<number>(layout);
+/** The number of the shop. */
+export const shopDetail = createDetail<number>(layout);
+/** The weapon to which a link goes. */
+export const linkedWeapon = signal<number | null>(null);
 /** The picture of a zone to which a link goes. */
 export const linkedScene = signal<string | null>(null);
 /** The map shows points and zones, for example "point-10" and "zone-93". */
 export const mapDetail = createDetail<string>(layout);
 export const pointFilter = signal<PointFilter>('all');
 export const zoneFilter = signal<ZoneFilter>('all');
+export const itemFilter = signal<ItemFilter>('all');
+export const shopFilter = signal<ShopFilter>('all');
 export const MAP_LAYERS = ['zones', 'points', 'entrances', 'enemies'] as const;
 export type MapLayer = (typeof MAP_LAYERS)[number];
 const FIRST_LAYERS: MapLayer[] = ['zones', 'points'];
@@ -100,16 +119,27 @@ export const mapLayers = signal<ReadonlySet<MapLayer>>(new Set(FIRST_LAYERS));
 /** The tablet shows only the group of the shown stat. */
 export const spellSort = createSort<Stat>(BaseStat.hp);
 export const enemySort = createSort<EnemyColumn>(BaseStat.hp);
+export const itemSort = createSort<ItemColumn>('price');
 export const settingsOpen = signal(false);
 export const storyPickerOpen = signal(false);
 /** The events with a name that the user wanted to see. */
 export const revealedEvents = signal<ReadonlySet<number>>(new Set());
 export const revealedEnemies = signal<ReadonlySet<EnemyName>>(new Set());
 export const revealedZones = signal<ReadonlySet<number>>(new Set());
+/** The other things that the user wanted to see, for example "item-7" or "shop-2". */
+export const revealedNames = signal<ReadonlySet<string>>(new Set());
 export const menuOpen = signal(false);
 export const searchOpen = signal(false);
 export const modelOpen = signal(false);
 export const modelEnemy = signal<EnemyName | null>(null);
+
+/** The dialogs with more information about a source of an item. */
+export type SourceInfo = { item: number } & (
+  | { type: 'periods'; source: StorySource }
+  | { type: 'giver' | 'others'; gift: Gift }
+);
+export const sourceInfo = signal<SourceInfo | null>(null);
+export const sourceOpen = signal(false);
 
 /** A large picture of a place, or a large map of the world with some points. */
 export type Viewer =
@@ -199,7 +229,8 @@ export const hasRevealed = computed(
   () =>
     revealedEvents.value.size +
       revealedEnemies.value.size +
-      revealedZones.value.size >
+      revealedZones.value.size +
+      revealedNames.value.size >
     0,
 );
 export const hideRevealed = () =>
@@ -207,10 +238,44 @@ export const hideRevealed = () =>
     revealedEvents.value = new Set();
     revealedEnemies.value = new Set();
     revealedZones.value = new Set();
+    revealedNames.value = new Set();
   });
 export const revealZone = (id: number) => {
   revealedZones.value = new Set([...revealedZones.value, id]);
 };
+export type SecretKind = 'item' | 'shop' | 'gift' | 'character' | 'card';
+const keyOf = (kind: SecretKind, id: string | number) => `${kind}-${id}`;
+export const isSecretKey = (value: unknown): value is string =>
+  typeof value === 'string' && /^(item|shop|gift|character|card)-/.test(value);
+const isSecret = (kind: SecretKind, id: string | number) =>
+  !showSpoilers.value && !revealedNames.value.has(keyOf(kind, id));
+const isLater = (periods: Period[]) =>
+  stateAt(periods, storyPoint.value) === 'later';
+
+export const isItemHidden = (id: number) =>
+  isSecret('item', id) && isItemLater(id, storyPoint.value);
+export const isCardHidden = (id: number) =>
+  isSecret('card', id) && isCardLater(id, storyPoint.value);
+export const isCharacterHidden = (name: Character) =>
+  isSecret('character', name) && isCharacterLater(name, storyPoint.value);
+/** A shop of a dream opens before the story reaches its place, whose name is still a spoiler. */
+export const isShopHidden = ({ number, periods, zone }: Shop) =>
+  isSecret('shop', number) && (isLater(periods) || isZoneHidden(zone));
+export const isGiftHidden = ({ id }: Gift, periods: Period[]) =>
+  isSecret('gift', id) && isLater(periods);
+
+/** A shop or a gift shows also its zone. */
+export const revealSecret = (
+  kind: SecretKind,
+  id: string | number,
+  zone?: number,
+) =>
+  batch(() => {
+    revealedNames.value = new Set([...revealedNames.value, keyOf(kind, id)]);
+    if (zone !== undefined && isZoneHidden(zone)) revealZone(zone);
+  });
+export const revealShop = (number: number) =>
+  revealSecret('shop', number, shopOf(number).zone);
 const HIDDEN_ENEMY = 'hidden-';
 /** The part of a link that names an enemy. The browser shows it, so it does not reveal a hidden enemy. */
 export const enemyHash = (enemy: EnemyName) =>
@@ -284,6 +349,9 @@ export const closeTemporary = () =>
     pointDetail.open.value = false;
     zoneDetail.open.value = false;
     mapDetail.open.value = false;
+    itemDetail.open.value = false;
+    shopDetail.open.value = false;
+    sourceOpen.value = false;
     viewerOpen.value = false;
     settingsOpen.value = false;
     storyPickerOpen.value = false;
@@ -302,6 +370,12 @@ export const openModel = (enemy: EnemyName) =>
   batch(() => {
     modelEnemy.value = enemy;
     modelOpen.value = true;
+  });
+
+export const openSource = (next: SourceInfo) =>
+  batch(() => {
+    sourceInfo.value = next;
+    sourceOpen.value = true;
   });
 
 export const openViewer = (next: Viewer) =>
@@ -487,6 +561,9 @@ export const resetStore = () =>
     hideRevealed();
     pointFilter.value = 'all';
     zoneFilter.value = 'all';
+    itemFilter.value = 'all';
+    shopFilter.value = 'all';
+    linkedWeapon.value = null;
     mapLayers.value = new Set(FIRST_LAYERS);
     mapTarget.value = null;
     linkedScene.value = null;
@@ -498,8 +575,11 @@ export const resetStore = () =>
       pointDetail,
       zoneDetail,
       mapDetail,
+      itemDetail,
+      shopDetail,
       spellSort,
       enemySort,
+      itemSort,
     ])
       state.reset();
     closeTemporary();

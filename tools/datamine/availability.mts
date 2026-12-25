@@ -354,6 +354,8 @@ export const LAST_RULES: LastRule[] = [
 
 interface Period {
   enemies: number[];
+  /** The places of the enemies in this period. */
+  fields: RegExp;
   first: Rule;
   /** The first story value after the period. */
   last: Rule;
@@ -367,54 +369,90 @@ export const PERIODS: Period[] = [
   /** The discs do not prove that the soldiers leave the mountain of Dollet after the mission. */
   {
     enemies: [71],
+    fields: /^do/,
     first: at(65, 'dosea_2'),
     last: at(125, 'doan1_2'),
   },
   {
     enemies: [72],
+    fields: /^do/,
     first: at(92, 'doopen_2'),
     last: at(125, 'doan1_2'),
   },
   {
     enemies: [71, 72],
+    fields: /^ti/,
     first: at(245, 'tiagit4'),
     last: at(290, 'tigate1'),
   },
   {
     enemies: [22, 26, 78, 79],
+    fields: /^(cd|eb)/,
     first: at(290, 'tigate1'),
     last: GALBADIA,
   },
-  { enemies: [1, 8, 72], first: at(427, 'gpgmn1'), last: PRISON_END },
+  {
+    enemies: [1, 8, 72],
+    fields: /^gp/,
+    first: at(427, 'gpgmn1'),
+    last: PRISON_END,
+  },
   {
     enemies: [7, 71, 72],
+    fields: /^g[dm]/,
     first: at(457, 'gmtika1'),
     last: at(483, 'gmpark1'),
   },
   {
     enemies: [7, 8, 71, 72],
+    fields: /^fh/,
     first: at(643, 'fhpara11'),
     last: at(651, 'fhtown24'),
   },
-  { enemies: [71], first: GARDEN, last: at(760, 'bchtl1a') },
+  {
+    enemies: [71],
+    fields: /^bc/,
+    first: GARDEN,
+    last: at(760, 'bchtl1a'),
+  },
   {
     enemies: [1, 7, 71, 72],
+    fields: /^(bg|gg)/,
     first: at(858, 'bgsido_4'),
     last: at(895, 'ggwitch2'),
   },
   /** A dream. Its only entrance from the present is open at 1750. */
-  { enemies: [22, 26, 78, 79], first: ESTHAR, last: at(1900, 'embind2') },
+  {
+    enemies: [22, 26, 78, 79],
+    fields: /^(cd|eb)/,
+    first: ESTHAR,
+    last: at(1900, 'embind2'),
+  },
   {
     enemies: [1, 7, 71, 72],
+    fields: /^e[cm]/,
     first: at(2300, 'emlabo1'),
     last: at(2502, 'efbig1'),
   },
   {
     enemies: [1, 7, 71, 72],
+    fields: /^eb/,
     first: { from: 3800, proof: { entrance: 'ebinto1' } },
     last: DISC_4,
   },
 ];
+
+/** The parts of the story with an enemy in a field, if it comes back in several parts of the story. */
+export function periodsInField(
+  enemy: number,
+  field: string,
+): [from: number, until: number][] | undefined {
+  const several = PERIODS.filter(({ enemies }) => enemies.includes(enemy));
+  if (!several.length) return undefined;
+  return several
+    .filter(({ fields }) => fields.test(field))
+    .map(({ first, last }) => [first.from, last.from]);
+}
 
 /** The parts of the story with an enemy, or nothing if the player can always find it after the first one. */
 export function periodsOf(

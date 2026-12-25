@@ -23,7 +23,8 @@ export function DetailSheet<Name extends string | number>({
   return (
     <Dialog open={detail.open} label={title} class="sheet">
       <Window title={title} class={styles.window}>
-        <div class={styles.body} data-scroll="y">
+        {/* Safari keeps the shadows of the previous entry if the area is the same element. */}
+        <div key={name} class={styles.body} data-scroll="y">
           {children(name)}
         </div>
         <button

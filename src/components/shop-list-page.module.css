@@ -1,0 +1,40 @@
+/* The phone shows the picture at the left, and the name above the place. */
+@media (width < 700px) {
+  .table tr[data-name] {
+    grid-template:
+      "picture name state" auto
+      "picture place state" auto / 48px minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .table tr[data-name] th {
+    grid-area: name;
+  }
+
+  .table [data-column="place"],
+  .table [data-column="place"] > span {
+    display: contents;
+  }
+
+  .table [data-column="place"] > span > :first-child {
+    grid-area: picture;
+  }
+
+  .table [data-column="place"] > span > :last-child {
+    grid-area: place;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .table [data-column="state"] {
+    grid-area: state;
+  }
+
+  .table [data-column="sells"] {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

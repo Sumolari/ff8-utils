@@ -1,0 +1,10 @@
+.weapon {
+  --size: var(--weapon-size, 48px);
+
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  background:
+    url("/pictures/weapons.webp") calc(var(--column) * -1 * var(--size))
+    calc(var(--row) * -1 * var(--size)) / calc(7 * var(--size)) auto no-repeat;
+}

@@ -10,6 +10,7 @@
   "sections": {
     "spells": "Spells",
     "enemies": "Enemies",
+    "items": "Items",
     "world": "World",
     "about": "About"
   },
@@ -19,13 +20,16 @@
     "best": "Best junctions",
     "pointList": "Draw points",
     "enemyList": "Enemies list",
+    "itemList": "Items list",
+    "shopMatrix": "Where to buy",
     "map": "Map",
     "zoneList": "Zones list",
+    "shopList": "Shops",
     "about": "About"
   },
   "about": {
     "tool": "The tool",
-    "purpose": "This tool is a reference for Final Fantasy VIII. You can compare all the spells, find the best spell for each stat, build a full set of junctions, see the data of the enemies, and explore the map, the zones and the draw points.",
+    "purpose": "This tool is a reference for Final Fantasy VIII. You can compare all the spells, find the best spell for each stat, build a full set of junctions, see the data of the enemies, find where to get each item, and explore the map, the zones, the shops and the draw points.",
     "fanProject": "It is a fan project. Its source code is on {repository}.",
     "sourceCode": "Source code",
     "credits": "Credits",
@@ -104,7 +108,7 @@
     "helpPhone": "Touch a stat, then a spell. Hold a spell to compare.",
     "breadcrumb": "Breadcrumb",
     "search": "Search",
-    "searchHint": "Search for a page, a spell, an enemy or a zone",
+    "searchHint": "Search for a page, a spell, an enemy, an item or a place",
     "searchResults": "Results",
     "searchCount": "{count} results",
     "noResults": "There are no results for “{query}”.",
@@ -132,6 +136,11 @@
     "enemyData": "Weaknesses and items",
     "enemyStory": "Story points",
     "enemyStoryHint": "The points of the story at which you can find the enemy. A line joins the first and the last point of a period.",
+    "enemyPlaces": "Where it appears",
+    "enemyPlacesHint": "The places with random battles against this enemy. For the places on the map, the small text is the terrain.",
+    "noRandomBattles": "This enemy does not appear in random battles.",
+    "showAllPlaces": "Show all {count} places",
+    "showFewerPlaces": "Show fewer places",
     "from": "From",
     "until": "Until",
     "showModel": "Show the 3D model of {enemy}",
@@ -154,7 +163,7 @@
     "resetSpoilers": "Reset spoilers",
     "moreInformation": "More information",
     "moreInformationAbout": "More information: {title}",
-    "spoilersHint": "Without spoilers, the names of the story events, of the enemies and of the places that come later are hidden. \"Reset spoilers\" hides again the names that you showed.",
+    "spoilersHint": "Without spoilers, the names of the events, enemies, places, characters and items that come later in the story are hidden. \"Reset spoilers\" hides again the names that you showed.",
     "story": "Story point",
     "storyHint": "The site shows only what you can find until this point.",
     "lastBattle": "Before the last battle",
@@ -631,11 +640,6 @@
     "enemies": "Enemies",
     "noEnemies": "There are no enemies in this zone.",
     "items": "Items",
-    "shopsAndCards": "Shops and cards",
-    "shopCount": {
-      "one": "{count} screen with a shop",
-      "other": "{count} screens with a shop"
-    },
     "playerCount": {
       "one": "{count} card player",
       "other": "{count} card players"
@@ -678,7 +682,11 @@
     "regionEnemies": "Enemies in this region",
     "newEnemies": "Later in the story",
     "newEnemiesHint": "From: {event}. They replace the other enemies, except on rock.",
-    "selection": "Selection"
+    "selection": "Selection",
+    "now": "Now: {event}",
+    "nowMark": "(now)",
+    "shops": "Shops",
+    "cards": "Cards"
   },
   "areas": {
     "balambGarden": "Balamb Garden",
@@ -714,5 +722,169 @@
     "rock": "rock",
     "slope": "slope",
     "track": "railway"
+  },
+  "itemTexts": {
+    "item": "Item",
+    "data": "Data of the item",
+    "noItem": "No item selected",
+    "noItemMouse": "Point at an item to see its details here.",
+    "noItemTouch": "Touch an item to see its details here.",
+    "filters": {
+      "all": "All",
+      "recovery": "Recovery",
+      "battle": "Battle",
+      "gf": "GF",
+      "ammo": "Ammo",
+      "material": "Materials",
+      "blueMagic": "Blue Magic",
+      "attribute": "Stats",
+      "magazine": "Magazines",
+      "available": "Available"
+    },
+    "kinds": {
+      "recovery": "Recovery",
+      "battle": "Battle",
+      "gf": "GF",
+      "gfAbility": "GF abilities",
+      "ammo": "Ammo",
+      "material": "Materials",
+      "blueMagic": "Blue Magic",
+      "compatibility": "GF compatibility",
+      "attribute": "Stats",
+      "magazine": "Magazines",
+      "special": "Special"
+    },
+    "users": {
+      "recovery": "Characters",
+      "battle": "Characters",
+      "gf": "GFs",
+      "gfAbility": "GFs",
+      "ammo": "Irvine",
+      "material": "Nobody",
+      "blueMagic": "Quistis",
+      "compatibility": "Characters",
+      "attribute": "Characters",
+      "magazine": "Party",
+      "special": "Party"
+    },
+    "columns": {
+      "price": "Buy",
+      "sellPrice": "Sell"
+    },
+    "sortBy": {
+      "price": "Sort by the price to buy",
+      "sellPrice": "Sort by the price to sell"
+    },
+    "ways": "How to get it",
+    "sources": {
+      "shop": "Shop",
+      "mug": "Mug",
+      "drop": "Drop",
+      "refine": "Refine",
+      "gift": "Gift"
+    },
+    "actions": {
+      "shop": "Buy",
+      "mug": "Mug",
+      "drop": "Drop",
+      "gift": "Gift"
+    },
+    "gil": "{amount} G",
+    "price": "Price to buy",
+    "sellPrice": "Price to sell",
+    "notSold": "Not for sale",
+    "user": "Used by",
+    "usedIn": "Used in",
+    "places": {
+      "menu": "menu",
+      "battle": "battle",
+      "weapons": "weapon upgrades",
+      "refinement": "refinement"
+    },
+    "when": "When you can get it",
+    "whenOf": "{action}: all the periods",
+    "yourPoint": "Your story point: {event}",
+    "hiddenEdge": "Disc {disc}, hidden event",
+    "buyAt": "Buy at",
+    "giftOrFind": "Gift or find",
+    "mugFrom": "Mug from",
+    "dropFrom": "Dropped by",
+    "refineFrom": "Refine from",
+    "refineInto": "Refine into",
+    "weapons": "Weapon upgrades",
+    "noSource": "The data of the discs has no way to get this item.",
+    "who": "Who",
+    "where": "Where",
+    "whenShort": "When",
+    "how": "How",
+    "amount": "Amount",
+    "once": "{amount}, only once",
+    "always": "{amount} each time",
+    "chance": "Chance: {percent}%",
+    "percent": "{percent}%",
+    "onlyOnce": "Only once",
+    "others": {
+      "all": "You also get other items",
+      "random": "You can also find other items",
+      "one": "You can get a different item instead",
+      "story": "At a different time there is another item"
+    },
+    "othersHints": {
+      "all": "You get all these items at the same time.",
+      "random": "You get only one of these results.",
+      "one": "You get only one of these items.",
+      "story": "The item depends on the point of the story."
+    },
+    "thisItem": "This item",
+    "nothing": "Nothing",
+    "disc": "Disc {disc}",
+    "discs": "Discs {first}–{last}",
+    "ability": "Ability: {ability}",
+    "quantity": "{amount} ×",
+    "into": "becomes",
+    "card": "{name} Card",
+    "hidden": {
+      "item": "Hidden item",
+      "shop": "Hidden shop",
+      "gift": "Hidden gift",
+      "character": "Hidden character",
+      "card": "Hidden card"
+    },
+    "reveal": "Spoiler: select it to show it.",
+    "show": "Show",
+    "showCharacter": "Spoiler: show this character",
+    "noEntries": "This list has no items at this point of the story."
+  },
+  "shopTexts": {
+    "shop": "Shop",
+    "data": "Data of the shop",
+    "noShop": "No shop selected",
+    "noShopMouse": "Point at a shop to see its details here.",
+    "noShopTouch": "Touch a shop to see its details here.",
+    "filters": {
+      "all": "All",
+      "items": "Items",
+      "weapons": "Weapon upgrades",
+      "available": "Available now"
+    },
+    "columns": {
+      "place": "Place",
+      "sells": "Sells",
+      "available": "Available"
+    },
+    "itemCount": "{count} items",
+    "weaponCount": "{count} upgrades",
+    "title": "{name}, {area}",
+    "forSale": "Items for sale",
+    "kind": "Type",
+    "price": "Price",
+    "weapon": "Weapon",
+    "items": "Items",
+    "improvements": "Weapon upgrades",
+    "familiar": "Familiar",
+    "withFamiliar": "For sale only with “Familiar”, an ability of the GFs",
+    "always": "Always for sale",
+    "onlyFamiliar": "Only with the ability “Familiar”",
+    "noEntries": "This list has no shops at this point of the story."
   }
 }

@@ -5,9 +5,11 @@ import { connectBrowser } from '@/state/browser';
 import {
   cancelMove,
   enemyDetail,
+  itemDetail,
   mapDetail,
   openSearch,
   pointDetail,
+  shopDetail,
   spellDetail,
   zoneDetail,
 } from '@/state/store';
@@ -19,13 +21,19 @@ import { DetailSheet } from './detail-sheet';
 import { EnemyListPage } from './enemy-list-page';
 import { EnemyModelDialog } from './enemy-model';
 import { EnemyDetails } from './enemy-panel';
+import { ItemListPage } from './item-list-page';
+import { ItemDetails } from './item-panel';
 import { MapEntryDetails, MapPage } from './map-page';
 import { PageContext } from './messages-context';
 import { PointListPage } from './point-list-page';
 import { PointDetails } from './point-panel';
 import { SearchDialog } from './search-dialog';
 import { SettingsDialog } from './settings-dialog';
+import { ShopListPage } from './shop-list-page';
+import { ShopMatrixPage } from './shop-matrix-page';
+import { ShopDetails } from './shop-panel';
 import { PhoneMenu, SiteHeader } from './site-header';
+import { SourceDialog } from './source-dialog';
 import { SpellListPage } from './spell-list-page';
 import { SpellDetails } from './spell-panel';
 import { StoryPicker } from './story-picker';
@@ -40,8 +48,11 @@ const CONTENT = {
   best: BestPage,
   pointList: PointListPage,
   enemyList: EnemyListPage,
+  itemList: ItemListPage,
+  shopMatrix: ShopMatrixPage,
   map: MapPage,
   zoneList: ZoneListPage,
+  shopList: ShopListPage,
   about: AboutPage,
 };
 
@@ -98,6 +109,13 @@ export function App({ language, page: firstPage, messages }: Props) {
       <DetailSheet detail={mapDetail} title={messages.zoneTexts.selection}>
         {(name) => <MapEntryDetails key={name} name={name} />}
       </DetailSheet>
+      <DetailSheet detail={itemDetail} title={messages.itemTexts.item}>
+        {(item) => <ItemDetails key={item} id={item} />}
+      </DetailSheet>
+      <DetailSheet detail={shopDetail} title={messages.shopTexts.shop}>
+        {(shop) => <ShopDetails key={shop} number={shop} />}
+      </DetailSheet>
+      <SourceDialog />
       <EnemyModelDialog />
       <ViewerDialog />
       <p aria-live="polite" class={styles.announcement}>

@@ -1,0 +1,51 @@
+.groups {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.heading > ul {
+  flex: 1;
+  margin: 0;
+}
+
+.state {
+  flex: none;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.groups > [data-state="now"] .state {
+  color: var(--selected);
+}
+
+.groups small {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.groups small::first-letter {
+  text-transform: uppercase;
+}
+
+.more {
+  min-height: 32px;
+  margin-top: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .more:hover {
+    color: var(--accent);
+  }
+}

@@ -1,0 +1,3162 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "kind": "recovery",
+      "price": 100,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 2,
+      "kind": "recovery",
+      "price": 200,
+      "sellPrice": 100,
+      "inMenu": true
+    },
+    {
+      "id": 3,
+      "kind": "recovery",
+      "price": 500,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 4,
+      "kind": "recovery",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 5,
+      "kind": "recovery",
+      "price": 5000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 6,
+      "kind": "recovery",
+      "price": 10000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 7,
+      "kind": "recovery",
+      "price": 500,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 8,
+      "kind": "recovery",
+      "price": 10000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 9,
+      "kind": "recovery",
+      "price": 50000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 10,
+      "kind": "recovery",
+      "price": 100000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 11,
+      "kind": "recovery",
+      "price": 100,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 12,
+      "kind": "recovery",
+      "price": 100,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 13,
+      "kind": "recovery",
+      "price": 100,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 14,
+      "kind": "recovery",
+      "price": 100,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 15,
+      "kind": "recovery",
+      "price": 100,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 16,
+      "kind": "recovery",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 17,
+      "kind": "recovery",
+      "price": 2000,
+      "sellPrice": 1000,
+      "inMenu": true
+    },
+    { "id": 18, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 19, "kind": "battle", "price": 10000, "sellPrice": 5000 },
+    { "id": 20, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 21, "kind": "battle", "price": 20000, "sellPrice": 10000 },
+    { "id": 22, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 23, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 24, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 25, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 26, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 27, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 28, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 29, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 30, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 31, "kind": "battle", "price": 10, "sellPrice": 5 },
+    { "id": 32, "kind": "battle", "price": 10, "sellPrice": 5 },
+    {
+      "id": 33,
+      "kind": "recovery",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 34,
+      "kind": "recovery",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 35,
+      "kind": "recovery",
+      "price": 1800,
+      "sellPrice": 450,
+      "inMenu": true
+    },
+    { "id": 36, "kind": "gf", "price": 200, "sellPrice": 50, "inMenu": true },
+    { "id": 37, "kind": "gf", "price": 600, "sellPrice": 150, "inMenu": true },
+    { "id": 38, "kind": "gf", "price": 1000, "sellPrice": 250, "inMenu": true },
+    { "id": 39, "kind": "gf", "price": 500, "sellPrice": 125, "inMenu": true },
+    { "id": 40, "kind": "gf", "price": 100, "sellPrice": 25, "inMenu": true },
+    { "id": 41, "kind": "gf", "price": 1000, "sellPrice": 250, "inMenu": true },
+    {
+      "id": 42,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 43,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 44,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 45,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 46,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 47,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 48,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 49,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 50,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 51,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 52,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 53,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 54,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 55,
+      "kind": "gfAbility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    {
+      "id": 56,
+      "kind": "gfAbility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    {
+      "id": 57,
+      "kind": "gfAbility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    {
+      "id": 58,
+      "kind": "gfAbility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    {
+      "id": 59,
+      "kind": "gfAbility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    {
+      "id": 60,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 61,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 62,
+      "kind": "gfAbility",
+      "price": 10000,
+      "sellPrice": 2500,
+      "inMenu": true
+    },
+    {
+      "id": 63,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 64,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 65,
+      "kind": "gfAbility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    {
+      "id": 66,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 67,
+      "kind": "gfAbility",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 68,
+      "kind": "gfAbility",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 69,
+      "kind": "gfAbility",
+      "price": 2000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 70,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 71,
+      "kind": "gfAbility",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 72,
+      "kind": "gfAbility",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 73,
+      "kind": "gfAbility",
+      "price": 2000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 74,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 75,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 76,
+      "kind": "gfAbility",
+      "price": 30000,
+      "sellPrice": 7500,
+      "inMenu": true
+    },
+    {
+      "id": 77,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 78,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 79,
+      "kind": "gfAbility",
+      "price": 30000,
+      "sellPrice": 7500,
+      "inMenu": true
+    },
+    {
+      "id": 80,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 81,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 82,
+      "kind": "gfAbility",
+      "price": 30000,
+      "sellPrice": 7500,
+      "inMenu": true
+    },
+    {
+      "id": 83,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 84,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 85,
+      "kind": "gfAbility",
+      "price": 30000,
+      "sellPrice": 7500,
+      "inMenu": true
+    },
+    {
+      "id": 86,
+      "kind": "gfAbility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 87,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 88,
+      "kind": "gfAbility",
+      "price": 30000,
+      "sellPrice": 7500,
+      "inMenu": true
+    },
+    {
+      "id": 89,
+      "kind": "gfAbility",
+      "price": 20000,
+      "sellPrice": 5000,
+      "inMenu": true
+    },
+    {
+      "id": 90,
+      "kind": "gfAbility",
+      "price": 30000,
+      "sellPrice": 7500,
+      "inMenu": true
+    },
+    {
+      "id": 91,
+      "kind": "gfAbility",
+      "price": 40000,
+      "sellPrice": 10000,
+      "inMenu": true
+    },
+    {
+      "id": 92,
+      "kind": "gfAbility",
+      "price": 40000,
+      "sellPrice": 10000,
+      "inMenu": true
+    },
+    {
+      "id": 93,
+      "kind": "gfAbility",
+      "price": 40000,
+      "sellPrice": 10000,
+      "inMenu": true
+    },
+    {
+      "id": 94,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 95,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 96,
+      "kind": "gfAbility",
+      "price": 40000,
+      "sellPrice": 10000,
+      "inMenu": true
+    },
+    {
+      "id": 97,
+      "kind": "gfAbility",
+      "price": 40000,
+      "sellPrice": 10000,
+      "inMenu": true
+    },
+    {
+      "id": 98,
+      "kind": "gfAbility",
+      "price": 40000,
+      "sellPrice": 10000,
+      "inMenu": true
+    },
+    {
+      "id": 99,
+      "kind": "gfAbility",
+      "price": 50000,
+      "sellPrice": 12500,
+      "inMenu": true
+    },
+    {
+      "id": 100,
+      "kind": "gfAbility",
+      "price": 100000,
+      "sellPrice": 25000,
+      "inMenu": true
+    },
+    { "id": 101, "kind": "ammo", "price": 20, "sellPrice": 1 },
+    { "id": 102, "kind": "ammo", "price": 40, "sellPrice": 2 },
+    { "id": 103, "kind": "ammo", "price": 300, "sellPrice": 15 },
+    { "id": 104, "kind": "ammo", "price": 500, "sellPrice": 25 },
+    { "id": 105, "kind": "ammo", "price": 800, "sellPrice": 40 },
+    { "id": 106, "kind": "ammo", "price": 100, "sellPrice": 5 },
+    { "id": 107, "kind": "ammo", "price": 1000, "sellPrice": 50 },
+    { "id": 108, "kind": "ammo", "price": 5000, "sellPrice": 250 },
+    { "id": 109, "kind": "material", "price": 20, "sellPrice": 5 },
+    { "id": 110, "kind": "material", "price": 50, "sellPrice": 12 },
+    { "id": 111, "kind": "material", "price": 80, "sellPrice": 20 },
+    { "id": 112, "kind": "material", "price": 300, "sellPrice": 75 },
+    { "id": 113, "kind": "material", "price": 100, "sellPrice": 25 },
+    { "id": 114, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 115, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 116, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 117, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 118, "kind": "material", "price": 100, "sellPrice": 25 },
+    { "id": 119, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 120, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 121, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 122, "kind": "material", "price": 500, "sellPrice": 125 },
+    { "id": 123, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 124, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 125, "kind": "material", "price": 200, "sellPrice": 50 },
+    { "id": 126, "kind": "material", "price": 200, "sellPrice": 50 },
+    {
+      "id": 127,
+      "kind": "blueMagic",
+      "price": 200,
+      "sellPrice": 50,
+      "inMenu": true
+    },
+    {
+      "id": 128,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 129,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 130,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 131,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 132,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 133,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 134,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 135,
+      "kind": "blueMagic",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 136,
+      "kind": "blueMagic",
+      "price": 400,
+      "sellPrice": 100,
+      "inMenu": true
+    },
+    {
+      "id": 137,
+      "kind": "blueMagic",
+      "price": 400,
+      "sellPrice": 100,
+      "inMenu": true
+    },
+    {
+      "id": 138,
+      "kind": "blueMagic",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 139,
+      "kind": "blueMagic",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 140,
+      "kind": "blueMagic",
+      "price": 800,
+      "sellPrice": 200,
+      "inMenu": true
+    },
+    {
+      "id": 141,
+      "kind": "blueMagic",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 142,
+      "kind": "compatibility",
+      "price": 100,
+      "sellPrice": 25,
+      "inMenu": true
+    },
+    {
+      "id": 143,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 144,
+      "kind": "compatibility",
+      "price": 100,
+      "sellPrice": 25,
+      "inMenu": true
+    },
+    {
+      "id": 145,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 146,
+      "kind": "compatibility",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 147,
+      "kind": "compatibility",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 148,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 149,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 150,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 151,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 152,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 153,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 154,
+      "kind": "compatibility",
+      "price": 100,
+      "sellPrice": 25,
+      "inMenu": true
+    },
+    {
+      "id": 155,
+      "kind": "compatibility",
+      "price": 100,
+      "sellPrice": 25,
+      "inMenu": true
+    },
+    {
+      "id": 156,
+      "kind": "compatibility",
+      "price": 100,
+      "sellPrice": 25,
+      "inMenu": true
+    },
+    {
+      "id": 157,
+      "kind": "compatibility",
+      "price": 100,
+      "sellPrice": 25,
+      "inMenu": true
+    },
+    { "id": 158, "kind": "material", "price": 300, "sellPrice": 75 },
+    {
+      "id": 159,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 160,
+      "kind": "compatibility",
+      "price": 300,
+      "sellPrice": 75,
+      "inMenu": true
+    },
+    {
+      "id": 161,
+      "kind": "compatibility",
+      "price": 5000,
+      "sellPrice": 1250,
+      "inMenu": true
+    },
+    { "id": 162, "kind": "material", "price": 3000, "sellPrice": 750 },
+    { "id": 163, "kind": "material", "price": 50000, "sellPrice": 12500 },
+    { "id": 164, "kind": "material", "price": 500, "sellPrice": 125 },
+    { "id": 165, "kind": "gf", "price": 500, "sellPrice": 125, "inMenu": true },
+    {
+      "id": 166,
+      "kind": "special",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 167,
+      "kind": "special",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 168,
+      "kind": "special",
+      "price": 500,
+      "sellPrice": 125,
+      "inMenu": true
+    },
+    {
+      "id": 169,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 170,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 171,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 172,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 173,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 174,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 175,
+      "kind": "attribute",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 176,
+      "kind": "compatibility",
+      "price": 1000,
+      "sellPrice": 250,
+      "inMenu": true
+    },
+    {
+      "id": 177,
+      "kind": "magazine",
+      "price": 50000,
+      "sellPrice": 25000,
+      "inMenu": true
+    },
+    {
+      "id": 178,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 179,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 180,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 181,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 182,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 183,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 184,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 185,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 186,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 187,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 188,
+      "kind": "magazine",
+      "price": 30000,
+      "sellPrice": 15000,
+      "inMenu": true
+    },
+    {
+      "id": 189,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 190,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 191,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 192,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 193,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 194,
+      "kind": "magazine",
+      "price": 1000,
+      "sellPrice": 500,
+      "inMenu": true
+    },
+    {
+      "id": 195,
+      "kind": "magazine",
+      "price": 35000,
+      "sellPrice": 17500,
+      "inMenu": true
+    },
+    {
+      "id": 196,
+      "kind": "magazine",
+      "price": 35000,
+      "sellPrice": 17500,
+      "inMenu": true
+    },
+    {
+      "id": 197,
+      "kind": "magazine",
+      "price": 35000,
+      "sellPrice": 17500,
+      "inMenu": true
+    },
+    {
+      "id": 198,
+      "kind": "magazine",
+      "price": 40000,
+      "sellPrice": 20000,
+      "inMenu": true
+    }
+  ],
+  "refinements": [
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 128, "amount": 1 },
+      "to": { "type": "spell", "id": "tundara", "amount": 20 }
+    },
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 146, "amount": 1 },
+      "to": { "type": "spell", "id": "thundaga", "amount": 20 }
+    },
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "thunder", "amount": 5 }
+    },
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "tundara", "amount": 5 }
+    },
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "thundaga", "amount": 5 }
+    },
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 147, "amount": 1 },
+      "to": { "type": "spell", "id": "aero", "amount": 20 }
+    },
+    {
+      "ability": 5,
+      "from": { "type": "item", "id": 152, "amount": 1 },
+      "to": { "type": "spell", "id": "tornado", "amount": 20 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 144, "amount": 1 },
+      "to": { "type": "spell", "id": "blizzara", "amount": 20 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 145, "amount": 1 },
+      "to": { "type": "spell", "id": "blizzaga", "amount": 20 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "blizzard", "amount": 5 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "blizzara", "amount": 5 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "blizzaga", "amount": 5 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 154, "amount": 1 },
+      "to": { "type": "spell", "id": "water", "amount": 20 }
+    },
+    {
+      "ability": 6,
+      "from": { "type": "item", "id": 131, "amount": 1 },
+      "to": { "type": "spell", "id": "water", "amount": 50 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 142, "amount": 1 },
+      "to": { "type": "spell", "id": "fira", "amount": 20 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 143, "amount": 1 },
+      "to": { "type": "spell", "id": "firaga", "amount": 20 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "fire", "amount": 5 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "fira", "amount": 5 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "firaga", "amount": 5 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 63, "amount": 1 },
+      "to": { "type": "spell", "id": "firaga", "amount": 100 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 31, "amount": 1 },
+      "to": { "type": "spell", "id": "firaga", "amount": 100 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 61, "amount": 1 },
+      "to": { "type": "spell", "id": "firaga", "amount": 100 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 27, "amount": 1 },
+      "to": { "type": "spell", "id": "flare", "amount": 1 }
+    },
+    {
+      "ability": 7,
+      "from": { "type": "item", "id": 135, "amount": 1 },
+      "to": { "type": "spell", "id": "flare", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 125, "amount": 1 },
+      "to": { "type": "spell", "id": "life", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 74, "amount": 1 },
+      "to": { "type": "spell", "id": "full", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 61, "amount": 1 },
+      "to": { "type": "spell", "id": "full", "amount": 100 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 120, "amount": 1 },
+      "to": { "type": "spell", "id": "regen", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 150, "amount": 1 },
+      "to": { "type": "spell", "id": "holy", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 26, "amount": 1 },
+      "to": { "type": "spell", "id": "holy", "amount": 1 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 158, "amount": 1 },
+      "to": { "type": "spell", "id": "death", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 119, "amount": 1 },
+      "to": { "type": "spell", "id": "death", "amount": 10 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 115, "amount": 1 },
+      "to": { "type": "spell", "id": "zombie", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 15, "amount": 1 },
+      "to": { "type": "spell", "id": "zombie", "amount": 2 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "cure", "amount": 5 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "cura", "amount": 5 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "curaga", "amount": 5 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 159, "amount": 1 },
+      "to": { "type": "spell", "id": "death", "amount": 30 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 137, "amount": 1 },
+      "to": { "type": "spell", "id": "curaga", "amount": 50 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 113, "amount": 1 },
+      "to": { "type": "spell", "id": "cura", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 70, "amount": 1 },
+      "to": { "type": "spell", "id": "curaga", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 60, "amount": 1 },
+      "to": { "type": "spell", "id": "curaga", "amount": 100 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 33, "amount": 1 },
+      "to": { "type": "spell", "id": "curaga", "amount": 10 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 35, "amount": 1 },
+      "to": { "type": "spell", "id": "curaga", "amount": 20 }
+    },
+    {
+      "ability": 8,
+      "from": { "type": "item", "id": 25, "amount": 1 },
+      "to": { "type": "spell", "id": "death", "amount": 1 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 155, "amount": 1 },
+      "to": { "type": "spell", "id": "double", "amount": 20 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 149, "amount": 1 },
+      "to": { "type": "spell", "id": "demi", "amount": 15 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 130, "amount": 1 },
+      "to": { "type": "spell", "id": "demi", "amount": 30 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 151, "amount": 1 },
+      "to": { "type": "spell", "id": "quake", "amount": 20 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 116, "amount": 1 },
+      "to": { "type": "spell", "id": "haste", "amount": 20 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 94, "amount": 1 },
+      "to": { "type": "spell", "id": "haste", "amount": 100 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 127, "amount": 1 },
+      "to": { "type": "spell", "id": "slow", "amount": 20 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "slow", "amount": 5 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "haste", "amount": 5 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "stop", "amount": 5 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 49, "amount": 1 },
+      "to": { "type": "spell", "id": "haste", "amount": 100 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 90, "amount": 1 },
+      "to": { "type": "spell", "id": "triple", "amount": 50 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 99, "amount": 1 },
+      "to": { "type": "spell", "id": "triple", "amount": 100 }
+    },
+    {
+      "ability": 9,
+      "from": { "type": "item", "id": 69, "amount": 1 },
+      "to": { "type": "spell", "id": "triple", "amount": 60 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 112, "amount": 1 },
+      "to": { "type": "spell", "id": "blind", "amount": 30 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 13, "amount": 1 },
+      "to": { "type": "spell", "id": "blind", "amount": 1 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 123, "amount": 1 },
+      "to": { "type": "spell", "id": "confuse", "amount": 20 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 124, "amount": 1 },
+      "to": { "type": "spell", "id": "sleep", "amount": 20 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 133, "amount": 1 },
+      "to": { "type": "spell", "id": "meltdown", "amount": 10 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 114, "amount": 1 },
+      "to": { "type": "spell", "id": "break", "amount": 20 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 12, "amount": 1 },
+      "to": { "type": "spell", "id": "break", "amount": 3 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 66, "amount": 1 },
+      "to": { "type": "spell", "id": "berserk", "amount": 20 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 156, "amount": 1 },
+      "to": { "type": "spell", "id": "silence", "amount": 20 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 14, "amount": 1 },
+      "to": { "type": "spell", "id": "silence", "amount": 2 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 129, "amount": 1 },
+      "to": { "type": "spell", "id": "pain", "amount": 10 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 148, "amount": 1 },
+      "to": { "type": "spell", "id": "bio", "amount": 20 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 11, "amount": 1 },
+      "to": { "type": "spell", "id": "bio", "amount": 1 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 136, "amount": 1 },
+      "to": { "type": "spell", "id": "bio", "amount": 40 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "silence", "amount": 5 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "berserk", "amount": 5 }
+    },
+    {
+      "ability": 10,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "bio", "amount": 5 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 126, "amount": 1 },
+      "to": { "type": "spell", "id": "esuna", "amount": 20 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 16, "amount": 1 },
+      "to": { "type": "spell", "id": "esuna", "amount": 5 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 62, "amount": 1 },
+      "to": { "type": "spell", "id": "esuna", "amount": 100 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 119, "amount": 1 },
+      "to": { "type": "spell", "id": "dispel", "amount": 20 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 109, "amount": 1 },
+      "to": { "type": "spell", "id": "esuna", "amount": 5 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 110, "amount": 1 },
+      "to": { "type": "spell", "id": "dispel", "amount": 5 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 111, "amount": 1 },
+      "to": { "type": "spell", "id": "dispel", "amount": 20 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 153, "amount": 1 },
+      "to": { "type": "spell", "id": "reflect", "amount": 20 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 93, "amount": 1 },
+      "to": { "type": "spell", "id": "reflect", "amount": 100 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 75, "amount": 1 },
+      "to": { "type": "spell", "id": "protect", "amount": 60 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 80, "amount": 1 },
+      "to": { "type": "spell", "id": "protect", "amount": 30 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 139, "amount": 1 },
+      "to": { "type": "spell", "id": "shell", "amount": 40 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 92, "amount": 1 },
+      "to": { "type": "spell", "id": "protect", "amount": 100 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 83, "amount": 1 },
+      "to": { "type": "spell", "id": "shell", "amount": 40 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 91, "amount": 1 },
+      "to": { "type": "spell", "id": "shell", "amount": 100 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 121, "amount": 1 },
+      "to": { "type": "spell", "id": "drain", "amount": 20 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 122, "amount": 1 },
+      "to": { "type": "spell", "id": "aura", "amount": 5 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 24, "amount": 1 },
+      "to": { "type": "spell", "id": "aura", "amount": 1 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 22, "amount": 1 },
+      "to": { "type": "spell", "id": "shell", "amount": 1 }
+    },
+    {
+      "ability": 11,
+      "from": { "type": "item", "id": 23, "amount": 1 },
+      "to": { "type": "spell", "id": "protect", "amount": 1 }
+    },
+    {
+      "ability": 12,
+      "from": { "type": "item", "id": 68, "amount": 1 },
+      "to": { "type": "spell", "id": "ultima", "amount": 3 }
+    },
+    {
+      "ability": 12,
+      "from": { "type": "item", "id": 141, "amount": 1 },
+      "to": { "type": "spell", "id": "ultima", "amount": 100 }
+    },
+    {
+      "ability": 12,
+      "from": { "type": "item", "id": 29, "amount": 1 },
+      "to": { "type": "spell", "id": "ultima", "amount": 1 }
+    },
+    {
+      "ability": 12,
+      "from": { "type": "item", "id": 108, "amount": 5 },
+      "to": { "type": "spell", "id": "ultima", "amount": 1 }
+    },
+    {
+      "ability": 12,
+      "from": { "type": "item", "id": 28, "amount": 1 },
+      "to": { "type": "spell", "id": "meteor", "amount": 1 }
+    },
+    {
+      "ability": 12,
+      "from": { "type": "item", "id": 67, "amount": 1 },
+      "to": { "type": "spell", "id": "meteor", "amount": 5 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 33, "amount": 4 },
+      "to": { "type": "item", "id": 6, "amount": 1 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 35, "amount": 2 },
+      "to": { "type": "item", "id": 6, "amount": 1 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 60, "amount": 1 },
+      "to": { "type": "item", "id": 6, "amount": 20 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 70, "amount": 1 },
+      "to": { "type": "item", "id": 3, "amount": 6 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 113, "amount": 1 },
+      "to": { "type": "item", "id": 3, "amount": 2 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 120, "amount": 1 },
+      "to": { "type": "item", "id": 6, "amount": 2 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 125, "amount": 1 },
+      "to": { "type": "item", "id": 7, "amount": 2 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 74, "amount": 1 },
+      "to": { "type": "item", "id": 7, "amount": 8 }
+    },
+    {
+      "ability": 13,
+      "from": { "type": "item", "id": 61, "amount": 1 },
+      "to": { "type": "item", "id": 7, "amount": 100 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 157, "amount": 1 },
+      "to": { "type": "item", "id": 11, "amount": 3 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 148, "amount": 1 },
+      "to": { "type": "item", "id": 11, "amount": 10 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 114, "amount": 1 },
+      "to": { "type": "item", "id": 12, "amount": 3 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 112, "amount": 1 },
+      "to": { "type": "item", "id": 13, "amount": 3 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 156, "amount": 1 },
+      "to": { "type": "item", "id": 14, "amount": 3 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 115, "amount": 1 },
+      "to": { "type": "item", "id": 15, "amount": 3 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 123, "amount": 5 },
+      "to": { "type": "item", "id": 16, "amount": 1 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 124, "amount": 5 },
+      "to": { "type": "item", "id": 16, "amount": 1 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 126, "amount": 1 },
+      "to": { "type": "item", "id": 16, "amount": 1 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 129, "amount": 1 },
+      "to": { "type": "item", "id": 16, "amount": 1 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 136, "amount": 1 },
+      "to": { "type": "item", "id": 16, "amount": 2 }
+    },
+    {
+      "ability": 14,
+      "from": { "type": "item", "id": 62, "amount": 1 },
+      "to": { "type": "item", "id": 16, "amount": 20 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 118, "amount": 1 },
+      "to": { "type": "item", "id": 101, "amount": 8 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 101, "amount": 1 },
+      "to": { "type": "item", "id": 106, "amount": 1 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 102, "amount": 1 },
+      "to": { "type": "item", "id": 106, "amount": 2 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 142, "amount": 1 },
+      "to": { "type": "item", "id": 104, "amount": 20 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 143, "amount": 1 },
+      "to": { "type": "item", "id": 104, "amount": 40 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 162, "amount": 1 },
+      "to": { "type": "item", "id": 104, "amount": 10 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 157, "amount": 1 },
+      "to": { "type": "item", "id": 103, "amount": 10 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 148, "amount": 1 },
+      "to": { "type": "item", "id": 103, "amount": 20 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 132, "amount": 1 },
+      "to": { "type": "item", "id": 105, "amount": 20 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 134, "amount": 1 },
+      "to": { "type": "item", "id": 105, "amount": 40 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 160, "amount": 1 },
+      "to": { "type": "item", "id": 105, "amount": 40 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 117, "amount": 1 },
+      "to": { "type": "item", "id": 107, "amount": 10 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 159, "amount": 1 },
+      "to": { "type": "item", "id": 107, "amount": 20 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 138, "amount": 1 },
+      "to": { "type": "item", "id": 108, "amount": 5 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 140, "amount": 1 },
+      "to": { "type": "item", "id": 108, "amount": 20 }
+    },
+    {
+      "ability": 15,
+      "from": { "type": "item", "id": 68, "amount": 1 },
+      "to": { "type": "item", "id": 108, "amount": 10 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 76, "amount": 1 },
+      "to": { "type": "item", "id": 169, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 6, "amount": 20 },
+      "to": { "type": "item", "id": 9, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 50, "amount": 1 },
+      "to": { "type": "item", "id": 9, "amount": 4 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 51, "amount": 1 },
+      "to": { "type": "item", "id": 9, "amount": 4 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 52, "amount": 1 },
+      "to": { "type": "item", "id": 9, "amount": 4 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 53, "amount": 1 },
+      "to": { "type": "item", "id": 9, "amount": 4 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 82, "amount": 5 },
+      "to": { "type": "item", "id": 171, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 96, "amount": 1 },
+      "to": { "type": "item", "id": 171, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 49, "amount": 2 },
+      "to": { "type": "item", "id": 174, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 89, "amount": 50 },
+      "to": { "type": "item", "id": 174, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 90, "amount": 5 },
+      "to": { "type": "item", "id": 174, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 98, "amount": 1 },
+      "to": { "type": "item", "id": 174, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 79, "amount": 10 },
+      "to": { "type": "item", "id": 170, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 95, "amount": 1 },
+      "to": { "type": "item", "id": 170, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 85, "amount": 10 },
+      "to": { "type": "item", "id": 173, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 88, "amount": 10 },
+      "to": { "type": "item", "id": 172, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 62, "amount": 1 },
+      "to": { "type": "item", "id": 10, "amount": 2 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 97, "amount": 1 },
+      "to": { "type": "item", "id": 10, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 48, "amount": 1 },
+      "to": { "type": "item", "id": 175, "amount": 1 }
+    },
+    {
+      "ability": 17,
+      "from": { "type": "item", "id": 161, "amount": 10 },
+      "to": { "type": "item", "id": 18, "amount": 1 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 34, "amount": 1 },
+      "to": { "type": "item", "id": 39, "amount": 2 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 125, "amount": 1 },
+      "to": { "type": "item", "id": 39, "amount": 2 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 74, "amount": 1 },
+      "to": { "type": "item", "id": 39, "amount": 6 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 71, "amount": 1 },
+      "to": { "type": "item", "id": 34, "amount": 2 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 72, "amount": 1 },
+      "to": { "type": "item", "id": 34, "amount": 4 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 73, "amount": 1 },
+      "to": { "type": "item", "id": 34, "amount": 16 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 70, "amount": 1 },
+      "to": { "type": "item", "id": 34, "amount": 1 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 113, "amount": 1 },
+      "to": { "type": "item", "id": 37, "amount": 2 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 120, "amount": 1 },
+      "to": { "type": "item", "id": 37, "amount": 2 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 137, "amount": 1 },
+      "to": { "type": "item", "id": 37, "amount": 4 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 60, "amount": 1 },
+      "to": { "type": "item", "id": 38, "amount": 20 }
+    },
+    {
+      "ability": 18,
+      "from": { "type": "item", "id": 61, "amount": 1 },
+      "to": { "type": "item", "id": 39, "amount": 40 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 126, "amount": 100 },
+      "to": { "type": "item", "id": 62, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 21, "amount": 5 },
+      "to": { "type": "item", "id": 96, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 42, "amount": 10 },
+      "to": { "type": "item", "id": 75, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 43, "amount": 10 },
+      "to": { "type": "item", "id": 78, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 44, "amount": 10 },
+      "to": { "type": "item", "id": 81, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 45, "amount": 10 },
+      "to": { "type": "item", "id": 84, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 46, "amount": 10 },
+      "to": { "type": "item", "id": 87, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 47, "amount": 10 },
+      "to": { "type": "item", "id": 89, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 71, "amount": 5 },
+      "to": { "type": "item", "id": 72, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 72, "amount": 5 },
+      "to": { "type": "item", "id": 73, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 81, "amount": 10 },
+      "to": { "type": "item", "id": 82, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 84, "amount": 10 },
+      "to": { "type": "item", "id": 85, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 93, "amount": 2 },
+      "to": { "type": "item", "id": 95, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 100, "amount": 1 },
+      "to": { "type": "item", "id": 53, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 31, "amount": 20 },
+      "to": { "type": "item", "id": 61, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 69, "amount": 20 },
+      "to": { "type": "item", "id": 50, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 73, "amount": 5 },
+      "to": { "type": "item", "id": 51, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 78, "amount": 10 },
+      "to": { "type": "item", "id": 79, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 82, "amount": 20 },
+      "to": { "type": "item", "id": 92, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 85, "amount": 20 },
+      "to": { "type": "item", "id": 91, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 87, "amount": 10 },
+      "to": { "type": "item", "id": 88, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 88, "amount": 20 },
+      "to": { "type": "item", "id": 52, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 89, "amount": 10 },
+      "to": { "type": "item", "id": 90, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 116, "amount": 100 },
+      "to": { "type": "item", "id": 94, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 153, "amount": 100 },
+      "to": { "type": "item", "id": 93, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 160, "amount": 100 },
+      "to": { "type": "item", "id": 98, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 75, "amount": 10 },
+      "to": { "type": "item", "id": 76, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 136, "amount": 100 },
+      "to": { "type": "item", "id": 91, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 139, "amount": 50 },
+      "to": { "type": "item", "id": 49, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 141, "amount": 1 },
+      "to": { "type": "item", "id": 48, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 142, "amount": 100 },
+      "to": { "type": "item", "id": 63, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 68, "amount": 50 },
+      "to": { "type": "item", "id": 69, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 137, "amount": 100 },
+      "to": { "type": "item", "id": 60, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 161, "amount": 1 },
+      "to": { "type": "item", "id": 54, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 169, "amount": 2 },
+      "to": { "type": "item", "id": 42, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 170, "amount": 2 },
+      "to": { "type": "item", "id": 43, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 171, "amount": 2 },
+      "to": { "type": "item", "id": 44, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 172, "amount": 2 },
+      "to": { "type": "item", "id": 45, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 173, "amount": 2 },
+      "to": { "type": "item", "id": 46, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 174, "amount": 2 },
+      "to": { "type": "item", "id": 47, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 175, "amount": 2 },
+      "to": { "type": "item", "id": 48, "amount": 1 }
+    },
+    {
+      "ability": 19,
+      "from": { "type": "item", "id": 9, "amount": 10 },
+      "to": { "type": "item", "id": 97, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 77, "amount": 1 },
+      "to": { "type": "item", "id": 24, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 78, "amount": 1 },
+      "to": { "type": "item", "id": 24, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 86, "amount": 1 },
+      "to": { "type": "item", "id": 24, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 87, "amount": 1 },
+      "to": { "type": "item", "id": 24, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 83, "amount": 1 },
+      "to": { "type": "item", "id": 22, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 84, "amount": 1 },
+      "to": { "type": "item", "id": 22, "amount": 30 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 80, "amount": 1 },
+      "to": { "type": "item", "id": 23, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 81, "amount": 1 },
+      "to": { "type": "item", "id": 23, "amount": 30 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 68, "amount": 1 },
+      "to": { "type": "item", "id": 29, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 66, "amount": 1 },
+      "to": { "type": "item", "id": 24, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 122, "amount": 1 },
+      "to": { "type": "item", "id": 24, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 137, "amount": 1 },
+      "to": { "type": "item", "id": 35, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 74, "amount": 1 },
+      "to": { "type": "item", "id": 33, "amount": 5 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 60, "amount": 1 },
+      "to": { "type": "item", "id": 35, "amount": 30 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 73, "amount": 1 },
+      "to": { "type": "item", "id": 35, "amount": 50 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 113, "amount": 1 },
+      "to": { "type": "item", "id": 33, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 158, "amount": 1 },
+      "to": { "type": "item", "id": 25, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 8, "amount": 3 },
+      "to": { "type": "item", "id": 31, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 135, "amount": 1 },
+      "to": { "type": "item", "id": 27, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 150, "amount": 1 },
+      "to": { "type": "item", "id": 26, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 67, "amount": 1 },
+      "to": { "type": "item", "id": 28, "amount": 2 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 54, "amount": 1 },
+      "to": { "type": "item", "id": 161, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 55, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 56, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 57, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 58, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 59, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 10 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 64, "amount": 1 },
+      "to": { "type": "item", "id": 161, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 65, "amount": 1 },
+      "to": { "type": "item", "id": 161, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 141, "amount": 1 },
+      "to": { "type": "item", "id": 161, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 129, "amount": 100 },
+      "to": { "type": "item", "id": 141, "amount": 1 }
+    },
+    {
+      "ability": 16,
+      "from": { "type": "item", "id": 161, "amount": 1 },
+      "to": { "type": "item", "id": 176, "amount": 1 }
+    },
+    {
+      "ability": 20,
+      "from": { "type": "spell", "id": "fire", "amount": 5 },
+      "to": { "type": "spell", "id": "fira", "amount": 1 }
+    },
+    {
+      "ability": 20,
+      "from": { "type": "spell", "id": "thunder", "amount": 5 },
+      "to": { "type": "spell", "id": "tundara", "amount": 1 }
+    },
+    {
+      "ability": 20,
+      "from": { "type": "spell", "id": "blizzard", "amount": 5 },
+      "to": { "type": "spell", "id": "blizzara", "amount": 1 }
+    },
+    {
+      "ability": 20,
+      "from": { "type": "spell", "id": "cure", "amount": 5 },
+      "to": { "type": "spell", "id": "cura", "amount": 1 }
+    },
+    {
+      "ability": 21,
+      "from": { "type": "spell", "id": "fira", "amount": 5 },
+      "to": { "type": "spell", "id": "firaga", "amount": 1 }
+    },
+    {
+      "ability": 21,
+      "from": { "type": "spell", "id": "tundara", "amount": 5 },
+      "to": { "type": "spell", "id": "thundaga", "amount": 1 }
+    },
+    {
+      "ability": 21,
+      "from": { "type": "spell", "id": "blizzara", "amount": 5 },
+      "to": { "type": "spell", "id": "blizzaga", "amount": 1 }
+    },
+    {
+      "ability": 21,
+      "from": { "type": "spell", "id": "cura", "amount": 5 },
+      "to": { "type": "spell", "id": "curaga", "amount": 1 }
+    },
+    {
+      "ability": 21,
+      "from": { "type": "spell", "id": "aero", "amount": 10 },
+      "to": { "type": "spell", "id": "tornado", "amount": 1 }
+    },
+    {
+      "ability": 21,
+      "from": { "type": "spell", "id": "double", "amount": 10 },
+      "to": { "type": "spell", "id": "triple", "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 1, "amount": 3 },
+      "to": { "type": "item", "id": 2, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 2, "amount": 3 },
+      "to": { "type": "item", "id": 3, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 3, "amount": 3 },
+      "to": { "type": "item", "id": 4, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 4, "amount": 3 },
+      "to": { "type": "item", "id": 5, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 5, "amount": 3 },
+      "to": { "type": "item", "id": 6, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 7, "amount": 50 },
+      "to": { "type": "item", "id": 8, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 18, "amount": 10 },
+      "to": { "type": "item", "id": 19, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 19, "amount": 10 },
+      "to": { "type": "item", "id": 20, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 20, "amount": 10 },
+      "to": { "type": "item", "id": 21, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 9, "amount": 10 },
+      "to": { "type": "item", "id": 10, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 16, "amount": 10 },
+      "to": { "type": "item", "id": 17, "amount": 1 }
+    },
+    {
+      "ability": 22,
+      "from": { "type": "item", "id": 17, "amount": 10 },
+      "to": { "type": "item", "id": 9, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 0, "amount": 1 },
+      "to": { "type": "item", "id": 118, "amount": 5 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 1, "amount": 1 },
+      "to": { "type": "item", "id": 109, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 2, "amount": 1 },
+      "to": { "type": "item", "id": 109, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 3, "amount": 1 },
+      "to": { "type": "item", "id": 121, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 4, "amount": 4 },
+      "to": { "type": "item", "id": 83, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 5, "amount": 1 },
+      "to": { "type": "item", "id": 133, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 6, "amount": 1 },
+      "to": { "type": "item", "id": 130, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 7, "amount": 5 },
+      "to": { "type": "item", "id": 131, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 8, "amount": 1 },
+      "to": { "type": "item", "id": 115, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 9, "amount": 1 },
+      "to": { "type": "item", "id": 127, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 10, "amount": 1 },
+      "to": { "type": "item", "id": 114, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 11, "amount": 1 },
+      "to": { "type": "item", "id": 110, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 12, "amount": 1 },
+      "to": { "type": "item", "id": 110, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 13, "amount": 1 },
+      "to": { "type": "item", "id": 120, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 14, "amount": 1 },
+      "to": { "type": "item", "id": 144, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 15, "amount": 1 },
+      "to": { "type": "item", "id": 119, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 16, "amount": 1 },
+      "to": { "type": "item", "id": 147, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 17, "amount": 1 },
+      "to": { "type": "item", "id": 148, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 18, "amount": 1 },
+      "to": { "type": "item", "id": 128, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 19, "amount": 1 },
+      "to": { "type": "item", "id": 155, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 20, "amount": 1 },
+      "to": { "type": "item", "id": 110, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 21, "amount": 1 },
+      "to": { "type": "item", "id": 117, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 22, "amount": 1 },
+      "to": { "type": "item", "id": 123, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 23, "amount": 1 },
+      "to": { "type": "item", "id": 151, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 24, "amount": 1 },
+      "to": { "type": "item", "id": 129, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 25, "amount": 1 },
+      "to": { "type": "item", "id": 131, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 26, "amount": 1 },
+      "to": { "type": "item", "id": 145, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 27, "amount": 1 },
+      "to": { "type": "item", "id": 112, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 28, "amount": 1 },
+      "to": { "type": "item", "id": 134, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 29, "amount": 1 },
+      "to": { "type": "item", "id": 117, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 30, "amount": 1 },
+      "to": { "type": "item", "id": 160, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 31, "amount": 1 },
+      "to": { "type": "item", "id": 159, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 32, "amount": 1 },
+      "to": { "type": "item", "id": 152, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 33, "amount": 5 },
+      "to": { "type": "item", "id": 70, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 34, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 35, "amount": 2 },
+      "to": { "type": "item", "id": 151, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 36, "amount": 1 },
+      "to": { "type": "item", "id": 142, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 37, "amount": 1 },
+      "to": { "type": "item", "id": 146, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 38, "amount": 1 },
+      "to": { "type": "item", "id": 149, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 39, "amount": 5 },
+      "to": { "type": "item", "id": 125, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 40, "amount": 1 },
+      "to": { "type": "item", "id": 111, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 41, "amount": 4 },
+      "to": { "type": "item", "id": 122, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 42, "amount": 3 },
+      "to": { "type": "item", "id": 80, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 43, "amount": 3 },
+      "to": { "type": "item", "id": 143, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 44, "amount": 3 },
+      "to": { "type": "item", "id": 67, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 45, "amount": 10 },
+      "to": { "type": "item", "id": 139, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 46, "amount": 10 },
+      "to": { "type": "item", "id": 74, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 47, "amount": 1 },
+      "to": { "type": "item", "id": 64, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 48, "amount": 1 },
+      "to": { "type": "item", "id": 66, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 49, "amount": 1 },
+      "to": { "type": "item", "id": 106, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 50, "amount": 4 },
+      "to": { "type": "item", "id": 136, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 51, "amount": 10 },
+      "to": { "type": "item", "id": 135, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 52, "amount": 10 },
+      "to": { "type": "item", "id": 68, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 53, "amount": 1 },
+      "to": { "type": "item", "id": 159, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 54, "amount": 1 },
+      "to": { "type": "item", "id": 5, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 55, "amount": 1 },
+      "to": { "type": "item", "id": 5, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 56, "amount": 1 },
+      "to": { "type": "item", "id": 25, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 57, "amount": 2 },
+      "to": { "type": "item", "id": 80, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 58, "amount": 1 },
+      "to": { "type": "item", "id": 39, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 59, "amount": 10 },
+      "to": { "type": "item", "id": 86, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 60, "amount": 1 },
+      "to": { "type": "item", "id": 114, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 61, "amount": 1 },
+      "to": { "type": "item", "id": 103, "amount": 30 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 62, "amount": 1 },
+      "to": { "type": "item", "id": 105, "amount": 30 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 63, "amount": 1 },
+      "to": { "type": "item", "id": 104, "amount": 30 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 64, "amount": 5 },
+      "to": { "type": "item", "id": 59, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 65, "amount": 1 },
+      "to": { "type": "item", "id": 26, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 66, "amount": 1 },
+      "to": { "type": "item", "id": 38, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 67, "amount": 1 },
+      "to": { "type": "item", "id": 160, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 68, "amount": 40 },
+      "to": { "type": "item", "id": 89, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 69, "amount": 10 },
+      "to": { "type": "item", "id": 77, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 70, "amount": 1 },
+      "to": { "type": "item", "id": 22, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 71, "amount": 1 },
+      "to": { "type": "item", "id": 38, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 72, "amount": 1 },
+      "to": { "type": "item", "id": 27, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 73, "amount": 1 },
+      "to": { "type": "item", "id": 23, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 74, "amount": 1 },
+      "to": { "type": "item", "id": 28, "amount": 5 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 75, "amount": 1 },
+      "to": { "type": "item", "id": 40, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 76, "amount": 1 },
+      "to": { "type": "item", "id": 29, "amount": 1 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 77, "amount": 1 },
+      "to": { "type": "item", "id": 176, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 78, "amount": 1 },
+      "to": { "type": "item", "id": 9, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 79, "amount": 1 },
+      "to": { "type": "item", "id": 21, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 80, "amount": 1 },
+      "to": { "type": "item", "id": 34, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 81, "amount": 1 },
+      "to": { "type": "item", "id": 30, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 82, "amount": 1 },
+      "to": { "type": "item", "id": 146, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 83, "amount": 1 },
+      "to": { "type": "item", "id": 145, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 84, "amount": 1 },
+      "to": { "type": "item", "id": 50, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 85, "amount": 1 },
+      "to": { "type": "item", "id": 52, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 86, "amount": 1 },
+      "to": { "type": "item", "id": 151, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 87, "amount": 1 },
+      "to": { "type": "item", "id": 82, "amount": 10 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 88, "amount": 1 },
+      "to": { "type": "item", "id": 93, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 89, "amount": 1 },
+      "to": { "type": "item", "id": 130, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 90, "amount": 1 },
+      "to": { "type": "item", "id": 97, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 91, "amount": 1 },
+      "to": { "type": "item", "id": 158, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 92, "amount": 1 },
+      "to": { "type": "item", "id": 152, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 93, "amount": 1 },
+      "to": { "type": "item", "id": 116, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 94, "amount": 1 },
+      "to": { "type": "item", "id": 91, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 95, "amount": 1 },
+      "to": { "type": "item", "id": 61, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 96, "amount": 1 },
+      "to": { "type": "item", "id": 10, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 97, "amount": 1 },
+      "to": { "type": "item", "id": 53, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 98, "amount": 1 },
+      "to": { "type": "item", "id": 95, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 99, "amount": 1 },
+      "to": { "type": "item", "id": 76, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 100, "amount": 1 },
+      "to": { "type": "item", "id": 94, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 101, "amount": 1 },
+      "to": { "type": "item", "id": 19, "amount": 100 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 102, "amount": 1 },
+      "to": { "type": "item", "id": 51, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 103, "amount": 1 },
+      "to": { "type": "item", "id": 69, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 104, "amount": 1 },
+      "to": { "type": "item", "id": 90, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 105, "amount": 1 },
+      "to": { "type": "item", "id": 79, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 106, "amount": 1 },
+      "to": { "type": "item", "id": 85, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 107, "amount": 1 },
+      "to": { "type": "item", "id": 88, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 108, "amount": 1 },
+      "to": { "type": "item", "id": 73, "amount": 3 }
+    },
+    {
+      "ability": 23,
+      "from": { "type": "card", "id": 109, "amount": 1 },
+      "to": { "type": "item", "id": 99, "amount": 3 }
+    }
+  ],
+  "weapons": [
+    {
+      "character": "squall",
+      "price": 100,
+      "items": [{ "item": 109, "amount": 6 }, { "item": 118, "amount": 2 }]
+    },
+    {
+      "character": "squall",
+      "price": 200,
+      "items": [{ "item": 66, "amount": 1 }, { "item": 118, "amount": 4 }]
+    },
+    {
+      "character": "squall",
+      "price": 400,
+      "items": [{ "item": 120, "amount": 1 }, { "item": 118, "amount": 8 }]
+    },
+    {
+      "character": "squall",
+      "price": 600,
+      "items": [
+        { "item": 123, "amount": 1 },
+        { "item": 80, "amount": 1 },
+        { "item": 118, "amount": 4 }
+      ]
+    },
+    {
+      "character": "squall",
+      "price": 800,
+      "items": [
+        { "item": 151, "amount": 1 },
+        { "item": 143, "amount": 2 },
+        { "item": 118, "amount": 12 }
+      ]
+    },
+    {
+      "character": "squall",
+      "price": 1000,
+      "items": [
+        { "item": 159, "amount": 1 },
+        { "item": 67, "amount": 2 },
+        { "item": 80, "amount": 1 },
+        { "item": 118, "amount": 8 }
+      ]
+    },
+    {
+      "character": "squall",
+      "price": 2000,
+      "items": [
+        { "item": 82, "amount": 1 },
+        { "item": 126, "amount": 4 },
+        { "item": 108, "amount": 12 }
+      ]
+    },
+    {
+      "character": "zell",
+      "price": 100,
+      "items": [{ "item": 154, "amount": 1 }, { "item": 109, "amount": 4 }]
+    },
+    {
+      "character": "zell",
+      "price": 200,
+      "items": [{ "item": 155, "amount": 1 }, { "item": 127, "amount": 1 }]
+    },
+    {
+      "character": "zell",
+      "price": 400,
+      "items": [{ "item": 153, "amount": 1 }, { "item": 122, "amount": 1 }]
+    },
+    {
+      "character": "zell",
+      "price": 800,
+      "items": [
+        { "item": 82, "amount": 1 },
+        { "item": 153, "amount": 4 },
+        { "item": 122, "amount": 1 }
+      ]
+    },
+    {
+      "character": "irvine",
+      "price": 100,
+      "items": [{ "item": 66, "amount": 1 }, { "item": 118, "amount": 4 }]
+    },
+    {
+      "character": "irvine",
+      "price": 200,
+      "items": [
+        { "item": 66, "amount": 1 },
+        { "item": 142, "amount": 1 },
+        { "item": 118, "amount": 2 }
+      ]
+    },
+    {
+      "character": "irvine",
+      "price": 400,
+      "items": [
+        { "item": 66, "amount": 2 },
+        { "item": 146, "amount": 4 },
+        { "item": 118, "amount": 8 }
+      ]
+    },
+    {
+      "character": "irvine",
+      "price": 800,
+      "items": [
+        { "item": 151, "amount": 2 },
+        { "item": 150, "amount": 1 },
+        { "item": 67, "amount": 2 },
+        { "item": 118, "amount": 18 }
+      ]
+    },
+    {
+      "character": "quistis",
+      "price": 100,
+      "items": [{ "item": 109, "amount": 2 }, { "item": 127, "amount": 1 }]
+    },
+    {
+      "character": "quistis",
+      "price": 200,
+      "items": [{ "item": 110, "amount": 2 }, { "item": 117, "amount": 1 }]
+    },
+    {
+      "character": "quistis",
+      "price": 400,
+      "items": [{ "item": 112, "amount": 2 }, { "item": 153, "amount": 2 }]
+    },
+    {
+      "character": "quistis",
+      "price": 800,
+      "items": [
+        { "item": 136, "amount": 2 },
+        { "item": 117, "amount": 4 },
+        { "item": 68, "amount": 4 }
+      ]
+    },
+    {
+      "character": "rinoa",
+      "price": 100,
+      "items": [{ "item": 109, "amount": 3 }]
+    },
+    {
+      "character": "rinoa",
+      "price": 200,
+      "items": [{ "item": 147, "amount": 1 }, { "item": 110, "amount": 1 }]
+    },
+    {
+      "character": "rinoa",
+      "price": 400,
+      "items": [{ "item": 119, "amount": 1 }, { "item": 118, "amount": 8 }]
+    },
+    {
+      "character": "rinoa",
+      "price": 800,
+      "items": [
+        { "item": 114, "amount": 1 },
+        { "item": 120, "amount": 1 },
+        { "item": 117, "amount": 1 }
+      ]
+    },
+    {
+      "character": "rinoa",
+      "price": 1000,
+      "items": [
+        { "item": 152, "amount": 2 },
+        { "item": 74, "amount": 1 },
+        { "item": 84, "amount": 1 },
+        { "item": 68, "amount": 2 }
+      ]
+    },
+    {
+      "character": "selphie",
+      "price": 100,
+      "items": [{ "item": 109, "amount": 2 }, { "item": 142, "amount": 1 }]
+    },
+    {
+      "character": "selphie",
+      "price": 200,
+      "items": [{ "item": 149, "amount": 2 }, { "item": 117, "amount": 2 }]
+    },
+    {
+      "character": "selphie",
+      "price": 400,
+      "items": [
+        { "item": 135, "amount": 1 },
+        { "item": 125, "amount": 1 },
+        { "item": 117, "amount": 4 }
+      ]
+    },
+    {
+      "character": "selphie",
+      "price": 800,
+      "items": [
+        { "item": 82, "amount": 1 },
+        { "item": 67, "amount": 3 },
+        { "item": 129, "amount": 2 }
+      ]
+    }
+  ]
+}

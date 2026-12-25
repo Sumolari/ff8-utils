@@ -1,0 +1,173 @@
+.timeline {
+  --names: 104px;
+
+  position: relative;
+  margin-top: 4px;
+}
+
+.discs {
+  position: relative;
+  height: 20px;
+  margin-left: var(--names);
+  color: var(--text-dim);
+  container-type: inline-size;
+}
+
+.discs small {
+  position: absolute;
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.discs .smallDisc {
+  right: 0;
+}
+
+/* Without space for the complete name, only the number shows. */
+@container (width < 340px) {
+  .smallDisc span:first-child {
+    display: none;
+  }
+}
+
+@container (width >= 340px) {
+  .smallDisc span:last-child {
+    display: none;
+  }
+}
+
+.timeline li {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(--names) minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+}
+
+.timeline li:hover {
+  z-index: 4;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+
+  & i {
+    width: 18px;
+    height: 18px;
+    color: var(--text-soft);
+  }
+}
+
+@media (hover: hover) {
+  .name:hover {
+    color: var(--accent);
+  }
+}
+
+/* A finger cannot point at the edges, so all the line shows the periods. */
+@media (hover: none) {
+  .timeline li {
+    min-height: 36px;
+  }
+
+  .name::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    content: "";
+  }
+}
+
+.line {
+  position: relative;
+  height: 18px;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.line b {
+  position: absolute;
+  top: 3px;
+  bottom: 6px;
+  min-width: 3px;
+  background: var(--accent);
+}
+
+.mark,
+.disc {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 4px;
+  background: #8a8a8a;
+}
+
+.disc {
+  height: auto;
+  top: 0;
+  background: #777;
+}
+
+.edge {
+  position: absolute;
+  z-index: 1;
+  top: -3px;
+  bottom: -3px;
+  display: grid;
+}
+
+.edgeMark {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+
+.edgeMark::before {
+  position: absolute;
+  top: 4px;
+  bottom: 6px;
+  left: calc(var(--at) - 1px);
+  width: 2px;
+  background: #fff;
+  content: "";
+}
+
+.edgeMark:hover::before {
+  left: calc(var(--at) - 3px);
+  top: 1px;
+  bottom: 3px;
+  width: 6px;
+  background: var(--accent);
+  outline: 1px solid #fff;
+}
+
+.nowArea {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 0;
+  bottom: -4px;
+  left: var(--names);
+  pointer-events: none;
+}
+
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--selected);
+}
+
+.legend {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--selected);
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 18px;
+}

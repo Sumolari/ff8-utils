@@ -1,4 +1,5 @@
 import { fill } from '@/i18n/format';
+import { assetUrl } from '@/logic/asset-url';
 import type { EnemyName } from '@/logic/enemies';
 import { modelEnemy, modelOpen, openModel } from '@/state/store';
 import { Dialog } from './dialog';
@@ -10,10 +11,12 @@ import { Window } from './window';
 const ROTATION_STEP = Math.PI / 8;
 const ZOOM_STEP = 0.8;
 
+const urlOf = (enemy: EnemyName) => assetUrl(`/models/enemies/${enemy}.glb`);
+
 /** A small 3D model. It is a button that opens the large one. */
 export function EnemyModel({ enemy }: { enemy: EnemyName }) {
   const { enemies, ui } = useMessages();
-  const { canvas, status } = useModelViewer(enemy, {
+  const { canvas, status } = useModelViewer(urlOf(enemy), {
     isPaused: modelOpen.value,
   });
   return (
@@ -43,16 +46,36 @@ export function EnemyModelDialog() {
   return (
     <Dialog open={modelOpen} label={enemies[enemy]} class={styles.dialog}>
       <Window title={enemies[enemy]} class={styles.window}>
-        <LargeModel enemy={enemy} />
+        <LargeModel
+          url={urlOf(enemy)}
+          name={enemies[enemy]}
+          isAnimated
+          onClose={() => {
+            modelOpen.value = false;
+          }}
+        />
       </Window>
     </Dialog>
   );
 }
 
-function LargeModel({ enemy }: { enemy: EnemyName }) {
-  const { enemies, ui } = useMessages();
+interface LargeModelProps {
+  url: string;
+  name: string;
+  isAnimated?: boolean;
+  onClose?: () => void;
+}
+
+/** A 3D model that the user can turn and enlarge. */
+export function LargeModel({
+  url,
+  name,
+  isAnimated,
+  onClose,
+}: LargeModelProps) {
+  const { ui } = useMessages();
   const { canvas, viewer, status, isPlaying, setPlaying } = useModelViewer(
-    enemy,
+    url,
     { isInteractive: true },
   );
   const rotate = (left: number, up = 0) =>
@@ -79,11 +102,15 @@ function LargeModel({ enemy }: { enemy: EnemyName }) {
     },
     { icon: styles.zoomOut, label: ui.zoomOut, action: zoomOut },
     { icon: styles.zoomIn, label: ui.zoomIn, action: zoomIn },
-    {
-      icon: isPlaying ? styles.pause : styles.play,
-      label: isPlaying ? ui.pause : ui.play,
-      action: () => setPlaying(!isPlaying),
-    },
+    ...(isAnimated
+      ? [
+          {
+            icon: isPlaying ? styles.pause : styles.play,
+            label: isPlaying ? ui.pause : ui.play,
+            action: () => setPlaying(!isPlaying),
+          },
+        ]
+      : []),
     { icon: styles.reset, label: ui.resetView, action: reset },
   ];
   return (
@@ -101,7 +128,7 @@ function LargeModel({ enemy }: { enemy: EnemyName }) {
         <canvas
           ref={canvas}
           role="img"
-          aria-label={fill(ui.modelOf, { enemy: enemies[enemy] })}
+          aria-label={fill(ui.modelOf, { enemy: name })}
         />
         <p role="status" class={styles.message}>
           {status === 'loading' && ui.modelLoading}
@@ -122,16 +149,16 @@ function LargeModel({ enemy }: { enemy: EnemyName }) {
             onClick={action}
           />
         ))}
-        <button
-          type="button"
-          autofocus
-          class={`button ${styles.close}`}
-          onClick={() => {
-            modelOpen.value = false;
-          }}
-        >
-          {ui.close}
-        </button>
+        {onClose && (
+          <button
+            type="button"
+            autofocus
+            class={`button ${styles.close}`}
+            onClick={onClose}
+          >
+            {ui.close}
+          </button>
+        )}
       </div>
     </fieldset>
   );

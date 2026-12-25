@@ -25,8 +25,15 @@ export const usePlaceNames = () => {
 };
 
 /** A small picture of a zone. It is only decoration: the name is next to it. */
-export function ZoneThumbnail({ zone }: { zone: number }) {
-  if (isZoneHidden(zone))
+export function ZoneThumbnail({
+  zone,
+  isHidden,
+}: {
+  zone: number;
+  /** Something in the zone is a spoiler, although the zone is not. */
+  isHidden?: boolean;
+}) {
+  if (isHidden || isZoneHidden(zone))
     return <span aria-hidden="true" class={styles.thumbnail} data-hidden />;
   const { column, row } = zoneCell(zone);
   return (

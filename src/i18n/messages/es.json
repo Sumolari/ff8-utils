@@ -10,6 +10,7 @@
   "sections": {
     "spells": "Magias",
     "enemies": "Enemigos",
+    "items": "Objetos",
     "world": "Mundo",
     "about": "Acerca de"
   },
@@ -19,13 +20,16 @@
     "best": "Mejores por atributo",
     "pointList": "Puntos de extracción",
     "enemyList": "Lista de enemigos",
+    "itemList": "Lista de objetos",
+    "shopMatrix": "Dónde comprar",
     "map": "Mapa",
     "zoneList": "Lista de zonas",
+    "shopList": "Tiendas",
     "about": "Acerca de"
   },
   "about": {
     "tool": "La herramienta",
-    "purpose": "Esta herramienta es una referencia para Final Fantasy VIII. Puedes comparar todas las magias, encontrar la mejor para cada atributo, preparar un conjunto completo de enlaces, ver los datos de los enemigos y explorar el mapa, las zonas y los puntos de extracción.",
+    "purpose": "Esta herramienta es una referencia para Final Fantasy VIII. Puedes comparar todas las magias, encontrar la mejor para cada atributo, preparar un conjunto completo de enlaces, ver los datos de los enemigos, saber dónde conseguir cada objeto y explorar el mapa, las zonas, las tiendas y los puntos de extracción.",
     "fanProject": "Es un proyecto hecho por fans. Su código fuente está en {repository}.",
     "sourceCode": "Código fuente",
     "credits": "Créditos",
@@ -104,7 +108,7 @@
     "helpPhone": "Toca un atributo y después una magia. Mantén pulsada una magia para comparar.",
     "breadcrumb": "Ruta de navegación",
     "search": "Buscar",
-    "searchHint": "Busca una página, una magia, un enemigo o una zona",
+    "searchHint": "Busca una página, una magia, un enemigo, un objeto o un lugar",
     "searchResults": "Resultados",
     "searchCount": "{count} resultados",
     "noResults": "No hay resultados para «{query}».",
@@ -132,6 +136,11 @@
     "enemyData": "Debilidades y objetos",
     "enemyStory": "Puntos de la historia",
     "enemyStoryHint": "Los puntos de la historia en los que puedes encontrar al enemigo. Una línea une el primer y el último punto de un periodo.",
+    "enemyPlaces": "Dónde aparece",
+    "enemyPlacesHint": "Los lugares con combates al azar contra este enemigo. En los lugares del mapa, el texto pequeño es el terreno.",
+    "noRandomBattles": "Este enemigo no aparece en combates al azar.",
+    "showAllPlaces": "Ver los {count} lugares",
+    "showFewerPlaces": "Ver menos lugares",
     "from": "Desde",
     "until": "Hasta",
     "showModel": "Mostrar el modelo 3D de {enemy}",
@@ -154,7 +163,7 @@
     "resetSpoilers": "Restablecer destripes",
     "moreInformation": "Más información",
     "moreInformationAbout": "Más información: {title}",
-    "spoilersHint": "Sin destripes, los nombres de los sucesos de la historia, de los enemigos y de los lugares que aparecen más adelante están ocultos. «Restablecer destripes» vuelve a ocultar los nombres que has mostrado.",
+    "spoilersHint": "Sin destripes, los nombres de los sucesos, los enemigos, los lugares, los personajes y los objetos que aparecen más adelante en la historia están ocultos. «Restablecer destripes» vuelve a ocultar los nombres que has mostrado.",
     "story": "Punto de la historia",
     "storyHint": "La página solo muestra lo que puedes encontrar hasta este punto.",
     "lastBattle": "Antes del combate final",
@@ -631,11 +640,6 @@
     "enemies": "Enemigos",
     "noEnemies": "En esta zona no hay enemigos.",
     "items": "Objetos",
-    "shopsAndCards": "Tiendas y cartas",
-    "shopCount": {
-      "one": "{count} pantalla con tienda",
-      "other": "{count} pantallas con tienda"
-    },
     "playerCount": {
       "one": "{count} jugador de cartas",
       "other": "{count} jugadores de cartas"
@@ -678,7 +682,11 @@
     "regionEnemies": "Enemigos de esta región",
     "newEnemies": "Más adelante en la historia",
     "newEnemiesHint": "Desde: {event}. Sustituyen a los demás, excepto en la roca.",
-    "selection": "Selección"
+    "selection": "Selección",
+    "now": "Ahora: {event}",
+    "nowMark": "(ahora)",
+    "shops": "Tiendas",
+    "cards": "Cartas"
   },
   "areas": {
     "balambGarden": "Jardín de Balamb",
@@ -714,5 +722,169 @@
     "rock": "roca",
     "slope": "ladera",
     "track": "vía"
+  },
+  "itemTexts": {
+    "item": "Objeto",
+    "data": "Datos del objeto",
+    "noItem": "Ningún objeto seleccionado",
+    "noItemMouse": "Apunta a un objeto para ver aquí sus detalles.",
+    "noItemTouch": "Toca un objeto para ver aquí sus detalles.",
+    "filters": {
+      "all": "Todos",
+      "recovery": "Curación",
+      "battle": "Combate",
+      "gf": "G. F.",
+      "ammo": "Munición",
+      "material": "Materiales",
+      "blueMagic": "Magia azul",
+      "attribute": "Atributos",
+      "magazine": "Revistas",
+      "available": "Disponibles"
+    },
+    "kinds": {
+      "recovery": "Curación",
+      "battle": "Combate",
+      "gf": "G. F.",
+      "gfAbility": "Habilidades de G. F.",
+      "ammo": "Munición",
+      "material": "Materiales",
+      "blueMagic": "Magia azul",
+      "compatibility": "Afinidad con G. F.",
+      "attribute": "Atributos",
+      "magazine": "Revistas",
+      "special": "Especiales"
+    },
+    "users": {
+      "recovery": "Personajes",
+      "battle": "Personajes",
+      "gf": "G. F.",
+      "gfAbility": "G. F.",
+      "ammo": "Irvine",
+      "material": "Nadie",
+      "blueMagic": "Quistis",
+      "compatibility": "Personajes",
+      "attribute": "Personajes",
+      "magazine": "Grupo",
+      "special": "Grupo"
+    },
+    "columns": {
+      "price": "Compra",
+      "sellPrice": "Venta"
+    },
+    "sortBy": {
+      "price": "Ordenar por precio de compra",
+      "sellPrice": "Ordenar por precio de venta"
+    },
+    "ways": "Cómo se consigue",
+    "sources": {
+      "shop": "Tienda",
+      "mug": "Robar",
+      "drop": "Botín",
+      "refine": "Refinar",
+      "gift": "Regalo"
+    },
+    "actions": {
+      "shop": "Comprar",
+      "mug": "Robar",
+      "drop": "Botín",
+      "gift": "Regalo"
+    },
+    "gil": "{amount} G",
+    "price": "Precio de compra",
+    "sellPrice": "Precio de venta",
+    "notSold": "No se vende",
+    "user": "Lo usa",
+    "usedIn": "Se usa en",
+    "places": {
+      "menu": "menú",
+      "battle": "combate",
+      "weapons": "mejora de armas",
+      "refinement": "refinado"
+    },
+    "when": "Cuándo se consigue",
+    "whenOf": "{action}: todos los periodos",
+    "yourPoint": "Tu punto de la historia: {event}",
+    "hiddenEdge": "Disco {disc}, suceso oculto",
+    "buyAt": "Comprar en",
+    "giftOrFind": "Regalo o hallazgo",
+    "mugFrom": "Robar a",
+    "dropFrom": "Botín de",
+    "refineFrom": "Refinar de",
+    "refineInto": "Refinar en",
+    "weapons": "Mejora de armas",
+    "noSource": "Los datos de los discos no dan ninguna forma de conseguir este objeto.",
+    "who": "Quién",
+    "where": "Dónde",
+    "whenShort": "Cuándo",
+    "how": "Cómo",
+    "amount": "Cantidad",
+    "once": "{amount}, una sola vez",
+    "always": "{amount} cada vez",
+    "chance": "Probabilidad: {percent} %",
+    "percent": "{percent} %",
+    "onlyOnce": "Solo una vez",
+    "others": {
+      "all": "También recibes otros objetos",
+      "random": "También puedes encontrar otros objetos",
+      "one": "Puedes recibir otro objeto en su lugar",
+      "story": "En otro momento hay otro objeto"
+    },
+    "othersHints": {
+      "all": "Recibes todos estos objetos a la vez.",
+      "random": "Solo recibes uno de estos resultados.",
+      "one": "Solo recibes uno de estos objetos.",
+      "story": "El objeto depende del punto de la historia."
+    },
+    "thisItem": "Este objeto",
+    "nothing": "Nada",
+    "disc": "Disco {disc}",
+    "discs": "Discos {first}–{last}",
+    "ability": "Habilidad: {ability}",
+    "quantity": "{amount} ×",
+    "into": "se convierte en",
+    "card": "Carta de {name}",
+    "hidden": {
+      "item": "Objeto oculto",
+      "shop": "Tienda oculta",
+      "gift": "Regalo oculto",
+      "character": "Personaje oculto",
+      "card": "Carta oculta"
+    },
+    "reveal": "Destripe: pulsa aquí para mostrarlo.",
+    "show": "Mostrar",
+    "showCharacter": "Destripe: mostrar este personaje",
+    "noEntries": "No hay ningún objeto en esta lista en este punto de la historia."
+  },
+  "shopTexts": {
+    "shop": "Tienda",
+    "data": "Datos de la tienda",
+    "noShop": "Ninguna tienda seleccionada",
+    "noShopMouse": "Apunta a una tienda para ver aquí sus detalles.",
+    "noShopTouch": "Toca una tienda para ver aquí sus detalles.",
+    "filters": {
+      "all": "Todas",
+      "items": "Objetos",
+      "weapons": "Mejora de armas",
+      "available": "Disponibles ahora"
+    },
+    "columns": {
+      "place": "Lugar",
+      "sells": "Vende",
+      "available": "Disponible"
+    },
+    "itemCount": "{count} objetos",
+    "weaponCount": "{count} mejoras",
+    "title": "{name}, {area}",
+    "forSale": "Objetos a la venta",
+    "kind": "Tipo",
+    "price": "Precio",
+    "weapon": "Arma",
+    "items": "Objetos",
+    "improvements": "Mejoras de armas",
+    "familiar": "Buen cliente",
+    "withFamiliar": "Solo a la venta con «Buen cliente», una habilidad de los G. F.",
+    "always": "Siempre a la venta",
+    "onlyFamiliar": "Solo con la habilidad «Buen cliente»",
+    "noEntries": "No hay ninguna tienda en esta lista en este punto de la historia."
   }
 }

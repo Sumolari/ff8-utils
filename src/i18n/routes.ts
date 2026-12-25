@@ -1,11 +1,12 @@
 export const LANGUAGES = ['en', 'es'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-/** The pages of each section, in the order of the navigation. */
+/** The pages of each section. The address of a page has the name of its section. */
 export const PAGES_OF = {
   spells: ['builder', 'spellList', 'best', 'pointList'],
   enemies: ['enemyList'],
-  world: ['map', 'zoneList'],
+  items: ['itemList', 'shopMatrix'],
+  world: ['map', 'zoneList', 'shopList'],
   about: ['about'],
 } as const;
 export type Section = keyof typeof PAGES_OF;
@@ -19,10 +20,18 @@ export const sectionOf = (page: Page) =>
     (PAGES_OF[section] as readonly Page[]).includes(page),
   ) as Section;
 
+/** The entries of each section in the navigation. A page can also be in a second section. */
+export const NAVIGATION: Record<Section, readonly Page[]> = {
+  ...PAGES_OF,
+  items: [...PAGES_OF.items, 'shopList'],
+  world: ['map', 'zoneList', 'pointList', 'shopList'],
+};
+
 /** The page that opens when the user selects a section. */
 export const FIRST_PAGE: Record<Section, Page> = {
   spells: 'spellList',
   enemies: 'enemyList',
+  items: 'itemList',
   world: 'map',
   about: 'about',
 };
@@ -34,8 +43,11 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     best: '/en/spells/best-junctions',
     pointList: '/en/spells/draw-points',
     enemyList: '/en/enemies/list',
+    itemList: '/en/items/list',
+    shopMatrix: '/en/items/where-to-buy',
     map: '/en/world/map',
     zoneList: '/en/world/zones',
+    shopList: '/en/world/shops',
     about: '/en/about',
   },
   es: {
@@ -44,8 +56,11 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     best: '/es/magias/mejores',
     pointList: '/es/magias/puntos-de-extraccion',
     enemyList: '/es/enemigos/lista',
+    itemList: '/es/objetos/lista',
+    shopMatrix: '/es/objetos/donde-comprar',
     map: '/es/mundo/mapa',
     zoneList: '/es/mundo/zonas',
+    shopList: '/es/mundo/tiendas',
     about: '/es/acerca-de',
   },
 };
@@ -62,6 +77,8 @@ export const REDIRECTS: Record<string, string> = {
   '/es/magias': PATHS.es.spellList,
   '/en/enemies': PATHS.en.enemyList,
   '/es/enemigos': PATHS.es.enemyList,
+  '/en/items': PATHS.en.itemList,
+  '/es/objetos': PATHS.es.itemList,
   '/en/world': PATHS.en.map,
   '/es/mundo': PATHS.es.map,
   // The addresses of the previous versions of the site.

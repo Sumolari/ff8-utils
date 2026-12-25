@@ -7,6 +7,8 @@ import {
   stateOfPoint,
   visibilityOf,
 } from '@/logic/draw-points';
+import { itemOf } from '@/logic/items';
+import { shopsOfZone } from '@/logic/shops';
 import { pointsOfZone, type Zone, zoneOf } from '@/logic/zones';
 import {
   isZoneHidden,
@@ -20,6 +22,9 @@ import detailStyles from './detail-panel.module.css';
 import { EnemyLinks } from './enemy-link';
 import { StoryPeriods } from './enemy-story';
 import { InfoTip } from './info-tip';
+import { ItemIcon } from './item-icon';
+import { ItemLink, useItemName } from './item-name';
+import { ShopEntry } from './item-panel';
 import { useMessages, usePage } from './messages-context';
 import { PanelGroup } from './panel-group';
 import { AreaLabel, PlaceTitle, usePlaceNames } from './place-name';
@@ -50,17 +55,17 @@ interface Props {
 
 export function ZoneDetails({ id, isOnMap }: Props) {
   const { language, messages } = usePage();
-  const { items, zoneTexts } = messages;
+  const { zoneTexts } = messages;
+  const nameOf = useItemName();
   const zone = zoneOf(id);
   const paths = PATHS[language];
   const points = pointsOfZone(zone);
   const isHidden = isZoneHidden(id);
   const isLocked = isOnMap || zoneDetail.locked.value === id;
-  const itemNames = [
-    ...new Set(
-      zone.items.map((item) => (items as Record<string, string>)[item]),
-    ),
-  ].sort((a, b) => a.localeCompare(b, language));
+  const items = zone.items.toSorted((a, b) =>
+    nameOf(a).localeCompare(nameOf(b), language),
+  );
+  const shops = shopsOfZone(id);
   return (
     <div
       class={detailStyles.details}
@@ -105,12 +110,28 @@ export function ZoneDetails({ id, isOnMap }: Props) {
                     <p>{zoneTexts.noEnemies}</p>
                   )}
                 </PanelGroup>
-                {itemNames.length > 0 && (
+                {items.length > 0 && (
                   <PanelGroup title={zoneTexts.items}>
-                    <p>{itemNames.join(', ')}</p>
+                    <ul class={styles.points}>
+                      {items.map((item) => (
+                        <li key={item}>
+                          <ItemIcon name={itemOf(item).kind} />
+                          <ItemLink id={item} />
+                        </li>
+                      ))}
+                    </ul>
                   </PanelGroup>
                 )}
-                <Shops zone={zone} />
+                {shops.length > 0 && (
+                  <PanelGroup title={zoneTexts.shops}>
+                    <ul class={styles.entries}>
+                      {shops.map((shop) => (
+                        <ShopEntry key={shop.id} shop={shop} isInZone />
+                      ))}
+                    </ul>
+                  </PanelGroup>
+                )}
+                <CardPlayers count={zone.cards} />
               </>
             )}
           </div>
@@ -205,18 +226,13 @@ function PointEntry({ point }: { point: DrawPoint }) {
   );
 }
 
-function Shops({ zone: { cards, shops } }: { zone: Zone }) {
+function CardPlayers({ count }: { count: number }) {
   const { zoneTexts } = useMessages();
-  const textOf = (texts: { one: string; other: string }, count: number) =>
-    count ? [fill(count === 1 ? texts.one : texts.other, { count })] : [];
-  const texts = [
-    ...textOf(zoneTexts.shopCount, shops),
-    ...textOf(zoneTexts.playerCount, cards),
-  ];
-  if (!texts.length) return null;
+  if (!count) return null;
+  const { one, other } = zoneTexts.playerCount;
   return (
-    <PanelGroup title={zoneTexts.shopsAndCards}>
-      <p>{texts.join(', ')}</p>
+    <PanelGroup title={zoneTexts.cards}>
+      <p>{fill(count === 1 ? one : other, { count })}</p>
     </PanelGroup>
   );
 }

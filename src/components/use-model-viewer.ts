@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { assetUrl } from '@/logic/asset-url';
-import type { EnemyName } from '@/logic/enemies';
 import type { ModelViewer } from './model-viewer';
 
 /** The mouse can move across many rows, and only the last one needs its model. */
@@ -13,9 +11,9 @@ interface Options {
   isPaused?: boolean;
 }
 
-/** Shows the model of an enemy on a canvas. The code of the viewer loads only when it is necessary. */
+/** Shows a 3D model on a canvas. The code of the viewer loads only when it is necessary. */
 export function useModelViewer(
-  enemy: EnemyName,
+  url: string,
   { isInteractive = false, isPaused = false }: Options,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -52,17 +50,14 @@ export function useModelViewer(
     viewer.clear();
     setStatus('loading');
     const timeout = setTimeout(
-      () =>
-        viewer
-          .show(assetUrl(`/models/enemies/${enemy}.glb`))
-          .then(finish('ready'), finish('failed')),
+      () => viewer.show(url).then(finish('ready'), finish('failed')),
       LOAD_DELAY,
     );
     return () => {
       isGone = true;
       clearTimeout(timeout);
     };
-  }, [viewer, enemy]);
+  }, [viewer, url]);
 
   const moves = isPlaying && !isPaused;
   useEffect(() => viewer?.setPlaying(moves), [viewer, moves]);

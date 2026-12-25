@@ -1,11 +1,13 @@
 import { batch, effect } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
 import { isEnemy } from '@/logic/enemies';
+import { isItem, isPeriodEnd, isWeapon } from '@/logic/items';
 import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
+import { isShop, shopOfGroup, WEAPON_SHOPS } from '@/logic/shops';
 import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
-import { isPeriodEnd, isZone, parseEntry, zoneOf } from '@/logic/zones';
+import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import {
   enemyDetail,
@@ -13,18 +15,25 @@ import {
   fighters,
   held,
   hiddenSpells,
+  isSecretKey,
+  itemDetail,
+  itemFilter,
   junctions,
   type Layout,
   layout,
   linkedScene,
+  linkedWeapon,
   partyEvent,
   partyLevels,
   pointDetail,
   pointFilter,
   revealedEnemies,
   revealedEvents,
+  revealedNames,
   revealedZones,
   setLayer,
+  shopDetail,
+  shopFilter,
   showOnMap,
   showSpoilers,
   spellDetail,
@@ -87,7 +96,7 @@ const save = () => {
 /** The names that the user shows stay until the user closes the tab. */
 const restoreSession = () => {
   try {
-    const { events, enemies, zones } = Object(
+    const { events, enemies, names, zones } = Object(
       JSON.parse(sessionStorage.getItem(REVEALED_KEY) ?? 'null'),
     );
     if (Array.isArray(events))
@@ -98,6 +107,8 @@ const restoreSession = () => {
       revealedEnemies.value = new Set(enemies.filter(isEnemy));
     if (Array.isArray(zones))
       revealedZones.value = new Set(zones.filter(isZone));
+    if (Array.isArray(names))
+      revealedNames.value = new Set(names.filter(isSecretKey));
   } catch {
     // As in `restore`.
   }
@@ -108,6 +119,7 @@ const saveSession = () => {
     events: [...revealedEvents.value],
     enemies: [...revealedEnemies.value],
     zones: [...revealedZones.value],
+    names: [...revealedNames.value],
   });
   try {
     sessionStorage.setItem(REVEALED_KEY, revealed);
@@ -157,9 +169,30 @@ const readEntry = (name: string, page: Page) => {
   }
 };
 
+const readNumber = (name: string, page: Page) => {
+  const [, kind, digits] = /^(item|shop|weapon)-(\d+)$/.exec(name) ?? [];
+  const number = Number(digits);
+  if (page === 'itemList' && kind === 'item' && isItem(number)) {
+    itemFilter.value = 'all';
+    itemDetail.lock(number);
+  }
+  if (page !== 'shopList') return;
+  if (kind === 'shop' && isShop(number)) {
+    shopFilter.value = 'all';
+    linkedWeapon.value = null;
+    shopDetail.lock(number);
+  }
+  if (kind === 'weapon' && isWeapon(number)) {
+    shopFilter.value = 'all';
+    linkedWeapon.value = number;
+    shopDetail.lock(shopOfGroup(WEAPON_SHOPS, storyPoint.value).number);
+  }
+};
+
 /**
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
- * an enemy to show (enemies list), or a draw point or a zone (their lists and the map).
+ * an enemy to show (enemies list), a draw point or a zone (their lists and the map), an item (items list),
+ * or a shop or a weapon (shops list).
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
@@ -174,6 +207,7 @@ export const readHash = (hash: string, page: Page) => {
     if (enemy) enemyDetail.lock(enemy);
   }
   readEntry(name, page);
+  readNumber(name, page);
   history.replaceState(history.state, '', location.pathname);
 };
 

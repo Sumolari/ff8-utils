@@ -1,4 +1,6 @@
 // The zones, the draw points and the map of the world, in the form that the site uses.
+
+import { type Period, placesOf } from './enemy-places.mts';
 import enemyNames from './english-names.json' with { type: 'json' };
 import cardPlayers from './output/card-players.json' with { type: 'json' };
 import encounters from './output/encounters.json' with { type: 'json' };
@@ -277,6 +279,18 @@ function siteRegions(nameOf: (id: string) => string) {
     ];
   });
 }
+
+/** Where the player finds each enemy in random battles. */
+export const enemyPlaces = (id: string, enemyPeriods: Period[]) =>
+  placesOf(
+    Number(id),
+    (battle) =>
+      (ENCOUNTERS[battle]?.enemies ?? []).some(
+        ({ enemy, targetable }) =>
+          String(enemy) === id && targetable !== 'never',
+      ),
+    enemyPeriods,
+  );
 
 export const sitePlaces = (nameOf: (id: string) => string) => ({
   zones: siteZones(nameOf),

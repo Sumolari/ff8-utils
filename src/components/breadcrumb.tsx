@@ -2,10 +2,11 @@ import type { RefObject } from 'preact';
 import { useCallback, useEffect, useId, useRef, useState } from 'preact/hooks';
 import {
   FIRST_PAGE,
-  PAGES_OF,
+  NAVIGATION,
   PATHS,
   type Page,
   SECTIONS,
+  type Section,
   sectionOf,
 } from '@/i18n/routes';
 import styles from './breadcrumb.module.css';
@@ -17,6 +18,7 @@ interface Entry {
   /** An entry has a link, or entries of the next level. */
   href?: string;
   children?: Entry[];
+  section: Section;
 }
 
 /** The list of a level, and the entry of that list that shows its children. */
@@ -32,6 +34,7 @@ interface Opened {
 export function Breadcrumb({ page }: { page: Page }) {
   const { language, messages } = usePage();
   const { pages, sections, ui } = messages;
+  const [chosen, setChosen] = useState<Section | null>(null);
   const [locked, setLocked] = useState<Opened | null>(null);
   const [pointed, setPointed] = useState<Opened | null>(null);
   const ref = useRef<HTMLElement>(null);
@@ -70,27 +73,29 @@ export function Breadcrumb({ page }: { page: Page }) {
     };
   }, [isOpen, lockedDepth, close]);
 
-  const present = sectionOf(page);
-  const pagesOf = (
-    section: typeof present,
-    current: Entry['current'],
-  ): Entry[] =>
-    PAGES_OF[section].map((name) => ({
+  // A page of two sections stays in the one that the user selected.
+  const present =
+    chosen && NAVIGATION[chosen].includes(page) ? chosen : sectionOf(page);
+  const pagesOf = (section: Section, current: Entry['current']): Entry[] =>
+    NAVIGATION[section].map((name) => ({
+      section,
       text: pages[name],
       href: PATHS[language][name],
-      current: name === page ? current : undefined,
+      current: name === page && section === present ? current : undefined,
     }));
   // The section "About" is only one page, so it has no second level.
-  const hasPages = (section: typeof present) => FIRST_PAGE[section] !== section;
+  const hasPages = (section: Section) => FIRST_PAGE[section] !== section;
   const levels: Entry[][] = [
     SECTIONS.map((section) =>
       hasPages(section)
         ? {
+            section,
             text: sections[section],
             children: pagesOf(section, 'true'),
             current: section === present ? 'true' : undefined,
           }
         : {
+            section,
             text: sections[section],
             href: PATHS[language][FIRST_PAGE[section]],
             current: section === present ? 'page' : undefined,
@@ -112,7 +117,10 @@ export function Breadcrumb({ page }: { page: Page }) {
             locked={locked?.depth === depth ? locked : null}
             onPoint={setPointed}
             onLock={setLocked}
-            onSelect={close}
+            onSelect={(section) => {
+              setChosen(section);
+              close();
+            }}
           />
         ))}
       </ol>
@@ -128,7 +136,7 @@ interface LevelProps {
   locked: Opened | null;
   onPoint: (opened: Opened | null) => void;
   onLock: (opened: Opened | null) => void;
-  onSelect: () => void;
+  onSelect: (section: Section) => void;
 }
 
 const withMouse =
@@ -213,7 +221,7 @@ function Level({
 
 interface EntryProps {
   entry: Entry;
-  onSelect: () => void;
+  onSelect: (section: Section) => void;
   /** The button that gets the focus when the list closes. */
   opener: RefObject<HTMLButtonElement | null>;
 }
@@ -256,7 +264,7 @@ function Parent({ entry, isOpen, isLocked, onLock, ...link }: ParentProps) {
 }
 
 function EntryLink({
-  entry: { text, href, current },
+  entry: { text, href, current, section },
   onSelect,
   opener,
 }: EntryProps) {
@@ -265,7 +273,7 @@ function EntryLink({
       href={href}
       aria-current={current}
       onClick={() => {
-        onSelect();
+        onSelect(section);
         opener.current?.focus();
       }}
     >

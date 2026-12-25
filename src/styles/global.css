@@ -217,6 +217,11 @@ input[type="checkbox"]:checked::before {
   }
 }
 
+/* Without it, the hidden texts of a long list go out of the area and make the page scroll. */
+:where([data-scroll="y"]) {
+  position: relative;
+}
+
 /*
  * The ends of a scrolled area, only when there is more content on that side. The content fades into
  * the background, and an ellipse makes the middle of the edge darker.

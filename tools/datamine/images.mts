@@ -60,18 +60,20 @@ export function pngImage(width: number, pixels: Buffer): Buffer {
 
 const CARD_PICTURES_OFFSET = 128600;
 const CARD_PICTURES_WIDTH = 1792;
-const CARD_COLORS = 256;
+/** Two cards, one next to the other, have one palette of 256 colors. Each card uses one half. */
+const CARD_COLORS = 128;
 export const CARD_SIZE = 64;
 export const CARD_COLUMNS = 11;
 const CARDS_IN_COLUMN = 8;
 
-/** Return one image with the pictures of all the cards, in rows. */
+/**
+ * Return one image with the pictures of all the cards, in rows. The background is transparent: the
+ * game draws a gradient behind each picture, from #c0e0ff to #304080 for the cards of the player.
+ */
 export function cardPictures(cardGame: Buffer, count: number): Buffer {
   const data = cardGame.subarray(CARD_PICTURES_OFFSET);
   const indexes = data.subarray(8 + data.readUInt32LE(8) + 12);
-  // Two cards, one next to the other, use the same palette.
-  const palette = (card: number) =>
-    data.subarray(20 + 2 * CARD_COLORS * (card >> 1));
+  const palette = (card: number) => data.subarray(20 + 2 * CARD_COLORS * card);
   const width = CARD_COLUMNS * CARD_SIZE;
   const out = Buffer.alloc(
     width * Math.ceil(count / CARD_COLUMNS) * CARD_SIZE * 4,
@@ -86,10 +88,8 @@ export function cardPictures(cardGame: Buffer, count: number): Buffer {
         (row * CARD_SIZE + y) * CARD_PICTURES_WIDTH + column * CARD_SIZE;
       const line = indexes.subarray(start, start + CARD_SIZE);
       for (const [x, index] of line.entries()) {
-        const [red, green, blue] = rgbaOf(
-          palette(card).readUInt16LE(2 * index),
-        );
-        out.set([red, green, blue, 255], ((top + y) * width + left + x) * 4);
+        const color = palette(card).readUInt16LE(2 * index);
+        out.set(rgbaOf(color), ((top + y) * width + left + x) * 4);
       }
     }
   }

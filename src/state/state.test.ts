@@ -242,7 +242,7 @@ describe('connectBrowser', () => {
     revealEvent(92);
     expect(saved()).not.toHaveProperty('revealed');
     expect(sessionStorage.getItem(REVEALED_KEY)).toBe(
-      '{"events":[117,92],"enemies":["bomb"],"zones":[]}',
+      '{"events":[117,92],"enemies":["bomb"],"zones":[],"names":[]}',
     );
   });
 

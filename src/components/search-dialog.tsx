@@ -3,17 +3,26 @@ import { fill } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
 import { type Language, PAGES, PATHS, sectionOf } from '@/i18n/routes';
 import type { EnemyName } from '@/logic/enemies';
+import { ITEMS, itemOf } from '@/logic/items';
 import {
   highlightedPieces,
   type SearchEntry,
   type SearchResult,
   search,
 } from '@/logic/search';
+import { SHOPS } from '@/logic/shops';
 import { ALL_SPELLS } from '@/logic/spells';
-import { ZONES } from '@/logic/zones';
-import { availableEnemies, isZoneHidden, searchOpen } from '@/state/store';
+import { ZONES, zoneOf } from '@/logic/zones';
+import {
+  availableEnemies,
+  isItemHidden,
+  isShopHidden,
+  isZoneHidden,
+  searchOpen,
+} from '@/state/store';
 import { Dialog } from './dialog';
 import { EnemyThumbnail } from './enemy-thumbnail';
+import { ItemIcon } from './item-icon';
 import { useMessages, usePage } from './messages-context';
 import { ZoneThumbnail } from './place-name';
 import styles from './search-dialog.module.css';
@@ -21,12 +30,20 @@ import { Window } from './window';
 
 const MAX_RESULTS = 30;
 
+/** The things that are not spoilers. */
+interface Known {
+  enemyNames: EnemyName[];
+  items: typeof ITEMS;
+  shops: typeof SHOPS;
+  zones: typeof ZONES;
+}
+
 const entriesOf = (
   language: Language,
-  { areas, enemies, pages, places, sections, spells }: Messages,
-  enemyNames: EnemyName[],
-  zones: typeof ZONES,
+  messages: Messages,
+  { enemyNames, items, shops, zones }: Known,
 ): { pages: SearchEntry[]; all: SearchEntry[] } => {
+  const { areas, enemies, pages, places, sections, spells } = messages;
   const paths = PATHS[language];
   const pageEntries = PAGES.map((page) => ({
     text: pages[page],
@@ -54,6 +71,21 @@ const entriesOf = (
         href: `${paths.zoneList}#zone-${id}`,
         zone: id,
       })),
+      ...items.map(({ id }) => ({
+        text: (messages.items as Record<string, string>)[id],
+        place: sections.items,
+        href: `${paths.itemList}#item-${id}`,
+        item: id,
+      })),
+      ...shops.map(({ id, number, zone }) => ({
+        text: fill(messages.shopTexts.title, {
+          name: messages.shops[id as keyof typeof messages.shops].name,
+          area: areas[zoneOf(zone).area],
+        }),
+        place: pages.shopList,
+        href: `${paths.shopList}#shop-${number}`,
+        zone,
+      })),
     ],
   };
 };
@@ -65,6 +97,8 @@ export function SearchDialog() {
       <Window title={ui.search} class={styles.window}>
         <Search
           enemyNames={availableEnemies.value}
+          items={ITEMS.filter(({ id }) => !isItemHidden(id))}
+          shops={SHOPS.filter((shop) => !isShopHidden(shop))}
           zones={ZONES.filter(({ id }) => !isZoneHidden(id))}
         />
       </Window>
@@ -72,20 +106,15 @@ export function SearchDialog() {
   );
 }
 
-interface SearchProps {
-  enemyNames: EnemyName[];
-  zones: typeof ZONES;
-}
-
-function Search({ enemyNames, zones }: SearchProps) {
+function Search({ enemyNames, items, shops, zones }: Known) {
   const { language, messages } = usePage();
   const { ui } = messages;
   const id = useId();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const entries = useMemo(
-    () => entriesOf(language, messages, enemyNames, zones),
-    [language, messages, enemyNames, zones],
+    () => entriesOf(language, messages, { enemyNames, items, shops, zones }),
+    [language, messages, enemyNames, items, shops, zones],
   );
   const hasQuery = query.trim() !== '';
   const results: (SearchEntry | SearchResult<SearchEntry>)[] = useMemo(
@@ -154,30 +183,33 @@ function Search({ enemyNames, zones }: SearchProps) {
         aria-label={ui.searchResults}
         class={styles.results}
       >
-        {results.map(({ enemy, href, place, text, zone, ...result }, index) => (
-          <a
-            key={href}
-            id={optionId(index)}
-            href={href}
-            role="option"
-            tabIndex={-1}
-            aria-selected={index === active}
-            onPointerMove={() => setActive(index)}
-          >
-            <span class={styles.name}>
-              {enemy && <EnemyThumbnail enemy={enemy} />}
-              {zone !== undefined && <ZoneThumbnail zone={zone} />}
-              <span>
-                {'matches' in result ? (
-                  <Highlighted text={text} matches={result.matches} />
-                ) : (
-                  text
-                )}
+        {results.map(
+          ({ enemy, href, item, place, text, zone, ...result }, index) => (
+            <a
+              key={href}
+              id={optionId(index)}
+              href={href}
+              role="option"
+              tabIndex={-1}
+              aria-selected={index === active}
+              onPointerMove={() => setActive(index)}
+            >
+              <span class={styles.name}>
+                {enemy && <EnemyThumbnail enemy={enemy} />}
+                {item && <ItemIcon name={itemOf(item).kind} />}
+                {zone !== undefined && <ZoneThumbnail zone={zone} />}
+                <span>
+                  {'matches' in result ? (
+                    <Highlighted text={text} matches={result.matches} />
+                  ) : (
+                    text
+                  )}
+                </span>
               </span>
-            </span>
-            <span class={styles.place}>{place}</span>
-          </a>
-        ))}
+              <span class={styles.place}>{place}</span>
+            </a>
+          ),
+        )}
       </div>
       <p role="status" class={results.length ? styles.count : styles.noResults}>
         {hasQuery &&

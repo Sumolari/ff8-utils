@@ -1,0 +1,32 @@
+.head {
+  --size: 40px;
+
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid #8a8a8a;
+  background:
+    url("/models/characters.webp") calc(var(--column) * -1 * var(--size))
+    calc(var(--row) * -1 * var(--size)) / calc(12 * var(--size)) auto no-repeat
+    border-box #333;
+}
+
+.portrait {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #8a8a8a;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+.mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 2px;
+  border: 2px solid #0a2433;
+  border-radius: 50%;
+  background: var(--selected);
+  box-shadow: 0 0 0 1.5px #fff;
+}

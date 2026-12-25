@@ -16,6 +16,7 @@
 /* Only for screen readers: without a new document, they do not say the name of the page. */
 .announcement {
   position: absolute;
+  top: 0;
   overflow: hidden;
   width: 1px;
   height: 1px;

@@ -1,0 +1,1565 @@
+{
+  "gim52a": [
+    {
+      "periods": [[858, 895]],
+      "zones": [{ "id": 70 }, { "id": 77 }, { "id": 114 }]
+    },
+    { "periods": [[2300, 2502]], "zones": [{ "id": 159 }, { "id": 160 }] }
+  ],
+  "blobra": [
+    { "periods": [[315]], "zones": [{ "id": 145 }] },
+    { "periods": [[525, 550]], "zones": [{ "id": 68 }] },
+    { "periods": [[750]], "zones": [{ "id": 189 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 233 }, { "id": 238 }]
+    }
+  ],
+  "thrustaevis": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 6, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 7, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 8, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 10, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 15, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 16, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 17, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 18, "grounds": ["plain", "rock", "slope"] },
+        { "id": 20, "grounds": ["plain", "rock", "slope"] },
+        { "id": 21, "grounds": ["plain", "rock", "slope"] },
+        { "id": 23, "grounds": ["plain", "rock", "slope"] }
+      ]
+    },
+    { "periods": [[457, 498]], "zones": [{ "id": 137 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 22, "grounds": ["plain", "rock", "slope"] }
+      ]
+    },
+    { "periods": [[4050]], "zones": [{ "id": 231 }, { "id": 235 }] }
+  ],
+  "geezard": [
+    {
+      "periods": [[92, 116], [125, 140], [315, 3860]],
+      "zones": [{ "id": 100 }]
+    },
+    { "periods": [[216, 320]], "zones": [{ "id": 110 }] },
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["plain", "slope"] },
+        { "id": 6, "grounds": ["plain", "slope"] },
+        { "id": 7, "grounds": ["plain", "slope"] },
+        { "id": 8, "grounds": ["plain", "slope"] },
+        { "id": 10, "grounds": ["plain", "slope"] },
+        { "id": 11, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 12, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 14, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 15, "grounds": ["plain", "slope", "track"] },
+        { "id": 16, "grounds": ["plain", "slope", "track"] },
+        { "id": 17, "grounds": ["plain", "slope"] },
+        { "id": 18, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 20, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 21, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 23, "grounds": ["plain", "slope", "track"] }
+      ]
+    },
+    { "periods": [[457, 498]], "zones": [{ "id": 137 }] },
+    { "periods": [[525, 550]], "zones": [{ "id": 68 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["plain", "slope"] },
+        { "id": 13, "grounds": ["plain", "rock", "slope", "track"] },
+        { "id": 22, "grounds": ["plain", "slope", "track"] },
+        { "id": 54, "grounds": ["plain", "forest"] },
+        { "id": 55, "grounds": ["plain", "forest"] },
+        { "id": 56, "grounds": ["plain", "forest"] },
+        { "id": 57, "grounds": ["plain", "forest"] },
+        { "id": 58, "grounds": ["plain", "forest"] },
+        { "id": 60, "grounds": ["plain", "forest"] },
+        { "id": 61, "grounds": ["plain", "forest"] },
+        { "id": 62, "grounds": ["plain", "forest"] },
+        { "id": 63, "grounds": ["plain", "forest"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 230 }, { "id": 237 }]
+    }
+  ],
+  "belhelmel": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 15, "grounds": ["plain"] },
+        { "id": 16, "grounds": ["plain"] },
+        { "id": 18, "grounds": ["plain", "rock"] },
+        { "id": 20, "grounds": ["plain", "rock"] },
+        { "id": 21, "grounds": ["plain", "rock"] },
+        { "id": 23, "grounds": ["plain"] }
+      ]
+    },
+    { "periods": [[457, 498]], "zones": [{ "id": 137 }] },
+    { "periods": [[750]], "zones": [{ "id": 22, "grounds": ["plain"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 238 }, { "id": 245 }]
+    }
+  ],
+  "glacial-eye": [
+    {
+      "periods": [[0]],
+      "zones": [
+        { "id": 1, "grounds": ["plain", "slope", "forest"] },
+        { "id": 2, "grounds": ["plain", "slope", "forest"] },
+        { "id": 3, "grounds": ["plain", "slope", "forest"] },
+        { "id": 4, "grounds": ["plain", "slope", "forest"] }
+      ]
+    },
+    {
+      "periods": [[498, 563]],
+      "zones": [{ "id": 69 }, { "id": 70 }, { "id": 80 }]
+    },
+    { "periods": [[498, 525]], "zones": [{ "id": 77 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 31, "grounds": ["plain", "slope", "forest"] },
+        { "id": 37, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["plain", "slope"] },
+        { "id": 40, "grounds": ["plain", "slope"] },
+        { "id": 41, "grounds": ["plain", "slope"] },
+        { "id": 42, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "slope"] },
+        { "id": 43, "grounds": ["city", "slope"] },
+        { "id": 44, "grounds": ["city", "slope"] },
+        { "id": 45, "grounds": ["city", "slope"] },
+        { "id": 46, "grounds": ["city", "slope"] },
+        { "id": 47, "grounds": ["city", "slope"] },
+        { "id": 48, "grounds": ["city", "slope"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 233 }, { "id": 238 }]
+    }
+  ],
+  "sam08g": [
+    { "periods": [[457, 483]], "zones": [{ "id": 137 }] },
+    { "periods": [[643, 651]], "zones": [{ "id": 147 }] },
+    { "periods": [[646, 650]], "zones": [{ "id": 146 }] },
+    {
+      "periods": [[858, 895]],
+      "zones": [{ "id": 70 }, { "id": 77 }, { "id": 114 }, { "id": 122 }]
+    },
+    { "periods": [[2300, 2502]], "zones": [{ "id": 159 }, { "id": 160 }] }
+  ],
+  "gim47n": [
+    { "periods": [[643, 651]], "zones": [{ "id": 147 }] },
+    { "periods": [[646, 650]], "zones": [{ "id": 146 }] }
+  ],
+  "mesmerize": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 26, "grounds": ["snow", "plain", "slope"] },
+        { "id": 27, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 28, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 30, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 32, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 33, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 35, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 36, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 37, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 204 }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["slope", "forest"] },
+        { "id": 40, "grounds": ["slope", "forest"] },
+        { "id": 41, "grounds": ["slope", "forest"] },
+        { "id": 42, "grounds": ["slope", "forest"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["plain", "slope"] },
+        { "id": 43, "grounds": ["plain", "slope"] },
+        { "id": 44, "grounds": ["plain", "slope"] },
+        { "id": 45, "grounds": ["plain", "slope"] },
+        { "id": 46, "grounds": ["plain", "slope"] },
+        { "id": 47, "grounds": ["plain", "slope"] },
+        { "id": 48, "grounds": ["plain", "slope"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 51, "grounds": ["forest"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 238 }, { "id": 240 }, { "id": 244 }]
+    }
+  ],
+  "buel": [
+    { "periods": [[22]], "zones": [{ "id": 92 }] },
+    { "periods": [[315]], "zones": [{ "id": 145 }] },
+    { "periods": [[525, 550]], "zones": [{ "id": 68 }] },
+    { "periods": [[750]], "zones": [{ "id": 189 }] },
+    { "periods": [[3500]], "zones": [{ "id": 216 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 238 }, { "id": 245 }]
+    }
+  ],
+  "sphinxaur": [],
+  "sphinxara": [],
+  "snow-lion": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 26, "grounds": ["snow", "beach", "slope"] },
+        { "id": 27, "grounds": ["snow", "forest"] },
+        { "id": 28, "grounds": ["snow", "forest"] },
+        { "id": 30, "grounds": ["snow", "forest"] },
+        { "id": 32, "grounds": ["snow", "forest"] },
+        { "id": 33, "grounds": ["snow", "forest"] },
+        { "id": 35, "grounds": ["snow", "forest"] },
+        { "id": 36, "grounds": ["snow", "forest"] },
+        { "id": 37, "grounds": ["snow", "forest"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 242 }, { "id": 245 }]
+    }
+  ],
+  "anacondaur": [
+    {
+      "periods": [[92, 116], [125, 140], [315, 3860]],
+      "zones": [{ "id": 100 }]
+    },
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["forest"] },
+        { "id": 6, "grounds": ["forest"] },
+        { "id": 7, "grounds": ["forest"] },
+        { "id": 8, "grounds": ["forest"] },
+        { "id": 10, "grounds": ["forest"] },
+        { "id": 11, "grounds": ["forest", "rock", "slope"] },
+        { "id": 12, "grounds": ["forest", "rock", "slope"] },
+        { "id": 14, "grounds": ["forest", "rock", "slope"] },
+        { "id": 15, "grounds": ["forest"] },
+        { "id": 16, "grounds": ["forest"] },
+        { "id": 17, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["forest"] },
+        { "id": 13, "grounds": ["forest", "rock", "slope"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 216 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 238 }, { "id": 242 }, { "id": 245 }]
+    }
+  ],
+  "grat": [
+    { "periods": [[0, 3860]], "zones": [{ "id": 78 }] },
+    {
+      "periods": [[498, 563]],
+      "zones": [{ "id": 65 }, { "id": 69 }, { "id": 80 }]
+    },
+    { "periods": [[498, 525]], "zones": [{ "id": 77 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 230 }, { "id": 238 }, { "id": 245 }]
+    }
+  ],
+  "cockatrice": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["forest"] },
+        { "id": 6, "grounds": ["forest"] },
+        { "id": 7, "grounds": ["forest"] },
+        { "id": 8, "grounds": ["forest"] },
+        { "id": 10, "grounds": ["forest"] },
+        { "id": 15, "grounds": ["forest"] },
+        { "id": 16, "grounds": ["forest", "plain"] },
+        { "id": 17, "grounds": ["forest", "plain"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["forest"] },
+        { "id": 24, "grounds": ["plain"] },
+        { "id": 25, "grounds": ["plain"] },
+        { "id": 37, "grounds": ["rock", "forest"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["rock", "forest"] },
+        { "id": 39, "grounds": ["rock"] },
+        { "id": 40, "grounds": ["rock", "forest"] },
+        { "id": 41, "grounds": ["rock", "forest"] },
+        { "id": 42, "grounds": ["rock", "forest"] },
+        { "id": 43, "grounds": ["rock"] },
+        { "id": 44, "grounds": ["rock"] },
+        { "id": 45, "grounds": ["rock"] },
+        { "id": 46, "grounds": ["rock"] },
+        { "id": 47, "grounds": ["rock"] },
+        { "id": 48, "grounds": ["rock"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [{ "id": 51, "grounds": ["rock", "forest"] }]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 233 }, { "id": 241 }]
+    }
+  ],
+  "caterchipillar": [
+    {
+      "periods": [[0]],
+      "zones": [
+        { "id": 1, "grounds": ["forest"] },
+        { "id": 2, "grounds": ["forest"] },
+        { "id": 3, "grounds": ["forest"] },
+        { "id": 4, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[498, 563]],
+      "zones": [{ "id": 65 }, { "id": 69 }, { "id": 80 }]
+    },
+    { "periods": [[498, 525]], "zones": [{ "id": 77 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 31, "grounds": ["forest"] },
+        { "id": 37, "grounds": ["forest"] }
+      ]
+    },
+    { "periods": [[750, 3860]], "zones": [{ "id": 138 }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["forest"] },
+        { "id": 40, "grounds": ["forest"] },
+        { "id": 41, "grounds": ["forest"] },
+        { "id": 42, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["slope"] },
+        { "id": 43, "grounds": ["slope"] },
+        { "id": 44, "grounds": ["slope"] },
+        { "id": 45, "grounds": ["slope"] },
+        { "id": 46, "grounds": ["slope"] },
+        { "id": 47, "grounds": ["slope"] },
+        { "id": 48, "grounds": ["slope"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 51, "grounds": ["forest"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 235 }, { "id": 242 }]
+    }
+  ],
+  "red-bat": [
+    { "periods": [[22]], "zones": [{ "id": 92 }] },
+    { "periods": [[385, 3860]], "zones": [{ "id": 132 }, { "id": 134 }] },
+    { "periods": [[750]], "zones": [{ "id": 189 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 232 }, { "id": 235 }, { "id": 241 }]
+    }
+  ],
+  "blitz": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 54, "grounds": ["slope", "forest"] },
+        { "id": 55, "grounds": ["slope", "forest"] },
+        { "id": 56, "grounds": ["slope", "forest"] },
+        { "id": 57, "grounds": ["slope", "forest"] },
+        { "id": 58, "grounds": ["slope", "forest"] },
+        { "id": 60, "grounds": ["slope", "forest"] },
+        { "id": 61, "grounds": ["slope", "forest"] },
+        { "id": 62, "grounds": ["slope", "forest"] },
+        { "id": 63, "grounds": ["slope", "forest"] }
+      ]
+    },
+    { "periods": [[893, 900]], "zones": [{ "id": 114 }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 50, "grounds": ["plain", "forest", "slope"] },
+        { "id": 52, "grounds": ["plain", "forest", "slope"] },
+        { "id": 53, "grounds": ["plain", "forest", "slope"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 232 }, { "id": 233 }, { "id": 238 }, { "id": 245 }]
+    }
+  ],
+  "fastitocalon": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 15, "grounds": ["desert"] },
+        { "id": 16, "grounds": ["desert"] },
+        { "id": 18, "grounds": ["desert", "beach"] },
+        { "id": 20, "grounds": ["desert", "beach"] },
+        { "id": 21, "grounds": ["desert", "beach"] },
+        { "id": 23, "grounds": ["desert"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 22, "grounds": ["desert"] },
+        { "id": 26, "grounds": ["beach"] },
+        { "id": 27, "grounds": ["beach"] },
+        { "id": 28, "grounds": ["beach"] },
+        { "id": 30, "grounds": ["beach"] },
+        { "id": 32, "grounds": ["beach"] },
+        { "id": 33, "grounds": ["beach"] },
+        { "id": 35, "grounds": ["beach"] },
+        { "id": 36, "grounds": ["beach"] },
+        { "id": 37, "grounds": ["beach"] },
+        { "id": 54, "grounds": ["beach"] },
+        { "id": 55, "grounds": ["beach"] },
+        { "id": 56, "grounds": ["beach"] },
+        { "id": 57, "grounds": ["beach"] },
+        { "id": 58, "grounds": ["beach"] },
+        { "id": 60, "grounds": ["beach"] },
+        { "id": 61, "grounds": ["beach"] },
+        { "id": 62, "grounds": ["beach"] },
+        { "id": 63, "grounds": ["beach"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["beach"] },
+        { "id": 40, "grounds": ["beach"] },
+        { "id": 41, "grounds": ["beach"] },
+        { "id": 42, "grounds": ["beach"] },
+        { "id": 50, "grounds": ["beach"] },
+        { "id": 52, "grounds": ["beach"] },
+        { "id": 53, "grounds": ["beach"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 229 }, { "id": 230 }, { "id": 242 }]
+    }
+  ],
+  "fastitocalon-f": [
+    {
+      "periods": [[0]],
+      "zones": [
+        { "id": 1, "grounds": ["beach"] },
+        { "id": 2, "grounds": ["beach"] },
+        { "id": 3, "grounds": ["beach"] },
+        { "id": 4, "grounds": ["beach"] }
+      ]
+    },
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["beach"] },
+        { "id": 6, "grounds": ["beach"] },
+        { "id": 7, "grounds": ["beach"] },
+        { "id": 8, "grounds": ["beach"] },
+        { "id": 10, "grounds": ["beach"] },
+        { "id": 11, "grounds": ["beach"] },
+        { "id": 12, "grounds": ["beach"] },
+        { "id": 14, "grounds": ["beach"] },
+        { "id": 15, "grounds": ["beach", "desert"] },
+        { "id": 16, "grounds": ["beach", "desert"] },
+        { "id": 17, "grounds": ["beach"] },
+        { "id": 18, "grounds": ["desert", "beach"] },
+        { "id": 20, "grounds": ["desert", "beach"] },
+        { "id": 21, "grounds": ["desert", "beach"] },
+        { "id": 23, "grounds": ["desert", "beach"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["beach"] },
+        { "id": 13, "grounds": ["beach"] },
+        { "id": 22, "grounds": ["desert", "beach"] },
+        { "id": 24, "grounds": ["beach"] },
+        { "id": 25, "grounds": ["beach"] },
+        { "id": 26, "grounds": ["beach"] },
+        { "id": 27, "grounds": ["beach"] },
+        { "id": 28, "grounds": ["beach"] },
+        { "id": 30, "grounds": ["beach"] },
+        { "id": 31, "grounds": ["beach"] },
+        { "id": 32, "grounds": ["beach"] },
+        { "id": 33, "grounds": ["beach"] },
+        { "id": 35, "grounds": ["beach"] },
+        { "id": 36, "grounds": ["beach"] },
+        { "id": 37, "grounds": ["beach"] },
+        { "id": 54, "grounds": ["beach"] },
+        { "id": 55, "grounds": ["beach"] },
+        { "id": 56, "grounds": ["beach"] },
+        { "id": 57, "grounds": ["beach"] },
+        { "id": 58, "grounds": ["beach"] },
+        { "id": 60, "grounds": ["beach"] },
+        { "id": 61, "grounds": ["beach"] },
+        { "id": 62, "grounds": ["beach"] },
+        { "id": 63, "grounds": ["beach"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["beach"] },
+        { "id": 40, "grounds": ["beach"] },
+        { "id": 41, "grounds": ["beach"] },
+        { "id": 42, "grounds": ["beach"] },
+        { "id": 50, "grounds": ["beach"] },
+        { "id": 52, "grounds": ["beach"] },
+        { "id": 53, "grounds": ["beach"] }
+      ]
+    },
+    { "periods": [[4050]], "zones": [{ "id": 230 }, { "id": 242 }] }
+  ],
+  "gesper": [{ "periods": [[290, 315]], "zones": [{ "id": 182 }] }],
+  "creeps": [
+    { "periods": [[385, 3860]], "zones": [{ "id": 134 }] },
+    { "periods": [[893, 900]], "zones": [{ "id": 114 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 234 }, { "id": 235 }, { "id": 245 }]
+    }
+  ],
+  "hexadragon": [
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 37, "grounds": ["rock", "forest"] },
+        { "id": 38, "grounds": ["rock", "forest"] },
+        { "id": 40, "grounds": ["rock", "forest"] },
+        { "id": 41, "grounds": ["rock", "forest"] },
+        { "id": 42, "grounds": ["rock", "forest"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["slope"] },
+        { "id": 43, "grounds": ["slope"] },
+        { "id": 44, "grounds": ["slope"] },
+        { "id": 45, "grounds": ["slope"] },
+        { "id": 46, "grounds": ["slope"] },
+        { "id": 47, "grounds": ["slope"] },
+        { "id": 48, "grounds": ["slope"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [
+        { "id": 19, "grounds": ["plain"] },
+        { "id": 51, "grounds": ["rock", "forest"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 230 }, { "id": 237 }, { "id": 245 }]
+    }
+  ],
+  "blood-soul": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 15, "grounds": ["plain", "slope", "track"] },
+        { "id": 16, "grounds": ["plain", "slope"] },
+        { "id": 17, "grounds": ["plain", "slope"] },
+        { "id": 18, "grounds": ["plain"] },
+        { "id": 20, "grounds": ["plain"] },
+        { "id": 21, "grounds": ["plain"] },
+        { "id": 23, "grounds": ["plain"] }
+      ]
+    },
+    { "periods": [[525, 550]], "zones": [{ "id": 68 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 22, "grounds": ["plain"] },
+        { "id": 24, "grounds": ["plain", "slope"] },
+        { "id": 25, "grounds": ["plain", "slope"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 216 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 231 }, { "id": 235 }, { "id": 238 }, { "id": 245 }]
+    }
+  ],
+  "elastoid": [{ "periods": [[290, 315]], "zones": [{ "id": 182 }] }],
+  "armadodo": [
+    { "periods": [[315]], "zones": [{ "id": 145 }] },
+    { "periods": [[750]], "zones": [{ "id": 189 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 238 }, { "id": 241 }, { "id": 245 }]
+    }
+  ],
+  "bite-bug": [
+    {
+      "periods": [[0]],
+      "zones": [
+        { "id": 1, "grounds": ["plain", "forest", "track"] },
+        { "id": 2, "grounds": ["plain", "forest", "track"] },
+        { "id": 3, "grounds": ["plain", "forest", "track"] },
+        { "id": 4, "grounds": ["plain", "forest", "track"] }
+      ]
+    },
+    { "periods": [[498, 563]], "zones": [{ "id": 70 }, { "id": 80 }] },
+    { "periods": [[498, 525]], "zones": [{ "id": 77 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 27, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 28, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 30, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 31, "grounds": ["plain", "forest", "track"] },
+        { "id": 32, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 33, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 35, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 36, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 37, "grounds": ["snow", "plain", "forest", "slope", "rock"] },
+        { "id": 204 }
+      ]
+    },
+    { "periods": [[750, 3860]], "zones": [{ "id": 138 }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["plain", "slope"] },
+        { "id": 40, "grounds": ["plain", "slope"] },
+        { "id": 41, "grounds": ["plain", "slope"] },
+        { "id": 42, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "slope"] },
+        { "id": 43, "grounds": ["city", "slope"] },
+        { "id": 44, "grounds": ["city", "slope"] },
+        { "id": 45, "grounds": ["city", "slope"] },
+        { "id": 46, "grounds": ["city", "slope"] },
+        { "id": 47, "grounds": ["city", "slope"] },
+        { "id": 48, "grounds": ["city", "slope"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 231 }, { "id": 242 }, { "id": 245 }]
+    }
+  ],
+  "jelleye": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 54, "grounds": ["plain", "slope"] },
+        { "id": 55, "grounds": ["plain", "slope"] },
+        { "id": 56, "grounds": ["plain", "slope"] },
+        { "id": 57, "grounds": ["plain", "slope"] },
+        { "id": 58, "grounds": ["plain", "slope"] },
+        { "id": 60, "grounds": ["plain", "slope"] },
+        { "id": 61, "grounds": ["plain", "slope"] },
+        { "id": 62, "grounds": ["plain", "slope"] },
+        { "id": 63, "grounds": ["plain", "slope"] }
+      ]
+    },
+    { "periods": [[893, 900]], "zones": [{ "id": 114 }, { "id": 122 }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 48, "grounds": ["plain"] },
+        { "id": 49, "grounds": ["plain"] },
+        { "id": 50, "grounds": ["plain", "forest"] },
+        { "id": 52, "grounds": ["plain", "forest"] },
+        { "id": 53, "grounds": ["plain", "forest"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 231 }, { "id": 235 }, { "id": 244 }]
+    }
+  ],
+  "tri-point": [],
+  "turtapod": [
+    {
+      "periods": [[3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "slope"] },
+        { "id": 43, "grounds": ["city", "slope"] },
+        { "id": 44, "grounds": ["city", "slope"] },
+        { "id": 45, "grounds": ["city", "slope"] },
+        { "id": 46, "grounds": ["city", "slope"] },
+        { "id": 47, "grounds": ["city", "slope"] },
+        { "id": 48, "grounds": ["city", "slope"] }
+      ]
+    },
+    {
+      "periods": [[3150, 3860]],
+      "zones": [{ "id": 159 }, { "id": 160 }, { "id": 173 }, { "id": 177 }]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 236 }, { "id": 240 }]
+    }
+  ],
+  "wendigo": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["forest", "rock"] },
+        { "id": 6, "grounds": ["forest", "rock"] },
+        { "id": 7, "grounds": ["forest", "rock"] },
+        { "id": 8, "grounds": ["forest", "rock"] },
+        { "id": 10, "grounds": ["forest", "rock"] },
+        { "id": 11, "grounds": ["forest"] },
+        { "id": 12, "grounds": ["forest"] },
+        { "id": 14, "grounds": ["forest"] },
+        { "id": 15, "grounds": ["forest", "rock"] },
+        { "id": 16, "grounds": ["forest", "rock"] },
+        { "id": 17, "grounds": ["forest", "rock"] },
+        { "id": 18, "grounds": ["plain", "rock"] },
+        { "id": 20, "grounds": ["plain", "rock"] },
+        { "id": 21, "grounds": ["plain", "rock"] },
+        { "id": 23, "grounds": ["rock"] }
+      ]
+    },
+    { "periods": [[457, 498]], "zones": [{ "id": 137 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["forest", "rock"] },
+        { "id": 13, "grounds": ["forest"] },
+        { "id": 22, "grounds": ["rock"] }
+      ]
+    },
+    { "periods": [[4050]], "zones": [{ "id": 233 }, { "id": 235 }] }
+  ],
+  "gayla": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 26, "grounds": ["slope", "snow"] },
+        { "id": 27, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 28, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 30, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 32, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 33, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 35, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 36, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 37, "grounds": ["snow", "plain", "forest", "slope"] },
+        { "id": 204 }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["plain", "slope"] },
+        { "id": 40, "grounds": ["plain", "slope"] },
+        { "id": 41, "grounds": ["plain", "slope"] },
+        { "id": 42, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "slope"] },
+        { "id": 43, "grounds": ["city", "slope"] },
+        { "id": 44, "grounds": ["city", "slope"] },
+        { "id": 45, "grounds": ["city", "slope"] },
+        { "id": 46, "grounds": ["city", "slope"] },
+        { "id": 47, "grounds": ["city", "slope"] },
+        { "id": 48, "grounds": ["city", "slope"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 235 }, { "id": 237 }, { "id": 242 }]
+    }
+  ],
+  "gerogero": [],
+  "death-claw": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 54, "grounds": ["forest"] },
+        { "id": 55, "grounds": ["forest"] },
+        { "id": 56, "grounds": ["forest"] },
+        { "id": 57, "grounds": ["forest"] },
+        { "id": 58, "grounds": ["forest"] },
+        { "id": 60, "grounds": ["forest"] },
+        { "id": 61, "grounds": ["forest"] },
+        { "id": 62, "grounds": ["forest"] },
+        { "id": 63, "grounds": ["forest"] }
+      ]
+    },
+    { "periods": [[893, 900]], "zones": [{ "id": 113 }, { "id": 114 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 238 }, { "id": 240 }, { "id": 245 }, { "id": 246 }]
+    }
+  ],
+  "tri-face": [
+    { "periods": [[525, 550]], "zones": [{ "id": 68 }] },
+    { "periods": [[893, 900]], "zones": [{ "id": 113 }, { "id": 114 }] },
+    {
+      "periods": [[3500]],
+      "zones": [
+        { "id": 51, "grounds": ["plain"] },
+        { "id": 217 },
+        { "id": 218 }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 235 }, { "id": 242 }, { "id": 245 }]
+    }
+  ],
+  "grand-mantis": [
+    { "periods": [[385, 3860]], "zones": [{ "id": 134 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 54, "grounds": ["forest"] },
+        { "id": 55, "grounds": ["forest"] },
+        { "id": 56, "grounds": ["forest"] },
+        { "id": 57, "grounds": ["forest"] },
+        { "id": 58, "grounds": ["forest"] },
+        { "id": 60, "grounds": ["forest"] },
+        { "id": 61, "grounds": ["forest"] },
+        { "id": 62, "grounds": ["forest"] },
+        { "id": 63, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 50, "grounds": ["plain", "forest", "slope"] },
+        { "id": 52, "grounds": ["plain", "forest", "slope"] },
+        { "id": 53, "grounds": ["plain", "forest", "slope"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 235 }, { "id": 242 }]
+    }
+  ],
+  "krysta": [],
+  "lefty": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 16, "grounds": ["plain", "beach", "slope"] },
+        { "id": 17, "grounds": ["plain", "beach", "slope"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 24, "grounds": ["plain", "beach", "slope"] },
+        { "id": 25, "grounds": ["plain", "beach", "slope"] }
+      ]
+    },
+    { "periods": [[1700, 3860]], "zones": [{ "id": 157 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 234 }, { "id": 243 }, { "id": 244 }]
+    }
+  ],
+  "righty": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 16, "grounds": ["plain", "beach", "slope"] },
+        { "id": 17, "grounds": ["plain", "beach", "slope"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 24, "grounds": ["plain", "beach", "slope"] },
+        { "id": 25, "grounds": ["plain", "beach", "slope"] }
+      ]
+    },
+    { "periods": [[1700, 3860]], "zones": [{ "id": 157 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 234 }, { "id": 243 }, { "id": 244 }]
+    }
+  ],
+  "blue-dragon": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 26, "grounds": ["slope"] },
+        { "id": 27, "grounds": ["forest", "rock"] },
+        { "id": 28, "grounds": ["forest", "rock"] },
+        { "id": 30, "grounds": ["forest", "rock"] },
+        { "id": 32, "grounds": ["forest", "rock"] },
+        { "id": 33, "grounds": ["forest", "rock"] },
+        { "id": 35, "grounds": ["forest", "rock"] },
+        { "id": 36, "grounds": ["forest", "rock"] },
+        { "id": 37, "grounds": ["forest", "rock"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [{ "id": 19, "grounds": ["plain"] }, { "id": 217 }]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 236 }, { "id": 238 }, { "id": 244 }]
+    }
+  ],
+  "forbidden": [
+    { "periods": [[315]], "zones": [{ "id": 145 }] },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 26, "grounds": ["plain", "snow", "slope"] },
+        { "id": 37, "grounds": ["forest"] },
+        { "id": 189 }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 38, "grounds": ["forest"] },
+        { "id": 39, "grounds": ["rock"] },
+        { "id": 40, "grounds": ["forest"] },
+        { "id": 41, "grounds": ["forest"] },
+        { "id": 42, "grounds": ["forest"] },
+        { "id": 43, "grounds": ["rock"] },
+        { "id": 44, "grounds": ["rock"] },
+        { "id": 45, "grounds": ["rock"] },
+        { "id": 46, "grounds": ["rock"] },
+        { "id": 47, "grounds": ["rock"] },
+        { "id": 48, "grounds": ["rock"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 51, "grounds": ["forest"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 235 }, { "id": 245 }]
+    }
+  ],
+  "bomb": [
+    { "periods": [[22]], "zones": [{ "id": 92 }] },
+    {
+      "periods": [[498, 563]],
+      "zones": [{ "id": 65 }, { "id": 69 }, { "id": 70 }, { "id": 80 }]
+    },
+    { "periods": [[498, 525]], "zones": [{ "id": 77 }] },
+    { "periods": [[750]], "zones": [{ "id": 189 }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 48, "grounds": ["plain"] },
+        { "id": 49, "grounds": ["plain"] },
+        { "id": 50, "grounds": ["forest"] },
+        { "id": 52, "grounds": ["forest"] },
+        { "id": 53, "grounds": ["forest"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 216 }, { "id": 217 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 230 }, { "id": 233 }, { "id": 235 }, { "id": 238 }]
+    }
+  ],
+  "abyss-worm": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 15, "grounds": ["desert"] },
+        { "id": 16, "grounds": ["desert"] },
+        { "id": 18, "grounds": ["desert"] },
+        { "id": 20, "grounds": ["desert"] },
+        { "id": 21, "grounds": ["desert"] },
+        { "id": 23, "grounds": ["desert"] }
+      ]
+    },
+    { "periods": [[750]], "zones": [{ "id": 22, "grounds": ["desert"] }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 50, "grounds": ["desert"] },
+        { "id": 52, "grounds": ["desert"] },
+        { "id": 53, "grounds": ["desert"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [
+        { "id": 233 },
+        { "id": 234 },
+        { "id": 236 },
+        { "id": 243 },
+        { "id": 245 }
+      ]
+    }
+  ],
+  "ochu": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["forest"] },
+        { "id": 6, "grounds": ["forest"] },
+        { "id": 7, "grounds": ["forest"] },
+        { "id": 8, "grounds": ["forest"] },
+        { "id": 10, "grounds": ["forest"] },
+        { "id": 15, "grounds": ["forest"] },
+        { "id": 16, "grounds": ["forest"] },
+        { "id": 17, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["forest"] },
+        { "id": 26, "grounds": ["plain"] },
+        { "id": 27, "grounds": ["forest"] },
+        { "id": 28, "grounds": ["forest"] },
+        { "id": 30, "grounds": ["forest"] },
+        { "id": 32, "grounds": ["forest"] },
+        { "id": 33, "grounds": ["forest"] },
+        { "id": 35, "grounds": ["forest"] },
+        { "id": 36, "grounds": ["forest"] },
+        { "id": 37, "grounds": ["forest"] },
+        { "id": 204 }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 51, "grounds": ["plain"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 235 }, { "id": 238 }, { "id": 246 }]
+    }
+  ],
+  "adamantoise": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 11, "grounds": ["beach"] },
+        { "id": 12, "grounds": ["beach"] },
+        { "id": 14, "grounds": ["beach"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 13, "grounds": ["beach"] },
+        { "id": 26, "grounds": ["beach"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 50, "grounds": ["beach"] },
+        { "id": 52, "grounds": ["beach"] },
+        { "id": 53, "grounds": ["beach"] }
+      ]
+    },
+    { "periods": [[4050]], "zones": [{ "id": 233 }, { "id": 243 }] }
+  ],
+  "chimera": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 15, "grounds": ["desert"] },
+        { "id": 16, "grounds": ["desert"] },
+        { "id": 18, "grounds": ["desert"] },
+        { "id": 20, "grounds": ["desert"] },
+        { "id": 21, "grounds": ["desert"] },
+        { "id": 23, "grounds": ["desert"] }
+      ]
+    },
+    { "periods": [[750]], "zones": [{ "id": 22, "grounds": ["desert"] }] },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 50, "grounds": ["desert"] },
+        { "id": 52, "grounds": ["desert"] },
+        { "id": 53, "grounds": ["desert"] }
+      ]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 51, "grounds": ["plain"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 234 }, { "id": 242 }, { "id": 245 }]
+    }
+  ],
+  "malboro": [
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 37, "grounds": ["forest"] },
+        { "id": 38, "grounds": ["forest"] },
+        { "id": 40, "grounds": ["forest"] },
+        { "id": 41, "grounds": ["forest"] },
+        { "id": 42, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[1750, 3150]],
+      "zones": [
+        { "id": 39, "grounds": ["plain", "slope"] },
+        { "id": 43, "grounds": ["plain", "slope"] },
+        { "id": 44, "grounds": ["plain", "slope"] },
+        { "id": 45, "grounds": ["plain", "slope"] },
+        { "id": 46, "grounds": ["plain", "slope"] },
+        { "id": 47, "grounds": ["plain", "slope"] },
+        { "id": 48, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [
+        { "id": 19, "grounds": ["plain", "slope", "rock"] },
+        { "id": 51, "grounds": ["plain", "forest"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 232 }, { "id": 240 }, { "id": 245 }]
+    }
+  ],
+  "iron-giant": [
+    {
+      "periods": [[3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "plain", "slope"] },
+        { "id": 43, "grounds": ["city", "plain", "slope"] },
+        { "id": 44, "grounds": ["city", "plain", "slope"] },
+        { "id": 45, "grounds": ["city", "plain", "slope"] },
+        { "id": 46, "grounds": ["city", "plain", "slope"] },
+        { "id": 47, "grounds": ["city", "plain", "slope"] },
+        { "id": 48, "grounds": ["city", "plain", "slope"] }
+      ]
+    },
+    { "periods": [[3150, 3860]], "zones": [{ "id": 159 }, { "id": 177 }] },
+    { "periods": [[3500]], "zones": [{ "id": 218 }] },
+    { "periods": [[4050]], "zones": [{ "id": 235 }, { "id": 245 }] }
+  ],
+  "behemoth": [
+    {
+      "periods": [[3150]],
+      "zones": [
+        { "id": 39, "grounds": ["plain", "slope"] },
+        { "id": 43, "grounds": ["plain", "slope"] },
+        { "id": 44, "grounds": ["plain", "slope"] },
+        { "id": 45, "grounds": ["plain", "slope"] },
+        { "id": 46, "grounds": ["plain", "slope"] },
+        { "id": 47, "grounds": ["plain", "slope"] },
+        { "id": 48, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[3150, 3860]],
+      "zones": [{ "id": 159 }, { "id": 160 }, { "id": 177 }]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 218 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 238 }, { "id": 246 }]
+    }
+  ],
+  "t-rexaur": [
+    {
+      "periods": [[0]],
+      "zones": [
+        { "id": 1, "grounds": ["forest"] },
+        { "id": 2, "grounds": ["forest"] },
+        { "id": 3, "grounds": ["forest"] },
+        { "id": 4, "grounds": ["forest"] }
+      ]
+    },
+    { "periods": [[0, 3860]], "zones": [{ "id": 78 }] },
+    {
+      "periods": [[498, 563]],
+      "zones": [{ "id": 65 }, { "id": 69 }, { "id": 70 }, { "id": 80 }]
+    },
+    { "periods": [[750]], "zones": [{ "id": 31, "grounds": ["forest"] }] },
+    { "periods": [[3500]], "zones": [{ "id": 19, "grounds": ["plain"] }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 238 }, { "id": 243 }, { "id": 246 }]
+    }
+  ],
+  "ruby-dragon": [
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 54, "grounds": ["forest"] },
+        { "id": 55, "grounds": ["forest"] },
+        { "id": 56, "grounds": ["forest"] },
+        { "id": 57, "grounds": ["forest"] },
+        { "id": 58, "grounds": ["forest"] },
+        { "id": 60, "grounds": ["forest"] },
+        { "id": 61, "grounds": ["forest"] },
+        { "id": 62, "grounds": ["forest"] },
+        { "id": 63, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 39, "grounds": ["rock"] },
+        { "id": 43, "grounds": ["rock"] },
+        { "id": 44, "grounds": ["rock"] },
+        { "id": 45, "grounds": ["rock"] },
+        { "id": 46, "grounds": ["rock"] },
+        { "id": 47, "grounds": ["rock"] },
+        { "id": 48, "grounds": ["rock"] },
+        { "id": 50, "grounds": ["forest"] },
+        { "id": 52, "grounds": ["forest"] },
+        { "id": 53, "grounds": ["forest"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [
+        { "id": 19, "grounds": ["plain"] },
+        { "id": 216 },
+        { "id": 218 }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 238 }, { "id": 246 }]
+    }
+  ],
+  "grendel": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 15, "grounds": ["forest"] },
+        { "id": 16, "grounds": ["rock"] },
+        { "id": 17, "grounds": ["rock"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 24, "grounds": ["rock"] },
+        { "id": 25, "grounds": ["rock"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [
+        { "id": 19, "grounds": ["plain", "slope", "rock"] },
+        { "id": 217 },
+        { "id": 218 }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 235 }, { "id": 237 }, { "id": 238 }, { "id": 244 }]
+    }
+  ],
+  "vysage": [
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 16, "grounds": ["plain", "slope"] },
+        { "id": 17, "grounds": ["plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 24, "grounds": ["plain", "slope"] },
+        { "id": 25, "grounds": ["plain", "slope"] }
+      ]
+    },
+    { "periods": [[1700, 3860]], "zones": [{ "id": 157 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 234 }, { "id": 236 }, { "id": 245 }]
+    }
+  ],
+  "cactuar": [
+    {
+      "periods": [[1750]],
+      "zones": [
+        { "id": 50, "grounds": ["desert"] },
+        { "id": 52, "grounds": ["desert"] },
+        { "id": 53, "grounds": ["desert"] }
+      ]
+    },
+    {
+      "periods": [[3500]],
+      "zones": [{ "id": 59, "grounds": ["plain", "desert"] }]
+    },
+    { "periods": [[4050]], "zones": [{ "id": 234 }, { "id": 238 }] }
+  ],
+  "tonberry": [
+    { "periods": [[750]], "zones": [{ "id": 189 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 245 }, { "id": 246 }]
+    }
+  ],
+  "torama": [
+    {
+      "periods": [[3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "plain", "slope"] },
+        { "id": 43, "grounds": ["city", "plain", "slope"] },
+        { "id": 44, "grounds": ["city", "plain", "slope"] },
+        { "id": 45, "grounds": ["city", "plain", "slope"] },
+        { "id": 46, "grounds": ["city", "plain", "slope"] },
+        { "id": 47, "grounds": ["city", "plain", "slope"] },
+        { "id": 48, "grounds": ["city", "plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[3150, 3860]],
+      "zones": [{ "id": 159 }, { "id": 160 }, { "id": 173 }, { "id": 177 }]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 217 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 243 }, { "id": 246 }]
+    }
+  ],
+  "funguar": [
+    { "periods": [[216, 320]], "zones": [{ "id": 110 }] },
+    {
+      "periods": [[315]],
+      "zones": [
+        { "id": 5, "grounds": ["plain", "forest"] },
+        { "id": 6, "grounds": ["plain", "forest"] },
+        { "id": 7, "grounds": ["plain", "forest"] },
+        { "id": 8, "grounds": ["plain", "forest"] },
+        { "id": 10, "grounds": ["plain", "forest"] },
+        { "id": 11, "grounds": ["forest"] },
+        { "id": 12, "grounds": ["forest"] },
+        { "id": 14, "grounds": ["forest"] },
+        { "id": 15, "grounds": ["plain", "forest"] },
+        { "id": 16, "grounds": ["plain", "forest"] },
+        { "id": 17, "grounds": ["plain", "forest"] },
+        { "id": 18, "grounds": ["slope", "plain"] },
+        { "id": 20, "grounds": ["slope", "plain"] },
+        { "id": 21, "grounds": ["slope", "plain"] },
+        { "id": 23, "grounds": ["plain"] }
+      ]
+    },
+    {
+      "periods": [[750]],
+      "zones": [
+        { "id": 9, "grounds": ["plain", "forest"] },
+        { "id": 13, "grounds": ["forest"] },
+        { "id": 22, "grounds": ["plain"] }
+      ]
+    },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 232 }, { "id": 240 }, { "id": 246 }]
+    }
+  ],
+  "imp": [
+    {
+      "periods": [[3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city", "plain", "slope"] },
+        { "id": 43, "grounds": ["city", "plain", "slope"] },
+        { "id": 44, "grounds": ["city", "plain", "slope"] },
+        { "id": 45, "grounds": ["city", "plain", "slope"] },
+        { "id": 46, "grounds": ["city", "plain", "slope"] },
+        { "id": 47, "grounds": ["city", "plain", "slope"] },
+        { "id": 48, "grounds": ["city", "plain", "slope"] }
+      ]
+    },
+    {
+      "periods": [[3150, 3860]],
+      "zones": [{ "id": 159 }, { "id": 160 }, { "id": 173 }, { "id": 177 }]
+    },
+    { "periods": [[3500]], "zones": [{ "id": 217 }, { "id": 218 }] },
+    { "periods": [[4050]], "zones": [{ "id": 245 }, { "id": 246 }] }
+  ],
+  "pupu": [],
+  "ifrit": [],
+  "minotaur": [],
+  "sacred": [],
+  "base-leader": [],
+  "cerberus": [],
+  "diablos": [],
+  "bahamut": [],
+  "norg-pod": [],
+  "garden-faculty": [],
+  "odin": [],
+  "g-soldier": [
+    { "periods": [[65, 125]], "zones": [{ "id": 93 }] },
+    { "periods": [[92, 125]], "zones": [{ "id": 100 }] },
+    { "periods": [[110, 116]], "zones": [{ "id": 99 }] },
+    { "periods": [[245, 285]], "zones": [{ "id": 101 }] },
+    { "periods": [[457, 483]], "zones": [{ "id": 137 }] },
+    { "periods": [[643, 651]], "zones": [{ "id": 147 }] },
+    {
+      "periods": [[858, 895]],
+      "zones": [{ "id": 70 }, { "id": 114 }, { "id": 122 }]
+    },
+    { "periods": [[2300, 2502]], "zones": [{ "id": 159 }, { "id": 160 }] }
+  ],
+  "elite-soldier": [
+    { "periods": [[92, 125]], "zones": [{ "id": 93 }, { "id": 100 }] },
+    { "periods": [[110, 116]], "zones": [{ "id": 99 }] },
+    { "periods": [[245, 285]], "zones": [{ "id": 101 }] },
+    { "periods": [[457, 483]], "zones": [{ "id": 137 }] },
+    { "periods": [[643, 651]], "zones": [{ "id": 147 }] },
+    { "periods": [[646, 650]], "zones": [{ "id": 146 }] },
+    {
+      "periods": [[858, 895]],
+      "zones": [{ "id": 70 }, { "id": 114 }, { "id": 122 }]
+    },
+    { "periods": [[2300, 2502]], "zones": [{ "id": 159 }, { "id": 160 }] }
+  ],
+  "wedge-1st-battle": [],
+  "biggs-1st-battle": [],
+  "fake-president": [],
+  "guard": [],
+  "norg": [],
+  "esthar-soldier": [{ "periods": [[290, 315]], "zones": [{ "id": 182 }] }],
+  "esthar-soldier-terminator": [
+    { "periods": [[290, 315]], "zones": [{ "id": 182 }] }
+  ],
+  "right-orb": [],
+  "left-orb": [],
+  "tonberry-king": [{ "periods": [[750]], "zones": [{ "id": 189 }] }],
+  "jumbo-cactuar": [],
+  "seifer-1st-battle": [],
+  "seifer-2nd-battle": [],
+  "seifer-3rd-battle": [],
+  "edea-1st-battle": [],
+  "propagator-purple": [],
+  "ultima-weapon": [],
+  "elvoret": [],
+  "x-atm092": [],
+  "iguion": [],
+  "gargantua": [],
+  "granaldo": [
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 231 }, { "id": 242 }, { "id": 245 }]
+    }
+  ],
+  "raldo": [
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 240 }, { "id": 243 }, { "id": 245 }]
+    }
+  ],
+  "propagator-green": [],
+  "propagator-yellow": [],
+  "oilboyle": [
+    { "periods": [[3500]], "zones": [{ "id": 217 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 233 }, { "id": 237 }, { "id": 246 }]
+    }
+  ],
+  "edea-2nd-battle": [],
+  "bgh251f2": [],
+  "bgh251f2-damaged": [],
+  "abadon": [],
+  "mobile-type-8": [],
+  "left-probe": [],
+  "right-probe": [],
+  "paratrooper": [
+    { "periods": [[858, 895]], "zones": [{ "id": 70 }, { "id": 77 }] },
+    { "periods": [[880, 893]], "zones": [{ "id": 66 }] }
+  ],
+  "trauma": [],
+  "droma": [],
+  "propagator-red": [],
+  "adel": [],
+  "rinoa": [],
+  "omega-weapon": [],
+  "sorceress-1st-form": [],
+  "sorceress-2nd-form": [],
+  "sorceress-3rd-form": [],
+  "ufo": [],
+  "fujin-1st-battle": [],
+  "raijin-1st-battle": [],
+  "ultimecia-1st-form": [],
+  "griever": [],
+  "ultimecia-with-griever": [],
+  "helix": [],
+  "ultimecia-last-form": [],
+  "ultimecia-last-form-lower-part": [],
+  "seifer-4th-battle": [],
+  "slapper": [{ "periods": [[893, 900]], "zones": [{ "id": 125 }] }],
+  "red-giant": [],
+  "elnoyle": [
+    {
+      "periods": [[3150]],
+      "zones": [
+        { "id": 39, "grounds": ["city"] },
+        { "id": 43, "grounds": ["city"] },
+        { "id": 44, "grounds": ["city"] },
+        { "id": 45, "grounds": ["city"] },
+        { "id": 46, "grounds": ["city"] },
+        { "id": 47, "grounds": ["city"] },
+        { "id": 48, "grounds": ["city"] }
+      ]
+    },
+    { "periods": [[3150, 3860]], "zones": [{ "id": 159 }] },
+    { "periods": [[3500]], "zones": [{ "id": 218 }] },
+    {
+      "periods": [[4050]],
+      "zones": [{ "id": 238 }, { "id": 241 }, { "id": 244 }]
+    }
+  ],
+  "tiamat": [],
+  "catoblepas": [],
+  "wedge-2nd-battle": [],
+  "biggs-2nd-battle": [],
+  "fujin-2nd-battle": [],
+  "raijin-2nd-battle": [],
+  "base-soldier": []
+}

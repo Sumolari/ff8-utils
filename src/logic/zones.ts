@@ -1,13 +1,13 @@
 import map from '@/data/map.json';
 import data from '@/data/zones.json';
 import {
-  DRAW_POINTS,
   type DrawPoint,
   drawPoint,
   isDrawPoint,
   type Position,
 } from './draw-points';
 import type { EnemyName } from './enemies';
+import { shopsOfZone } from './shops';
 import { type Period, stateAt } from './story';
 
 export const AREAS = [
@@ -51,9 +51,8 @@ export interface Zone {
   points: number[];
   enemies: EnemyName[];
   items: number[];
-  /** The number of card players and of screens with a shop. */
+  /** The number of card players. */
   cards: number;
-  shops: number;
 }
 
 export interface Exit {
@@ -120,12 +119,6 @@ export const parseEntry = (name: string) => {
     return { kind, id, scene: zoneOf(id).scenes?.[Number(part) - 1] } as const;
   return undefined;
 };
-
-const PERIOD_ENDS = new Set(
-  [...ZONES, ...DRAW_POINTS].flatMap(({ periods }) => periods.flat()),
-);
-/** The story values at which a zone or a draw point opens or closes. */
-export const isPeriodEnd = (story: number) => PERIOD_ENDS.has(story);
 
 export const stateOfZone = ({ periods }: Zone, story: number) =>
   stateAt(periods, story);
@@ -209,6 +202,7 @@ export const ZONE_COLUMN_NAMES = [
 ] as const;
 export type ZoneColumn = (typeof ZONE_COLUMN_NAMES)[number];
 export const zoneCount = (zone: Zone, column: ZoneColumn) => {
+  if (column === 'shops') return shopsOfZone(zone.id).length;
   const value = zone[column];
   return typeof value === 'number' ? value : value.length;
 };

@@ -383,6 +383,7 @@ describe('story and party settings', () => {
       events: [],
       enemies: [],
       zones: [],
+      names: [],
     });
   });
 
@@ -505,6 +506,15 @@ describe('header', () => {
     expect(links()).toEqual([
       ['Map', '/en/world/map'],
       ['Zones list', '/en/world/zones'],
+      ['Draw points', '/en/spells/draw-points'],
+      ['Shops', '/en/world/shops'],
+      ['About', '/en/about'],
+    ]);
+    await user.click(level('Items'));
+    expect(links()).toEqual([
+      ['Items list', '/en/items/list'],
+      ['Where to buy', '/en/items/where-to-buy'],
+      ['Shops', '/en/world/shops'],
       ['About', '/en/about'],
     ]);
     await user.click(level('Enemies'));
@@ -593,10 +603,14 @@ describe('search', () => {
   it('shows the pages first, and then the results', async () => {
     const { user } = renderPage('about');
     await user.click(button('Search'));
-    expect(options()).toHaveLength(8);
+    expect(options()).toHaveLength(11);
     await user.type(screen.getByRole('combobox'), 'bomb');
-    expect(options()).toEqual(['BombEnemies']);
-    expect(screen.getByRole('option')).toHaveAttribute(
+    expect(options()).toEqual([
+      'BombEnemies',
+      'Bomb SpiritItems',
+      'Bomb FragmentItems',
+    ]);
+    expect(screen.getAllByRole('option')[0]).toHaveAttribute(
       'href',
       '/en/enemies/list#bomb',
     );
@@ -1148,7 +1162,11 @@ describe('story points of an enemy', () => {
     const titles = screen
       .getAllByRole('heading', { level: 4 })
       .map(({ textContent }) => textContent);
-    expect(titles.slice(-2)).toEqual(['Story points', 'Script']);
+    expect(titles.slice(-3)).toEqual([
+      'Story points',
+      'Where it appears',
+      'Script',
+    ]);
   });
 
   it('show only the disc of the later ones without spoilers, until the user selects them', async () => {

@@ -75,6 +75,21 @@ test('the breadcrumb opens each page and the header changes the language', async
   await expect(page).toHaveURL(PATHS.es.enemyList);
 });
 
+test('a page of two sections stays in the selected section', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.itemList);
+  await openFromBreadcrumb(page, 'Items list', 'Shops');
+  await expect(page).toHaveURL(PATHS.en.shopList);
+  const section = page.getByRole('banner').locator('[data-depth="0"] button');
+  await expect(section.first()).toHaveText('Items');
+  await openFromBreadcrumb(page, 'Items', 'World', 'Draw points');
+  await expect(page).toHaveURL(PATHS.en.pointList);
+  await expect(section.first()).toHaveText('World');
+  await page.reload();
+  await expect(section.first()).toHaveText('Spells');
+});
+
 test('the icons exist', async ({ page }) => {
   await page.goto(PATHS.en.builder);
   const icons = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]');

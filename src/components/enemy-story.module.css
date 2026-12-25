@@ -36,6 +36,18 @@
   content: "";
 }
 
+.point[data-now] {
+  color: var(--selected);
+}
+
+.point[data-now]::before {
+  z-index: 1;
+  background: var(--selected);
+  box-shadow:
+    0 0 0 2px #333,
+    0 0 0 3px var(--selected);
+}
+
 .disc {
   color: var(--text-soft);
   font-variant-numeric: tabular-nums;

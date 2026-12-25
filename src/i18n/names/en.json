@@ -147,6 +147,7 @@
   },
   "items": {
     "1": "Potion",
+    "2": "Potion+",
     "3": "Hi-Potion",
     "4": "Hi-Potion+",
     "5": "X-Potion",
@@ -158,8 +159,13 @@
     "11": "Antidote",
     "12": "Soft",
     "13": "Eye Drops",
+    "14": "Echo Screen",
+    "15": "Holy Water",
     "16": "Remedy",
+    "17": "Remedy+",
+    "18": "Hero-trial",
     "19": "Hero",
+    "20": "Holy War-trial",
     "21": "Holy War",
     "22": "Shell Stone",
     "23": "Protect Stone",
@@ -171,13 +177,21 @@
     "29": "Ultima Stone",
     "30": "Gysahl Greens",
     "31": "Phoenix Pinion",
+    "32": "Friendship",
     "33": "Tent",
     "34": "Pet House",
     "35": "Cottage",
+    "36": "G-Potion",
     "37": "G-Hi-Potion",
     "38": "G-Mega-Potion",
     "39": "G-Returner",
     "40": "Rename Card",
+    "41": "Amnesia Greens",
+    "42": "HP-J Scroll",
+    "43": "Str-J Scroll",
+    "44": "Vit-J Scroll",
+    "45": "Mag-J Scroll",
+    "46": "Spr-J Scroll",
     "47": "Spd-J Scroll",
     "48": "Luck-J Scroll",
     "49": "Aegis Amulet",
@@ -186,13 +200,24 @@
     "52": "Status Atk",
     "53": "Status Guard",
     "54": "Rosetta Stone",
+    "55": "Magic Scroll",
+    "56": "GF Scroll",
+    "57": "Draw Scroll",
+    "58": "Item Scroll",
+    "59": "Gambler Spirit",
+    "60": "Healing Ring",
+    "61": "Phoenix Spirit",
+    "62": "Med Kit",
     "63": "Bomb Spirit",
+    "64": "Hungry Cookpot",
+    "65": "Mog's Amulet",
     "66": "Steel Pipe",
     "67": "Star Fragment",
     "68": "Energy Crystal",
     "69": "Samantha Soul",
     "70": "Healing Mail",
     "71": "Silver Mail",
+    "72": "Gold Armor",
     "73": "Diamond Armor",
     "74": "Regen Ring",
     "75": "Giant's Ring",
@@ -211,10 +236,21 @@
     "88": "Royal Crown",
     "89": "Jet Engine",
     "90": "Rocket Engine",
+    "91": "Moon Curtain",
+    "92": "Steel Curtain",
+    "93": "Glow Curtain",
     "94": "Accelerator",
+    "95": "Monk's Code",
+    "96": "Knight's Code",
+    "97": "Doc's Code",
+    "98": "Hundred Needles",
     "99": "Three Stars",
+    "100": "Ribbon",
     "101": "Normal Ammo",
     "102": "Shotgun Ammo",
+    "103": "Dark Ammo",
+    "104": "Fire Ammo",
+    "105": "Demolition Ammo",
     "106": "Fast Ammo",
     "107": "AP Ammo",
     "108": "Pulse Ammo",
@@ -250,6 +286,7 @@
     "138": "Laser Cannon",
     "139": "Barrier",
     "140": "Power Generator",
+    "141": "Dark Matter",
     "142": "Bomb Fragment",
     "143": "Red Fang",
     "144": "Arctic Wind",
@@ -269,9 +306,11 @@
     "158": "Dead Spirit",
     "159": "Chef's Knife",
     "160": "Cactus Thorn",
+    "161": "Shaman Stone",
     "162": "Fuel",
     "163": "Girl Next Door",
     "164": "Sorceress' Letter",
+    "165": "Chocobo's Tag",
     "166": "Pet Nametag",
     "167": "Solomon Ring",
     "168": "Magical Lamp",
@@ -297,10 +336,571 @@
     "188": "Combat King 005",
     "189": "Pet Pals Vol.1",
     "190": "Pet Pals Vol.2",
+    "191": "Pet Pals Vol.3",
+    "192": "Pet Pals Vol.4",
+    "193": "Pet Pals Vol.5",
+    "194": "Pet Pals Vol.6",
     "195": "Occult Fan I",
     "196": "Occult Fan II",
     "197": "Occult Fan III",
     "198": "Occult Fan IV"
+  },
+  "itemDescriptions": {
+    "1": "Restores 200 HP.",
+    "2": "Restores 400 HP.",
+    "3": "Restores 1,000 HP.",
+    "4": "Restores 2,000 HP.",
+    "5": "Restores all HP.",
+    "6": "Restores 1,000 HP to the full party.",
+    "7": "Revives a KO'd ally.",
+    "8": "Revives all the KO'd allies.",
+    "9": "Restores all HP and cures abnormal statuses.",
+    "10": "Restores all HP and cures the abnormal statuses of the full party.",
+    "11": "Cures poison.",
+    "12": "Cures petrify.",
+    "13": "Cures darkness.",
+    "14": "Cures silence.",
+    "15": "Cures zombie and curse.",
+    "16": "Cures abnormal statuses.",
+    "17": "Cures abnormal statuses and the effects of magic.",
+    "18": "Sometimes makes one ally invincible.",
+    "19": "Makes one ally invincible.",
+    "20": "Sometimes makes the full party invincible.",
+    "21": "Makes the full party invincible.",
+    "22": "The same effect as the spell Shell.",
+    "23": "The same effect as the spell Protect.",
+    "24": "The same effect as the spell Aura.",
+    "25": "The same effect as the spell Death.",
+    "26": "The same effect as the spell Holy.",
+    "27": "The same effect as the spell Flare.",
+    "28": "The same effect as the spell Meteor.",
+    "29": "The same effect as the spell Ultima.",
+    "30": "It smells like a chocobo...",
+    "31": "If you use it during a battle...",
+    "32": "If you use it during a battle...",
+    "33": "Restores all HP and cures the abnormal statuses of the full party.",
+    "34": "Restores all HP to all the GFs.",
+    "35": "Restores the HP and cures the statuses of the party and of the GFs.",
+    "36": "Restores 200 HP to one GF.",
+    "37": "Restores 1,000 HP to one GF.",
+    "38": "Restores 1,000 HP to all the GFs.",
+    "39": "Revives a KO'd GF.",
+    "40": "Lets you change the name of a GF.",
+    "41": "Makes a GF forget one ability.",
+    "42": "Teaches a GF the ability HP-J.",
+    "43": "Teaches a GF the ability Str-J.",
+    "44": "Teaches a GF the ability Vit-J.",
+    "45": "Teaches a GF the ability Mag-J.",
+    "46": "Teaches a GF the ability Spr-J.",
+    "47": "Teaches a GF the ability Spd-J.",
+    "48": "Teaches a GF the ability Luck-J.",
+    "49": "Teaches a GF the ability Eva-J.",
+    "50": "Teaches a GF the ability Elem-Atk-J.",
+    "51": "Teaches a GF the ability Elem-Def-Jx4.",
+    "52": "Teaches a GF the ability ST-Atk-J.",
+    "53": "Teaches a GF the ability ST-Def-Jx4.",
+    "54": "Teaches a GF the ability Abilityx4.",
+    "55": "Teaches a GF the ability Magic.",
+    "56": "Teaches a GF the ability GF.",
+    "57": "Teaches a GF the ability Draw.",
+    "58": "Teaches a GF the ability Item.",
+    "59": "Teaches a GF the ability Card.",
+    "60": "Teaches a GF the ability Recover.",
+    "61": "Teaches a GF the ability Revive.",
+    "62": "Teaches a GF the ability Treatment.",
+    "63": "Teaches a GF the ability Kamikaze.",
+    "64": "Teaches a GF the ability Devour.",
+    "65": "Teaches a GF the ability MiniMog.",
+    "66": "Teaches a GF the ability SumMag+10%.",
+    "67": "Teaches a GF the ability SumMag+20%.",
+    "68": "Teaches a GF the ability SumMag+30%.",
+    "69": "Teaches a GF the ability SumMag+40%.",
+    "70": "Teaches a GF the ability GFHP+10%.",
+    "71": "Teaches a GF the ability GFHP+20%.",
+    "72": "Teaches a GF the ability GFHP+30%.",
+    "73": "Teaches a GF the ability GFHP+40%.",
+    "74": "Teaches a GF the ability HP+20%.",
+    "75": "Teaches a GF the ability HP+40%.",
+    "76": "Teaches a GF the ability HP+80%.",
+    "77": "Teaches a GF the ability Str+20%.",
+    "78": "Teaches a GF the ability Str+40%.",
+    "79": "Teaches a GF the ability Str+60%.",
+    "80": "Teaches a GF the ability Vit+20%.",
+    "81": "Teaches a GF the ability Vit+40%.",
+    "82": "Teaches a GF the ability Vit+60%.",
+    "83": "Teaches a GF the ability Spr+20%.",
+    "84": "Teaches a GF the ability Spr+40%.",
+    "85": "Teaches a GF the ability Spr+60%.",
+    "86": "Teaches a GF the ability Mag+20%.",
+    "87": "Teaches a GF the ability Mag+40%.",
+    "88": "Teaches a GF the ability Mag+60%.",
+    "89": "Teaches a GF the ability Spd+20%.",
+    "90": "Teaches a GF the ability Spd+40%.",
+    "91": "Teaches a GF the ability Auto-Shell.",
+    "92": "Teaches a GF the ability Auto-Protect.",
+    "93": "Teaches a GF the ability Auto-Reflect.",
+    "94": "Teaches a GF the ability Auto-Haste.",
+    "95": "Teaches a GF the ability Counter.",
+    "96": "Teaches a GF the ability Cover.",
+    "97": "Teaches a GF the ability Med Data.",
+    "98": "Teaches a GF the ability Return Damage.",
+    "99": "Teaches a GF the ability Expendx3-1.",
+    "100": "Teaches a GF the ability Ribbon.",
+    "101": "Normal ammo for a rifle.",
+    "102": "Damages all the enemies.",
+    "103": "Causes several abnormal statuses.",
+    "104": "Ammo with the fire element.",
+    "105": "Three times more powerful than normal ammo.",
+    "106": "Lets you shoot again and again without a pause.",
+    "107": "Pierces any type of armor.",
+    "108": "Ammo with a large quantity of energy.",
+    "109": "Contains only a small quantity of magic power.",
+    "110": "Contains magic power.",
+    "111": "Contains a great magic power.",
+    "112": "Flexible and strong.",
+    "113": "Contains life force.",
+    "114": "Contains the power to petrify.",
+    "115": "It can infect others.",
+    "116": "They make their wearer feel light.",
+    "117": "Long and sharp.",
+    "118": "Often used to remodel weapons.",
+    "119": "Very sharp.",
+    "120": "Long and sharp.",
+    "121": "It comes from a vampire monster.",
+    "122": "Full of fighting spirit.",
+    "123": "Makes its owner attack their allies.",
+    "124": "Causes sleep.",
+    "125": "Contains life force.",
+    "126": "It has the power to heal.",
+    "127": "Teaches Quistis the Blue Magic Ultra Waves.",
+    "128": "Teaches Quistis the Blue Magic Electrocute.",
+    "129": "Teaches Quistis the Blue Magic LV?Death.",
+    "130": "Teaches Quistis the Blue Magic Degenerator.",
+    "131": "Teaches Quistis the Blue Magic Aqua Breath.",
+    "132": "Teaches Quistis the Blue Magic Micro Missiles.",
+    "133": "Teaches Quistis the Blue Magic Acid.",
+    "134": "Teaches Quistis the Blue Magic Gatling Gun.",
+    "135": "Teaches Quistis the Blue Magic Fire Breath.",
+    "136": "Teaches Quistis the Blue Magic Bad Breath.",
+    "137": "Teaches Quistis the Blue Magic White Wind.",
+    "138": "Teaches Quistis the Blue Magic Homing Laser.",
+    "139": "Teaches Quistis the Blue Magic Mighty Guard.",
+    "140": "Teaches Quistis the Blue Magic Ray-Bomb.",
+    "141": "Teaches Quistis the Blue Magic Shockwave Pulsar.",
+    "142": "Contains the fire element.",
+    "143": "The tooth of a dragon, full of the fire element.",
+    "144": "Contains the ice element.",
+    "145": "Contains a high concentration of the ice element.",
+    "146": "Contains the thunder element.",
+    "147": "It comes from a bird, a creature of the air.",
+    "148": "It comes from a poisonous monster.",
+    "149": "Very heavy. It contains the power of gravity.",
+    "150": "It comes from the sacred moon, the home of the monsters.",
+    "151": "A bone of an impressive size.",
+    "152": "It has absorbed the energy of the wind.",
+    "153": "Strong and waterproof.",
+    "154": "The back fin of a sea fish.",
+    "155": "Extremely hard.",
+    "156": "It has the power to silence.",
+    "157": "It has the power to poison.",
+    "158": "Contains the power of sudden death.",
+    "159": "It belonged to a Tonberry.",
+    "160": "It comes from a Cactuar.",
+    "161": "Contains mysterious powers.",
+    "162": "For the rented cars.",
+    "163": "A magazine full of exciting photos.",
+    "164": "The letter of introduction from Edea.",
+    "165": "Lets you change the name of a chocobo.",
+    "166": "Lets you change the name of the dog.",
+    "167": "Old and apparently useless.",
+    "168": "Highly dangerous. Save the game before you use it.",
+    "169": "Increases the HP of a character.",
+    "170": "Increases the strength of a character.",
+    "171": "Increases the vitality of a character.",
+    "172": "Increases the magic of a character.",
+    "173": "Increases the spirit of a character.",
+    "174": "Increases the speed of a character.",
+    "175": "Increases the luck of a character.",
+    "176": "Increases the compatibility of a character with their GFs.",
+    "177": "A popular magazine for weapon fans.",
+    "178": "A popular magazine for weapon fans.",
+    "179": "A popular magazine for weapon fans.",
+    "180": "A popular magazine for weapon fans.",
+    "181": "A popular magazine for weapon fans.",
+    "182": "A popular magazine for weapon fans.",
+    "183": "A popular magazine for weapon fans.",
+    "184": "A martial arts magazine.",
+    "185": "A martial arts magazine.",
+    "186": "A martial arts magazine.",
+    "187": "A martial arts magazine.",
+    "188": "A martial arts magazine.",
+    "189": "A magazine about our best friends.",
+    "190": "A magazine about our best friends.",
+    "191": "A magazine about our best friends.",
+    "192": "A magazine about our best friends.",
+    "193": "A magazine about our best friends.",
+    "194": "A magazine about our best friends.",
+    "195": "Occult magazine: latest news.",
+    "196": "Occult magazine: photo issue.",
+    "197": "Occult magazine: treasure special.",
+    "198": "Occult magazine: current affairs."
+  },
+  "weapons": [
+    "Revolver",
+    "Shear Trigger",
+    "Cutting Trigger",
+    "Flame Saber",
+    "Twin Lance",
+    "Punishment",
+    "Lionheart",
+    "Metal Knuckle",
+    "Maverick",
+    "Gauntlet",
+    "Ehrgeiz",
+    "Valiant",
+    "Ulysses",
+    "Bismarck",
+    "Exeter",
+    "Chain Whip",
+    "Slaying Tail",
+    "Red Scorpion",
+    "Save the Queen",
+    "Pinwheel",
+    "Valkyrie",
+    "Rising Sun",
+    "Cardinal",
+    "Shooting Star",
+    "Flail",
+    "Morning Star",
+    "Crescent Wish",
+    "Strange Vision"
+  ],
+  "menuAbilities": [
+    "Haggle",
+    "Sell-High",
+    "Familiar",
+    "Call Shop",
+    "Junk Shop",
+    "T Mag-RF",
+    "I Mag-RF",
+    "F Mag-RF",
+    "L Mag-RF",
+    "Time Mag-RF",
+    "ST Mag-RF",
+    "Supt Mag-RF",
+    "Forbid Mag-RF",
+    "Recov Med-RF",
+    "ST Med-RF",
+    "Ammo-RF",
+    "Tool-RF",
+    "Forbid Med-RF",
+    "GFRecov Med-RF",
+    "GFAbl Med-RF",
+    "Mid Mag-RF",
+    "High Mag-RF",
+    "Med LV Up",
+    "Card Mod"
+  ],
+  "shops": {
+    "balamb": { "name": "Shop" },
+    "balamb-weapons": { "name": "Junk shop" },
+    "dollet": { "name": "Shop" },
+    "dollet-weapons": { "name": "Junk shop" },
+    "timber": { "name": "Shop" },
+    "timber-pets": { "name": "Pet shop", "column": "Timber, pets" },
+    "timber-weapons": { "name": "Junk shop" },
+    "deling": { "name": "Shop" },
+    "deling-weapons": { "name": "Junk shop" },
+    "desert-prison": { "name": "Shop in a cell", "column": "Prison and Joker" },
+    "training-center": {
+      "name": "Joker's shop",
+      "note": "Joker is not always there. If you do not see him, go out and come back."
+    },
+    "fishermans-horizon": { "name": "Shop" },
+    "fishermans-horizon-weapons": { "name": "Junk shop" },
+    "winhill": { "name": "Shop" },
+    "winhill-dream": {
+      "name": "Shop in Laguna's dream",
+      "column": "Winhill, dream"
+    },
+    "esthar-pets": { "name": "Rinrin's Store, pets", "column": "Esthar, pets" },
+    "esthar-cloud": { "name": "Cloud's Shop", "column": "Esthar, Cloud" },
+    "esthar-johnny": { "name": "Johnny's Shop", "column": "Esthar, Johnny" },
+    "esthar-books": {
+      "name": "Karen's Store, books",
+      "column": "Esthar, books"
+    },
+    "esthar-weapons": { "name": "Junk shop" },
+    "ragnarok": { "name": "Joker's shop" },
+    "ragnarok-weapons": { "name": "Junk shop" }
+  },
+  "gifts": {
+    "cid-gate": {
+      "who": "Headmaster Cid",
+      "how": "Talk to him before you leave for Timber."
+    },
+    "cid-office": {
+      "who": "Headmaster Cid",
+      "how": "Talk to him in his office, if he did not give it to you at the gate."
+    },
+    "library-magazine": {
+      "who": "A shelf of the library",
+      "how": "Examine the shelf."
+    },
+    "library-student": {
+      "who": "A shy student",
+      "how": "Talk to her during the fight between the students. The members of your party decide the item."
+    },
+    "cafeteria-student": {
+      "who": "A student",
+      "how": "Talk to her during the fight between the students."
+    },
+    "hall-student": {
+      "who": "A student",
+      "how": "Talk to him near the training center, during the fight between the students."
+    },
+    "infirmary": {
+      "who": "Dr. Kadowaki",
+      "how": "Talk to her during the fight between the students."
+    },
+    "quad-student": {
+      "who": "A SeeD",
+      "how": "Talk to him during the fight between the students."
+    },
+    "training-student": {
+      "who": "A SeeD",
+      "how": "Help her in the fight, and then talk to her."
+    },
+    "garage-student": {
+      "who": "A SeeD",
+      "how": "Help him in the fight, and then talk to him."
+    },
+    "training-magazine": { "who": "A magazine", "how": "Examine the place." },
+    "dormitory-magazine": {
+      "who": "Squall's new room",
+      "how": "Examine the place."
+    },
+    "junior-classman": {
+      "who": "A junior classman",
+      "how": "Talk to him during the battle of the Gardens."
+    },
+    "balamb-hotel": {
+      "who": "The table of the hotel",
+      "how": "Examine the place."
+    },
+    "zell-room": {
+      "who": "Zell's room",
+      "how": "Go into the room with Zell in your party."
+    },
+    "balamb-cars": {
+      "who": "The clerk of the car rental",
+      "how": "It comes with the car that you rent for 3,500 gil."
+    },
+    "dollet-cars": {
+      "who": "The clerk of the OK shop",
+      "how": "It comes with the car that you rent for 3,500 gil."
+    },
+    "deling-cars": {
+      "who": "The clerk of the OK shop",
+      "how": "It comes with the car that you rent for 3,500 gil."
+    },
+    "esthar-cars": {
+      "who": "The car rental machine",
+      "how": "It comes with the car that you rent for 3,500 gil."
+    },
+    "train-magazine": {
+      "who": "Zell",
+      "how": "Talk to Zell in the cabin of the train."
+    },
+    "dollet-dog-square": {
+      "who": "A dog with a bone",
+      "how": "Examine the bone and select “I am interested”."
+    },
+    "dollet-dog-street": {
+      "who": "A dog with a bone",
+      "how": "Examine the bone and select “I am interested”."
+    },
+    "dollet-dog-alley": {
+      "who": "A dog with a bone",
+      "how": "Examine the bone and select “I am interested”."
+    },
+    "dollet-pub": {
+      "who": "Between the magazines",
+      "how": "Examine the magazines of the room at the back. The result is random."
+    },
+    "timber-forest-fox": {
+      "who": "The chief of the Forest Foxes",
+      "how": "Talk to her before you leave Timber."
+    },
+    "timber-nervous-boy": {
+      "who": "A nervous boy",
+      "how": "Talk to him with a woman in your party. He is not always in the street."
+    },
+    "timber-journalist": {
+      "who": "A young journalist",
+      "how": "Tell him not to give up when you visit him after the escape of Edea. Then come back later."
+    },
+    "forest-owls": {
+      "who": "The shelf of the train",
+      "how": "Examine the place."
+    },
+    "timber-maniacs": {
+      "who": "The magazines on the floor",
+      "how": "Examine the place."
+    },
+    "galbadia-garden": {
+      "who": "The arrival of Irvine",
+      "how": "You get them when Irvine joins your party."
+    },
+    "deling-sewer": { "who": "A magazine", "how": "Examine the place." },
+    "prison-mumba-cottage": {
+      "who": "A mumba",
+      "how": "Talk to it during the escape."
+    },
+    "prison-mumba-rename": {
+      "who": "A mumba",
+      "how": "Talk to it during the escape."
+    },
+    "prison-boxes": {
+      "who": "The boxes of the cells",
+      "how": "Examine the boxes. They are in the cells of different floors."
+    },
+    "prison-magazine": {
+      "who": "The floor of a cell",
+      "how": "Examine the place."
+    },
+    "prison-player-200": {
+      "who": "A prisoner",
+      "how": "Win a card game against him. Each game costs 200 gil, and the prize is random."
+    },
+    "prison-player-500": {
+      "who": "A prisoner",
+      "how": "Win a card game against him. Each game costs 500 gil, and the prize is random."
+    },
+    "desert-car": {
+      "who": "The escape through the desert",
+      "how": "You get it during the escape from the prison."
+    },
+    "master-fisherman-factory": {
+      "who": "The master fisherman",
+      "how": "Talk to him while he fishes."
+    },
+    "master-fisherman-hotel": {
+      "who": "The master fisherman",
+      "how": "Accept his invitation at the factory, talk to him in the hotel and then in the residential area."
+    },
+    "workshop": {
+      "who": "The man of the workshop",
+      "how": "Fight the Galbadian officer in the workshop, and then talk to the man. The officer comes two times: first with Squall in your party, and then with Irvine."
+    },
+    "workshop-officer": {
+      "who": "A Galbadian officer",
+      "how": "Defeat him with Irvine, and then talk to him."
+    },
+    "winhill-mansion": {
+      "who": "The owner of the mansion",
+      "how": "Bring the four pieces of his vase."
+    },
+    "winhill-chocobo-greens": {
+      "who": "The road of the village",
+      "how": "Wait until a chicobo runs across and drops the item."
+    },
+    "winhill-chocobo-pinion": {
+      "who": "The road of the village",
+      "how": "Wait until a chicobo runs across and drops the item."
+    },
+    "trabia-garden": { "who": "A magazine", "how": "Examine the place." },
+    "shumi-statue": {
+      "who": "The end of the statue quest",
+      "how": "Do all the tasks of the statue of Laguna."
+    },
+    "shumi-elder": {
+      "who": "The elder",
+      "how": "Talk to him during the quest of the statue of Laguna."
+    },
+    "edea": {
+      "who": "Edea",
+      "how": "Ask her about the ship of the White SeeDs. She gives it to you again if you lose it."
+    },
+    "zone": {
+      "who": "Zone",
+      "how": "Give him the magazine “Girl Next Door” and do not ask for money."
+    },
+    "chocobo-forest-287": {
+      "who": "The chocobos",
+      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+    },
+    "chocobo-forest-288": {
+      "who": "The chocobos",
+      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+    },
+    "chocobo-forest-289": {
+      "who": "The chocobos",
+      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+    },
+    "chocobo-forest-291": {
+      "who": "The chocobos",
+      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+    },
+    "chocobo-forest-292": {
+      "who": "The chocobos",
+      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+    },
+    "chocobo-forest-293": {
+      "who": "The chocobos",
+      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+    },
+    "chocoboy": {
+      "who": "The Chocoboy",
+      "how": "Buy them from him for 600 gil each. In some forests he sells packs of 5 or 10."
+    },
+    "chocobo-sanctuary": {
+      "who": "A chicobo",
+      "how": "Talk to it again after it gives you its card. It takes 600 gil."
+    },
+    "esthar-soldier": {
+      "who": "A thoughtful soldier",
+      "how": "Talk first to the other soldier, and then to him."
+    },
+    "esthar-shops": {
+      "who": "The shopping center",
+      "how": "Select a shop in the menu. Sometimes you get a gift: Cloud, Johnny, Karen and Cheryl have different ones."
+    },
+    "odine-laboratory": { "who": "A magazine", "how": "Examine the place." },
+    "presidential-palace": {
+      "who": "The books of the president",
+      "how": "Talk to the assistant who has a break in the street, and then to the secretary of the president. Then examine the books."
+    },
+    "tears-point": {
+      "who": "The entrance of Tears’ Point",
+      "how": "Examine the place."
+    },
+    "excavation-pinion": {
+      "who": "A shining point",
+      "how": "Examine the place."
+    },
+    "excavation-generator": {
+      "who": "A shining point",
+      "how": "Examine the place."
+    },
+    "excavation-scroll": {
+      "who": "A shining point",
+      "how": "Examine the place."
+    },
+    "excavation-ring": {
+      "who": "A shining point",
+      "how": "Examine the place."
+    },
+    "excavation-magazine": { "who": "A magazine", "how": "Examine the place." },
+    "castle-moat": { "who": "A shining point", "how": "Examine the place." },
+    "mordred-plains": {
+      "who": "A hidden treasure",
+      "how": "Find the four stones of the riddle of the Obel lake, and then examine this place on the world map."
+    },
+    "minde-island": {
+      "who": "A hidden treasure",
+      "how": "Follow the clues of the riddle of the Obel lake, and examine this place on the world map."
+    }
   },
   "cards": {
     "0": "Geezard",
@@ -380,13 +980,39 @@
     "74": "Red Giant",
     "75": "Catoblepas",
     "76": "Ultima Weapon",
+    "77": "Chubby Chocobo",
+    "78": "Angelo",
+    "79": "Gilgamesh",
+    "80": "MiniMog",
+    "81": "Chicobo",
+    "82": "Quezacotl",
+    "83": "Shiva",
     "84": "Ifrit",
+    "85": "Siren",
     "86": "Sacred",
+    "87": "Minotaur",
+    "88": "Carbuncle",
     "89": "Diablos",
+    "90": "Leviathan",
     "91": "Odin",
+    "92": "Pandemona",
     "93": "Cerberus",
+    "94": "Alexander",
+    "95": "Phoenix",
     "96": "Bahamut",
-    "98": "Eden"
+    "97": "Doomtrain",
+    "98": "Eden",
+    "99": "Ward",
+    "100": "Kiros",
+    "101": "Laguna",
+    "102": "Selphie",
+    "103": "Quistis",
+    "104": "Irvine",
+    "105": "Zell",
+    "106": "Rinoa",
+    "107": "Edea",
+    "108": "Seifer",
+    "109": "Squall"
   },
   "attacks": {
     "5": "Blade Slice",
@@ -811,9 +1437,11 @@
     "100": "The Communication Tower comes into view",
     "110": "Selphie joins at the foot of the tower",
     "111": "The team enters the Communication Tower",
+    "116": "Biggs repairs the tower",
     "117": "The tower starts to transmit",
     "122": "The order to withdraw from Dollet",
     "125": "X-ATM092 starts the chase",
+    "135": "Escape from Dollet",
     "140": "Seifer and Quistis argue after the exam",
     "142": "The candidates are called for the results",
     "150": "The inauguration ball starts",
@@ -828,10 +1456,12 @@
     "255": "Start of the operation against the president's train",
     "270": "The Forest Owls plan the TV station raid",
     "275": "Rinoa argues with Squall at the TV station",
+    "285": "Edea takes Seifer from the TV studio",
     "290": "Departure from Timber",
     "315": "The team wakes up near Galbadia Garden",
     "320": "Arrival at Galbadia Garden",
     "345": "Irvine joins and the teams are made",
+    "348": "Train to Deling City",
     "350": "Arrival in Deling City",
     "354": "Entry into the Caraway mansion",
     "357": "The team accepts Caraway's mission",
@@ -851,7 +1481,9 @@
     "470": "The disguise is discovered",
     "473": "The team enters the control room",
     "479": "The team tries to leave the Missile Base",
+    "483": "The Missile Base self-destruct ends the game",
     "498": "The Garden Faculty asks for loyalty",
+    "518": "Arrival at Cid's office",
     "525": "The elevator to the MD level",
     "541": "Arrival at the deep part of the MD level",
     "550": "The deepest room of the MD level",
@@ -860,11 +1492,17 @@
     "600": "Squall goes down to NORG's floor",
     "610": "NORG's battle starts",
     "616": "Cid asks for Ellone",
+    "618": "Squall finds Ellone in the library",
+    "630": "The fourth dream of Laguna ends",
     "639": "The plan to go to Fisherman's Horizon",
     "640": "Arrival at Fisherman's Horizon",
     "643": "Galbadian soldiers enter Fisherman's Horizon",
+    "646": "Flo asks Squall to wait",
     "648": "The soldiers with Mayor Dobe are defeated",
+    "650": "The second BGH251F2 is defeated",
     "651": "Selphie's team is found alive",
+    "655": "The technicians start to repair the Garden",
+    "659": "Irvine plans the concert with Selphie",
     "720": "Rinoa asks Squall to go to the concert",
     "742": "Ellone talks to Squall in a dream",
     "750": "The Garden can travel",
@@ -872,13 +1510,16 @@
     "858": "First collision of the Gardens",
     "860": "Squall gives orders from the bridge",
     "868": "Rinoa hangs from the edge of the Garden",
+    "870": "Zell looks for a way to save Rinoa",
     "874": "Battle at the front gate",
+    "880": "Paratroopers attack the classroom",
     "886": "Squall decides to ram Galbadia Garden",
     "893": "Squall saves Rinoa and enters Galbadia Garden",
     "894": "The search for Edea in Galbadia Garden",
     "895": "Seifer is defeated in Galbadia Garden",
     "900": "Second defeat of Edea (end of disc 2)",
     "1350": "Squall decides to look for Ellone",
+    "1450": "The White SeeDs tell where Ellone is",
     "1570": "Squall looks at the Horizon Bridge",
     "1650": "The team meets at the Seaside Station",
     "1700": "Arrival at the Great Salt Lake",

@@ -1,0 +1,731 @@
+{
+  "gifts": [
+    {
+      "id": "cid-gate",
+      "zone": 65,
+      "scene": "bggate_5",
+      "mark": [119, 142],
+      "model": "p006",
+      "periods": [[205, 216]],
+      "items": [{ "item": 168, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "cid-office",
+      "zone": 74,
+      "scene": "bgsido_2",
+      "mark": [191, 201],
+      "model": "p006",
+      "periods": [[205, 518]],
+      "items": [{ "item": 168, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "library-magazine",
+      "zone": 64,
+      "scene": "bgbook_1",
+      "mark": [435, 206],
+      "periods": [[0, 3860]],
+      "items": [{ "item": 195, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "library-student",
+      "zone": 64,
+      "scene": "bgbook_1",
+      "mark": [504, 208],
+      "model": "p148",
+      "relation": "one",
+      "periods": [[498, 575]],
+      "items": [
+        { "item": 8, "isOnce": true, "amount": 1 },
+        { "item": 16, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "cafeteria-student",
+      "zone": 67,
+      "scene": "bgeat_1",
+      "mark": [121, 139],
+      "model": "p042",
+      "periods": [[498, 575]],
+      "items": [{ "item": 30, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "hall-student",
+      "zone": 70,
+      "scene": "bggate_6",
+      "mark": [97, 150],
+      "model": "p040",
+      "periods": [[498, 575]],
+      "items": [{ "item": 6, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "infirmary",
+      "zone": 71,
+      "scene": "bghoke_1",
+      "mark": [129, 164],
+      "model": "p017",
+      "periods": [[498, 575]],
+      "items": [{ "item": 9, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "quad-student",
+      "zone": 77,
+      "scene": "bgkote_1",
+      "mark": [332, 414],
+      "model": "p046",
+      "periods": [[498, 575]],
+      "items": [{ "item": 5, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "training-student",
+      "zone": 78,
+      "scene": "bgmon_1",
+      "mark": [316, 125],
+      "model": "p047",
+      "periods": [[498, 575]],
+      "items": [{ "item": 16, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "garage-student",
+      "zone": 75,
+      "scene": "bgpark_1",
+      "mark": [198, 128],
+      "model": "p045",
+      "periods": [[498, 575]],
+      "items": [{ "item": 33, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "training-magazine",
+      "zone": 78,
+      "scene": "bgmon_2",
+      "mark": [221, 173],
+      "periods": [[900, 3860]],
+      "items": [{ "item": 182, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "dormitory-magazine",
+      "zone": 73,
+      "scene": "bgryo2_1",
+      "mark": [197, 148],
+      "periods": [[177, 3860]],
+      "items": [{ "item": 179, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "junior-classman",
+      "zone": 69,
+      "scene": "bg2f_2",
+      "mark": [63, 217],
+      "model": "p145",
+      "periods": [[858, 870]],
+      "items": [{ "item": 35, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "balamb-hotel",
+      "zone": 84,
+      "scene": "bchtl_1",
+      "mark": [86, 289],
+      "periods": [[45, 3860]],
+      "items": [{ "item": 186, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "zell-room",
+      "zone": 83,
+      "scene": "bcmin2_2",
+      "mark": [309, 152],
+      "periods": [[45, 3860]],
+      "items": [{ "item": 174, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "balamb-cars",
+      "zone": 85,
+      "scene": "bcgate_1",
+      "mark": [280, 171],
+      "model": "p073",
+      "periods": [[135, 3860]],
+      "items": [{ "item": 162, "amount": 1 }]
+    },
+    {
+      "id": "dollet-cars",
+      "zone": 93,
+      "scene": "dogate_2",
+      "mark": [202, 147],
+      "model": "p065",
+      "periods": [[65, 140], [315, 3860]],
+      "items": [{ "item": 162, "amount": 1 }]
+    },
+    {
+      "id": "deling-cars",
+      "zone": 129,
+      "scene": "glrent1",
+      "mark": [164, 159],
+      "model": "p078",
+      "periods": [[350, 3860]],
+      "items": [{ "item": 162, "amount": 1 }]
+    },
+    {
+      "id": "esthar-cars",
+      "zone": 159,
+      "scene": "ecenter2",
+      "mark": [94, 157],
+      "periods": [[2300, 3860]],
+      "items": [{ "item": 162, "amount": 1 }]
+    },
+    {
+      "id": "train-magazine",
+      "zone": 89,
+      "scene": "bvtr_2",
+      "mark": [205, 201],
+      "character": "zell",
+      "periods": [[205, 350]],
+      "items": [{ "item": 189, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "dollet-dog-square",
+      "zone": 93,
+      "scene": "doopen_1",
+      "mark": [403, 228],
+      "model": "p115",
+      "relation": "story",
+      "periods": [[65, 140], [315, 3860]],
+      "items": [
+        {
+          "item": 1,
+          "isOnce": true,
+          "periods": [[65, 140], [315, 900]],
+          "amount": 1
+        },
+        { "item": 5, "isOnce": true, "periods": [[900, 3860]], "amount": 1 }
+      ]
+    },
+    {
+      "id": "dollet-dog-street",
+      "zone": 93,
+      "scene": "dotown_1",
+      "mark": [68, 185],
+      "model": "p115",
+      "relation": "story",
+      "periods": [[65, 140], [315, 3860]],
+      "items": [
+        {
+          "item": 12,
+          "isOnce": true,
+          "periods": [[65, 140], [315, 900]],
+          "amount": 1
+        },
+        { "item": 9, "isOnce": true, "periods": [[900, 3860]], "amount": 1 }
+      ]
+    },
+    {
+      "id": "dollet-dog-alley",
+      "zone": 93,
+      "scene": "dotown_2",
+      "mark": [207, 190],
+      "model": "p115",
+      "relation": "story",
+      "periods": [[65, 140], [315, 3860]],
+      "items": [
+        {
+          "item": 7,
+          "isOnce": true,
+          "periods": [[65, 140], [315, 900]],
+          "amount": 1
+        },
+        { "item": 6, "isOnce": true, "periods": [[900, 3860]], "amount": 1 }
+      ]
+    },
+    {
+      "id": "dollet-pub",
+      "zone": 96,
+      "scene": "dopub_3",
+      "mark": [88, 169],
+      "relation": "random",
+      "cards": [{ "card": 0, "chance": 8 }],
+      "periods": [[315, 3860]],
+      "items": [
+        { "item": 1, "chance": 16, "amount": 1 },
+        { "item": 7, "chance": 16, "amount": 1 },
+        { "item": 12, "chance": 16, "amount": 1 },
+        { "item": 11, "chance": 16, "amount": 1 },
+        { "item": 196, "isOnce": true, "chance": 8, "amount": 1 }
+      ]
+    },
+    {
+      "id": "timber-forest-fox",
+      "zone": 107,
+      "scene": "timin21",
+      "mark": [251, 160],
+      "model": "p101",
+      "relation": "all",
+      "periods": [[285, 290]],
+      "items": [
+        { "item": 1, "isOnce": true, "amount": 1 },
+        { "item": 7, "isOnce": true, "amount": 1 },
+        { "item": 12, "isOnce": true, "amount": 1 },
+        { "item": 11, "isOnce": true, "amount": 1 },
+        { "item": 16, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "timber-nervous-boy",
+      "zone": 101,
+      "scene": "titown2",
+      "mark": [197, 200],
+      "model": "p177",
+      "periods": [[235, 285]],
+      "items": [{ "item": 1, "amount": 1 }]
+    },
+    {
+      "id": "timber-journalist",
+      "zone": 101,
+      "scene": "titown51",
+      "mark": [426, 294],
+      "model": "p157",
+      "periods": [[575, 3860]],
+      "items": [{ "item": 166, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "forest-owls",
+      "zone": 103,
+      "scene": "tiagit4",
+      "mark": [260, 143],
+      "periods": [[245, 275]],
+      "items": [{ "item": 190, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "timber-maniacs",
+      "zone": 109,
+      "scene": "timania5",
+      "mark": [148, 158],
+      "periods": [[270, 3860]],
+      "items": [{ "item": 163, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "galbadia-garden",
+      "zone": 111,
+      "scene": "ggview1",
+      "mark": [213, 215],
+      "periods": [[345, 348]],
+      "items": [{ "item": 101, "isOnce": true, "amount": 20 }]
+    },
+    {
+      "id": "deling-sewer",
+      "zone": 134,
+      "scene": "glwater3",
+      "mark": [268, 91],
+      "periods": [[385, 3860]],
+      "items": [{ "item": 180, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "prison-mumba-cottage",
+      "zone": 135,
+      "scene": "gpgmn3",
+      "mark": [97, 90],
+      "model": "p018",
+      "periods": [[421, 454]],
+      "items": [{ "item": 35, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "prison-mumba-rename",
+      "zone": 135,
+      "scene": "gpgmn3",
+      "mark": [194, 201],
+      "model": "p018",
+      "periods": [[421, 454]],
+      "items": [{ "item": 40, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "prison-boxes",
+      "zone": 135,
+      "scene": "gpbigin1",
+      "mark": [200, 181],
+      "relation": "all",
+      "periods": [[421, 454]],
+      "items": [
+        { "item": 34, "isOnce": true, "amount": 1 },
+        { "item": 33, "isOnce": true, "amount": 1 },
+        { "item": 166, "isOnce": true, "amount": 1 },
+        { "item": 170, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "prison-magazine",
+      "zone": 135,
+      "scene": "gpbigin1",
+      "mark": [200, 181],
+      "periods": [[421, 454]],
+      "items": [{ "item": 184, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "prison-player-200",
+      "zone": 135,
+      "scene": "gpbigin1",
+      "mark": [200, 181],
+      "model": "p098",
+      "relation": "random",
+      "periods": [[421, 454]],
+      "items": [
+        { "item": 169, "isOnce": true, "chance": 8, "amount": 1 },
+        { "item": 1, "chance": 129, "amount": 1 },
+        { "item": 13, "chance": 64, "amount": 1 },
+        { "item": 16, "chance": 32, "amount": 1 },
+        { "item": 4, "chance": 16, "amount": 1 },
+        { "item": 26, "chance": 8, "amount": 1 },
+        { "item": 6, "chance": 4, "amount": 1 },
+        { "item": 54, "chance": 3, "amount": 1 }
+      ]
+    },
+    {
+      "id": "prison-player-500",
+      "zone": 135,
+      "scene": "gpbigin1",
+      "mark": [200, 181],
+      "model": "p086",
+      "relation": "random",
+      "periods": [[421, 454]],
+      "items": [
+        { "item": 175, "isOnce": true, "chance": 8, "amount": 1 },
+        { "item": 1, "chance": 129, "amount": 1 },
+        { "item": 13, "chance": 64, "amount": 1 },
+        { "item": 16, "chance": 32, "amount": 1 },
+        { "item": 30, "chance": 16, "amount": 1 },
+        { "item": 27, "chance": 8, "amount": 1 },
+        { "item": 8, "chance": 4, "amount": 1 },
+        { "item": 31, "chance": 3, "amount": 1 }
+      ]
+    },
+    {
+      "id": "desert-car",
+      "zone": 136,
+      "scene": "gdtrain1",
+      "periods": [[454, 456]],
+      "items": [{ "item": 162, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "master-fisherman-factory",
+      "zone": 150,
+      "scene": "fhfish1",
+      "mark": [139, 98],
+      "model": "p137",
+      "periods": [[640, 655]],
+      "items": [{ "item": 197, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "master-fisherman-hotel",
+      "zone": 147,
+      "scene": "fhwater1",
+      "mark": [105, 166],
+      "model": "p137",
+      "periods": [[655, 659]],
+      "items": [{ "item": 10, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "workshop",
+      "zone": 153,
+      "scene": "fhmin1",
+      "mark": [167, 114],
+      "model": "p098",
+      "relation": "story",
+      "periods": [[655, 720]],
+      "items": [
+        { "item": 8, "isOnce": true, "periods": [[655, 659]], "amount": 1 },
+        { "item": 7, "isOnce": true, "periods": [[659, 720]], "amount": 1 }
+      ]
+    },
+    {
+      "id": "workshop-officer",
+      "zone": 153,
+      "scene": "fhmin1",
+      "mark": [184, 134],
+      "model": "p022",
+      "relation": "all",
+      "periods": [[659, 720]],
+      "items": [
+        { "item": 106, "isOnce": true, "amount": 5 },
+        { "item": 107, "isOnce": true, "amount": 5 },
+        { "item": 108, "isOnce": true, "amount": 5 }
+      ]
+    },
+    {
+      "id": "winhill-mansion",
+      "zone": 141,
+      "scene": "gfrich1",
+      "mark": [346, 115],
+      "model": "p159",
+      "periods": [[750, 3860]],
+      "items": [{ "item": 26, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "winhill-chocobo-greens",
+      "zone": 138,
+      "scene": "gfvill1",
+      "mark": [292, 160],
+      "periods": [[750, 3860]],
+      "items": [{ "item": 30, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "winhill-chocobo-pinion",
+      "zone": 138,
+      "scene": "gfvill1",
+      "mark": [241, 180],
+      "periods": [[750, 3860]],
+      "items": [{ "item": 31, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "trabia-garden",
+      "zone": 190,
+      "scene": "tggate1",
+      "mark": [308, 352],
+      "periods": [[750, 3860]],
+      "items": [{ "item": 183, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "shumi-statue",
+      "zone": 200,
+      "scene": "tmelder1",
+      "mark": [158, 224],
+      "periods": [[750, 3860]],
+      "items": [{ "item": 31, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "shumi-elder",
+      "zone": 200,
+      "scene": "tmelder1",
+      "mark": [164, 170],
+      "periods": [[750, 3860]],
+      "items": [{ "item": 53, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "edea",
+      "zone": 186,
+      "scene": "ehback2",
+      "mark": [301, 116],
+      "character": "edea",
+      "periods": [[1350, 1450]],
+      "items": [{ "item": 164, "amount": 1 }]
+    },
+    {
+      "id": "zone",
+      "zone": 205,
+      "scene": "secont1",
+      "mark": [129, 163],
+      "model": "p063",
+      "relation": "all",
+      "cards": [{ "card": 83 }],
+      "periods": [[1350, 3860]],
+      "items": [{ "item": 40, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "chocobo-forest-287",
+      "zone": 227,
+      "scene": "cwwood1",
+      "periods": [[750]],
+      "items": [{ "item": 24, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "chocobo-forest-288",
+      "zone": 227,
+      "scene": "cwwood2",
+      "periods": [[750]],
+      "items": [{ "item": 27, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "chocobo-forest-289",
+      "zone": 227,
+      "scene": "cwwood3",
+      "relation": "all",
+      "periods": [[750]],
+      "items": [
+        { "item": 22, "isOnce": true, "amount": 1 },
+        { "item": 26, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "chocobo-forest-291",
+      "zone": 227,
+      "scene": "cwwood5",
+      "relation": "all",
+      "periods": [[750]],
+      "items": [
+        { "item": 28, "isOnce": true, "amount": 1 },
+        { "item": 26, "isOnce": true, "amount": 1 },
+        { "item": 29, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "chocobo-forest-292",
+      "zone": 227,
+      "scene": "cwwood6",
+      "relation": "all",
+      "periods": [[750]],
+      "items": [
+        { "item": 23, "isOnce": true, "amount": 1 },
+        { "item": 28, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "chocobo-forest-293",
+      "zone": 227,
+      "scene": "cwwood7",
+      "relation": "all",
+      "periods": [[750]],
+      "items": [
+        { "item": 28, "isOnce": true, "amount": 1 },
+        { "item": 27, "isOnce": true, "amount": 1 },
+        { "item": 29, "isOnce": true, "amount": 1 }
+      ]
+    },
+    {
+      "id": "chocoboy",
+      "zone": 227,
+      "scene": "cwwood1",
+      "mark": [168, 172],
+      "model": "p074",
+      "periods": [[750]],
+      "items": [{ "item": 30, "amount": 1 }]
+    },
+    {
+      "id": "chocobo-sanctuary",
+      "zone": 227,
+      "scene": "cwwood4",
+      "mark": [140, 133],
+      "model": "p003",
+      "periods": [[750]],
+      "items": [{ "item": 30, "amount": 1 }]
+    },
+    {
+      "id": "esthar-soldier",
+      "zone": 159,
+      "scene": "eccway21",
+      "mark": [239, 56],
+      "model": "p131",
+      "periods": [[2300, 3860]],
+      "items": [{ "item": 187, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "esthar-shops",
+      "zone": 159,
+      "scene": "ecmall1",
+      "mark": [235, 179],
+      "relation": "random",
+      "periods": [[2300, 3860]],
+      "items": [
+        { "item": 3, "isOnce": true, "amount": 1 },
+        { "item": 5, "isOnce": true, "chance": 55, "amount": 1 },
+        { "item": 6, "isOnce": true, "chance": 55, "amount": 1 },
+        { "item": 8, "isOnce": true, "chance": 55, "amount": 1 },
+        { "item": 54, "isOnce": true, "chance": 13, "amount": 1 }
+      ]
+    },
+    {
+      "id": "odine-laboratory",
+      "zone": 178,
+      "scene": "edlabo1",
+      "mark": [104, 219],
+      "periods": [[1750, 3860]],
+      "items": [{ "item": 177, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "presidential-palace",
+      "zone": 164,
+      "scene": "ephall2",
+      "mark": [129, 142],
+      "periods": [[2000, 3860]],
+      "items": [{ "item": 198, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "tears-point",
+      "zone": 177,
+      "scene": "eein3",
+      "mark": [174, 86],
+      "periods": [[3150]],
+      "items": [{ "item": 167, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "excavation-pinion",
+      "zone": 182,
+      "scene": "ebroad12",
+      "mark": [138, 0],
+      "periods": [[3800]],
+      "items": [{ "item": 31, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "excavation-generator",
+      "zone": 182,
+      "scene": "ebroad12",
+      "mark": [318, 0],
+      "periods": [[3800]],
+      "items": [{ "item": 140, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "excavation-scroll",
+      "zone": 182,
+      "scene": "ebroad42",
+      "mark": [1, 121],
+      "periods": [[3800]],
+      "items": [{ "item": 47, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "excavation-ring",
+      "zone": 182,
+      "scene": "ebroad7",
+      "mark": [320, 355],
+      "periods": [[3800]],
+      "items": [{ "item": 176, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "excavation-magazine",
+      "zone": 182,
+      "scene": "ebroad6",
+      "mark": [167, 207],
+      "periods": [[3800]],
+      "items": [{ "item": 188, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "castle-moat",
+      "zone": 242,
+      "scene": "fewater3",
+      "mark": [222, 87],
+      "periods": [[4050]],
+      "items": [{ "item": 54, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "mordred-plains",
+      "zone": 38,
+      "periods": [[1750]],
+      "items": [{ "item": 99, "isOnce": true, "amount": 1 }]
+    },
+    {
+      "id": "minde-island",
+      "zone": 49,
+      "periods": [[1750]],
+      "items": [{ "item": 48, "isOnce": true, "amount": 1 }]
+    }
+  ],
+  "models": [
+    "p003",
+    "p006",
+    "p017",
+    "p018",
+    "p022",
+    "p040",
+    "p042",
+    "p045",
+    "p046",
+    "p047",
+    "p063",
+    "p065",
+    "p073",
+    "p074",
+    "p078",
+    "p086",
+    "p098",
+    "p101",
+    "p115",
+    "p131",
+    "p137",
+    "p145",
+    "p148",
+    "p157",
+    "p159",
+    "p177"
+  ]
+}

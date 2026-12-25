@@ -15,6 +15,7 @@ import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
 import { cardPictures, pngImage, portraits } from './images.mts';
 import { modelFile, readModel, textureImage } from './models.mts';
+import { randomBattleStory, usesGardenBattles } from './random-battles.mts';
 import {
   buildSources,
   createEvent,
@@ -149,6 +150,10 @@ function analyseFields(
       places: sortUnique(found.places),
       story: story ? ranges(story) : null,
       randomEncounters: randomEncounters.get(id),
+      ...(hasBattles && {
+        randomStory: ranges(randomBattleStory(everything)),
+        ...(usesGardenBattles(everything) && { usesGardenBattles: true }),
+      }),
       setsStory,
     });
   }

@@ -23,12 +23,16 @@ import worldMap from './output/world-map.json' with { type: 'json' };
 
 export type StoryPeriod = [from: number, until?: number];
 
-interface Field {
+export interface Field {
   name: string;
   discs: number[];
   places: number[];
   story: [number, number][] | null;
   randomEncounters: number[];
+  /** The first and the last story values with random battles. */
+  randomStory?: [number, number][];
+  /** A variable of the Garden also turns the random battles on or off. */
+  usesGardenBattles?: true;
 }
 export const FIELDS = fieldTable as unknown as Record<string, Field>;
 

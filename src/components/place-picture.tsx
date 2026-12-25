@@ -112,7 +112,7 @@ export function EnlargeButton({
 }
 
 /** A tall picture has empty space at its sides. */
-const SMALLEST_RATIO = 1.45;
+export const SMALLEST_RATIO = 1.45;
 
 interface Props {
   zone: number;

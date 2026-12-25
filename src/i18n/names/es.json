@@ -147,6 +147,7 @@
   },
   "items": {
     "1": "Poción",
+    "2": "Poción+",
     "3": "Ultrapoción",
     "4": "Ultrapoción+",
     "5": "Poción X",
@@ -158,8 +159,13 @@
     "11": "Antídoto",
     "12": "Aguja de oro",
     "13": "Colirio",
+    "14": "Hierba del eco",
+    "15": "Agua bendita",
     "16": "Panacea",
+    "17": "Panacea+",
+    "18": "Sal heroica beta",
     "19": "Sal heroica",
+    "20": "Sal sacra beta",
     "21": "Sal sacra",
     "22": "Piedra Escudo",
     "23": "Piedra Coraza",
@@ -171,13 +177,21 @@
     "29": "Piedra Artema",
     "30": "Verdura gysahl",
     "31": "Ala de fénix",
+    "32": "Señal de lealtad",
     "33": "Tienda de lona",
     "34": "Caseta",
     "35": "Chalé",
+    "36": "Poción G. F.",
     "37": "Ultrapoción G. F.",
     "38": "Omnipoción G. F.",
     "39": "Resucitador G. F.",
     "40": "Cáliz bautismal",
+    "41": "Sal amnésica",
+    "42": "Libro de la VIT",
+    "43": "Libro de la FRZ",
+    "44": "Libro de la RST",
+    "45": "Libro del PM",
+    "46": "Libro del ESP",
     "47": "Libro de la RAP",
     "48": "Libro de la SUE",
     "49": "Égida",
@@ -186,13 +200,24 @@
     "52": "Papiro atq. EST",
     "53": "Papiro def. EST",
     "54": "Piedra Rosetta",
+    "55": "Libro de magia",
+    "56": "Libro de los G. F.",
+    "57": "Libro extracción",
+    "58": "Libro objetos",
+    "59": "Alma lúdica",
+    "60": "Anillo de cura",
+    "61": "Alma de fénix",
+    "62": "Estetoscopio",
     "63": "Alma de bom",
+    "64": "Olla del hambre",
+    "65": "Amuleto Mogu",
     "66": "Tubo de hierro",
     "67": "Polvo estelar",
     "68": "Energía pura",
     "69": "Alma de Tábata",
     "70": "Malla de vida",
     "71": "Malla de plata",
+    "72": "Coraza de oro",
     "73": "Coraza diamante",
     "74": "Anillo de Enoc",
     "75": "Anillo de gigante",
@@ -211,10 +236,21 @@
     "88": "Corona real",
     "89": "Motor de jet",
     "90": "Motor de cohete",
+    "91": "Manto de luna",
+    "92": "Manto de hierro",
+    "93": "Manto de luz",
     "94": "Acelerador",
+    "95": "Alma monacal",
+    "96": "Alma guerrera",
+    "97": "Diploma médico",
+    "98": "Cien espinas",
     "99": "Tres estrellas",
+    "100": "Cinta",
     "101": "Bala común",
     "102": "Bala expansiva",
+    "103": "Bala negra",
+    "104": "Bala pírica",
+    "105": "Bala de poder",
     "106": "Bala rápida",
     "107": "Bala antitanque",
     "108": "Bala iónica",
@@ -250,6 +286,7 @@
     "138": "Cañón láser",
     "139": "Blindaje",
     "140": "Generador",
+    "141": "Materia oscura",
     "142": "Trozo de bom",
     "143": "Colmillo rojo",
     "144": "Aire antártico",
@@ -269,9 +306,11 @@
     "158": "Alma en pena",
     "159": "Cuchilla",
     "160": "Espina de cactus",
+    "161": "Piedra del sabio",
     "162": "Combustible",
     "163": "“Mil Novias”",
     "164": "Carta de Edea",
+    "165": "Carné chocobo",
     "166": "Carné mascota",
     "167": "Anillo de Salomón",
     "168": "Lámpara mágica",
@@ -297,10 +336,574 @@
     "188": "“Karateka” 005",
     "189": "“Hocicos”, N. 1",
     "190": "“Hocicos”, N. 2",
+    "191": "“Hocicos”, N. 3",
+    "192": "“Hocicos”, N. 4",
+    "193": "“Hocicos”, N. 5",
+    "194": "“Hocicos”, N. 6",
     "195": "“Expediente F” 1",
     "196": "“Expediente F” 2",
     "197": "“Expediente F” 3",
     "198": "“Expediente F” 4"
+  },
+  "itemDescriptions": {
+    "1": "Devuelve 200 puntos de VIT.",
+    "2": "Devuelve 400 puntos de VIT.",
+    "3": "Devuelve 1.000 puntos de VIT.",
+    "4": "Devuelve 2.000 puntos de VIT.",
+    "5": "Devuelve la VIT por completo.",
+    "6": "Devuelve 1.000 puntos de VIT a todo el grupo.",
+    "7": "Reanima a un aliado fuera de combate.",
+    "8": "Reanima a todos los aliados fuera de combate.",
+    "9": "Devuelve la VIT por completo y cura EST.",
+    "10": "Devuelve la VIT y cura EST de todo el grupo.",
+    "11": "Cura el envenenamiento.",
+    "12": "Cura la petrificación.",
+    "13": "Cura la ceguera.",
+    "14": "Cura la mudez.",
+    "15": "Cura los estados Zombi y Maldición.",
+    "16": "Cura los estados alterados.",
+    "17": "Cura EST alterados y los efectos de la magia.",
+    "18": "A veces, hace al sujeto invulnerable al ataque.",
+    "19": "Hace al sujeto invulnerable al ataque.",
+    "20": "A veces, hace al grupo invulnerable al ataque.",
+    "21": "Hace al grupo invulnerable al ataque.",
+    "22": "Mismo efecto que la magia Escudo.",
+    "23": "Mismo efecto que la magia Coraza.",
+    "24": "Mismo efecto que la magia Aura.",
+    "25": "Mismo efecto que la magia Muerte.",
+    "26": "Mismo efecto que la magia Sanctus.",
+    "27": "Mismo efecto que la magia Fulgor.",
+    "28": "Mismo efecto que la magia Meteo.",
+    "29": "Mismo efecto que la magia Artema.",
+    "30": "Huele a chocobo...",
+    "31": "Si se usa durante la batalla...",
+    "32": "Si se usa durante la batalla...",
+    "33": "Devuelve la VIT y cura EST de todo el grupo.",
+    "34": "Devuelve la VIT por completo a todos los G. F.",
+    "35": "Devuelve VIT y cura EST del grupo y los G. F.",
+    "36": "Devuelve 200 puntos de VIT a un G. F.",
+    "37": "Devuelve 1.000 puntos de VIT a un G. F.",
+    "38": "Devuelve 1.000 puntos de VIT a todos los G. F.",
+    "39": "Reanima a un G. F. fuera de combate.",
+    "40": "Permite cambiar el nombre a un G. F.",
+    "41": "Hace olvidar una habilidad a un G. F.",
+    "42": "Enseña a un G. F. la habilidad Enlace VIT.",
+    "43": "Enseña a un G. F. la habilidad Enlace FRZ.",
+    "44": "Enseña a un G. F. la habilidad Enlace RST.",
+    "45": "Enseña a un G. F. la habilidad Enlace PM.",
+    "46": "Enseña a un G. F. la habilidad Enlace ESP.",
+    "47": "Enseña a un G. F. la habilidad Enlace RAP.",
+    "48": "Enseña a un G. F. la habilidad Enlace SUE.",
+    "49": "Enseña a un G. F. la habilidad Enlace EVS.",
+    "50": "Enseña a un G. F. la habilidad Enl. ataque ELM.",
+    "51": "Enseña a un G. F. la habilidad Enl. def. ELM x4.",
+    "52": "Enseña a un G. F. la habilidad Enl. ataque EST.",
+    "53": "Enseña a un G. F. la habilidad Enl. def. EST x4.",
+    "54": "Enseña a un G. F. la habilidad 4 habilidades.",
+    "55": "Enseña a un G. F. la habilidad Magia.",
+    "56": "Enseña a un G. F. la habilidad G. F.",
+    "57": "Enseña a un G. F. la habilidad Extraer.",
+    "58": "Enseña a un G. F. la habilidad Objeto.",
+    "59": "Enseña a un G. F. la habilidad Carta.",
+    "60": "Enseña a un G. F. la habilidad Recuperar.",
+    "61": "Enseña a un G. F. la habilidad Resucitar.",
+    "62": "Enseña a un G. F. la habilidad Sanar.",
+    "63": "Enseña a un G. F. la habilidad Kamikaze.",
+    "64": "Enseña a un G. F. la habilidad Engullir.",
+    "65": "Enseña a un G. F. la habilidad Mogurito.",
+    "66": "Enseña a un G. F. la habilidad Magia G. F. +10%.",
+    "67": "Enseña a un G. F. la habilidad Magia G. F. +20%.",
+    "68": "Enseña a un G. F. la habilidad Magia G. F. +30%.",
+    "69": "Enseña a un G. F. la habilidad Magia G. F. +40%.",
+    "70": "Enseña a un G. F. la habilidad VIT G. F. +10%.",
+    "71": "Enseña a un G. F. la habilidad VIT G. F. +20%.",
+    "72": "Enseña a un G. F. la habilidad VIT G. F. +30%.",
+    "73": "Enseña a un G. F. la habilidad VIT G. F. +40%.",
+    "74": "Enseña a un G. F. la habilidad VIT +20%.",
+    "75": "Enseña a un G. F. la habilidad VIT +40%.",
+    "76": "Enseña a un G. F. la habilidad VIT +80%.",
+    "77": "Enseña a un G. F. la habilidad FRZ +20%.",
+    "78": "Enseña a un G. F. la habilidad FRZ +40%.",
+    "79": "Enseña a un G. F. la habilidad FRZ +60%.",
+    "80": "Enseña a un G. F. la habilidad RST +20%.",
+    "81": "Enseña a un G. F. la habilidad RST +40%.",
+    "82": "Enseña a un G. F. la habilidad RST +60%.",
+    "83": "Enseña a un G. F. la habilidad ESP +20%.",
+    "84": "Enseña a un G. F. la habilidad ESP +40%.",
+    "85": "Enseña a un G. F. la habilidad ESP +60%.",
+    "86": "Enseña a un G. F. la habilidad PM +20%.",
+    "87": "Enseña a un G. F. la habilidad PM +40%.",
+    "88": "Enseña a un G. F. la habilidad PM +60%.",
+    "89": "Enseña a un G. F. la habilidad RAP +20%.",
+    "90": "Enseña a un G. F. la habilidad RAP +40%.",
+    "91": "Enseña a un G. F. la habilidad Autoescudo.",
+    "92": "Enseña a un G. F. la habilidad Autocoraza.",
+    "93": "Enseña a un G. F. la habilidad Autoespejo.",
+    "94": "Enseña a un G. F. la habilidad Autoprisa.",
+    "95": "Enseña a un G. F. la habilidad Contraataque.",
+    "96": "Enseña a un G. F. la habilidad Proteger.",
+    "97": "Enseña a un G. F. la habilidad Saber médico.",
+    "98": "Enseña a un G. F. la habilidad Devolver daño.",
+    "99": "Enseña a un G. F. la habilidad 3 magias por 1.",
+    "100": "Enseña a un G. F. la habilidad Cinta.",
+    "101": "Munición común para rifle.",
+    "102": "Causa daño a todos los enemigos.",
+    "103": "Causa diversos estados alterados.",
+    "104": "Munición cargada con elemento Fuego.",
+    "105": "Tres veces más potente que una bala común.",
+    "106": "Permite disparar repetidamente sin pausas.",
+    "107": "Perfora cualquier tipo de blindaje.",
+    "108": "Munición cargada con gran cantidad de energía.",
+    "109": "Contiene sólo un poco de poder mágico.",
+    "110": "Contiene poder mágico.",
+    "111": "Contiene un gran poder mágico.",
+    "112": "Flexible y resistente.",
+    "113": "Contiene fuerza vital.",
+    "114": "Contiene poder petrificante.",
+    "115": "Puede causar contagio.",
+    "116": "Hacen sentirse liviano a quien los calza.",
+    "117": "Larga y afilada.",
+    "118": "Frecuentemente utilizado para reformar armas.",
+    "119": "Muy afilada.",
+    "120": "Larga y afilada.",
+    "121": "Proviene de un monstruo vampiro.",
+    "122": "Impregnada de espíritu de lucha.",
+    "123": "Induce a quien lo lleva a atacar a sus aliados.",
+    "124": "Provoca sueño.",
+    "125": "Contiene fuerza vital.",
+    "126": "Posee poder de recuperación.",
+    "127": "Enseña a Quistis la magia azul Megavibración.",
+    "128": "Enseña a Quistis la magia azul Electroshock.",
+    "129": "Enseña a Quistis la magia azul Muerte nivel ?.",
+    "130": "Enseña a Quistis la magia azul Desintegrador.",
+    "131": "Enseña a Quistis la magia azul Vaho acuático.",
+    "132": "Enseña a Quistis la magia azul Micromisiles.",
+    "133": "Enseña a Quistis la magia azul Lluvia ácida.",
+    "134": "Enseña a Quistis la magia azul Biometralla.",
+    "135": "Enseña a Quistis la magia azul Llamarada.",
+    "136": "Enseña a Quistis la magia azul Aliento fétido.",
+    "137": "Enseña a Quistis la magia azul Viento blanco.",
+    "138": "Enseña a Quistis la magia Láser autoguiado.",
+    "139": "Enseña a Quistis la magia azul Barrera total.",
+    "140": "Enseña a Quistis la magia azul Rayo bomba.",
+    "141": "Enseña a Quistis la magia azul Onda expansiva.",
+    "142": "Contiene elemento Fuego.",
+    "143": "Diente de dragón impregnado de ELM Fuego.",
+    "144": "Contiene elemento Frío.",
+    "145": "Contiene una alta concentración de ELM Frío.",
+    "146": "Contiene elemento Rayo.",
+    "147": "De un ave, criatura del aire.",
+    "148": "Proviene de un monstruo armado con veneno.",
+    "149": "Muy pesada. Contiene el poder de la gravedad.",
+    "150": "De la luna sagrada, morada de los monstruos.",
+    "151": "Un hueso de tamaño impresionante.",
+    "152": "Ha absorbido la energía del viento.",
+    "153": "Resistente e impermeable.",
+    "154": "Aleta dorsal de un pez de mar.",
+    "155": "Extremadamente dura.",
+    "156": "Posee poder enmudecedor.",
+    "157": "Posee la capacidad de envenenar.",
+    "158": "Encierra el poder de causar la muerte súbita.",
+    "159": "Pertenecía a un tomberi.",
+    "160": "Proviene de un cactilio.",
+    "161": "Encierra misteriosos poderes.",
+    "162": "Para los coches de alquiler.",
+    "163": "Una revista llena de fotos excitantes.",
+    "164": "La carta de presentación de Edea.",
+    "165": "Permite cambiar el nombre a un chocobo.",
+    "166": "Permite cambiar el nombre al perro.",
+    "167": "Antiguo y aparentemente inservible.",
+    "168": "Altamente peligrosa. Guardar antes de usarla.",
+    "169": "Aumenta la vitalidad del guerrero.",
+    "170": "Aumenta la fuerza del guerrero.",
+    "171": "Aumenta la resistencia del guerrero.",
+    "172": "Aumenta el poder mágico del guerrero.",
+    "173": "Fortalece el espíritu del guerrero.",
+    "174": "Aumenta la rapidez del guerrero.",
+    "175": "Mejora la suerte del guerrero.",
+    "176": "Aumenta la afinidad del guerrero con sus G. F.",
+    "177": "Revista popular entre los fans de las armas.",
+    "178": "Revista popular entre los fans de las armas.",
+    "179": "Revista popular entre los fans de las armas.",
+    "180": "Revista popular entre los fans de las armas.",
+    "181": "Revista popular entre los fans de las armas.",
+    "182": "Revista popular entre los fans de las armas.",
+    "183": "Revista popular entre los fans de las armas.",
+    "184": "Revista de artes marciales.",
+    "185": "Revista de artes marciales.",
+    "186": "Revista de artes marciales.",
+    "187": "Revista de artes marciales.",
+    "188": "Revista de artes marciales.",
+    "189": "Revista dedicada a nuestros mejores amigos.",
+    "190": "Revista dedicada a nuestros mejores amigos.",
+    "191": "Revista dedicada a nuestros mejores amigos.",
+    "192": "Revista dedicada a nuestros mejores amigos.",
+    "193": "Revista dedicada a nuestros mejores amigos.",
+    "194": "Revista dedicada a nuestros mejores amigos.",
+    "195": "Revista de ocultismo - Últimas noticias",
+    "196": "Revista de ocultismo - Núm. de fotografías",
+    "197": "Revista de ocultismo - Especial tesoros",
+    "198": "Revista de ocultismo - Núm. de actualidad"
+  },
+  "weapons": [
+    "Revólver",
+    "Kiat recto",
+    "Curtis revólver",
+    "Curtis-Kiat",
+    "Avenger ranurado",
+    "Avenger súper",
+    "Lionheart",
+    "Guantes de lucha",
+    "Maverick",
+    "Full Metal",
+    "Ehrgeiz",
+    "Valiant",
+    "Ulises",
+    "Bismark",
+    "Exeter",
+    "Látigo de cadena",
+    "Cola de Sleipnir",
+    "Red Scorpion",
+    "Gold Snake",
+    "Luna llena",
+    "Valkiria",
+    "Sol naciente",
+    "Cardenal",
+    "Lethal Wings",
+    "Cadet",
+    "Deadly Iron",
+    "Cielo nocturno",
+    "Infalible"
+  ],
+  "menuAbilities": [
+    "Regatear",
+    "Vender más caro",
+    "Buen cliente",
+    "Tiendas a pedido",
+    "Armero a pedido",
+    "Magia ELM Rayo",
+    "Magia ELM Frío",
+    "Magia ELM Fuego",
+    "Magia de vida",
+    "Magia de T-E",
+    "Magia de estado",
+    "Magia de apoyo",
+    "Magia prohibida",
+    "Remedios VIT",
+    "Remedios EST",
+    "Municiones",
+    "Objetos varios",
+    "Brebajes fuertes",
+    "Remedios G. F.",
+    "Adiestrar G. F.",
+    "Magias clase +",
+    "Magias clase ++",
+    "Mejorar brebajes",
+    "Convertir cartas"
+  ],
+  "shops": {
+    "balamb": { "name": "Tienda" },
+    "balamb-weapons": { "name": "Mejora de armas" },
+    "dollet": { "name": "Tienda" },
+    "dollet-weapons": { "name": "Mejora de armas" },
+    "timber": { "name": "Tienda" },
+    "timber-pets": {
+      "name": "Tienda de mascotas",
+      "column": "Timber, mascotas"
+    },
+    "timber-weapons": { "name": "Mejora de armas" },
+    "deling": { "name": "Tienda" },
+    "deling-weapons": { "name": "Mejora de armas" },
+    "desert-prison": {
+      "name": "Tienda en una celda",
+      "column": "Prisión y Jóker"
+    },
+    "training-center": {
+      "name": "Tienda de Jóker",
+      "note": "Jóker no siempre está. Si no lo ves, sal y vuelve a entrar."
+    },
+    "fishermans-horizon": { "name": "Tienda" },
+    "fishermans-horizon-weapons": { "name": "Mejora de armas" },
+    "winhill": { "name": "Tienda" },
+    "winhill-dream": {
+      "name": "Tienda en el sueño de Laguna",
+      "column": "Winhill, sueño"
+    },
+    "esthar-pets": {
+      "name": "Tienda de Rinrín, animales",
+      "column": "Esthar, animales"
+    },
+    "esthar-cloud": { "name": "Tienda de Cloud", "column": "Esthar, Cloud" },
+    "esthar-johnny": { "name": "Tienda de Johnny", "column": "Esthar, Johnny" },
+    "esthar-books": {
+      "name": "Tienda de Karen, librería",
+      "column": "Esthar, libros"
+    },
+    "esthar-weapons": { "name": "Mejora de armas" },
+    "ragnarok": { "name": "Tienda de Jóker" },
+    "ragnarok-weapons": { "name": "Mejora de armas" }
+  },
+  "gifts": {
+    "cid-gate": {
+      "who": "El director Kramer",
+      "how": "Habla con él antes de salir hacia Timber."
+    },
+    "cid-office": {
+      "who": "El director Kramer",
+      "how": "Habla con él en su despacho, si no te la dio en el portal."
+    },
+    "library-magazine": {
+      "who": "Una estantería de la biblioteca",
+      "how": "Examina la estantería."
+    },
+    "library-student": {
+      "who": "Una estudiante tímida",
+      "how": "Habla con ella durante la pelea entre los alumnos. El objeto depende de quién va en tu grupo."
+    },
+    "cafeteria-student": {
+      "who": "Una estudiante",
+      "how": "Habla con ella durante la pelea entre los alumnos."
+    },
+    "hall-student": {
+      "who": "Un estudiante",
+      "how": "Habla con él cerca de la zona de entrenamiento, durante la pelea entre los alumnos."
+    },
+    "infirmary": {
+      "who": "La doctora Kadowaki",
+      "how": "Habla con ella durante la pelea entre los alumnos."
+    },
+    "quad-student": {
+      "who": "Un Seed",
+      "how": "Habla con él durante la pelea entre los alumnos."
+    },
+    "training-student": {
+      "who": "Una Seed",
+      "how": "Ayúdala en la pelea y después habla con ella."
+    },
+    "garage-student": {
+      "who": "Un Seed",
+      "how": "Ayúdalo en la pelea y después habla con él."
+    },
+    "training-magazine": { "who": "Una revista", "how": "Examina el lugar." },
+    "dormitory-magazine": {
+      "who": "La nueva habitación de Squall",
+      "how": "Examina el lugar."
+    },
+    "junior-classman": {
+      "who": "Un niño MG",
+      "how": "Habla con él durante la batalla de los jardines."
+    },
+    "balamb-hotel": { "who": "La mesa del hotel", "how": "Examina el lugar." },
+    "zell-room": {
+      "who": "La habitación de Zell",
+      "how": "Entra en la habitación con Zell en tu grupo."
+    },
+    "balamb-cars": {
+      "who": "El dependiente de los coches",
+      "how": "Viene con el coche que alquilas por 3.500 guiles."
+    },
+    "dollet-cars": {
+      "who": "La empleada de la tienda OK",
+      "how": "Viene con el coche que alquilas por 3.500 guiles."
+    },
+    "deling-cars": {
+      "who": "El dependiente de la tienda OK",
+      "how": "Viene con el coche que alquilas por 3.500 guiles."
+    },
+    "esthar-cars": {
+      "who": "La máquina de alquiler de coches",
+      "how": "Viene con el coche que alquilas por 3.500 guiles."
+    },
+    "train-magazine": {
+      "who": "Zell",
+      "how": "Habla con Zell en el compartimento del tren."
+    },
+    "dollet-dog-square": {
+      "who": "Un perro con un hueso",
+      "how": "Examina el hueso y elige «Me interesa»."
+    },
+    "dollet-dog-street": {
+      "who": "Un perro con un hueso",
+      "how": "Examina el hueso y elige «Me interesa»."
+    },
+    "dollet-dog-alley": {
+      "who": "Un perro con un hueso",
+      "how": "Examina el hueso y elige «Me interesa»."
+    },
+    "dollet-pub": {
+      "who": "Entre las revistas",
+      "how": "Busca en las revistas del cuarto del fondo. El resultado es al azar."
+    },
+    "timber-forest-fox": {
+      "who": "La jefa de los Zorros del Bosque",
+      "how": "Habla con ella antes de salir de Timber."
+    },
+    "timber-nervous-boy": {
+      "who": "Un chico nervioso",
+      "how": "Habla con él con una mujer en tu grupo. No siempre está en la calle."
+    },
+    "timber-journalist": {
+      "who": "Un joven periodista",
+      "how": "Dile que debe perseverar cuando lo visites tras la huida de Edea. Después vuelve más tarde."
+    },
+    "forest-owls": { "who": "El estante del tren", "how": "Examina el lugar." },
+    "timber-maniacs": {
+      "who": "Las revistas del suelo",
+      "how": "Examina el lugar."
+    },
+    "galbadia-garden": {
+      "who": "La llegada de Irvine",
+      "how": "Las recibes cuando Irvine se une al grupo."
+    },
+    "deling-sewer": { "who": "Una revista", "how": "Examina el lugar." },
+    "prison-mumba-cottage": {
+      "who": "Un mumba",
+      "how": "Habla con él durante la huida."
+    },
+    "prison-mumba-rename": {
+      "who": "Un mumba",
+      "how": "Habla con él durante la huida."
+    },
+    "prison-boxes": {
+      "who": "Las cajas de las celdas",
+      "how": "Examina las cajas. Están en las celdas de distintos pisos."
+    },
+    "prison-magazine": {
+      "who": "El suelo de una celda",
+      "how": "Examina el lugar."
+    },
+    "prison-player-200": {
+      "who": "Un preso",
+      "how": "Gánale una partida de cartas. Cada partida cuesta 200 guiles y el premio es al azar."
+    },
+    "prison-player-500": {
+      "who": "Un preso",
+      "how": "Gánale una partida de cartas. Cada partida cuesta 500 guiles y el premio es al azar."
+    },
+    "desert-car": {
+      "who": "La huida por el desierto",
+      "how": "Lo recibes durante la huida de la prisión."
+    },
+    "master-fisherman-factory": {
+      "who": "El viejo pescador",
+      "how": "Habla con él mientras pesca."
+    },
+    "master-fisherman-hotel": {
+      "who": "El viejo pescador",
+      "how": "Acepta su invitación en la fábrica, habla con él en la posada y después en la zona residencial."
+    },
+    "workshop": {
+      "who": "El hombre del taller",
+      "how": "Enfréntate al oficial de Galbadia en el taller y habla después con el hombre. El oficial va dos veces: primero con Squall en el grupo y después con Irvine."
+    },
+    "workshop-officer": {
+      "who": "Un oficial de Galbadia",
+      "how": "Derrótalo con Irvine y después habla con él."
+    },
+    "winhill-mansion": {
+      "who": "El dueño de la residencia",
+      "how": "Llévale los cuatro trozos de su jarrón."
+    },
+    "winhill-chocobo-greens": {
+      "who": "El camino del pueblo",
+      "how": "Espera a que un chocobito pase corriendo y deje caer el objeto."
+    },
+    "winhill-chocobo-pinion": {
+      "who": "El camino del pueblo",
+      "how": "Espera a que un chocobito pase corriendo y deje caer el objeto."
+    },
+    "trabia-garden": { "who": "Una revista", "how": "Examina el lugar." },
+    "shumi-statue": {
+      "who": "El final de la misión de la estatua",
+      "how": "Completa todas las tareas de la estatua de Laguna."
+    },
+    "shumi-elder": {
+      "who": "El Venerable",
+      "how": "Habla con él durante la misión de la estatua de Laguna."
+    },
+    "edea": {
+      "who": "Edea",
+      "how": "Pregúntale por el buque de los Seeds blancos. Si la pierdes, te la da otra vez."
+    },
+    "zone": {
+      "who": "Zone",
+      "how": "Dale la revista “Mil Novias” y no le pidas dinero."
+    },
+    "chocobo-forest-287": {
+      "who": "Los chocobos",
+      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+    },
+    "chocobo-forest-288": {
+      "who": "Los chocobos",
+      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+    },
+    "chocobo-forest-289": {
+      "who": "Los chocobos",
+      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+    },
+    "chocobo-forest-291": {
+      "who": "Los chocobos",
+      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+    },
+    "chocobo-forest-292": {
+      "who": "Los chocobos",
+      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+    },
+    "chocobo-forest-293": {
+      "who": "Los chocobos",
+      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+    },
+    "chocoboy": {
+      "who": "Chocopeque",
+      "how": "Cómpraselas por 600 guiles cada una. En algunos bosques las vende en lotes de 5 o de 10."
+    },
+    "chocobo-sanctuary": {
+      "who": "Un chocobito",
+      "how": "Habla con él otra vez después de que te dé su carta. Te quita 600 guiles."
+    },
+    "esthar-soldier": {
+      "who": "Un soldado pensativo",
+      "how": "Habla antes con el otro soldado y después con él."
+    },
+    "esthar-shops": {
+      "who": "El centro comercial",
+      "how": "Elige una tienda en el menú. A veces recibes un regalo: Cloud, Johnny, Karen y Cheryl tienen uno distinto."
+    },
+    "odine-laboratory": { "who": "Una revista", "how": "Examina el lugar." },
+    "presidential-palace": {
+      "who": "Los libros del presidente",
+      "how": "Habla con el asistente que hace una pausa en la calle y después con la secretaria del presidente. Luego examina los libros."
+    },
+    "tears-point": {
+      "who": "La entrada de Tear’s Point",
+      "how": "Examina el lugar."
+    },
+    "excavation-pinion": {
+      "who": "Un punto brillante",
+      "how": "Examina el lugar."
+    },
+    "excavation-generator": {
+      "who": "Un punto brillante",
+      "how": "Examina el lugar."
+    },
+    "excavation-scroll": {
+      "who": "Un punto brillante",
+      "how": "Examina el lugar."
+    },
+    "excavation-ring": {
+      "who": "Un punto brillante",
+      "how": "Examina el lugar."
+    },
+    "excavation-magazine": { "who": "Una revista", "how": "Examina el lugar." },
+    "castle-moat": { "who": "Un punto brillante", "how": "Examina el lugar." },
+    "mordred-plains": {
+      "who": "Un tesoro oculto",
+      "how": "Encuentra las cuatro piedras del enigma del lago Aubert y examina después este lugar del mapa del mundo."
+    },
+    "minde-island": {
+      "who": "Un tesoro oculto",
+      "how": "Sigue las pistas del enigma del lago Aubert y examina este lugar del mapa del mundo."
+    }
   },
   "cards": {
     "0": "Álagar",
@@ -380,13 +983,39 @@
     "74": "Gigante",
     "75": "Catoblepas",
     "76": "Ente Artema",
+    "77": "Chocogordo",
+    "78": "Angelo",
+    "79": "Gilgamesh",
+    "80": "Mogurito",
+    "81": "Chocobito",
+    "82": "Quetzal",
+    "83": "Shiva",
     "84": "Ifrit",
+    "85": "Sirena",
     "86": "Seclet",
+    "87": "Minotauro",
+    "88": "Rubí",
     "89": "Diablo",
+    "90": "Leviatán",
     "91": "Odín",
+    "92": "Eolo",
     "93": "Cerbero",
+    "94": "Alejandro",
+    "95": "Fénix",
     "96": "Bahamut",
-    "98": "Edén"
+    "97": "Helltrain",
+    "98": "Edén",
+    "99": "Ward",
+    "100": "Kiros",
+    "101": "Laguna",
+    "102": "Selphie",
+    "103": "Quistis",
+    "104": "Irvine",
+    "105": "Zell",
+    "106": "Rinoa",
+    "107": "Edea",
+    "108": "Seifer",
+    "109": "Squall"
   },
   "attacks": {
     "5": "Cornada cortante",
@@ -811,9 +1440,11 @@
     "100": "Se divisa la torre de transmisión",
     "110": "Selphie se une al pie de la torre",
     "111": "Entrada en la torre de transmisión",
+    "116": "Biggs repara la torre",
     "117": "La torre empieza a transmitir",
     "122": "Orden de retirada de Dollet",
     "125": "Empieza la persecución del X-ATM092",
+    "135": "Huida de Dollet",
     "140": "Seifer y Quistis discuten tras el examen",
     "142": "Se convoca a los aspirantes para los resultados",
     "150": "Empieza el baile de graduación",
@@ -828,10 +1459,12 @@
     "255": "Empieza la operación contra el tren del presidente",
     "270": "Los Búhos planean el asalto a la emisora",
     "275": "Rinoa discute con Squall ante la emisora",
+    "285": "Edea se lleva a Seifer del estudio",
     "290": "Salida de Timber",
     "315": "El grupo despierta cerca del Jardín de Galbadia",
     "320": "Llegada al Jardín de Galbadia",
     "345": "Irvine se une y se forman los equipos",
+    "348": "Tren hacia Deling",
     "350": "Llegada a Deling",
     "354": "Entrada en la residencia Calway",
     "357": "El grupo acepta la misión de Calway",
@@ -851,7 +1484,9 @@
     "470": "El disfraz queda al descubierto",
     "473": "El grupo entra en la sala de control",
     "479": "El grupo intenta salir de la base de misiles",
+    "483": "La autodestrucción de la base acaba la partida",
     "498": "Los profesores exigen lealtad al grupo",
+    "518": "Llegada al despacho del director",
     "525": "El ascensor al nivel MD",
     "541": "Llegada a la zona profunda del nivel MD",
     "550": "La sala más profunda del nivel MD",
@@ -860,11 +1495,17 @@
     "600": "Squall baja a la sala de Norg",
     "610": "Empieza el combate contra Norg",
     "616": "El director manda buscar a Eleone",
+    "618": "Squall encuentra a Eleone en la biblioteca",
+    "630": "Termina el cuarto sueño de Laguna",
     "639": "El plan para bajar a Fisherman's Horizon",
     "640": "Llegada a Fisherman's Horizon",
     "643": "Los soldados de Galbadia entran en F. H.",
+    "646": "La señora Flo pide a Squall que espere",
     "648": "Los soldados que retienen a Dobe son derrotados",
+    "650": "El segundo BGH251F2 es derrotado",
     "651": "Aparecen con vida Selphie y su equipo",
+    "655": "Los técnicos empiezan a reparar el Jardín",
+    "659": "Irvine planea el concierto con Selphie",
     "720": "Rinoa invita a Squall al concierto",
     "742": "Eleone habla a Squall en un sueño",
     "750": "El Jardín puede viajar",
@@ -872,13 +1513,16 @@
     "858": "Primer choque de los jardines",
     "860": "Squall da órdenes desde el puente",
     "868": "Rinoa queda colgada del borde del Jardín",
+    "870": "Zell busca cómo salvar a Rinoa",
     "874": "Combate en el pórtico",
+    "880": "Los paracaidistas atacan el aula",
     "886": "Squall decide embestir al Jardín de Galbadia",
     "893": "Squall salva a Rinoa y entra en el Jardín de Galbadia",
     "894": "Búsqueda de Edea en el Jardín de Galbadia",
     "895": "Seifer es derrotado en el Jardín de Galbadia",
     "900": "Segunda derrota de Edea (fin del disco 2)",
     "1350": "Squall decide buscar a Eleone",
+    "1450": "Los Seeds blancos revelan dónde está Eleone",
     "1570": "Squall contempla el puente Horizon",
     "1650": "El grupo se reúne en la estación costera",
     "1700": "Llegada a la Gran Salina",

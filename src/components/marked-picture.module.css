@@ -1,0 +1,31 @@
+.frame {
+  border: 1px solid #8a8a8a;
+  background: #000;
+}
+
+.mark {
+  composes: placed from "./stage.module.css";
+
+  width: 18px;
+  height: 18px;
+  border: 2px solid #0a2433;
+  border-radius: 50%;
+  background: var(--selected);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.mark > span {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: min(46cqw, 260px);
+  padding: 1px 8px;
+  background: rgb(0 0 0 / 0.87);
+}
+
+.mark[data-left] > span {
+  right: 24px;
+  left: auto;
+}

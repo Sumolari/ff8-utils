@@ -1,30 +1,4566 @@
 {
   "scenes": {
+    "bccent_1": {
+      "size": [480, 288],
+      "exits": [
+        { "to": "bcsta_1", "zone": 85, "marks": [[0, 222]] },
+        { "to": "bcsaka_1", "zone": 85, "marks": [[473, 247]] },
+        { "to": "bcgate_1", "zone": 85, "marks": [[214, 152]] },
+        { "to": "bcmin1_1", "zone": 88, "marks": [[294, 180]] },
+        { "to": "bcmin2_1", "zone": 83, "marks": [[352, 200]] }
+      ]
+    },
+    "bcform_1": {
+      "size": [320, 224],
+      "exits": [{ "to": "bcsta_1", "zone": 85, "marks": [[320, 224]] }]
+    },
+    "bcgate_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bccent_1", "zone": 85, "marks": [[140, 224], [264, 224]] },
+        { "marks": [[24, 73]] }
+      ]
+    },
+    "bchtl_1": {
+      "size": [384, 304],
+      "exits": [
+        { "to": "bchtr_1", "zone": 84, "marks": [[43, 226]] },
+        { "to": "bcsaka_1", "zone": 85, "marks": [[213, 304]] }
+      ]
+    },
+    "bchtr_1": {
+      "size": [384, 240],
+      "exits": [{ "to": "bchtl_1", "zone": 84, "marks": [[63, 240]] }]
+    },
+    "bcmin1_1": {
+      "size": [368, 224],
+      "exits": [{ "to": "bccent_1", "zone": 85, "marks": [[0, 206]] }]
+    },
+    "bcmin2_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bccent_1", "zone": 85, "marks": [[14, 155]] },
+        { "to": "bcmin2_2", "zone": 83, "marks": [[241, 87]] },
+        { "to": "bcmin2_3", "zone": 83, "marks": [[304, 169]] }
+      ]
+    },
+    "bcmin2_2": {
+      "size": [400, 224],
+      "exits": [{ "to": "bcmin2_1", "zone": 83, "marks": [[44, 224]] }]
+    },
+    "bcmin2_3": {
+      "size": [320, 224],
+      "exits": [{ "to": "bcmin2_1", "zone": 83, "marks": [[17, 129]] }]
+    },
+    "bcport_1": {
+      "size": [448, 224],
+      "exits": [
+        { "to": "bcsaka_1", "zone": 85, "marks": [[323, 224]] },
+        { "to": "bcport_2", "zone": 87, "marks": [[287, 136]] }
+      ]
+    },
+    "bcport_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "bcport_1", "zone": 87, "marks": [[164, 224]] }]
+    },
+    "bcsaka_1": {
+      "size": [336, 304],
+      "exits": [
+        { "to": "bchtl_1", "zone": 84, "marks": [[102, 198], [57, 242]] },
+        { "to": "bccent_1", "zone": 85, "marks": [[0, 223]] },
+        { "to": "bcport_1", "zone": 87, "marks": [[221, 135]] }
+      ]
+    },
+    "bcsta_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bccent_1", "zone": 85, "marks": [[236, 224]] },
+        { "to": "bcform_1", "zone": 86, "marks": [[73, 178]] }
+      ]
+    },
+    "bdenter1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bdin1", "zone": 92, "marks": [[160, 112]] },
+        { "to": "bdview1", "zone": 92, "marks": [[273, 224]] }
+      ]
+    },
+    "bdifrit1": {
+      "size": [400, 248],
+      "exits": [{ "to": "bdin5", "zone": 92, "marks": [[201, 248]] }]
+    },
+    "bdin1": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "bdin2", "zone": 92, "marks": [[480, 142]] },
+        { "to": "bdenter1", "zone": 92, "marks": [[81, 224]] }
+      ]
+    },
+    "bdin2": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "bdin3", "zone": 92, "marks": [[415, 3]] },
+        { "to": "bdin1", "zone": 92, "marks": [[0, 169]] }
+      ]
+    },
+    "bdin3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bdin4", "zone": 92, "marks": [[159, 25]] },
+        { "to": "bdin2", "zone": 92, "marks": [[122, 224]] }
+      ]
+    },
+    "bdin4": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "bdin5", "zone": 92, "marks": [[309, 5]] },
+        { "to": "bdin3", "zone": 92, "marks": [[274, 224]] }
+      ]
+    },
+    "bdin5": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "bdin4", "zone": 92, "marks": [[114, 224]] },
+        { "to": "bdifrit1", "zone": 92, "marks": [[223, 101]] }
+      ]
+    },
+    "bdview1": {
+      "size": [320, 224],
+      "exits": [{ "to": "bdenter1", "zone": 92, "marks": [[160, 117]] }]
+    },
+    "bg2f_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bghall_4", "zone": 70, "marks": [[248, 98]] },
+        { "to": "bgsido_1", "zone": 74, "marks": [[248, 98]] },
+        { "to": "bg2f_4", "zone": 69, "marks": [[0, 208]] },
+        { "to": "bg2f_2", "zone": 69, "marks": [[0, 208]] }
+      ]
+    },
+    "bg2f_2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bg2f_3", "zone": 69, "marks": [[120, 177]] },
+        { "to": "bgroom_1", "zone": 66, "marks": [[45, 179]] },
+        { "to": "bg2f_1", "zone": 69, "marks": [[313, 206]] },
+        { "to": "bgroom_3", "zone": 66, "marks": [[45, 179]] }
+      ]
+    },
+    "bg2f_4": { "size": [320, 224], "exits": [] },
+    "bgbook_1": {
+      "size": [640, 224],
+      "exits": [
+        { "to": "bghall_3", "zone": 70, "marks": [[29, 224]] },
+        { "to": "bgroad_7", "zone": 80, "marks": [[0, 224]] },
+        { "to": "bgbook_2", "zone": 64, "marks": [[345, 193]] },
+        { "to": "bgbook_3", "zone": 64, "marks": [[634, 192], [587, 216]] }
+      ]
+    },
+    "bgbook_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgbook_1", "zone": 64, "marks": [[320, 224]] }]
+    },
+    "bgbook_3": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgbook_1", "zone": 64, "marks": [[0, 149]] }]
+    },
+    "bgeat_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgeat_2", "zone": 67, "marks": [[241, 94]] },
+        { "to": "bgroad_1", "zone": 80, "marks": [[35, 224]] },
+        { "to": "bghall_5", "zone": 70, "marks": [[35, 224]] }
+      ]
+    },
+    "bgeat_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgeat_1", "zone": 67, "marks": [[186, 224]] }]
+    },
+    "bgeat_3": { "size": [320, 224], "exits": [] },
+    "bggate_1": {
+      "size": [400, 304],
+      "exits": [
+        { "to": "bggate_2", "zone": 65, "marks": [[60, 157]] },
+        { "to": "bgpark_1", "zone": 75, "marks": [[290, 152]] },
+        { "marks": [[400, 304]] }
+      ]
+    },
     "bggate_2": {
       "size": [320, 224],
       "exits": [
+        { "to": "bggate_4", "zone": 65, "marks": [[183, 91]] },
+        { "to": "bggate_1", "zone": 65, "marks": [[320, 186]] }
+      ]
+    },
+    "bggate_4": {
+      "size": [320, 400],
+      "exits": [
         {
-          "marks": [[300, 112]]
+          "to": "bggate_5",
+          "zone": 65,
+          "marks": [[228, 214], [160, 214], [90, 214]]
+        },
+        { "to": "bggate_2", "zone": 65, "marks": [[164, 400]] }
+      ]
+    },
+    "bggate_5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bggate_4", "zone": 65, "marks": [[320, 120]] },
+        {
+          "to": "bggate_6",
+          "zone": 70,
+          "marks": [[195, 110], [153, 110], [108, 110]]
         }
       ]
-    }
+    },
+    "bggate_6": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bghall_1", "zone": 70, "marks": [[320, 29], [320, 69]] },
+        { "to": "bggate_5", "zone": 65, "marks": [[111, 224], [0, 212]] }
+      ]
+    },
+    "bghall_1": {
+      "size": [368, 368],
+      "exits": [
+        {
+          "to": "bggate_6",
+          "zone": 70,
+          "marks": [[0, 368], [48, 368], [137, 368]]
+        },
+        { "to": "bghall_2", "zone": 70, "marks": [[0, 123]] },
+        { "to": "bghall_3", "zone": 70, "marks": [[367, 143]] },
+        { "to": "bghall_4", "zone": 70, "marks": [[208, 62]] },
+        { "to": "bghall_7", "zone": 70, "marks": [[175, 185]] },
+        {
+          "to": "bghall_6",
+          "zone": 70,
+          "marks": [[122, 185], [222, 190], [142, 251]]
+        }
+      ]
+    },
+    "bghall_2": {
+      "size": [480, 336],
+      "exits": [
+        { "to": "bghall_5", "zone": 70, "marks": [[311, 33]] },
+        { "to": "bghall_1", "zone": 70, "marks": [[342, 336]] },
+        { "to": "bgkote_3", "zone": 77, "marks": [[100, 41]] },
+        { "to": "bgroad_4", "zone": 80, "marks": [[22, 336]] },
+        { "to": "bghoke_1", "zone": 71, "marks": [[22, 336]] }
+      ]
+    },
+    "bghall_3": {
+      "size": [480, 336],
+      "exits": [
+        { "to": "bghall_5", "zone": 70, "marks": [[92, 95]] },
+        { "to": "bghall_1", "zone": 70, "marks": [[29, 336]] },
+        { "to": "bgroad_7", "zone": 80, "marks": [[480, 233]] },
+        { "to": "bgroad_3", "zone": 80, "marks": [[389, 93]] },
+        { "to": "bgmon_1", "zone": 78, "marks": [[389, 93]] },
+        { "to": "bgbook_1", "zone": 64, "marks": [[480, 233]] }
+      ]
+    },
+    "bghall_4": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bg2f_1", "zone": 69, "marks": [[146, 194]] },
+        { "to": "bgmast_4", "zone": 81, "marks": [[146, 194]] },
+        { "to": "bgsido_1", "zone": 74, "marks": [[146, 194]] },
+        { "to": "bghall_1", "zone": 70, "marks": [[0, 217], [259, 224]] }
+      ]
+    },
+    "bghall_5": {
+      "size": [816, 240],
+      "exits": [
+        { "to": "bghall_2", "zone": 70, "marks": [[63, 240]] },
+        { "to": "bgroad_9", "zone": 80, "marks": [[412, 53]] },
+        { "to": "bgroad_5", "zone": 80, "marks": [[412, 53]] },
+        { "to": "bgryo2_1", "zone": 73, "marks": [[412, 53]] },
+        { "to": "bgroad_2", "zone": 80, "marks": [[770, 102]] },
+        { "to": "bgpark_1", "zone": 75, "marks": [[770, 102]] },
+        { "to": "bgroad_1", "zone": 80, "marks": [[59, 108]] },
+        { "to": "bgeat_1", "zone": 67, "marks": [[59, 108]] },
+        { "to": "bgsido_3", "zone": 74, "marks": [[415, 125]] },
+        { "to": "bghall_3", "zone": 70, "marks": [[775, 240]] }
+      ]
+    },
+    "bghall_6": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "bghall_1",
+          "zone": 70,
+          "marks": [[290, 224], [264, 142], [47, 156]]
+        },
+        {
+          "to": "bgpark_1",
+          "zone": 75,
+          "marks": [[290, 224], [264, 142], [47, 156]]
+        }
+      ]
+    },
+    "bghall_7": { "size": [320, 224], "exits": [] },
+    "bghall_8": { "size": [320, 224], "exits": [] },
+    "bghoke_1": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "bgroad_4", "zone": 80, "marks": [[273, 167]] },
+        { "to": "bghall_2", "zone": 70, "marks": [[273, 167]] },
+        { "to": "bghoke_2", "zone": 71, "marks": [[113, 160]] }
+      ]
+    },
+    "bghoke_2": {
+      "size": [320, 240],
+      "exits": [{ "to": "bghoke_1", "zone": 71, "marks": [[57, 240]] }]
+    },
+    "bghoke_3": { "size": [320, 240], "exits": [] },
+    "bgkote_1": {
+      "size": [480, 464],
+      "exits": [{ "to": "bgkote_3", "zone": 77, "marks": [[417, 204]] }]
+    },
+    "bgkote_3": {
+      "size": [480, 368],
+      "exits": [
+        { "to": "bgkote_1", "zone": 77, "marks": [[0, 303]] },
+        { "to": "bghall_2", "zone": 70, "marks": [[457, 51]] },
+        { "to": "bgkote_2", "zone": 77, "marks": [[0, 301]] },
+        { "to": "bgkote_5", "zone": 77, "marks": [[0, 301]] }
+      ]
+    },
+    "bgmon_1": {
+      "size": [432, 496],
+      "exits": [
+        { "to": "bgmon_2", "zone": 78, "marks": [[70, 80]] },
+        { "to": "bgmon_4", "zone": 78, "marks": [[415, 102]] },
+        { "to": "bgmon_6", "zone": 78, "marks": [[137, 362]] },
+        { "to": "bgroad_3", "zone": 80, "marks": [[65, 496]] },
+        { "to": "bghall_3", "zone": 70, "marks": [[65, 496]] }
+      ]
+    },
+    "bgmon_2": {
+      "size": [512, 448],
+      "exits": [
+        { "to": "bgmon_1", "zone": 78, "marks": [[509, 281]] },
+        { "to": "bgmon_6", "zone": 78, "marks": [[414, 264]] },
+        { "to": "bgmon_5", "zone": 78, "marks": [[272, 75]] }
+      ]
+    },
+    "bgmon_4": {
+      "size": [480, 480],
+      "exits": [
+        { "to": "bgmon_1", "zone": 78, "marks": [[177, 480]] },
+        { "to": "bgmon_6", "zone": 78, "marks": [[266, 379]] },
+        { "to": "bgmon_5", "zone": 78, "marks": [[0, 77]] }
+      ]
+    },
+    "bgmon_5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgmon_2", "zone": 78, "marks": [[0, 116]] },
+        { "to": "bgmon_4", "zone": 78, "marks": [[320, 132]] }
+      ]
+    },
+    "bgmon_6": { "size": [320, 224], "exits": [] },
+    "bgpark_1": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "bggate_1", "zone": 65, "marks": [[352, 123]] },
+        { "to": "bgroad_2", "zone": 80, "marks": [[0, 160]] },
+        { "to": "bghall_5", "zone": 70, "marks": [[0, 160]] }
+      ]
+    },
+    "bgpaty_1": { "size": [320, 224], "exits": [] },
+    "bgpaty_2": { "size": [320, 224], "exits": [] },
+    "bgroad_1": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "bghall_5", "zone": 70, "marks": [[190, 480]] },
+        { "to": "bgeat_1", "zone": 67, "marks": [[108, 19]] }
+      ]
+    },
+    "bgroad_2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgpark_1", "zone": 75, "marks": [[199, 18]] },
+        { "to": "bghall_5", "zone": 70, "marks": [[141, 224]] }
+      ]
+    },
+    "bgroad_3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgmon_1", "zone": 78, "marks": [[297, 75]] },
+        { "to": "bghall_3", "zone": 70, "marks": [[123, 224]] }
+      ]
+    },
+    "bgroad_4": {
+      "size": [640, 224],
+      "exits": [
+        { "to": "bghoke_1", "zone": 71, "marks": [[49, 134]] },
+        { "to": "bghall_2", "zone": 70, "marks": [[640, 134]] }
+      ]
+    },
+    "bgroad_5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bghall_5", "zone": 70, "marks": [[156, 224]] },
+        { "to": "bghall_6", "zone": 70, "marks": [[161, 224]] },
+        { "to": "bgryo1_1", "zone": 72, "marks": [[159, 122]] },
+        { "to": "bgryo2_1", "zone": 73, "marks": [[159, 122]] }
+      ]
+    },
+    "bgroad_6": { "size": [320, 512], "exits": [] },
+    "bgroad_7": {
+      "size": [640, 224],
+      "exits": [
+        { "to": "bgbook_1", "zone": 64, "marks": [[640, 174]] },
+        { "to": "bghall_3", "zone": 70, "marks": [[0, 174]] }
+      ]
+    },
+    "bgroad_9": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bghall_5", "zone": 70, "marks": [[156, 224]] },
+        { "to": "bghall_6", "zone": 70, "marks": [[161, 224]] },
+        { "to": "bgryo1_7", "zone": 72, "marks": [[159, 122]] },
+        { "to": "bgryo2_2", "zone": 73, "marks": [[159, 122]] }
+      ]
+    },
+    "bgroom_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bg2f_2", "zone": 69, "marks": [[320, 224]] },
+        { "to": "bgroom_4", "zone": 66, "marks": [[158, 172]] }
+      ]
+    },
+    "bgroom_4": { "size": [320, 224], "exits": [] },
+    "bgryo1_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgryo1_2", "zone": 72, "marks": [[72, 132]] },
+        { "to": "bgryo1_4", "zone": 72, "marks": [[204, 122]] },
+        { "to": "bgpaty_1", "zone": 76, "marks": [[280, 224]] },
+        { "to": "bgroad_9", "zone": 80, "marks": [[280, 224]] },
+        { "to": "bgroad_5", "zone": 80, "marks": [[280, 224]] }
+      ]
+    },
+    "bgryo1_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgryo1_1", "zone": 72, "marks": [[160, 224]] }]
+    },
+    "bgryo1_3": { "size": [320, 224], "exits": [] },
+    "bgryo1_4": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgryo1_1", "zone": 72, "marks": [[160, 224]] }]
+    },
+    "bgryo1_5": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgryo1_7", "zone": 72, "marks": [[160, 224]] }]
+    },
+    "bgryo1_6": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgryo1_7", "zone": 72, "marks": [[160, 224]] }]
+    },
+    "bgryo1_7": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgryo1_6", "zone": 72, "marks": [[72, 132]] },
+        { "to": "bgryo1_5", "zone": 72, "marks": [[204, 122]] },
+        { "to": "bgpaty_1", "zone": 76, "marks": [[265, 224]] },
+        { "to": "bgroad_9", "zone": 80, "marks": [[265, 224]] },
+        { "to": "bgroad_5", "zone": 80, "marks": [[265, 224]] }
+      ]
+    },
+    "bgryo1_8": { "size": [320, 224], "exits": [] },
+    "bgryo2_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgryo2_2", "zone": 73, "marks": [[143, 151]] },
+        { "to": "bgroad_5", "zone": 80, "marks": [[168, 224]] },
+        { "to": "bgroad_9", "zone": 80, "marks": [[168, 224]] },
+        { "to": "bghall_5", "zone": 70, "marks": [[168, 224]] }
+      ]
+    },
+    "bgryo2_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgroad_9", "zone": 80, "marks": [[168, 224]] }]
+    },
+    "bgsido_1": {
+      "size": [320, 272],
+      "exits": [
+        { "to": "bgmdele1", "zone": 68, "marks": [[166, 245]] },
+        { "to": "bghall_4", "zone": 70, "marks": [[166, 245]] },
+        { "to": "bg2f_1", "zone": 69, "marks": [[166, 245]] },
+        { "to": "bgsido_2", "zone": 74, "marks": [[181, 189]] },
+        { "to": "bgsido_5", "zone": 74, "marks": [[181, 189]] }
+      ]
+    },
+    "bgsido_2": {
+      "size": [384, 240],
+      "exits": [
+        { "to": "bgsido_1", "zone": 74, "marks": [[78, 240]] },
+        { "to": "bg2f_1", "zone": 69, "marks": [[128, 240]] }
+      ]
+    },
+    "bvtr_1": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "bvtr_2", "zone": 89, "marks": [[58, 220]] },
+        { "to": "bvtr_3", "zone": 89, "marks": [[112, 240]] }
+      ]
+    },
+    "bvtr_2": { "size": [416, 240], "exits": [] },
+    "bvtr_3": {
+      "size": [336, 240],
+      "exits": [{ "to": "bvtr_1", "zone": 89, "marks": [[234, 177]] }]
+    },
+    "cdfield1": {
+      "size": [320, 448],
+      "exits": [{ "to": "cdfield2", "zone": 182, "marks": [[52, 290]] }]
+    },
+    "cdfield2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "cdfield4", "zone": 182, "marks": [[62, 110]] },
+        { "to": "cdfield1", "zone": 182, "marks": [[320, 224]] }
+      ]
+    },
+    "cdfield3": {
+      "size": [320, 224],
+      "exits": [{ "to": "cdfield5", "zone": 182, "marks": [[75, 143]] }]
+    },
+    "cdfield4": {
+      "size": [400, 608],
+      "exits": [{ "to": "cdfield2", "zone": 182, "marks": [[317, 608]] }]
+    },
+    "cdfield5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebexit2", "zone": 182, "marks": [[22, 149]] },
+        { "to": "cdfield3", "zone": 182, "marks": [[263, 224]] }
+      ]
+    },
+    "cdfield6": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebexit5", "zone": 182, "marks": [[275, 224], [125, 224]] }
+      ]
+    },
+    "cdfield7": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "ebexit3", "zone": 182, "marks": [[0, 58]] },
+        { "to": "cdfield8", "zone": 182, "marks": [[400, 218]] }
+      ]
+    },
+    "cdfield8": {
+      "size": [320, 512],
+      "exits": [
+        { "to": "cdfield7", "zone": 182, "marks": [[0, 431]] },
+        { "to": "ebexit4", "zone": 182, "marks": [[234, 165]] }
+      ]
+    },
+    "doan1_1": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "domt3_3", "zone": 100, "marks": [[58, 480]] },
+        { "to": "doani1_1", "zone": 99, "marks": [[73, 472]] }
+      ]
+    },
+    "doan1_2": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "domt3_3", "zone": 100, "marks": [[58, 480]] },
+        { "to": "doani1_2", "zone": 99, "marks": [[73, 472]] }
+      ]
+    },
+    "doani1_1": {
+      "size": [320, 224],
+      "exits": [{ "to": "doan1_1", "zone": 99, "marks": [[52, 222]] }]
+    },
+    "doani1_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "doan1_2", "zone": 99, "marks": [[52, 222]] }]
+    },
+    "doani3_1": { "size": [320, 224], "exits": [] },
+    "doani3_2": { "size": [320, 224], "exits": [] },
+    "doani4_1": { "size": [320, 224], "exits": [] },
+    "doani4_2": { "size": [320, 224], "exits": [] },
+    "dogate_1": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "dotown_1", "zone": 93, "marks": [[20, 128]] },
+        { "to": "dosea_2", "zone": 94, "marks": [[320, 393]] },
+        { "to": "doport_1", "zone": 95, "marks": [[258, 106]] },
+        { "to": "dosea_1", "zone": 94, "marks": [[262, 313]] }
+      ]
+    },
+    "dogate_2": {
+      "size": [480, 336],
+      "exits": [
+        { "to": "doopen_1", "zone": 93, "marks": [[113, 323]] },
+        { "marks": [[252, 81]] },
+        { "to": "doport_1", "zone": 95, "marks": [[350, 332], [480, 274]] }
+      ]
+    },
+    "dohtl_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "doopen_1", "zone": 93, "marks": [[160, 224]] },
+        { "to": "dohtr_1", "zone": 97, "marks": [[166, 57]] }
+      ]
+    },
+    "dohtr_1": {
+      "size": [320, 240],
+      "exits": [{ "to": "dohtl_1", "zone": 97, "marks": [[91, 240]] }]
+    },
+    "domin2_1": {
+      "size": [320, 224],
+      "exits": [{ "to": "dotown_1", "zone": 93, "marks": [[7, 163]] }]
+    },
+    "domt1_1": {
+      "size": [1200, 224],
+      "exits": [
+        { "to": "doopen_1", "zone": 93, "marks": [[1200, 132]] },
+        { "to": "domt2_1", "zone": 100, "marks": [[12, 132]] },
+        { "to": "doopen2a", "zone": 93, "marks": [[1200, 132]] }
+      ]
+    },
+    "domt2_1": {
+      "size": [320, 720],
+      "exits": [
+        { "to": "domt1_1", "zone": 93, "marks": [[267, 663]] },
+        { "to": "domt5_1", "zone": 100, "marks": [[0, 58]] }
+      ]
+    },
+    "domt3_1": {
+      "size": [448, 448],
+      "exits": [
+        { "to": "domt5_1", "zone": 100, "marks": [[10, 419]] },
+        { "to": "domt4_1", "zone": 100, "marks": [[438, 440]] }
+      ]
+    },
+    "domt3_2": {
+      "size": [448, 448],
+      "exits": [
+        { "to": "domt5_1", "zone": 100, "marks": [[10, 419]] },
+        { "to": "domt4_1", "zone": 100, "marks": [[448, 421]] }
+      ]
+    },
+    "domt3_3": {
+      "size": [448, 320],
+      "exits": [
+        { "to": "doan1_1", "zone": 99, "marks": [[157, 154]] },
+        { "to": "domt4_1", "zone": 100, "marks": [[444, 233]] },
+        { "to": "doan1_2", "zone": 99, "marks": [[157, 154]] }
+      ]
+    },
+    "domt4_1": {
+      "size": [480, 448],
+      "exits": [
+        { "to": "domt3_1", "zone": 100, "marks": [[149, 442]] },
+        { "to": "domt3_2", "zone": 100, "marks": [[149, 442]] },
+        { "to": "domt3_3", "zone": 100, "marks": [[113, 105]] }
+      ]
+    },
+    "domt5_1": {
+      "size": [320, 720],
+      "exits": [
+        { "to": "domt2_1", "zone": 100, "marks": [[320, 674]] },
+        { "to": "domt3_2", "zone": 100, "marks": [[263, 10]] },
+        { "to": "domt3_1", "zone": 100, "marks": [[263, 10]] }
+      ]
+    },
+    "doopen_1": {
+      "size": [480, 320],
+      "exits": [
+        { "to": "domt1_1", "zone": 93, "marks": [[98, 133]] },
+        { "to": "dotown_3", "zone": 93, "marks": [[0, 320]] },
+        { "to": "dogate_2", "zone": 93, "marks": [[373, 118]] },
+        { "to": "dohtl_1", "zone": 97, "marks": [[236, 156]] }
+      ]
+    },
+    "doopen_2": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "domt1_1", "zone": 93, "marks": [[29, 386]] },
+        { "to": "dotown_3", "zone": 93, "marks": [[0, 480]] }
+      ]
+    },
+    "doopen2a": {
+      "size": [320, 256],
+      "exits": [
+        { "to": "domt1_1", "zone": 93, "marks": [[29, 162]] },
+        { "to": "dotown_3", "zone": 93, "marks": [[0, 256]] }
+      ]
+    },
+    "doport_1": {
+      "size": [608, 304],
+      "exits": [
+        { "to": "dogate_2", "zone": 93, "marks": [[193, 92]] },
+        { "to": "dogate_1", "zone": 93, "marks": [[0, 211]] }
+      ]
+    },
+    "dopub_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "dopub_2", "zone": 96, "marks": [[174, 71]] },
+        { "to": "dotown_2", "zone": 93, "marks": [[320, 224]] }
+      ]
+    },
+    "dopub_2": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "dotown_2", "zone": 93, "marks": [[240, 145]] },
+        { "to": "dopub_1", "zone": 96, "marks": [[78, 180]] }
+      ]
+    },
+    "dopub_3": {
+      "size": [320, 224],
+      "exits": [{ "to": "dotown_2", "zone": 93, "marks": [[0, 224]] }]
+    },
+    "dosea_1": {
+      "size": [640, 320],
+      "exits": [{ "to": "dogate_1", "zone": 93, "marks": [[172, 82]] }]
+    },
+    "dosea_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "dogate_1", "zone": 93, "marks": [[0, 201]] }]
+    },
+    "dotown_1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "dogate_1", "zone": 93, "marks": [[94, 224]] },
+        { "to": "dotown_2", "zone": 93, "marks": [[181, 124]] },
+        { "to": "domin2_1", "zone": 98, "marks": [[292, 206]] }
+      ]
+    },
+    "dotown_2": {
+      "size": [320, 480],
+      "exits": [
+        {
+          "to": "dotown_1",
+          "zone": 93,
+          "marks": [[18, 480], [225, 282], [143, 377]]
+        },
+        { "to": "dotown_3", "zone": 93, "marks": [[270, 21]] },
+        { "to": "dopub_1", "zone": 96, "marks": [[89, 242]] },
+        { "to": "dopub_2", "zone": 96, "marks": [[140, 83]] },
+        { "to": "dopub_3", "zone": 96, "marks": [[320, 178]] }
+      ]
+    },
+    "dotown_3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "dotown_2", "zone": 93, "marks": [[201, 224]] },
+        { "to": "doopen_1", "zone": 93, "marks": [[84, 74]] }
+      ]
+    },
+    "ebexit1": {
+      "size": [320, 224],
+      "exits": [{ "to": "ebroad11", "zone": 182, "marks": [[116, 224]] }]
+    },
+    "ebexit2": {
+      "size": [320, 320],
+      "exits": [
+        { "to": "ebexit3", "zone": 182, "marks": [[54, 0]] },
+        { "to": "cdfield5", "zone": 182, "marks": [[320, 177]] },
+        {
+          "to": "ebroad21",
+          "zone": 182,
+          "marks": [[0, 320], [0, 264], [72, 320]]
+        }
+      ]
+    },
+    "ebexit3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebroad31", "zone": 182, "marks": [[77, 26]] },
+        { "to": "cdfield7", "zone": 182, "marks": [[320, 136]] },
+        { "to": "ebexit2", "zone": 182, "marks": [[109, 224]] }
+      ]
+    },
+    "ebexit4": {
+      "size": [320, 272],
+      "exits": [
+        { "to": "ebexit5", "zone": 182, "marks": [[115, 17]] },
+        { "to": "ebroad41", "zone": 182, "marks": [[0, 207]] },
+        { "to": "cdfield8", "zone": 182, "marks": [[320, 200]] }
+      ]
+    },
+    "ebexit5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "cdfield6", "zone": 182, "marks": [[202, 118]] },
+        { "to": "ebexit4", "zone": 182, "marks": [[165, 224]] }
+      ]
+    },
+    "ebroad11": {
+      "size": [464, 224],
+      "exits": [
+        { "to": "ebroad21", "zone": 182, "marks": [[464, 157]] },
+        { "to": "ebexit1", "zone": 182, "marks": [[0, 143]] }
+      ]
+    },
+    "ebroad21": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebexit2", "zone": 182, "marks": [[320, 151]] },
+        { "to": "ebroad11", "zone": 182, "marks": [[0, 142]] }
+      ]
+    },
+    "ebroad31": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "ebroad5", "zone": 182, "marks": [[170, 29]] },
+        { "to": "ebexit3", "zone": 182, "marks": [[254, 448], [115, 246]] }
+      ]
+    },
+    "ebroad41": {
+      "size": [320, 560],
+      "exits": [
+        { "to": "ebroad5", "zone": 182, "marks": [[320, 492]] },
+        { "to": "ebexit4", "zone": 182, "marks": [[193, 71]] }
+      ]
+    },
+    "ebroad5": {
+      "size": [512, 320],
+      "exits": [
+        { "to": "ebroad41", "zone": 182, "marks": [[148, 90]] },
+        { "to": "ebroad31", "zone": 182, "marks": [[194, 320]] }
+      ]
+    },
+    "ggele1": {
+      "size": [320, 320],
+      "exits": [
+        {
+          "to": "ggroad2",
+          "zone": 114,
+          "marks": [[320, 276], [168, 320], [313, 320]]
+        },
+        { "to": "ggwitch1", "zone": 120, "marks": [[110, 200]] }
+      ]
+    },
+    "gggate1": {
+      "size": [432, 240],
+      "exits": [
+        { "to": "gggate3", "zone": 111, "marks": [[99, 83], [337, 84]] },
+        { "to": "ggview1", "zone": 111, "marks": [[216, 240]] }
+      ]
+    },
+    "gggate3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gghall1", "zone": 113, "marks": [[164, 15]] },
+        { "to": "gggate1", "zone": 111, "marks": [[3, 224], [283, 224]] }
+      ]
+    },
+    "gggro1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gggroen2", "zone": 114, "marks": [[273, 179]] },
+        { "to": "gggroen1", "zone": 114, "marks": [[15, 164]] }
+      ]
+    },
+    "gggroen1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gggro1", "zone": 122, "marks": [[248, 163]] },
+        { "to": "ggroad1", "zone": 114, "marks": [[0, 224]] }
+      ]
+    },
+    "gggroen2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggroad9a", "zone": 114, "marks": [[77, 136]] },
+        { "to": "ggroad8a", "zone": 114, "marks": [[244, 136]] },
+        { "to": "ggback1", "zone": 124, "marks": [[160, 224]] },
+        { "to": "gggro1", "zone": 122, "marks": [[160, 50]] }
+      ]
+    },
+    "gggym2": {
+      "size": [480, 224],
+      "exits": [
+        {
+          "to": "gggym1",
+          "zone": 125,
+          "marks": [[346, 224], [480, 191], [85, 224]]
+        },
+        { "to": "ggroom3", "zone": 117, "marks": [[82, 150]] },
+        { "to": "ggroad9a", "zone": 114, "marks": [[335, 146]] }
+      ]
+    },
+    "gghall1": {
+      "size": [512, 352],
+      "exits": [
+        { "to": "gghall2", "zone": 113, "marks": [[155, 81]] },
+        { "to": "ggroad8a", "zone": 114, "marks": [[18, 312]] },
+        { "to": "ggroad9a", "zone": 114, "marks": [[438, 79]] },
+        { "to": "gggate3", "zone": 111, "marks": [[390, 322]] }
+      ]
+    },
+    "gghall2": {
+      "size": [320, 320],
+      "exits": [
+        { "to": "ggroad1", "zone": 114, "marks": [[158, 269]] },
+        { "to": "gghall1", "zone": 113, "marks": [[168, 320]] }
+      ]
+    },
+    "ggkodo1": {
+      "size": [384, 272],
+      "exits": [
+        { "to": "ggroad3", "zone": 113, "marks": [[153, 241]] },
+        { "to": "ggkodo2", "zone": 121, "marks": [[170, 202]] }
+      ]
+    },
+    "ggroad1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gggroen1", "zone": 114, "marks": [[41, 31]] },
+        { "to": "ggroad2", "zone": 114, "marks": [[188, 22]] },
+        { "to": "gghall2", "zone": 113, "marks": [[163, 224]] }
+      ]
+    },
+    "ggroad2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggele1", "zone": 119, "marks": [[0, 115]] },
+        { "to": "ggroad3", "zone": 113, "marks": [[320, 115]] },
+        { "to": "ggroad1", "zone": 114, "marks": [[311, 20]] },
+        { "to": "ggroom1", "zone": 115, "marks": [[241, 206]] }
+      ]
+    },
+    "ggroad3": {
+      "size": [624, 256],
+      "exits": [
+        { "to": "ggroad2", "zone": 114, "marks": [[88, 34]] },
+        { "to": "ggkodo1", "zone": 121, "marks": [[611, 175]] }
+      ]
+    },
+    "ggroad8a": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gghall1", "zone": 113, "marks": [[150, 73]] },
+        { "to": "ggroom2", "zone": 116, "marks": [[226, 116]] },
+        { "to": "ggroom6", "zone": 116, "marks": [[75, 168]] },
+        { "to": "ggroad7", "zone": 114, "marks": [[226, 116]] },
+        { "to": "gggroen2", "zone": 114, "marks": [[175, 224]] },
+        { "to": "ggroom7", "zone": 118, "marks": [[226, 116]] },
+        { "to": "ggroom4", "zone": 118, "marks": [[75, 168]] },
+        { "to": "ggroad6", "zone": 114, "marks": [[175, 224]] }
+      ]
+    },
+    "ggroad9a": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gghall1", "zone": 113, "marks": [[174, 63]] },
+        { "to": "ggroom2", "zone": 116, "marks": [[261, 179]] },
+        { "to": "gggym2", "zone": 125, "marks": [[67, 122]] },
+        { "to": "gggroen2", "zone": 114, "marks": [[145, 224]] },
+        { "to": "gggym1", "zone": 125, "marks": [[67, 122]] },
+        { "to": "ggroad6", "zone": 114, "marks": [[145, 224]] },
+        { "to": "ggroom7", "zone": 118, "marks": [[261, 179]] },
+        { "to": "ggroom4", "zone": 118, "marks": [[67, 122]] }
+      ]
+    },
+    "ggroom1": {
+      "size": [320, 224],
+      "exits": [{ "to": "ggroad2", "zone": 114, "marks": [[259, 79]] }]
+    },
+    "ggroom2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggroad8a", "zone": 114, "marks": [[0, 224]] },
+        { "to": "ggroad9a", "zone": 114, "marks": [[0, 224]] }
+      ]
+    },
+    "ggroom3": {
+      "size": [320, 224],
+      "exits": [{ "to": "gggym2", "zone": 125, "marks": [[289, 126]] }]
+    },
+    "ggsta1": { "size": [512, 400], "exits": [{ "marks": [[124, 360]] }] },
+    "ggview1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gggate1", "zone": 111, "marks": [[179, 168], [137, 168]] },
+        { "marks": [[0, 196], [188, 224], [320, 224]] }
+      ]
+    },
+    "glclock1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glprein1", "zone": 126, "marks": [[320, 224]] }]
+    },
+    "glclub1": {
+      "size": [320, 336],
+      "exits": [
+        { "to": "glhtl1", "zone": 130, "marks": [[30, 140]] },
+        { "to": "glclub4", "zone": 131, "marks": [[152, 215]] }
+      ]
+    },
+    "glclub3": { "size": [320, 224], "exits": [] },
+    "glclub4": { "size": [320, 224], "exits": [] },
+    "glform1": {
+      "size": [496, 240],
+      "exits": [{ "to": "glsta1", "zone": 128, "marks": [[297, 240]] }]
+    },
+    "glfurin1": {
+      "size": [560, 224],
+      "exits": [
+        { "to": "glfury1", "zone": 127, "marks": [[0, 215]] },
+        { "to": "glfurin3", "zone": 127, "marks": [[138, 182]] },
+        { "to": "glfurin2", "zone": 127, "marks": [[297, 174]] }
+      ]
+    },
+    "glfurin4": { "size": [560, 224], "exits": [] },
+    "glfurin5": {
+      "size": [560, 224],
+      "exits": [{ "to": "glfury1", "zone": 127, "marks": [[37, 215]] }]
+    },
+    "glfurin2": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "glfurin1", "zone": 127, "marks": [[0, 224], [480, 224]] }
+      ]
+    },
+    "glfurin3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glfuryb1", "zone": 134, "marks": [[170, 61]] },
+        {
+          "to": "glfurin1",
+          "zone": 127,
+          "marks": [[150, 224], [10, 224], [110, 224]]
+        }
+      ]
+    },
+    "glfury1": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gltown1", "zone": 129, "marks": [[110, 240]] },
+        { "to": "glfurin1", "zone": 127, "marks": [[165, 179]] },
+        { "to": "glfurin4", "zone": 127, "marks": [[165, 180]] },
+        { "to": "glfurin5", "zone": 127, "marks": [[165, 180]] }
+      ]
+    },
+    "glfuryb1": {
+      "size": [320, 448],
+      "exits": [{ "to": "glfurin3", "zone": 127, "marks": [[313, 159]] }]
+    },
+    "glgate1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glgate2", "zone": 132, "marks": [[169, 146]] },
+        { "to": "glroad1", "zone": 129, "marks": [[245, 159]] },
+        {
+          "to": "glprefr1",
+          "zone": 126,
+          "marks": [[2, 214], [84, 224], [197, 224]]
+        },
+        { "to": "glprefr2", "zone": 126, "marks": [[11, 211]] }
+      ]
+    },
+    "glgate2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glgate3", "zone": 132, "marks": [[320, 224]] },
+        { "to": "glgatei1", "zone": 132, "marks": [[83, 212]] },
+        { "to": "glgate1", "zone": 132, "marks": [[0, 208]] }
+      ]
+    },
+    "glgate3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glgate2", "zone": 132, "marks": [[84, 142]] },
+        { "to": "glstaup1", "zone": 129, "marks": [[320, 186], [238, 224]] },
+        { "to": "glstaup4", "zone": 129, "marks": [[320, 186], [238, 224]] }
+      ]
+    },
+    "glgateb1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glwater1", "zone": 134, "marks": [[56, 224]] }]
+    },
+    "glgatei1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glgate2", "zone": 132, "marks": [[47, 192]] }]
+    },
+    "glgatei2": {
+      "size": [320, 224],
+      "exits": [{ "to": "glkara1", "zone": 126, "marks": [[64, 175]] }]
+    },
+    "glhtl1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glmall1", "zone": 129, "marks": [[226, 224]] },
+        { "to": "glclub1", "zone": 131, "marks": [[248, 176]] },
+        { "to": "glhtr1", "zone": 130, "marks": [[45, 153]] }
+      ]
+    },
+    "glhtr1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glhtl1", "zone": 130, "marks": [[204, 224]] }]
+    },
+    "glkara1": { "size": [320, 224], "exits": [] },
+    "glkara2": {
+      "size": [320, 400],
+      "exits": [{ "to": "glstage3", "zone": 126, "marks": [[0, 400]] }]
+    },
+    "glmall1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glhtl1", "zone": 130, "marks": [[65, 134]] },
+        {
+          "to": "glmall2",
+          "zone": 129,
+          "marks": [[270, 224], [120, 224], [0, 205]]
+        },
+        { "to": "glstaup5", "zone": 129, "marks": [[314, 71], [320, 145]] },
+        { "to": "glstaup2", "zone": 129, "marks": [[314, 71], [320, 145]] }
+      ]
+    },
+    "glmall2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glmall1", "zone": 129, "marks": [[157, 116], [103, 117]] },
+        {
+          "to": "glprefr1",
+          "zone": 126,
+          "marks": [[94, 224], [234, 224], [320, 194]]
+        }
+      ]
+    },
+    "glprefr1": {
+      "size": [480, 400],
+      "exits": [
+        {
+          "to": "glgate1",
+          "zone": 132,
+          "marks": [[200, 162], [244, 162], [286, 162]]
+        },
+        {
+          "to": "gltown1",
+          "zone": 129,
+          "marks": [[441, 188], [478, 235], [480, 293]]
+        },
+        {
+          "to": "glmall2",
+          "zone": 129,
+          "marks": [[28, 200], [7, 235], [0, 289]]
+        }
+      ]
+    },
+    "glprefr2": {
+      "size": [320, 224],
+      "exits": [{ "to": "glgate1", "zone": 132, "marks": [[0, 224]] }]
+    },
+    "glprefr3": {
+      "size": [960, 224],
+      "exits": [{ "to": "glpreo1", "zone": 126, "marks": [[597, 224]] }]
+    },
+    "glprein1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glwitch1", "zone": 126, "marks": [[186, 224]] },
+        { "to": "glpreo3", "zone": 126, "marks": [[88, 105]] }
+      ]
+    },
+    "glpreo1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glpreo2", "zone": 126, "marks": [[0, 65]] }]
+    },
+    "glpreo2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glpreo3", "zone": 126, "marks": [[113, 60]] },
+        { "to": "glpreo1", "zone": 126, "marks": [[320, 168]] }
+      ]
+    },
+    "glpreo3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glprein1", "zone": 126, "marks": [[186, 101]] },
+        { "to": "glstage1", "zone": 126, "marks": [[8, 156]] },
+        { "to": "glpreo2", "zone": 126, "marks": [[221, 224]] }
+      ]
+    },
+    "glrent1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glstaup3", "zone": 129, "marks": [[320, 160]] }]
+    },
+    "glroad1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gltown1", "zone": 129, "marks": [[228, 224]] },
+        { "to": "glgate1", "zone": 132, "marks": [[42, 117]] }
+      ]
+    },
+    "glsta1": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "glform1", "zone": 128, "marks": [[68, 162]] },
+        { "to": "glsta2", "zone": 129, "marks": [[224, 402]] }
+      ]
+    },
+    "glsta2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glsta1", "zone": 128, "marks": [[0, 224]] },
+        { "to": "glstaup1", "zone": 129, "marks": [[117, 224]] }
+      ]
+    },
+    "glstage1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glpreo3", "zone": 126, "marks": [[123, 163], [165, 159]] }
+      ]
+    },
+    "glstage3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glkara2", "zone": 126, "marks": [[320, 224], [214, 224]] }
+      ]
+    },
+    "glstaup1": {
+      "size": [480, 336],
+      "exits": [
+        { "to": "glsta2", "zone": 129, "marks": [[0, 336]] },
+        {
+          "to": "glstaup2",
+          "zone": 129,
+          "marks": [[285, 336], [480, 295], [404, 336]]
+        },
+        {
+          "to": "glstaup3",
+          "zone": 129,
+          "marks": [[0, 213], [0, 171], [0, 280]]
+        },
+        { "to": "glgate3", "zone": 132, "marks": [[425, 113]] }
+      ]
+    },
+    "glstaup4": {
+      "size": [480, 336],
+      "exits": [
+        {
+          "to": "glstaup5",
+          "zone": 129,
+          "marks": [[285, 336], [480, 295], [404, 336]]
+        },
+        { "to": "glgate3", "zone": 132, "marks": [[425, 113]] }
+      ]
+    },
+    "glstaup2": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "glmall1",
+          "zone": 129,
+          "marks": [[191, 108], [259, 118], [301, 124]]
+        },
+        {
+          "to": "glstaup1",
+          "zone": 129,
+          "marks": [[320, 224], [0, 126], [0, 186], [103, 224]]
+        }
+      ]
+    },
+    "glstaup5": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "glmall1",
+          "zone": 129,
+          "marks": [[191, 108], [259, 118], [301, 124]]
+        },
+        {
+          "to": "glstaup4",
+          "zone": 129,
+          "marks": [[320, 224], [0, 126], [0, 186], [103, 224]]
+        }
+      ]
+    },
+    "glstaup3": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "glstaup1",
+          "zone": 129,
+          "marks": [[320, 224], [320, 143], [320, 99]]
+        },
+        { "to": "gltown1", "zone": 129, "marks": [[138, 57], [96, 83]] },
+        {
+          "to": "glrent1",
+          "zone": 129,
+          "marks": [[218, 224], [51, 224], [0, 185]]
+        }
+      ]
+    },
+    "gltown1": {
+      "size": [336, 224],
+      "exits": [
+        { "to": "glroad1", "zone": 129, "marks": [[7, 87]] },
+        { "to": "glfury1", "zone": 127, "marks": [[325, 94]] },
+        {
+          "to": "glprefr1",
+          "zone": 126,
+          "marks": [[71, 224], [189, 224], [300, 224], [336, 156]]
+        },
+        { "to": "glstaup3", "zone": 129, "marks": [[111, 76], [185, 78]] }
+      ]
+    },
+    "glwater1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glwater3", "zone": 134, "marks": [[79, 224], [320, 187]] },
+        { "to": "glwater4", "zone": 134, "marks": [[124, 131], [198, 129]] },
+        { "to": "glgateb1", "zone": 132, "marks": [[124, 131]] }
+      ]
+    },
+    "glwater2": {
+      "size": [416, 224],
+      "exits": [
+        {
+          "to": "glwater3",
+          "zone": 134,
+          "marks": [[58, 119], [381, 118], [98, 118], [30, 170]]
+        },
+        { "to": "glwater4", "zone": 134, "marks": [[58, 119], [381, 118]] },
+        { "to": "glwater5", "zone": 134, "marks": [[381, 118], [380, 171]] }
+      ]
+    },
+    "glwater3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "glwater1", "zone": 134, "marks": [[98, 66], [142, 57]] },
+        {
+          "to": "glwater2",
+          "zone": 134,
+          "marks": [[262, 91], [4, 154], [309, 80]]
+        }
+      ]
+    },
+    "glwater4": {
+      "size": [416, 224],
+      "exits": [
+        { "to": "glwater1", "zone": 134, "marks": [[155, 224], [264, 224]] },
+        { "to": "glwater2", "zone": 134, "marks": [[42, 135], [361, 135]] },
+        { "to": "glwater5", "zone": 134, "marks": [[236, 65]] }
+      ]
+    },
+    "glwater5": {
+      "size": [416, 224],
+      "exits": [
+        { "to": "glwater2", "zone": 134, "marks": [[54, 134], [10, 184]] },
+        { "to": "glwater4", "zone": 134, "marks": [[269, 224]] }
+      ]
+    },
+    "glwitch1": {
+      "size": [320, 224],
+      "exits": [{ "to": "glprein1", "zone": 126, "marks": [[130, 145]] }]
+    },
+    "glyagu1": { "size": [320, 224], "exits": [] },
+    "gmout1": {
+      "size": [512, 384],
+      "exits": [{ "to": "gmpark1", "zone": 137, "marks": [[163, 270]] }]
+    },
+    "gnroad1": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gnroad2", "zone": 145, "marks": [[160, 108], [160, 240]] },
+        { "to": "gnview1", "zone": 145, "marks": [[160, 108], [160, 240]] },
+        { "to": "gnroom3", "zone": 145, "marks": [[160, 108], [160, 240]] },
+        { "to": "gnroom1", "zone": 145, "marks": [[160, 108], [160, 240]] },
+        { "to": "gnroom2", "zone": 145, "marks": [[160, 108], [160, 240]] }
+      ]
+    },
+    "gnroad2": {
+      "size": [320, 240],
+      "exits": [
+        {
+          "to": "gnroad4",
+          "zone": 145,
+          "marks": [[160, 109], [231, 128], [86, 128], [162, 240]]
+        },
+        {
+          "to": "gnroad3",
+          "zone": 145,
+          "marks": [[160, 109], [231, 128], [86, 128], [162, 240]]
+        },
+        {
+          "to": "gnroad1",
+          "zone": 145,
+          "marks": [[160, 109], [231, 128], [86, 128], [162, 240]]
+        },
+        {
+          "to": "gnroad5",
+          "zone": 145,
+          "marks": [[160, 109], [231, 128], [86, 128], [162, 240]]
+        }
+      ]
+    },
+    "gnroad3": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gnroad2", "zone": 145, "marks": [[228, 119], [164, 240]] }
+      ]
+    },
+    "gnroad4": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gnroad2", "zone": 145, "marks": [[91, 119], [161, 240]] }
+      ]
+    },
+    "gnroad5": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gnroom4", "zone": 145, "marks": [[160, 148]] },
+        { "to": "gnroad2", "zone": 145, "marks": [[161, 240]] }
+      ]
+    },
+    "gnroom1": {
+      "size": [416, 320],
+      "exits": [{ "to": "gnroad1", "zone": 145, "marks": [[208, 320]] }]
+    },
+    "gnroom2": {
+      "size": [320, 240],
+      "exits": [{ "to": "gnroad1", "zone": 145, "marks": [[160, 240]] }]
+    },
+    "gnroom3": {
+      "size": [320, 240],
+      "exits": [{ "to": "gnroad1", "zone": 145, "marks": [[172, 240]] }]
+    },
+    "gnroom4": {
+      "size": [320, 368],
+      "exits": [{ "to": "gnroad5", "zone": 145, "marks": [[171, 368]] }]
+    },
+    "gnview1": {
+      "size": [464, 352],
+      "exits": [{ "to": "gnroad1", "zone": 145, "marks": [[301, 125]] }]
+    },
+    "gwbrook1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gwpool1", "zone": 110, "marks": [[71, 32]] },
+        { "to": "gwgrass1", "zone": 110, "marks": [[27, 224]] }
+      ]
+    },
+    "gwenter1": {
+      "size": [320, 224],
+      "exits": [{ "to": "gwgrass1", "zone": 110, "marks": [[210, 82]] }]
+    },
+    "gwgrass1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gwbrook1", "zone": 110, "marks": [[293, 51]] },
+        { "to": "gwenter1", "zone": 110, "marks": [[91, 224]] }
+      ]
+    },
+    "gwpool1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gwpool2", "zone": 110, "marks": [[0, 135], [90, 140]] },
+        { "to": "gwbrook1", "zone": 110, "marks": [[320, 224]] }
+      ]
+    },
+    "gwpool2": {
+      "size": [320, 224],
+      "exits": [{ "to": "gwpool1", "zone": 110, "marks": [[320, 200]] }]
+    },
+    "gwroad1": { "size": [320, 224], "exits": [] },
+    "tiagit1": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "tiagit2", "zone": 103, "marks": [[166, 130]] },
+        { "to": "tiagit3", "zone": 103, "marks": [[226, 78]] }
+      ]
+    },
+    "tiagit2": {
+      "size": [464, 368],
+      "exits": [{ "to": "tiagit1", "zone": 103, "marks": [[0, 368]] }]
+    },
+    "tiagit3": {
+      "size": [480, 352],
+      "exits": [
+        { "to": "tiagit4", "zone": 103, "marks": [[316, 25]] },
+        { "to": "tiagit1", "zone": 103, "marks": [[395, 352]] }
+      ]
+    },
+    "tiagit4": {
+      "size": [640, 224],
+      "exits": [{ "to": "tiagit3", "zone": 103, "marks": [[555, 224]] }]
+    },
+    "tiagit5": { "size": [640, 224], "exits": [] },
+    "tiback1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tiback2", "zone": 101, "marks": [[6, 100]] },
+        { "to": "tipub1", "zone": 104, "marks": [[260, 159]] }
+      ]
+    },
+    "tiback2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "titv1", "zone": 101, "marks": [[132, 29]] },
+        { "to": "tiback1", "zone": 101, "marks": [[184, 224]] }
+      ]
+    },
+    "tigate1": {
+      "size": [320, 224],
+      "exits": [
+        { "marks": [[158, 224]] },
+        { "to": "titown1", "zone": 101, "marks": [[164, 145]] }
+      ]
+    },
+    "tihtl1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tihtr1", "zone": 105, "marks": [[269, 117]] },
+        { "to": "titown1", "zone": 101, "marks": [[136, 224]] }
+      ]
+    },
+    "tihtr1": {
+      "size": [320, 272],
+      "exits": [{ "to": "tihtl1", "zone": 105, "marks": [[82, 255]] }]
+    },
+    "tilink1": { "size": [640, 240], "exits": [] },
+    "tilink2": { "size": [640, 240], "exits": [] },
+    "timania1": {
+      "size": [320, 384],
+      "exits": [
+        { "to": "timania5", "zone": 109, "marks": [[320, 384], [0, 384]] }
+      ]
+    },
+    "timania2": { "size": [320, 224], "exits": [] },
+    "timania3": { "size": [320, 224], "exits": [] },
+    "timania4": {
+      "size": [320, 224],
+      "exits": [{ "to": "timania5", "zone": 109, "marks": [[320, 201]] }]
+    },
+    "timania5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "timania1", "zone": 109, "marks": [[130, 125]] },
+        { "to": "timania4", "zone": 109, "marks": [[18, 149]] },
+        { "to": "titown51", "zone": 101, "marks": [[0, 224]] }
+      ]
+    },
+    "timin1": {
+      "size": [352, 240],
+      "exits": [{ "to": "titown7", "zone": 101, "marks": [[147, 240]] }]
+    },
+    "timin21": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "timin22", "zone": 107, "marks": [[169, 81]] },
+        { "to": "titown51", "zone": 101, "marks": [[22, 224]] }
+      ]
+    },
+    "timin22": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "timin21", "zone": 107, "marks": [[0, 224]] },
+        { "to": "tiback1", "zone": 101, "marks": [[184, 130]] }
+      ]
+    },
+    "tipub1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tiback1", "zone": 101, "marks": [[98, 156]] },
+        { "to": "titown6", "zone": 101, "marks": [[229, 224]] }
+      ]
+    },
+    "tistud1": {
+      "size": [480, 320],
+      "exits": [{ "to": "tistud21", "zone": 102, "marks": [[152, 100]] }]
+    },
+    "tistud21": {
+      "size": [352, 224],
+      "exits": [{ "to": "tistud1", "zone": 102, "marks": [[336, 69]] }]
+    },
+    "tistud22": { "size": [320, 224], "exits": [] },
+    "titown1": {
+      "size": [368, 224],
+      "exits": [
+        { "to": "titown2", "zone": 101, "marks": [[0, 171]] },
+        { "to": "tihtl1", "zone": 105, "marks": [[203, 159]] },
+        { "to": "tigate1", "zone": 101, "marks": [[237, 224]] }
+      ]
+    },
+    "titown2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "titown3", "zone": 101, "marks": [[0, 216]] },
+        { "to": "titown1", "zone": 101, "marks": [[320, 215]] }
+      ]
+    },
+    "titown3": {
+      "size": [368, 224],
+      "exits": [
+        { "to": "titown2", "zone": 101, "marks": [[200, 224], [290, 224]] },
+        { "to": "titown51", "zone": 101, "marks": [[368, 174]] },
+        { "to": "titown4", "zone": 101, "marks": [[104, 179]] }
+      ]
+    },
+    "titown4": {
+      "size": [320, 288],
+      "exits": [{ "to": "titown3", "zone": 101, "marks": [[238, 288]] }]
+    },
+    "titown51": {
+      "size": [480, 320],
+      "exits": [
+        { "to": "timin21", "zone": 107, "marks": [[380, 222]] },
+        { "to": "timania5", "zone": 109, "marks": [[234, 210]] },
+        { "to": "titown3", "zone": 101, "marks": [[0, 320], [331, 320]] },
+        { "to": "titown52", "zone": 101, "marks": [[480, 253]] }
+      ]
+    },
+    "titown52": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "titown51", "zone": 101, "marks": [[0, 220]] },
+        { "to": "titown7", "zone": 101, "marks": [[305, 133]] },
+        { "to": "titown6", "zone": 101, "marks": [[195, 136]] }
+      ]
+    },
+    "titown6": {
+      "size": [368, 224],
+      "exits": [
+        { "to": "titown52", "zone": 101, "marks": [[39, 190]] },
+        { "to": "tipub1", "zone": 104, "marks": [[188, 109]] }
+      ]
+    },
+    "titown7": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "timin1", "zone": 107, "marks": [[81, 145]] },
+        { "to": "titown52", "zone": 101, "marks": [[131, 180]] },
+        { "to": "titown8", "zone": 101, "marks": [[277, 240], [0, 169]] }
+      ]
+    },
+    "titown8": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "titown7", "zone": 101, "marks": [[81, 123], [236, 124]] },
+        { "to": "bvtr_3", "zone": 89, "marks": [[227, 182]] }
+      ]
+    },
+    "titrain1": { "size": [336, 240], "exits": [] },
+    "titv1": {
+      "size": [400, 256],
+      "exits": [
+        { "to": "titvout1", "zone": 102, "marks": [[0, 64]] },
+        { "to": "tiback2", "zone": 101, "marks": [[176, 256]] }
+      ]
+    },
+    "titvout1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "titv1", "zone": 101, "marks": [[227, 224]] },
+        { "to": "tistud1", "zone": 102, "marks": [[169, 136]] }
+      ]
+    },
+    "tivisi1": { "size": [320, 224], "exits": [] },
+    "tivisi2": { "size": [352, 224], "exits": [] },
+    "tiyane1": {
+      "size": [640, 240],
+      "exits": [{ "to": "tiyane2", "zone": 106, "marks": [[315, 96]] }]
+    },
+    "tiyane2": {
+      "size": [608, 240],
+      "exits": [{ "to": "tiyane3", "zone": 106, "marks": [[147, 97]] }]
+    },
+    "tiyane3": {
+      "size": [336, 240],
+      "exits": [{ "to": "titrain1", "zone": 103, "marks": [[171, 100]] }]
+    },
+    "bg2f_3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bg2f_4", "zone": 69, "marks": [[0, 224]] },
+        { "to": "bg2f_2", "zone": 69, "marks": [[0, 224]] },
+        { "to": "fhdeck1", "zone": 82, "marks": [[258, 120]] },
+        { "to": "fhdeck6", "zone": 82, "marks": [[258, 120]] },
+        { "to": "fhdeck2", "zone": 82, "marks": [[258, 120]] },
+        { "to": "fhdeck4", "zone": 82, "marks": [[258, 120]] },
+        { "to": "fhdeck5", "zone": 82, "marks": [[258, 120]] },
+        { "to": "fhdeck3", "zone": 82, "marks": [[258, 120]] },
+        { "to": "bgsido_3", "zone": 74, "marks": [[201, 153]] }
+      ]
+    },
+    "bgkote_2": {
+      "size": [480, 464],
+      "exits": [{ "to": "bgkote_3", "zone": 77, "marks": [[417, 204]] }]
+    },
+    "bgkote_4": {
+      "size": [352, 400],
+      "exits": [
+        { "to": "bgkote_5", "zone": 77, "marks": [[233, 0], [352, 29]] }
+      ]
+    },
+    "bgkote_5": {
+      "size": [480, 464],
+      "exits": [
+        { "to": "bgkote_3", "zone": 77, "marks": [[418, 204]] },
+        { "to": "bgsido_4", "zone": 74, "marks": [[401, 223]] },
+        { "to": "bgkote_4", "zone": 77, "marks": [[0, 440]] }
+      ]
+    },
+    "bgmast_1": { "size": [320, 240], "exits": [] },
+    "bgmast_2": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "bgmast_1", "zone": 81, "marks": [[232, 202]] },
+        { "to": "bgmast_3", "zone": 81, "marks": [[36, 160]] }
+      ]
+    },
+    "bgmast_3": {
+      "size": [320, 240],
+      "exits": [{ "to": "bgmast_4", "zone": 81, "marks": [[279, 178]] }]
+    },
+    "bgmast_4": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgmast_3", "zone": 81, "marks": [[0, 203]] },
+        { "to": "bgmast_5", "zone": 81, "marks": [[0, 203]] },
+        { "to": "bghall_4", "zone": 70, "marks": [[151, 145]] }
+      ]
+    },
+    "bgmast_5": { "size": [320, 240], "exits": [] },
+    "bgmd1_1": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgmd1_2", "zone": 68, "marks": [[311, 203]] }]
+    },
+    "bgmd1_2": {
+      "size": [320, 336],
+      "exits": [{ "to": "bgmd1_1", "zone": 68, "marks": [[115, 159]] }]
+    },
+    "bgmd1_3": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgmd1_4", "zone": 68, "marks": [[57, 181]] }]
+    },
+    "bgmd1_4": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgmd1_3", "zone": 68, "marks": [[89, 143]] }]
+    },
+    "bgmd2_1": {
+      "size": [400, 448],
+      "exits": [{ "to": "bgmd2_3", "zone": 68, "marks": [[227, 448]] }]
+    },
+    "bgmd2_3": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "bgmd2_1", "zone": 68, "marks": [[400, 106]] },
+        { "to": "bgmd2_4", "zone": 68, "marks": [[27, 142], [194, 127]] },
+        { "to": "bgmd2_8", "zone": 68, "marks": [[27, 146], [198, 128]] }
+      ]
+    },
+    "bgmd2_4": {
+      "size": [320, 496],
+      "exits": [
+        { "to": "bgmd2_3", "zone": 68, "marks": [[68, 496], [192, 332]] }
+      ]
+    },
+    "bgmd2_5": { "size": [320, 384], "exits": [] },
+    "bgmd2_6": { "size": [416, 320], "exits": [] },
+    "bgmd2_7": { "size": [320, 224], "exits": [] },
+    "bgmd2_8": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "bgmd2_3", "zone": 68, "marks": [[320, 147], [215, 49]] }
+      ]
+    },
+    "bgmd3_1": {
+      "size": [480, 224],
+      "exits": [{ "to": "bgmd3_2", "zone": 68, "marks": [[369, 122]] }]
+    },
+    "bgmd3_2": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgmd3_1", "zone": 68, "marks": [[141, 224]] }]
+    },
+    "bgmd4_1": {
+      "size": [320, 224],
+      "exits": [{ "to": "bgmd4_2", "zone": 68, "marks": [[0, 192]] }]
+    },
+    "bgmd4_2": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "bgmd4_3", "zone": 68, "marks": [[159, 441]] },
+        { "to": "bgmd4_1", "zone": 68, "marks": [[180, 392]] }
+      ]
+    },
+    "bgmd4_3": { "size": [320, 224], "exits": [] },
+    "bgmdele1": { "size": [320, 224], "exits": [] },
+    "bgmdele2": { "size": [320, 480], "exits": [] },
+    "bgmdele3": { "size": [320, 224], "exits": [] },
+    "bgmdele4": { "size": [320, 224], "exits": [] },
+    "bgroom_3": {
+      "size": [624, 240],
+      "exits": [{ "to": "bg2f_2", "zone": 69, "marks": [[178, 33]] }]
+    },
+    "bgsido_3": {
+      "size": [384, 320],
+      "exits": [{ "to": "bgsido_5", "zone": 74, "marks": [[57, 259]] }]
+    },
+    "bgsido_4": { "size": [384, 240], "exits": [] },
+    "bgsido_5": {
+      "size": [384, 240],
+      "exits": [
+        { "to": "bgsido_1", "zone": 74, "marks": [[130, 240], [78, 240]] }
+      ]
+    },
+    "bgsido_7": {
+      "size": [384, 320],
+      "exits": [{ "to": "bgsido_5", "zone": 74, "marks": [[83, 245]] }]
+    },
+    "bgsido_9": { "size": [640, 240], "exits": [] },
+    "crenter1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "cropen1", "zone": 189, "marks": [[232, 71]] },
+        { "to": "crview1", "zone": 189, "marks": [[6, 224]] }
+      ]
+    },
+    "crodin1": {
+      "size": [320, 352],
+      "exits": [{ "to": "crtower3", "zone": 189, "marks": [[160, 352]] }]
+    },
+    "cropen1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "crsanc1", "zone": 189, "marks": [[175, 0]] },
+        { "to": "crenter1", "zone": 189, "marks": [[292, 224]] }
+      ]
+    },
+    "crpower1": {
+      "size": [320, 224],
+      "exits": [{ "to": "crtower2", "zone": 189, "marks": [[53, 224]] }]
+    },
+    "crroof1": {
+      "size": [320, 400],
+      "exits": [{ "to": "crtower3", "zone": 189, "marks": [[126, 400]] }]
+    },
+    "crsanc1": {
+      "size": [320, 400],
+      "exits": [
+        { "to": "crsphi1", "zone": 189, "marks": [[160, 284]] },
+        { "to": "cropen1", "zone": 189, "marks": [[0, 400]] }
+      ]
+    },
+    "crsphi1": {
+      "size": [320, 384],
+      "exits": [{ "to": "crsanc1", "zone": 189, "marks": [[110, 384]] }]
+    },
+    "crtower1": {
+      "size": [320, 224],
+      "exits": [{ "to": "crtower2", "zone": 189, "marks": [[320, 97]] }]
+    },
+    "crtower2": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "crtower1", "zone": 189, "marks": [[54, 174]] },
+        { "to": "crtower3", "zone": 189, "marks": [[320, 173]] },
+        { "to": "crpower1", "zone": 189, "marks": [[182, 71]] }
+      ]
+    },
+    "crtower3": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "crodin1", "zone": 189, "marks": [[81, 306]] },
+        { "to": "crtower2", "zone": 189, "marks": [[0, 392]] },
+        { "to": "crroof1", "zone": 189, "marks": [[236, 170]] }
+      ]
+    },
+    "crview1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "crenter1", "zone": 189, "marks": [[206, 224], [150, 224]] },
+        { "marks": [[0, 224]] }
+      ]
+    },
+    "cwwood1": { "size": [480, 336], "exits": [] },
+    "cwwood2": { "size": [480, 336], "exits": [] },
+    "cwwood3": { "size": [320, 448], "exits": [] },
+    "cwwood4": { "size": [320, 480], "exits": [] },
+    "cwwood5": { "size": [320, 224], "exits": [] },
+    "cwwood6": { "size": [320, 224], "exits": [] },
+    "cwwood7": { "size": [480, 336], "exits": [] },
+    "ehback2": {
+      "size": [448, 224],
+      "exits": [
+        { "to": "ehblan3", "zone": 185, "marks": [[448, 224]] },
+        { "to": "bgsido_7", "zone": 74, "marks": [[316, 173]] }
+      ]
+    },
+    "ehblan3": {
+      "size": [368, 224],
+      "exits": [
+        { "to": "ehdrug1", "zone": 185, "marks": [[46, 200]] },
+        { "to": "ehback2", "zone": 186, "marks": [[322, 181]] },
+        { "to": "ehenter2", "zone": 183, "marks": [[368, 224]] }
+      ]
+    },
+    "ehdrug1": {
+      "size": [320, 272],
+      "exits": [{ "to": "ehblan3", "zone": 185, "marks": [[225, 150]] }]
+    },
+    "ehenter2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ehhana1", "zone": 188, "marks": [[67, 178]] },
+        { "to": "ehblan3", "zone": 185, "marks": [[160, 143]] },
+        { "marks": [[21, 224]] }
+      ]
+    },
+    "ehhana1": {
+      "size": [320, 224],
+      "exits": [{ "to": "ehenter2", "zone": 183, "marks": [[320, 224]] }]
+    },
+    "fhbrdg1": {
+      "size": [480, 224],
+      "exits": [{ "to": "fhedge1", "zone": 146, "marks": [[480, 148]] }]
+    },
+    "fhdeck1": {
+      "size": [816, 224],
+      "exits": [
+        { "to": "fhview1", "zone": 150, "marks": [[682, 62]] },
+        { "to": "bg2f_3", "zone": 69, "marks": [[16, 177]] }
+      ]
+    },
+    "fhdeck2": {
+      "size": [816, 224],
+      "exits": [
+        { "to": "fhview1", "zone": 150, "marks": [[682, 62]] },
+        { "to": "bg2f_3", "zone": 69, "marks": [[16, 177]] },
+        { "to": "fhrail2", "zone": 155, "marks": [[546, 80]] }
+      ]
+    },
+    "fhdeck3": {
+      "size": [352, 256],
+      "exits": [{ "to": "bg2f_3", "zone": 69, "marks": [[104, 132]] }]
+    },
+    "fhdeck4": {
+      "size": [320, 224],
+      "exits": [{ "to": "bg2f_3", "zone": 69, "marks": [[320, 180]] }]
+    },
+    "fhdeck5": {
+      "size": [320, 224],
+      "exits": [{ "to": "bg2f_3", "zone": 69, "marks": [[142, 166]] }]
+    },
+    "fhdeck6": {
+      "size": [816, 224],
+      "exits": [
+        { "to": "fhview1", "zone": 150, "marks": [[682, 62]] },
+        { "to": "bg2f_3", "zone": 69, "marks": [[16, 177]] }
+      ]
+    },
+    "fhdeck7": { "size": [320, 224], "exits": [] },
+    "fhedge1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "fhbrdg1", "zone": 150, "marks": [[38, 224]] },
+        { "to": "fhpara11", "zone": 148, "marks": [[176, 127]] },
+        { "to": "fhedge2", "zone": 146, "marks": [[320, 215], [275, 224]] }
+      ]
+    },
+    "fhedge11": {
+      "size": [320, 224],
+      "exits": [{ "to": "fhpara12", "zone": 148, "marks": [[176, 127]] }]
+    },
+    "fhedge2": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "fhtown1", "zone": 147, "marks": [[480, 224]] },
+        { "to": "fhedge1", "zone": 146, "marks": [[0, 112]] }
+      ]
+    },
+    "fhfish1": {
+      "size": [320, 224],
+      "exits": [{ "to": "fhroof1", "zone": 150, "marks": [[320, 110]] }]
+    },
+    "fhform1": {
+      "size": [320, 272],
+      "exits": [
+        { "to": "fhrail2", "zone": 155, "marks": [[133, 137]] },
+        { "to": "fhtown21", "zone": 147, "marks": [[152, 272]] },
+        { "to": "fhtown22", "zone": 147, "marks": [[152, 272]] }
+      ]
+    },
+    "fhhtl1": {
+      "size": [320, 272],
+      "exits": [
+        { "to": "fhtown1", "zone": 147, "marks": [[128, 272]] },
+        { "to": "fhhtr1", "zone": 152, "marks": [[167, 103]] }
+      ]
+    },
+    "fhhtr1": {
+      "size": [320, 224],
+      "exits": [{ "to": "fhhtl1", "zone": 152, "marks": [[174, 224]] }]
+    },
+    "fhmin1": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "fhtown21", "zone": 147, "marks": [[0, 196]] },
+        { "to": "fhtown22", "zone": 147, "marks": [[0, 196]] }
+      ]
+    },
+    "fhpanel1": { "size": [320, 224], "exits": [] },
+    "fhpara11": {
+      "size": [1280, 400],
+      "exits": [
+        { "to": "fhwise11", "zone": 149, "marks": [[1280, 384]] },
+        { "to": "fhedge1", "zone": 146, "marks": [[0, 109]] },
+        { "to": "fhwise12", "zone": 149, "marks": [[1280, 382]] }
+      ]
+    },
+    "fhpara12": {
+      "size": [1280, 400],
+      "exits": [
+        { "to": "fhwise13", "zone": 151, "marks": [[1280, 384]] },
+        { "to": "fhedge11", "zone": 146, "marks": [[0, 109]] }
+      ]
+    },
+    "fhparar1": {
+      "size": [320, 224],
+      "exits": [{ "to": "fhwise11", "zone": 149, "marks": [[0, 167]] }]
+    },
+    "fhparar2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "fhwise13", "zone": 151, "marks": [[0, 177], [0, 134]] }
+      ]
+    },
+    "fhroof1": {
+      "size": [688, 368],
+      "exits": [
+        { "to": "fhfish1", "zone": 150, "marks": [[0, 180]] },
+        { "to": "fhview1", "zone": 150, "marks": [[0, 86]] }
+      ]
+    },
+    "fhtown1": {
+      "size": [512, 320],
+      "exits": [
+        { "to": "fhedge2", "zone": 146, "marks": [[5, 320]] },
+        { "to": "fhwater1", "zone": 147, "marks": [[512, 252]] },
+        { "to": "fhhtl1", "zone": 152, "marks": [[69, 216]] },
+        { "to": "fhtown22", "zone": 147, "marks": [[219, 172]] },
+        { "to": "fhtown21", "zone": 147, "marks": [[228, 190]] }
+      ]
+    },
+    "fhtown21": {
+      "size": [640, 256],
+      "exits": [
+        { "to": "fhform1", "zone": 154, "marks": [[45, 100], [23, 138]] },
+        { "to": "fhmin1", "zone": 153, "marks": [[584, 137]] },
+        { "to": "fhtown1", "zone": 147, "marks": [[624, 256]] }
+      ]
+    },
+    "fhtown22": {
+      "size": [640, 256],
+      "exits": [
+        { "to": "fhform1", "zone": 154, "marks": [[45, 100], [23, 138]] },
+        { "to": "fhmin1", "zone": 153, "marks": [[584, 137]] },
+        { "to": "fhtown1", "zone": 147, "marks": [[624, 256]] },
+        { "to": "fhtown23", "zone": 147, "marks": [[296, 251]] }
+      ]
+    },
+    "fhtown23": { "size": [320, 224], "exits": [] },
+    "fhview1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "fhdeck1", "zone": 82, "marks": [[8, 224]] },
+        { "to": "fhdeck6", "zone": 82, "marks": [[8, 224]] },
+        { "to": "fhdeck2", "zone": 82, "marks": [[8, 224]] },
+        { "to": "fhroof1", "zone": 150, "marks": [[283, 224]] }
+      ]
+    },
+    "fhwater1": {
+      "size": [416, 224],
+      "exits": [{ "to": "fhtown1", "zone": 147, "marks": [[0, 170]] }]
+    },
+    "fhwise11": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "fhwisef1", "zone": 149, "marks": [[254, 99]] },
+        { "to": "fhparar1", "zone": 148, "marks": [[480, 156]] },
+        { "to": "fhpara11", "zone": 148, "marks": [[0, 197]] }
+      ]
+    },
+    "fhwise12": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "fhwisef1", "zone": 149, "marks": [[396, 127]] },
+        { "to": "fhparar1", "zone": 148, "marks": [[480, 193]] },
+        { "to": "fhpara11", "zone": 148, "marks": [[32, 190]] }
+      ]
+    },
+    "fhwise13": {
+      "size": [320, 320],
+      "exits": [
+        { "to": "fhparar2", "zone": 148, "marks": [[277, 320], [320, 320]] },
+        { "to": "fhpara12", "zone": 148, "marks": [[69, 320]] }
+      ]
+    },
+    "fhwise15": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "fhwisef1", "zone": 149, "marks": [[396, 127]] },
+        { "to": "fhparar1", "zone": 148, "marks": [[480, 193]] },
+        { "to": "fhpara11", "zone": 148, "marks": [[32, 190]] }
+      ]
+    },
+    "fhwisef1": {
+      "size": [384, 224],
+      "exits": [
+        { "to": "fhwisef2", "zone": 149, "marks": [[35, 37]] },
+        { "to": "fhwise12", "zone": 149, "marks": [[384, 203]] },
+        { "to": "fhwise11", "zone": 149, "marks": [[384, 203]] }
+      ]
+    },
+    "fhwisef2": {
+      "size": [384, 320],
+      "exits": [{ "to": "fhwisef1", "zone": 149, "marks": [[27, 320]] }]
+    },
+    "gdsand3": { "size": [320, 480], "exits": [] },
+    "gdsta1": {
+      "size": [416, 320],
+      "exits": [{ "to": "gdtrain1", "zone": 136, "marks": [[12, 125]] }]
+    },
+    "gdtrain1": { "size": [352, 224], "exits": [] },
+    "gfcross1": {
+      "size": [480, 368],
+      "exits": [
+        { "to": "gfvill31", "zone": 138, "marks": [[480, 304]] },
+        { "to": "gfvill1", "zone": 138, "marks": [[109, 368]] },
+        { "to": "gfmin2", "zone": 142, "marks": [[181, 220]] },
+        { "to": "gfvill21", "zone": 138, "marks": [[340, 84]] }
+      ]
+    },
+    "gfcross2": {
+      "size": [480, 368],
+      "exits": [
+        { "to": "gfvill32", "zone": 138, "marks": [[480, 304]] },
+        { "to": "gfvill1", "zone": 138, "marks": [[109, 368]] },
+        { "to": "gfmin2", "zone": 142, "marks": [[181, 220]] },
+        { "to": "gfvill24", "zone": 138, "marks": [[352, 117]] }
+      ]
+    },
+    "gfelone1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gfvill21", "zone": 138, "marks": [[258, 224]] },
+        { "to": "gfelone2", "zone": 140, "marks": [[204, 24]] }
+      ]
+    },
+    "gfelone3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gfvill24", "zone": 138, "marks": [[258, 224]] },
+        { "to": "gfelone4", "zone": 140, "marks": [[204, 24]] }
+      ]
+    },
+    "gfelone2": {
+      "size": [320, 320],
+      "exits": [{ "to": "gfelone1", "zone": 140, "marks": [[197, 54]] }]
+    },
+    "gfelone4": {
+      "size": [320, 320],
+      "exits": [{ "to": "gfelone3", "zone": 140, "marks": [[197, 54]] }]
+    },
+    "gfhtl1": {
+      "size": [416, 272],
+      "exits": [
+        { "to": "gfhtr1", "zone": 143, "marks": [[143, 99]] },
+        { "to": "gfview1", "zone": 138, "marks": [[201, 272]] }
+      ]
+    },
+    "gfhtr1": {
+      "size": [400, 224],
+      "exits": [{ "to": "gfhtl1", "zone": 143, "marks": [[188, 132]] }]
+    },
+    "gflain1": {
+      "size": [512, 320],
+      "exits": [
+        { "to": "gfvill21", "zone": 138, "marks": [[215, 320]] },
+        { "to": "gflain2", "zone": 139, "marks": [[98, 42]] },
+        { "to": "gfvill24", "zone": 138, "marks": [[215, 320]] }
+      ]
+    },
+    "gflain11": { "size": [320, 224], "exits": [] },
+    "gflain2": {
+      "size": [336, 224],
+      "exits": [{ "to": "gflain1", "zone": 139, "marks": [[64, 224]] }]
+    },
+    "gfmin1": {
+      "size": [352, 224],
+      "exits": [{ "to": "gfview1", "zone": 138, "marks": [[277, 224]] }]
+    },
+    "gfmin2": {
+      "size": [368, 224],
+      "exits": [
+        { "to": "gfcross1", "zone": 138, "marks": [[368, 163]] },
+        { "to": "gfcross2", "zone": 138, "marks": [[368, 163]] }
+      ]
+    },
+    "gfrich1": {
+      "size": [480, 336],
+      "exits": [
+        { "to": "gfvill21", "zone": 138, "marks": [[238, 336]] },
+        { "to": "gfvill24", "zone": 138, "marks": [[238, 336]] }
+      ]
+    },
+    "gfview1": {
+      "size": [416, 624],
+      "exits": [
+        { "to": "gfvill31", "zone": 138, "marks": [[265, 229]] },
+        { "to": "gfvill1", "zone": 138, "marks": [[207, 216]] },
+        { "to": "gfmin1", "zone": 142, "marks": [[161, 319]] },
+        { "to": "gfhtl1", "zone": 143, "marks": [[324, 422]] },
+        { "to": "gfvill32", "zone": 138, "marks": [[265, 229]] },
+        { "marks": [[205, 624], [293, 624]] }
+      ]
+    },
+    "gfvill1": {
+      "size": [480, 368],
+      "exits": [
+        { "to": "gfcross1", "zone": 138, "marks": [[455, 145]] },
+        { "to": "gfview1", "zone": 138, "marks": [[33, 368]] },
+        { "to": "gfcross2", "zone": 138, "marks": [[455, 145]] }
+      ]
+    },
+    "gfvill21": {
+      "size": [672, 464],
+      "exits": [
+        { "to": "gfcross1", "zone": 138, "marks": [[66, 464]] },
+        { "to": "gfrich1", "zone": 141, "marks": [[393, 173]] },
+        { "to": "gfelone1", "zone": 140, "marks": [[217, 196]] },
+        { "to": "gflain1", "zone": 139, "marks": [[124, 225]] }
+      ]
+    },
+    "gfvill24": {
+      "size": [672, 464],
+      "exits": [
+        { "to": "gfcross2", "zone": 138, "marks": [[66, 464]] },
+        { "to": "gfrich1", "zone": 141, "marks": [[393, 173]] },
+        { "to": "gfelone3", "zone": 140, "marks": [[217, 196]] },
+        { "to": "gflain1", "zone": 139, "marks": [[124, 225]] },
+        { "marks": [[567, 242]] }
+      ]
+    },
+    "gfvill22": { "size": [624, 416], "exits": [] },
+    "gfvill23": { "size": [608, 240], "exits": [] },
+    "gfvill31": {
+      "size": [448, 480],
+      "exits": [
+        { "to": "gfview1", "zone": 138, "marks": [[79, 480]] },
+        { "to": "gfcross1", "zone": 138, "marks": [[215, 159]] }
+      ]
+    },
+    "gfvill32": {
+      "size": [448, 480],
+      "exits": [
+        { "to": "gfview1", "zone": 138, "marks": [[17, 480], [98, 480]] },
+        { "to": "gfcross2", "zone": 138, "marks": [[224, 173]] }
+      ]
+    },
+    "ggback1": {
+      "size": [352, 224],
+      "exits": [{ "to": "gggroen2", "zone": 114, "marks": [[9, 140]] }]
+    },
+    "gggate2": { "size": [480, 224], "exits": [] },
+    "gggym1": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "gggym2",
+          "zone": 125,
+          "marks": [[69, 110], [123, 103], [174, 96]]
+        },
+        { "to": "ggroad9a", "zone": 114, "marks": [[319, 224]] }
+      ]
+    },
+    "ggkodo2": { "size": [320, 448], "exits": [] },
+    "ggkodo4": { "size": [320, 448], "exits": [] },
+    "ggroad5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggstaen1", "zone": 123, "marks": [[77, 101]] },
+        { "to": "ggroad6", "zone": 114, "marks": [[305, 224]] }
+      ]
+    },
+    "ggroad6": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggroad7", "zone": 114, "marks": [[141, 122]] },
+        { "to": "ggroad5", "zone": 114, "marks": [[142, 27]] },
+        { "to": "ggroad9a", "zone": 114, "marks": [[320, 194]] },
+        { "to": "ggroad8a", "zone": 114, "marks": [[0, 195]] }
+      ]
+    },
+    "ggroad7": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "ggroad8a",
+          "zone": 114,
+          "marks": [[164, 224], [83, 224], [244, 224]]
+        },
+        { "to": "ggroad6", "zone": 114, "marks": [[163, 95]] }
+      ]
+    },
+    "ggroom4": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggroad8a", "zone": 114, "marks": [[167, 224]] },
+        { "to": "ggroad9a", "zone": 114, "marks": [[167, 224]] }
+      ]
+    },
+    "ggroom6": {
+      "size": [320, 224],
+      "exits": [{ "to": "ggroad8a", "zone": 114, "marks": [[319, 221]] }]
+    },
+    "ggroom7": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ggroad8a", "zone": 114, "marks": [[153, 224]] },
+        { "to": "ggroad9a", "zone": 114, "marks": [[153, 224]] }
+      ]
+    },
+    "ggstaen1": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "ggroad5", "zone": 114, "marks": [[284, 141]] },
+        { "to": "ggstand1", "zone": 122, "marks": [[136, 224]] }
+      ]
+    },
+    "ggstand1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gggro1", "zone": 122, "marks": [[0, 199], [204, 96]] },
+        { "to": "gggroen2", "zone": 114, "marks": [[184, 196]] },
+        { "to": "ggstaen1", "zone": 123, "marks": [[299, 24]] }
+      ]
+    },
+    "ggwitch1": {
+      "size": [320, 320],
+      "exits": [
+        { "to": "ggele1", "zone": 119, "marks": [[158, 320]] },
+        { "to": "ggwitch2", "zone": 120, "marks": [[144, 146]] }
+      ]
+    },
+    "ggwitch2": {
+      "size": [320, 224],
+      "exits": [{ "to": "ggwitch1", "zone": 120, "marks": [[320, 180]] }]
+    },
+    "gmcont1": {
+      "size": [576, 384],
+      "exits": [
+        { "to": "gmcont2", "zone": 137, "marks": [[325, 178]] },
+        { "to": "gmtika4", "zone": 137, "marks": [[34, 384]] }
+      ]
+    },
+    "gmcont2": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "gmcont1", "zone": 137, "marks": [[168, 240], [301, 204]] },
+        { "to": "gmtika1", "zone": 137, "marks": [[312, 204]] }
+      ]
+    },
+    "gmden1": {
+      "size": [416, 240],
+      "exits": [{ "to": "gmtika2", "zone": 137, "marks": [[374, 240]] }]
+    },
+    "gmhouse1": {
+      "size": [480, 320],
+      "exits": [{ "to": "gmtika4", "zone": 137, "marks": [[219, 188]] }]
+    },
+    "gmmoni1": { "size": [336, 224], "exits": [] },
+    "gmpark1": {
+      "size": [1136, 272],
+      "exits": [
+        { "to": "gmout1", "zone": 137, "marks": [[997, 217]] },
+        { "to": "gmtika1", "zone": 137, "marks": [[236, 214]] }
+      ]
+    },
+    "gmpark2": { "size": [1136, 272], "exits": [] },
+    "gmshoot1": {
+      "size": [480, 480],
+      "exits": [
+        { "to": "gmtika4", "zone": 137, "marks": [[234, 480]] },
+        { "to": "gmtika5", "zone": 137, "marks": [[235, 480]] }
+      ]
+    },
+    "gmtika1": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gmcont2", "zone": 137, "marks": [[84, 94]] },
+        { "to": "gmtika2", "zone": 137, "marks": [[28, 116]] },
+        { "to": "gmpark1", "zone": 137, "marks": [[14, 240]] }
+      ]
+    },
+    "gmtika2": {
+      "size": [368, 320],
+      "exits": [
+        { "to": "gmtika3", "zone": 137, "marks": [[368, 112]] },
+        { "to": "gmden1", "zone": 137, "marks": [[97, 121]] },
+        { "to": "gmtika1", "zone": 137, "marks": [[178, 320]] },
+        { "to": "gmcont1", "zone": 137, "marks": [[170, 320]] }
+      ]
+    },
+    "gmtika3": {
+      "size": [464, 400],
+      "exits": [
+        { "to": "gmtika2", "zone": 137, "marks": [[24, 400]] },
+        { "to": "gmtika4", "zone": 137, "marks": [[389, 262]] }
+      ]
+    },
+    "gmtika4": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "gmcont1", "zone": 137, "marks": [[320, 164]] },
+        { "to": "gmshoot1", "zone": 137, "marks": [[184, 69]] },
+        { "to": "gmhouse1", "zone": 137, "marks": [[33, 186]] },
+        { "to": "gmtika3", "zone": 137, "marks": [[0, 240]] },
+        { "to": "gmtika5", "zone": 137, "marks": [[135, 100], [259, 123]] },
+        { "to": "gmmoni1", "zone": 137, "marks": [[249, 96]] }
+      ]
+    },
+    "gmtika5": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gmtika4", "zone": 137, "marks": [[14, 178], [262, 224]] },
+        { "to": "gmmoni1", "zone": 137, "marks": [[252, 166]] }
+      ]
+    },
+    "gparm1": {
+      "size": [320, 224],
+      "exits": [{ "to": "gpescap1", "zone": 135, "marks": [[254, 143]] }]
+    },
+    "gpbig1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gpgmn3", "zone": 135, "marks": [[115, 26], [95, 88]] },
+        { "to": "gpbig2", "zone": 135, "marks": [[320, 69], [287, 224]] },
+        { "to": "gpbigin1", "zone": 135, "marks": [[47, 147], [247, 62]] },
+        { "to": "gpgmn1", "zone": 135, "marks": [[47, 147]] },
+        { "to": "gpbig3", "zone": 135, "marks": [[121, 33]] }
+      ]
+    },
+    "gpbig2": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "gpbig1", "zone": 135, "marks": [[0, 86], [0, 194]] },
+        { "to": "gpbigin1", "zone": 135, "marks": [[135, 79]] }
+      ]
+    },
+    "gpbig3": { "size": [320, 224], "exits": [] },
+    "gpbigin1": {
+      "size": [384, 224],
+      "exits": [
+        { "to": "gpbig1", "zone": 135, "marks": [[373, 224]] },
+        { "to": "gpbig2", "zone": 135, "marks": [[373, 224]] }
+      ]
+    },
+    "gpbigin2": { "size": [320, 224], "exits": [] },
+    "gpcell1": {
+      "size": [336, 240],
+      "exits": [{ "to": "gpgmn1", "zone": 135, "marks": [[307, 173]] }]
+    },
+    "gpcont1": {
+      "size": [320, 240],
+      "exits": [{ "to": "gparm1", "zone": 135, "marks": [[301, 208]] }]
+    },
+    "gpcont2": { "size": [320, 224], "exits": [] },
+    "gpescap1": {
+      "size": [320, 224],
+      "exits": [{ "to": "gparm1", "zone": 135, "marks": [[131, 224]] }]
+    },
+    "gpexit1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gproof1", "zone": 135, "marks": [[145, 224]] },
+        { "to": "gpexit2", "zone": 135, "marks": [[199, 127]] }
+      ]
+    },
+    "gpexit2": {
+      "size": [384, 240],
+      "exits": [
+        { "to": "gpexit1", "zone": 135, "marks": [[180, 240]] },
+        { "to": "gppark1", "zone": 135, "marks": [[273, 158], [76, 159]] }
+      ]
+    },
+    "gpgmn1": {
+      "size": [320, 224],
+      "exits": [{ "to": "gpgmn2", "zone": 135, "marks": [[190, 224]] }]
+    },
+    "gpgmn2": {
+      "size": [656, 368],
+      "exits": [
+        { "to": "gpcont1", "zone": 135, "marks": [[124, 164]] },
+        { "to": "gpgmn3", "zone": 135, "marks": [[0, 271]] },
+        { "to": "gproof2", "zone": 135, "marks": [[34, 368]] },
+        { "to": "gpgmn1", "zone": 135, "marks": [[436, 148]] }
+      ]
+    },
+    "gpgmn3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gpbig1", "zone": 135, "marks": [[142, 149]] },
+        { "to": "gpgmn2", "zone": 135, "marks": [[108, 224]] }
+      ]
+    },
+    "gppark1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "gpexit2", "zone": 135, "marks": [[0, 107], [242, 32]] },
+        { "marks": [[101, 224], [320, 129], [320, 182], [189, 224]] }
+      ]
+    },
+    "gproof1": {
+      "size": [400, 368],
+      "exits": [
+        { "to": "gpexit1", "zone": 135, "marks": [[400, 315], [400, 368]] },
+        { "to": "gproof2", "zone": 135, "marks": [[139, 151]] }
+      ]
+    },
+    "gproof2": {
+      "size": [400, 368],
+      "exits": [
+        { "to": "gpgmn2", "zone": 135, "marks": [[369, 279]] },
+        { "to": "gproof1", "zone": 135, "marks": [[112, 20]] }
+      ]
+    },
+    "rgcock2": { "size": [352, 256], "exits": [] },
+    "rgguest1": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "rgroad11", "zone": 210, "marks": [[88, 90]] },
+        { "to": "rgguest4", "zone": 209, "marks": [[121, 123]] }
+      ]
+    },
+    "rgguest4": {
+      "size": [320, 224],
+      "exits": [
+        {
+          "to": "rgroad11",
+          "zone": 210,
+          "marks": [[312, 224], [0, 220], [111, 224]]
+        }
+      ]
+    },
+    "seback1": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "secont1", "zone": 205, "marks": [[0, 56]] },
+        { "to": "seroom1", "zone": 207, "marks": [[322, 240]] },
+        { "to": "sefront1", "zone": 205, "marks": [[0, 215], [0, 147]] }
+      ]
+    },
+    "seback2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "secont2", "zone": 207, "marks": [[0, 48]] },
+        { "to": "seroom1", "zone": 207, "marks": [[314, 224]] },
+        { "to": "sefront3", "zone": 205, "marks": [[0, 207], [0, 139]] },
+        { "to": "seroom2", "zone": 208, "marks": [[292, 224]] }
+      ]
+    },
+    "secont1": {
+      "size": [336, 240],
+      "exits": [{ "to": "seback1", "zone": 205, "marks": [[336, 240]] }]
+    },
+    "secont2": {
+      "size": [336, 240],
+      "exits": [{ "to": "seback2", "zone": 205, "marks": [[336, 240]] }]
+    },
+    "sefront1": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "seback1", "zone": 205, "marks": [[359, 111]] },
+        { "to": "sefront2", "zone": 205, "marks": [[28, 224], [0, 168]] }
+      ]
+    },
+    "sefront2": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "sefront1", "zone": 205, "marks": [[301, 240], [336, 198]] }
+      ]
+    },
+    "sefront3": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "seback2", "zone": 205, "marks": [[359, 111]] },
+        { "to": "sefront4", "zone": 205, "marks": [[28, 224], [0, 168]] }
+      ]
+    },
+    "sefront4": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "sefront3", "zone": 205, "marks": [[301, 240], [336, 198]] }
+      ]
+    },
+    "seroom1": {
+      "size": [352, 256],
+      "exits": [{ "to": "seback1", "zone": 205, "marks": [[0, 150]] }]
+    },
+    "seroom2": {
+      "size": [352, 256],
+      "exits": [{ "to": "seback2", "zone": 205, "marks": [[0, 150]] }]
+    },
+    "tgcourt1": {
+      "size": [480, 400],
+      "exits": [{ "to": "tgstage1", "zone": 193, "marks": [[480, 288]] }]
+    },
+    "tgcourt2": { "size": [320, 400], "exits": [] },
+    "tgcourt3": { "size": [480, 224], "exits": [] },
+    "tgcourt4": {
+      "size": [384, 320],
+      "exits": [
+        { "to": "tgcourt2", "zone": 195, "marks": [[246, 112], [215, 162]] }
+      ]
+    },
+    "tgfront1": {
+      "size": [400, 352],
+      "exits": [
+        { "to": "tggate1", "zone": 190, "marks": [[229, 103], [184, 100]] },
+        { "to": "tgview1", "zone": 190, "marks": [[163, 352]] }
+      ]
+    },
+    "tggara1": {
+      "size": [400, 256],
+      "exits": [
+        { "to": "tgstage1", "zone": 193, "marks": [[0, 199]] },
+        { "to": "tgroom1", "zone": 194, "marks": [[400, 213]] },
+        { "to": "tggate1", "zone": 190, "marks": [[233, 256]] }
+      ]
+    },
+    "tggate1": {
+      "size": [416, 352],
+      "exits": [
+        { "to": "tgfront1", "zone": 190, "marks": [[379, 352], [62, 352]] },
+        { "to": "tggara1", "zone": 192, "marks": [[5, 156]] },
+        { "to": "tggrave1", "zone": 191, "marks": [[382, 131]] }
+      ]
+    },
+    "tggrave1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tggate1", "zone": 190, "marks": [[192, 224], [98, 224]] }
+      ]
+    },
+    "tgroom1": {
+      "size": [400, 304],
+      "exits": [
+        { "to": "tggara1", "zone": 192, "marks": [[0, 234], [0, 125]] },
+        { "to": "tgroom2", "zone": 194, "marks": [[300, 165], [271, 126]] }
+      ]
+    },
+    "tgroom2": {
+      "size": [400, 304],
+      "exits": [
+        { "to": "tgroom1", "zone": 194, "marks": [[14, 304], [0, 199]] }
+      ]
+    },
+    "tgstage1": {
+      "size": [400, 352],
+      "exits": [
+        { "to": "tggara1", "zone": 192, "marks": [[362, 352]] },
+        { "to": "tgcourt1", "zone": 195, "marks": [[0, 247]] }
+      ]
+    },
+    "tgview1": {
+      "size": [400, 352],
+      "exits": [
+        { "to": "tgfront1", "zone": 190, "marks": [[281, 121]] },
+        { "marks": [[305, 352]] }
+      ]
+    },
+    "tmdome1": {
+      "size": [320, 224],
+      "exits": [
+        { "marks": [[171, 224]] },
+        { "to": "tmdome2", "zone": 196, "marks": [[162, 182]] }
+      ]
+    },
+    "tmdome2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tmsand1", "zone": 197, "marks": [[155, 73]] },
+        { "to": "tmdome1", "zone": 196, "marks": [[152, 224]] }
+      ]
+    },
+    "tmelder1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tmmura1", "zone": 199, "marks": [[38, 224], [158, 224]] }
+      ]
+    },
+    "tmele1": {
+      "size": [320, 240],
+      "exits": [
+        { "to": "tmsand1", "zone": 197, "marks": [[72, 240]] },
+        { "to": "tmgate1", "zone": 199, "marks": [[72, 240]] }
+      ]
+    },
+    "tmgate1": {
+      "size": [640, 336],
+      "exits": [
+        { "to": "tmmura1", "zone": 199, "marks": [[0, 259]] },
+        { "to": "tmhtl1", "zone": 203, "marks": [[306, 273]] },
+        { "to": "tmele1", "zone": 198, "marks": [[558, 251]] }
+      ]
+    },
+    "tmhtl1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tmhtr1", "zone": 203, "marks": [[138, 139]] },
+        { "to": "tmgate1", "zone": 199, "marks": [[227, 224]] }
+      ]
+    },
+    "tmhtr1": {
+      "size": [320, 224],
+      "exits": [{ "to": "tmhtl1", "zone": 203, "marks": [[320, 193]] }]
+    },
+    "tmkobo1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tmmura2", "zone": 199, "marks": [[233, 224]] },
+        { "to": "tmkobo2", "zone": 200, "marks": [[144, 134]] }
+      ]
+    },
+    "tmkobo2": {
+      "size": [320, 224],
+      "exits": [{ "to": "tmkobo1", "zone": 200, "marks": [[311, 224]] }]
+    },
+    "tmmin1": {
+      "size": [320, 224],
+      "exits": [{ "to": "tmmura2", "zone": 199, "marks": [[95, 224]] }]
+    },
+    "tmmura1": {
+      "size": [960, 224],
+      "exits": [
+        { "to": "tmmura2", "zone": 199, "marks": [[149, 201]] },
+        { "to": "tmelder1", "zone": 200, "marks": [[301, 156]] },
+        { "to": "tmgate1", "zone": 199, "marks": [[815, 222]] }
+      ]
+    },
+    "tmmura2": {
+      "size": [608, 224],
+      "exits": [
+        { "to": "tmkobo1", "zone": 200, "marks": [[165, 123], [534, 199]] },
+        { "to": "tmmin1", "zone": 200, "marks": [[470, 125]] },
+        { "to": "tmmura1", "zone": 199, "marks": [[608, 205]] }
+      ]
+    },
+    "tmsand1": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "tmdome2", "zone": 196, "marks": [[156, 448], [72, 448]] },
+        { "to": "tmele1", "zone": 198, "marks": [[187, 171]] }
+      ]
+    },
+    "tvglen1": {
+      "size": [320, 224],
+      "exits": [
+        { "marks": [[57, 38]] },
+        { "to": "tvglen2", "zone": 204, "marks": [[273, 224]] }
+      ]
+    },
+    "tvglen2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "tvglen3", "zone": 204, "marks": [[0, 224]] },
+        { "to": "tvglen1", "zone": 204, "marks": [[65, 100]] }
+      ]
+    },
+    "tvglen3": {
+      "size": [432, 320],
+      "exits": [
+        { "to": "tvglen4", "zone": 204, "marks": [[360, 320]] },
+        { "to": "tvglen2", "zone": 204, "marks": [[146, 0]] }
+      ]
+    },
+    "tvglen4": {
+      "size": [432, 320],
+      "exits": [
+        { "to": "tvglen5", "zone": 204, "marks": [[432, 266]] },
+        { "to": "tvglen3", "zone": 204, "marks": [[290, 0]] }
+      ]
+    },
+    "tvglen5": {
+      "size": [320, 224],
+      "exits": [
+        { "marks": [[320, 154]] },
+        { "to": "tvglen4", "zone": 204, "marks": [[0, 195]] }
+      ]
+    },
+    "ddruins1": {
+      "size": [400, 512],
+      "exits": [
+        { "to": "ddruins2", "zone": 218, "marks": [[100, 512]] },
+        { "to": "ddtower6", "zone": 217, "marks": [[400, 203]] }
+      ]
+    },
+    "ddruins2": {
+      "size": [352, 512],
+      "exits": [
+        { "to": "ddruins3", "zone": 218, "marks": [[257, 309]] },
+        { "to": "ddruins1", "zone": 218, "marks": [[327, 0]] }
+      ]
+    },
+    "ddruins3": {
+      "size": [320, 400],
+      "exits": [
+        { "to": "ddruins4", "zone": 218, "marks": [[0, 400]] },
+        { "to": "ddruins2", "zone": 218, "marks": [[36, 0]] }
+      ]
+    },
+    "ddruins4": {
+      "size": [352, 400],
+      "exits": [
+        { "to": "ddruins5", "zone": 218, "marks": [[296, 400]] },
+        { "to": "ddruins3", "zone": 218, "marks": [[110, 0]] }
+      ]
+    },
+    "ddruins5": {
+      "size": [320, 400],
+      "exits": [
+        { "to": "ddruins6", "zone": 218, "marks": [[0, 400]] },
+        { "to": "ddruins4", "zone": 218, "marks": [[38, 0]] }
+      ]
+    },
+    "ddruins6": {
+      "size": [400, 512],
+      "exits": [
+        { "to": "ddruins5", "zone": 218, "marks": [[400, 268]] },
+        { "to": "ddtower6", "zone": 217, "marks": [[116, 387]] }
+      ]
+    },
+    "ddsteam1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ddtower3", "zone": 217, "marks": [[278, 224], [140, 224]] }
+      ]
+    },
+    "ddtower1": { "size": [416, 256], "exits": [] },
+    "ddtower2": {
+      "size": [416, 256],
+      "exits": [{ "to": "ddtower1", "zone": 217, "marks": [[51, 79]] }]
+    },
+    "ddtower3": {
+      "size": [416, 224],
+      "exits": [
+        { "to": "ddtower2", "zone": 217, "marks": [[100, 28]] },
+        { "to": "ddsteam1", "zone": 217, "marks": [[13, 183]] }
+      ]
+    },
+    "ddtower4": {
+      "size": [416, 224],
+      "exits": [{ "to": "ddtower3", "zone": 217, "marks": [[102, 21]] }]
+    },
+    "ddtower5": {
+      "size": [432, 224],
+      "exits": [{ "to": "ddtower4", "zone": 217, "marks": [[109, 27]] }]
+    },
+    "ddtower6": {
+      "size": [400, 272],
+      "exits": [
+        { "to": "ddruins1", "zone": 218, "marks": [[0, 50]] },
+        { "to": "ddtower5", "zone": 217, "marks": [[236, 146], [272, 165]] }
+      ]
+    },
+    "eaplane1": {
+      "size": [320, 224],
+      "exits": [
+        { "marks": [[73, 224], [0, 218]] },
+        { "to": "rgexit2", "zone": 212, "marks": [[227, 38]] }
+      ]
+    },
+    "ebadele1": {
+      "size": [320, 352],
+      "exits": [
+        { "to": "ebadele2", "zone": 181, "marks": [[117, 180]] },
+        { "to": "ebinhi1", "zone": 181, "marks": [[247, 352]] }
+      ]
+    },
+    "ebadele2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebadele3", "zone": 181, "marks": [[56, 76]] },
+        { "to": "ebadele1", "zone": 181, "marks": [[213, 224]] }
+      ]
+    },
+    "ebadele3": {
+      "size": [640, 240],
+      "exits": [{ "to": "ebadele2", "zone": 181, "marks": [[0, 240]] }]
+    },
+    "ebadele5": { "size": [320, 224], "exits": [] },
+    "ebcont1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebinhi1", "zone": 181, "marks": [[2, 224], [194, 224]] }
+      ]
+    },
+    "ebcont2": { "size": [352, 224], "exits": [] },
+    "ebexit6": { "size": [320, 224], "exits": [] },
+    "ebgate1": {
+      "size": [320, 512],
+      "exits": [{ "to": "ebroad9", "zone": 182, "marks": [[165, 66]] }]
+    },
+    "ebgate2": {
+      "size": [640, 224],
+      "exits": [{ "to": "ebgate4", "zone": 181, "marks": [[0, 59]] }]
+    },
+    "ebgate3": {
+      "size": [320, 416],
+      "exits": [{ "to": "ebinlow1", "zone": 181, "marks": [[162, 148]] }]
+    },
+    "ebgate4": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebgate2", "zone": 181, "marks": [[320, 0]] },
+        { "to": "ebroad8", "zone": 182, "marks": [[29, 207]] }
+      ]
+    },
+    "ebinhi1": {
+      "size": [320, 272],
+      "exits": [
+        { "to": "ebroad9", "zone": 182, "marks": [[320, 272]] },
+        { "to": "ebadele1", "zone": 181, "marks": [[172, 120]] },
+        { "to": "ebcont1", "zone": 181, "marks": [[65, 204]] }
+      ]
+    },
+    "ebinlow1": {
+      "size": [640, 448],
+      "exits": [
+        { "to": "ebgate3", "zone": 181, "marks": [[324, 448]] },
+        { "to": "ebroad8", "zone": 182, "marks": [[545, 383]] },
+        { "to": "ebinmid2", "zone": 181, "marks": [[323, 377]] },
+        { "to": "ebroad42", "zone": 182, "marks": [[101, 384]] }
+      ]
+    },
+    "ebinmid1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebinmid3", "zone": 181, "marks": [[306, 92]] },
+        { "to": "ebinmid2", "zone": 181, "marks": [[0, 224], [0, 159]] },
+        { "to": "ebinto3", "zone": 181, "marks": [[306, 92]] }
+      ]
+    },
+    "ebinmid2": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "ebinmid1", "zone": 181, "marks": [[480, 224], [480, 142]] },
+        { "to": "ebroad32", "zone": 182, "marks": [[271, 123]] },
+        { "to": "ebinlow1", "zone": 181, "marks": [[45, 135]] }
+      ]
+    },
+    "ebinmid3": {
+      "size": [320, 224],
+      "exits": [{ "to": "ebinmid1", "zone": 181, "marks": [[17, 125]] }]
+    },
+    "ebinto1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebinto2", "zone": 181, "marks": [[0, 224]] },
+        { "to": "rgexit2", "zone": 212, "marks": [[208, 129]] }
+      ]
+    },
+    "ebinto2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebinto3", "zone": 181, "marks": [[113, 169]] },
+        { "to": "ebinto1", "zone": 181, "marks": [[234, 224]] }
+      ]
+    },
+    "ebinto3": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebinto2", "zone": 181, "marks": [[320, 89]] },
+        { "to": "ebinmid1", "zone": 181, "marks": [[25, 127]] }
+      ]
+    },
+    "ebroad12": {
+      "size": [464, 224],
+      "exits": [
+        { "to": "ebroad6", "zone": 182, "marks": [[0, 186], [0, 138]] },
+        { "to": "ebroad22", "zone": 182, "marks": [[464, 184], [464, 136]] }
+      ]
+    },
+    "ebroad22": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebroad12", "zone": 182, "marks": [[0, 110]] },
+        { "to": "ebroad7", "zone": 182, "marks": [[320, 170]] }
+      ]
+    },
+    "ebroad32": {
+      "size": [336, 224],
+      "exits": [
+        { "to": "ebinmid2", "zone": 181, "marks": [[140, 70]] },
+        { "to": "ebroad8", "zone": 182, "marks": [[249, 224], [147, 224]] }
+      ]
+    },
+    "ebroad42": {
+      "size": [448, 320],
+      "exits": [
+        { "to": "ebroad9", "zone": 182, "marks": [[95, 35]] },
+        { "to": "ebinlow1", "zone": 181, "marks": [[383, 251]] }
+      ]
+    },
+    "ebroad6": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ebroad12", "zone": 182, "marks": [[320, 224], [188, 224]] }
+      ]
+    },
+    "ebroad7": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "ebroad22", "zone": 182, "marks": [[0, 448]] },
+        { "to": "ebroad8", "zone": 182, "marks": [[98, 3]] }
+      ]
+    },
+    "ebroad8": {
+      "size": [640, 224],
+      "exits": [
+        { "to": "ebroad32", "zone": 182, "marks": [[0, 139]] },
+        { "to": "ebroad7", "zone": 182, "marks": [[640, 224]] },
+        { "to": "ebgate4", "zone": 181, "marks": [[619, 111]] },
+        { "to": "ebinlow1", "zone": 181, "marks": [[270, 154]] }
+      ]
+    },
+    "ebroad9": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "ebroad42", "zone": 182, "marks": [[224, 448], [77, 448]] },
+        { "to": "ebgate1", "zone": 181, "marks": [[298, 164]] },
+        { "to": "ebinhi1", "zone": 181, "marks": [[189, 90]] }
+      ]
+    },
+    "eccway11": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "eccway12", "zone": 159, "marks": [[219, 109]] },
+        { "to": "ecenter1", "zone": 159, "marks": [[336, 131], [336, 195]] },
+        { "to": "eciway11", "zone": 159, "marks": [[0, 87]] },
+        { "to": "ecenc1", "zone": 162, "marks": [[0, 87]] }
+      ]
+    },
+    "eccway12": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecopen2", "zone": 159, "marks": [[183, 44], [160, 84]] },
+        { "to": "eccway21", "zone": 159, "marks": [[0, 218]] },
+        { "to": "eccway11", "zone": 159, "marks": [[336, 29], [178, 240]] },
+        { "to": "eccway41", "zone": 159, "marks": [[258, 113]] },
+        { "to": "ecenc2", "zone": 162, "marks": [[258, 113]] }
+      ]
+    },
+    "eccway13": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "eccway14", "zone": 159, "marks": [[219, 109]] },
+        { "to": "ecenter3", "zone": 159, "marks": [[336, 131], [336, 195]] },
+        { "to": "eciway13", "zone": 159, "marks": [[0, 87]] }
+      ]
+    },
+    "eccway14": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecopen2", "zone": 159, "marks": [[183, 44], [160, 84]] },
+        { "to": "eccway22", "zone": 159, "marks": [[0, 218]] },
+        { "to": "eccway13", "zone": 159, "marks": [[336, 29], [178, 240]] },
+        { "to": "eccway42", "zone": 159, "marks": [[258, 113]] }
+      ]
+    },
+    "eccway21": {
+      "size": [448, 240],
+      "exits": [
+        { "to": "ecopen3", "zone": 159, "marks": [[188, 94], [178, 138]] },
+        { "to": "ecmway1", "zone": 159, "marks": [[0, 172], [0, 240]] },
+        { "to": "eccway12", "zone": 159, "marks": [[448, 172]] },
+        { "to": "eciway12", "zone": 159, "marks": [[0, 61]] },
+        { "to": "eciway11", "zone": 159, "marks": [[448, 58]] },
+        { "to": "ecenc1", "zone": 162, "marks": [[448, 58]] }
+      ]
+    },
+    "eccway22": {
+      "size": [448, 240],
+      "exits": [
+        { "to": "ecopen3", "zone": 159, "marks": [[188, 94], [178, 138]] },
+        { "to": "ecmway1", "zone": 159, "marks": [[0, 172], [0, 240]] },
+        { "to": "eccway14", "zone": 159, "marks": [[448, 172]] },
+        { "to": "eciway13", "zone": 159, "marks": [[448, 58]] },
+        { "to": "eciway14", "zone": 159, "marks": [[0, 61]] }
+      ]
+    },
+    "eccway31": {
+      "size": [480, 240],
+      "exits": [
+        { "to": "ecopen3", "zone": 159, "marks": [[287, 100], [232, 139]] },
+        { "to": "eciway12", "zone": 159, "marks": [[480, 202]] },
+        { "to": "ecpway1", "zone": 159, "marks": [[0, 68], [0, 223]] }
+      ]
+    },
+    "eccway32": {
+      "size": [480, 240],
+      "exits": [
+        { "to": "ecopen3", "zone": 159, "marks": [[287, 100], [232, 139]] },
+        { "to": "eciway14", "zone": 159, "marks": [[480, 202]] },
+        { "to": "ecpway1", "zone": 159, "marks": [[0, 68], [0, 223]] }
+      ]
+    },
+    "eccway41": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecoway3", "zone": 159, "marks": [[336, 19], [336, 240]] },
+        { "to": "ecopen2", "zone": 159, "marks": [[184, 43], [188, 83]] },
+        { "to": "eccway12", "zone": 159, "marks": [[1, 135]] },
+        { "to": "ecenc2", "zone": 162, "marks": [[1, 135]] },
+        { "to": "ecenc3", "zone": 162, "marks": [[336, 240]] }
+      ]
+    },
+    "eccway42": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecoway3", "zone": 159, "marks": [[336, 19], [336, 240]] },
+        { "to": "eccway14", "zone": 159, "marks": [[0, 136]] },
+        { "to": "ecopen2", "zone": 159, "marks": [[184, 43], [188, 83]] }
+      ]
+    },
+    "ecenc1": { "size": [480, 240], "exits": [] },
+    "ecenc2": { "size": [480, 240], "exits": [] },
+    "ecenc3": { "size": [480, 240], "exits": [] },
+    "ecenter1": {
+      "size": [416, 352],
+      "exits": [
+        { "to": "eccway11", "zone": 159, "marks": [[202, 192], [246, 186]] },
+        { "to": "ecoway1", "zone": 159, "marks": [[0, 261], [0, 302]] },
+        { "to": "ecmall1", "zone": 159, "marks": [[416, 261]] },
+        { "to": "ecenter2", "zone": 159, "marks": [[339, 352]] }
+      ]
+    },
+    "ecenter2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ecenter3", "zone": 159, "marks": [[32, 76]] },
+        { "to": "ecenter1", "zone": 159, "marks": [[32, 76]] }
+      ]
+    },
+    "ecenter3": {
+      "size": [416, 352],
+      "exits": [
+        { "to": "eccway13", "zone": 159, "marks": [[202, 192], [246, 186]] },
+        { "to": "ecoway1", "zone": 159, "marks": [[0, 261], [0, 302]] },
+        { "to": "ecmall1", "zone": 159, "marks": [[416, 261]] },
+        { "to": "ecenter2", "zone": 159, "marks": [[339, 352]] }
+      ]
+    },
+    "eciway11": {
+      "size": [560, 240],
+      "exits": [
+        { "to": "eccway11", "zone": 159, "marks": [[560, 179]] },
+        { "to": "eccway21", "zone": 159, "marks": [[0, 179]] }
+      ]
+    },
+    "eciway12": {
+      "size": [512, 240],
+      "exits": [
+        { "to": "eccway21", "zone": 159, "marks": [[512, 181]] },
+        { "to": "eccway31", "zone": 159, "marks": [[0, 227]] }
+      ]
+    },
+    "eciway13": {
+      "size": [560, 240],
+      "exits": [
+        { "to": "eccway13", "zone": 159, "marks": [[560, 179]] },
+        { "to": "eccway22", "zone": 159, "marks": [[0, 179]] }
+      ]
+    },
+    "eciway14": {
+      "size": [512, 240],
+      "exits": [
+        { "to": "eccway22", "zone": 159, "marks": [[512, 181]] },
+        { "to": "eccway32", "zone": 159, "marks": [[0, 227]] }
+      ]
+    },
+    "ecmall1": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecoway3", "zone": 159, "marks": [[80, 83], [141, 150]] },
+        {
+          "to": "ecenter1",
+          "zone": 159,
+          "marks": [[163, 0], [123, 240], [326, 240]]
+        },
+        { "to": "ecenc3", "zone": 162, "marks": [[141, 150]] },
+        {
+          "to": "ecenter3",
+          "zone": 159,
+          "marks": [[163, 0], [123, 240], [326, 240]]
+        }
+      ]
+    },
+    "ecmview1": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecmway1", "zone": 159, "marks": [[336, 240]] },
+        { "to": "emlobby1", "zone": 167, "marks": [[128, 104]] }
+      ]
+    },
+    "ecmview2": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecmway1", "zone": 159, "marks": [[336, 240]] },
+        { "to": "emlobby1", "zone": 167, "marks": [[128, 104]] }
+      ]
+    },
+    "ecmway1": {
+      "size": [448, 240],
+      "exits": [
+        { "to": "eccway21", "zone": 159, "marks": [[263, 126]] },
+        { "to": "ecoway1", "zone": 159, "marks": [[448, 212]] },
+        { "to": "ecoway2", "zone": 159, "marks": [[0, 166]] },
+        { "to": "ecmview1", "zone": 160, "marks": [[22, 240]] },
+        { "to": "eccway22", "zone": 159, "marks": [[263, 126]] },
+        { "to": "ecmview2", "zone": 160, "marks": [[22, 240]] }
+      ]
+    },
+    "ecopen1": {
+      "size": [416, 240],
+      "exits": [
+        { "to": "ecopen2", "zone": 159, "marks": [[416, 217]] },
+        { "to": "ecopen3", "zone": 159, "marks": [[0, 191]] },
+        { "to": "ecopen4", "zone": 163, "marks": [[319, 173], [267, 172]] }
+      ]
+    },
+    "ecopen2": {
+      "size": [400, 240],
+      "exits": [
+        { "to": "eccway41", "zone": 159, "marks": [[220, 62], [362, 72]] },
+        { "to": "eccway12", "zone": 159, "marks": [[400, 228]] },
+        { "to": "ecopen1", "zone": 159, "marks": [[0, 108]] },
+        { "to": "eccway42", "zone": 159, "marks": [[220, 62], [362, 72]] },
+        { "to": "eccway14", "zone": 159, "marks": [[400, 228]] }
+      ]
+    },
+    "ecopen3": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecopen1", "zone": 159, "marks": [[336, 97]] },
+        { "to": "eccway21", "zone": 159, "marks": [[109, 240], [63, 189]] },
+        { "to": "eccway31", "zone": 159, "marks": [[95, 68], [47, 115]] },
+        { "to": "eccway22", "zone": 159, "marks": [[109, 240]] },
+        { "to": "eccway32", "zone": 159, "marks": [[95, 68]] }
+      ]
+    },
+    "ecopen4": {
+      "size": [320, 240],
+      "exits": [
+        {
+          "to": "ecopen1",
+          "zone": 159,
+          "marks": [[0, 237], [193, 240], [64, 240]]
+        }
+      ]
+    },
+    "ecoway1": {
+      "size": [560, 240],
+      "exits": [
+        { "to": "ecenter1", "zone": 159, "marks": [[560, 190]] },
+        { "to": "ecmway1", "zone": 159, "marks": [[0, 171]] },
+        { "to": "ecenter3", "zone": 159, "marks": [[560, 190]] }
+      ]
+    },
+    "ecoway2": {
+      "size": [336, 240],
+      "exits": [
+        { "to": "ecmway1", "zone": 159, "marks": [[336, 240], [336, 117]] },
+        { "to": "ecpway1", "zone": 159, "marks": [[54, 66], [30, 116]] }
+      ]
+    },
+    "ecoway3": {
+      "size": [336, 240],
+      "exits": [
+        {
+          "to": "eccway41",
+          "zone": 159,
+          "marks": [[93, 68], [159, 131], [184, 82]]
+        },
+        { "to": "ecmall1", "zone": 159, "marks": [[336, 0], [199, 240]] },
+        { "to": "eccway42", "zone": 159, "marks": [[93, 68], [159, 131]] }
+      ]
+    },
+    "ecpview1": {
+      "size": [336, 240],
+      "exits": [{ "to": "ecpway1", "zone": 159, "marks": [[336, 240]] }]
+    },
+    "ecpview2": {
+      "size": [336, 240],
+      "exits": [{ "to": "ecpway1", "zone": 159, "marks": [[336, 240]] }]
+    },
+    "ecpway1": {
+      "size": [640, 240],
+      "exits": [
+        { "to": "eccway31", "zone": 159, "marks": [[530, 85], [529, 131]] },
+        { "to": "ecoway2", "zone": 159, "marks": [[610, 0], [640, 240]] },
+        { "to": "ecpview1", "zone": 161, "marks": [[0, 143]] },
+        { "to": "eccway32", "zone": 159, "marks": [[530, 85], [529, 131]] },
+        { "to": "ecpview2", "zone": 159, "marks": [[0, 143]] }
+      ]
+    },
+    "ectake1": { "size": [480, 224], "exits": [] },
+    "ectake2": { "size": [640, 224], "exits": [] },
+    "ectake3": { "size": [688, 320], "exits": [] },
+    "edlabo1": {
+      "size": [384, 224],
+      "exits": [
+        { "to": "edmoor1", "zone": 178, "marks": [[286, 133]] },
+        { "to": "edview1", "zone": 178, "marks": [[384, 183], [100, 199]] }
+      ]
+    },
+    "edlabo1b": {
+      "size": [384, 224],
+      "exits": [
+        { "to": "edview1b", "zone": 178, "marks": [[384, 183]] },
+        { "to": "edview2", "zone": 178, "marks": [[384, 183]] }
+      ]
+    },
+    "edmoor1": {
+      "size": [320, 224],
+      "exits": [{ "to": "edlabo1", "zone": 178, "marks": [[247, 166]] }]
+    },
+    "edview1": {
+      "size": [320, 224],
+      "exits": [{ "to": "edlabo1", "zone": 178, "marks": [[153, 151]] }]
+    },
+    "edview1b": {
+      "size": [320, 224],
+      "exits": [{ "to": "edlabo1b", "zone": 178, "marks": [[153, 151]] }]
+    },
+    "edview2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "edlabo1", "zone": 178, "marks": [[145, 145]] },
+        { "marks": [[320, 170], [320, 224], [118, 224], [0, 197]] },
+        { "to": "edlabo1b", "zone": 178, "marks": [[153, 151]] }
+      ]
+    },
+    "eein1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "eeview1", "zone": 177, "marks": [[89, 224]] },
+        { "to": "eein3", "zone": 177, "marks": [[166, 170]] }
+      ]
+    },
+    "eein11": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "eeview2", "zone": 177, "marks": [[89, 224]] },
+        { "to": "eein31", "zone": 177, "marks": [[166, 170]] }
+      ]
+    },
+    "eein12": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "eeview3", "zone": 177, "marks": [[89, 224]] },
+        { "to": "eein32", "zone": 177, "marks": [[166, 170]] }
+      ]
+    },
+    "eein3": {
+      "size": [320, 224],
+      "exits": [{ "to": "eein1", "zone": 177, "marks": [[81, 224]] }]
+    },
+    "eein31": {
+      "size": [320, 224],
+      "exits": [{ "to": "eein11", "zone": 177, "marks": [[81, 224]] }]
+    },
+    "eein32": {
+      "size": [320, 224],
+      "exits": [{ "to": "eein12", "zone": 177, "marks": [[81, 224]] }]
+    },
+    "eeview1": {
+      "size": [320, 224],
+      "exits": [{ "to": "eein1", "zone": 177, "marks": [[161, 148]] }]
+    },
+    "eeview2": {
+      "size": [320, 224],
+      "exits": [{ "to": "eein11", "zone": 177, "marks": [[161, 148]] }]
+    },
+    "eeview3": {
+      "size": [320, 224],
+      "exits": [{ "to": "eein12", "zone": 177, "marks": [[161, 148]] }]
+    },
+    "efenter1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "sspack1", "zone": 173, "marks": [[160, 10]] },
+        { "to": "efview1", "zone": 173, "marks": [[205, 224], [116, 224]] }
+      ]
+    },
+    "efenter2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "sspack1", "zone": 173, "marks": [[160, 10]] },
+        { "to": "efview2", "zone": 173, "marks": [[205, 224], [116, 224]] }
+      ]
+    },
+    "efpod1": {
+      "size": [320, 320],
+      "exits": [{ "to": "sspack1", "zone": 173, "marks": [[153, 320]] }]
+    },
+    "efview1": {
+      "size": [320, 224],
+      "exits": [{ "to": "efenter1", "zone": 173, "marks": [[139, 135]] }]
+    },
+    "efview2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "efenter2", "zone": 173, "marks": [[139, 135]] },
+        { "marks": [[0, 195], [94, 224], [301, 224]] }
+      ]
+    },
+    "elroad1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "elwall1", "zone": 157, "marks": [[121, 142]] },
+        { "to": "elroad3", "zone": 157, "marks": [[0, 224], [174, 224]] }
+      ]
+    },
+    "elroad2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "elroad3", "zone": 157, "marks": [[118, 69], [320, 33]] },
+        { "to": "elview2", "zone": 157, "marks": [[88, 224]] }
+      ]
+    },
+    "elroad3": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "elroad1", "zone": 157, "marks": [[473, 0], [0, 0]] },
+        { "to": "elroad2", "zone": 157, "marks": [[97, 224], [0, 214]] }
+      ]
+    },
+    "elstop1": {
+      "size": [400, 288],
+      "exits": [
+        { "to": "elwall1", "zone": 157, "marks": [[354, 288], [400, 288]] },
+        { "to": "elwall2", "zone": 157, "marks": [[400, 84]] }
+      ]
+    },
+    "elview1": { "size": [368, 272], "exits": [] },
+    "elview2": {
+      "size": [368, 272],
+      "exits": [
+        { "to": "elroad2", "zone": 157, "marks": [[203, 152]] },
+        { "marks": [[279, 272]] }
+      ]
+    },
+    "elwall1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "elwall4", "zone": 157, "marks": [[320, 218]] },
+        { "to": "elstop1", "zone": 157, "marks": [[0, 213]] },
+        { "to": "elroad1", "zone": 157, "marks": [[176, 224], [104, 224]] }
+      ]
+    },
+    "elwall2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ewpanel1", "zone": 158, "marks": [[160, 38]] },
+        { "to": "elwall3", "zone": 157, "marks": [[320, 219]] },
+        { "to": "elstop1", "zone": 157, "marks": [[0, 216]] }
+      ]
+    },
+    "elwall3": {
+      "size": [320, 224],
+      "exits": [{ "to": "elwall2", "zone": 157, "marks": [[0, 169]] }]
+    },
+    "elwall4": {
+      "size": [320, 224],
+      "exits": [{ "to": "elwall1", "zone": 157, "marks": [[0, 168]] }]
+    },
+    "embind1": { "size": [320, 288], "exits": [] },
+    "emlabo1": {
+      "size": [352, 272],
+      "exits": [
+        { "to": "emlobby2", "zone": 167, "marks": [[177, 272]] },
+        { "to": "embind1", "zone": 160, "marks": [[173, 163]] },
+        { "to": "emlobby4", "zone": 167, "marks": [[177, 272]] }
+      ]
+    },
+    "emlabo2": { "size": [320, 224], "exits": [] },
+    "emlobby1": {
+      "size": [416, 320],
+      "exits": [
+        { "to": "ecmview2", "zone": 160, "marks": [[194, 320]] },
+        { "to": "ecmview1", "zone": 160, "marks": [[194, 320]] }
+      ]
+    },
+    "emlobby3": { "size": [416, 320], "exits": [] },
+    "emlobby2": {
+      "size": [320, 224],
+      "exits": [{ "to": "emlabo1", "zone": 168, "marks": [[144, 124]] }]
+    },
+    "emlobby4": {
+      "size": [320, 224],
+      "exits": [{ "to": "emlabo1", "zone": 168, "marks": [[144, 124]] }]
+    },
+    "ephall1": {
+      "size": [320, 224],
+      "exits": [{ "to": "ephall2", "zone": 164, "marks": [[0, 224]] }]
+    },
+    "ephall2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "epmeet1", "zone": 164, "marks": [[161, 83]] },
+        { "to": "ephall1", "zone": 164, "marks": [[320, 186]] },
+        { "to": "eproad1", "zone": 165, "marks": [[0, 195]] }
+      ]
+    },
+    "epmeet1": {
+      "size": [352, 240],
+      "exits": [{ "to": "ephall2", "zone": 164, "marks": [[138, 240]] }]
+    },
+    "eproad1": {
+      "size": [480, 224],
+      "exits": [
+        { "to": "ephall2", "zone": 164, "marks": [[480, 160]] },
+        { "to": "eproad2", "zone": 165, "marks": [[0, 100]] }
+      ]
+    },
+    "eproad2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "epwork1", "zone": 166, "marks": [[101, 145]] },
+        { "to": "eproad1", "zone": 165, "marks": [[213, 224]] }
+      ]
+    },
+    "epwork1": {
+      "size": [480, 272],
+      "exits": [
+        { "to": "eproad2", "zone": 165, "marks": [[350, 272]] },
+        { "to": "epwork3", "zone": 166, "marks": [[254, 215]] }
+      ]
+    },
+    "epwork2": {
+      "size": [448, 272],
+      "exits": [{ "to": "eproad2", "zone": 165, "marks": [[318, 164]] }]
+    },
+    "epwork3": { "size": [448, 272], "exits": [] },
+    "escont1": { "size": [320, 224], "exits": [] },
+    "escouse1": {
+      "size": [432, 320],
+      "exits": [
+        { "to": "esview1", "zone": 170, "marks": [[379, 218]] },
+        { "to": "esfreez1", "zone": 172, "marks": [[8, 248]] }
+      ]
+    },
+    "escouse2": {
+      "size": [432, 320],
+      "exits": [
+        { "to": "esview2", "zone": 170, "marks": [[379, 218]] },
+        { "to": "esfreez1", "zone": 172, "marks": [[8, 248]] }
+      ]
+    },
+    "esform1": { "size": [320, 224], "exits": [] },
+    "esfreez1": {
+      "size": [432, 320],
+      "exits": [{ "to": "esform1", "zone": 170, "marks": [[212, 267]] }]
+    },
+    "esview1": {
+      "size": [480, 336],
+      "exits": [{ "to": "escouse1", "zone": 171, "marks": [[184, 237]] }]
+    },
+    "esview2": {
+      "size": [480, 336],
+      "exits": [
+        { "to": "escouse2", "zone": 171, "marks": [[184, 237]] },
+        { "marks": [[410, 336], [338, 336], [250, 336]] }
+      ]
+    },
+    "etsta1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "fhrail2", "zone": 155, "marks": [[75, 224], [320, 224]] }
+      ]
+    },
+    "etsta2": {
+      "size": [320, 224],
+      "exits": [
+        { "marks": [[197, 160]] },
+        { "to": "fhrail2", "zone": 155, "marks": [[75, 224], [320, 224]] }
+      ]
+    },
+    "ewbrdg1": { "size": [320, 224], "exits": [] },
+    "ewdoor1": {
+      "size": [320, 224],
+      "exits": [{ "to": "ewpanel2", "zone": 158, "marks": [[168, 224]] }]
+    },
+    "ewele1": { "size": [960, 272], "exits": [] },
+    "ewele2": { "size": [320, 272], "exits": [] },
+    "ewele3": {
+      "size": [320, 224],
+      "exits": [{ "to": "ewbrdg1", "zone": 158, "marks": [[159, 146]] }]
+    },
+    "ewpanel1": {
+      "size": [320, 480],
+      "exits": [
+        { "to": "elwall2", "zone": 157, "marks": [[0, 480]] },
+        { "to": "ewpanel2", "zone": 158, "marks": [[320, 10]] }
+      ]
+    },
+    "ewpanel2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ewdoor1", "zone": 158, "marks": [[282, 87]] },
+        { "to": "ewpanel1", "zone": 158, "marks": [[51, 224]] }
+      ]
+    },
+    "ffbrdg1": {
+      "size": [320, 512],
+      "exits": [
+        { "to": "ffhole1", "zone": 228, "marks": [[150, 512]] },
+        { "to": "fehall1", "zone": 229, "marks": [[161, 284], [162, 187]] }
+      ]
+    },
+    "ffhill1": {
+      "size": [448, 224],
+      "exits": [{ "to": "ffseed1", "zone": 228, "marks": [[161, 146]] }]
+    },
+    "ffhole1": {
+      "size": [320, 544],
+      "exits": [
+        { "to": "ffbrdg1", "zone": 248, "marks": [[228, 0]] },
+        { "to": "ffseed1", "zone": 228, "marks": [[60, 544]] },
+        { "marks": [[281, 120], [126, 73], [92, 130], [47, 218]] }
+      ]
+    },
+    "ffseed1": {
+      "size": [320, 464],
+      "exits": [
+        {
+          "to": "ffhill1",
+          "zone": 228,
+          "marks": [[257, 464], [178, 464], [92, 464]]
+        },
+        { "to": "ffhole1", "zone": 228, "marks": [[176, 88]] }
+      ]
+    },
+    "fhrail2": { "size": [816, 224], "exits": [] },
+    "fhrail3": { "size": [320, 224], "exits": [] },
+    "gdsand1": { "size": [480, 320], "exits": [] },
+    "gdsand2": { "size": [320, 320], "exits": [] },
+    "rgair1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rgair3", "zone": 213, "marks": [[263, 224]] },
+        { "to": "rgroad3", "zone": 210, "marks": [[89, 102]] }
+      ]
+    },
+    "rgair2": {
+      "size": [320, 224],
+      "exits": [{ "to": "rgroad31", "zone": 210, "marks": [[84, 91]] }]
+    },
+    "rgair3": {
+      "size": [320, 224],
+      "exits": [{ "to": "rgair1", "zone": 213, "marks": [[101, 205]] }]
+    },
+    "rgcock1": { "size": [336, 992], "exits": [] },
+    "rgcock3": { "size": [320, 256], "exits": [] },
+    "rgexit1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rgroad1", "zone": 210, "marks": [[0, 224]] },
+        { "to": "rgroad2", "zone": 210, "marks": [[320, 181]] }
+      ]
+    },
+    "rgexit2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rgroad11", "zone": 210, "marks": [[0, 222]] },
+        { "to": "rgroad21", "zone": 210, "marks": [[320, 179]] },
+        { "to": "ebinto1", "zone": 181, "marks": [[120, 92]] },
+        { "to": "ecpview2", "zone": 159, "marks": [[120, 92]] },
+        { "to": "fhparar1", "zone": 148, "marks": [[120, 92]] },
+        { "to": "eaplane1", "zone": 180, "marks": [[120, 92]] },
+        { "to": "sdisle1", "zone": 215, "marks": [[120, 92]] }
+      ]
+    },
+    "rgguest2": {
+      "size": [320, 272],
+      "exits": [
+        {
+          "to": "rgroad1",
+          "zone": 210,
+          "marks": [[312, 261], [0, 244], [111, 272]]
+        }
+      ]
+    },
+    "rgguest3": {
+      "size": [320, 976],
+      "exits": [
+        {
+          "to": "rgroad11",
+          "zone": 210,
+          "marks": [[312, 261], [0, 244], [111, 278]]
+        }
+      ]
+    },
+    "rghang1": {
+      "size": [384, 224],
+      "exits": [
+        { "to": "rgroad2", "zone": 210, "marks": [[148, 155]] },
+        { "to": "rghang2", "zone": 211, "marks": [[230, 154]] },
+        { "to": "rgroad3", "zone": 210, "marks": [[257, 83]] }
+      ]
+    },
+    "rghang11": {
+      "size": [384, 224],
+      "exits": [
+        { "to": "rgroad21", "zone": 210, "marks": [[148, 155]] },
+        { "to": "rghang2", "zone": 211, "marks": [[230, 154]] },
+        { "to": "rgroad31", "zone": 210, "marks": [[257, 83]] }
+      ]
+    },
+    "rghang2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rghang1", "zone": 211, "marks": [[164, 224]] },
+        { "to": "rghang11", "zone": 211, "marks": [[164, 224]] }
+      ]
+    },
+    "rgroad1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rgroad3", "zone": 210, "marks": [[116, 224]] },
+        { "to": "rgguest2", "zone": 209, "marks": [[111, 166]] },
+        { "to": "rgexit1", "zone": 212, "marks": [[272, 174]] }
+      ]
+    },
+    "rgroad11": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rgroad31", "zone": 210, "marks": [[116, 224]] },
+        { "to": "rgexit2", "zone": 212, "marks": [[272, 174]] },
+        { "to": "rgguest4", "zone": 209, "marks": [[111, 167]] },
+        { "to": "rgguest1", "zone": 209, "marks": [[111, 167]] }
+      ]
+    },
+    "rgroad2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rghang1", "zone": 211, "marks": [[61, 224]] },
+        { "to": "rgexit1", "zone": 212, "marks": [[12, 184]] }
+      ]
+    },
+    "rgroad21": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "rghang11", "zone": 211, "marks": [[61, 224]] },
+        { "to": "rgexit2", "zone": 212, "marks": [[12, 184]] }
+      ]
+    },
+    "rgroad3": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "rgair1", "zone": 213, "marks": [[320, 448]] },
+        { "to": "rghang1", "zone": 211, "marks": [[320, 274]] },
+        { "to": "rgroad1", "zone": 210, "marks": [[110, 152]] }
+      ]
+    },
+    "rgroad31": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "rgair2", "zone": 213, "marks": [[320, 448]] },
+        { "to": "rghang11", "zone": 211, "marks": [[320, 274]] },
+        { "to": "rgroad11", "zone": 210, "marks": [[110, 152]] }
+      ]
+    },
+    "sdcore1": {
+      "size": [416, 272],
+      "exits": [
+        { "to": "sdisle1", "zone": 215, "marks": [[0, 191], [332, 199]] },
+        { "to": "sdcore2", "zone": 216, "marks": [[332, 199]] }
+      ]
+    },
+    "sdcore2": {
+      "size": [400, 288],
+      "exits": [{ "to": "sdisle1", "zone": 215, "marks": [[1, 221], [7, 287]] }]
+    },
+    "sdisle1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "sdcore1", "zone": 216, "marks": [[282, 187]] },
+        { "to": "sdcore2", "zone": 216, "marks": [[282, 187]] }
+      ]
+    },
+    "ssadel1": { "size": [320, 224], "exits": [] },
+    "ssadel2": { "size": [768, 224], "exits": [] },
+    "ssblock1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ssroad1", "zone": 223, "marks": [[116, 106], [0, 96]] }
+      ]
+    },
+    "sscont1": {
+      "size": [384, 288],
+      "exits": [
+        { "to": "sscont2", "zone": 219, "marks": [[380, 205]] },
+        { "to": "ssroad2", "zone": 223, "marks": [[139, 288]] }
+      ]
+    },
+    "sscont2": {
+      "size": [320, 224],
+      "exits": [{ "to": "sscont1", "zone": 219, "marks": [[0, 174]] }]
+    },
+    "ssdock1": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "ssblock1", "zone": 222, "marks": [[235, 316]] },
+        {
+          "to": "sslock1",
+          "zone": 224,
+          "marks": [[0, 448], [0, 144], [276, 448], [171, 448]]
+        }
+      ]
+    },
+    "sselone1": {
+      "size": [352, 256],
+      "exits": [{ "to": "ssroad3", "zone": 223, "marks": [[177, 156]] }]
+    },
+    "sslock1": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "ssroad3", "zone": 223, "marks": [[392, 185]] },
+        { "to": "ssdock1", "zone": 222, "marks": [[61, 119]] }
+      ]
+    },
+    "ssmedi1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "ssmedi2", "zone": 220, "marks": [[193, 94]] },
+        { "to": "ssroad1", "zone": 223, "marks": [[320, 132]] }
+      ]
+    },
+    "ssmedi2": {
+      "size": [352, 384],
+      "exits": [{ "to": "ssmedi1", "zone": 220, "marks": [[178, 384]] }]
+    },
+    "sspack1": {
+      "size": [320, 384],
+      "exits": [
+        { "to": "efpod1", "zone": 173, "marks": [[0, 162]] },
+        { "to": "efenter2", "zone": 173, "marks": [[143, 384]] }
+      ]
+    },
+    "sspod1": {
+      "size": [320, 224],
+      "exits": [{ "to": "sspod2", "zone": 221, "marks": [[320, 165]] }]
+    },
+    "sspod2": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "sspod1", "zone": 221, "marks": [[26, 224]] },
+        { "to": "gdsand1", "zone": 136, "marks": [[154, 92]] }
+      ]
+    },
+    "sspod3": { "size": [320, 448], "exits": [] },
+    "ssroad1": {
+      "size": [352, 256],
+      "exits": [
+        { "to": "ssroad2", "zone": 223, "marks": [[303, 208]] },
+        { "to": "ssblock1", "zone": 222, "marks": [[0, 216]] },
+        { "to": "ssmedi1", "zone": 220, "marks": [[39, 209]] }
+      ]
+    },
+    "ssroad2": {
+      "size": [320, 352],
+      "exits": [
+        { "to": "sscont1", "zone": 219, "marks": [[115, 72]] },
+        { "to": "ssroad1", "zone": 223, "marks": [[313, 302]] },
+        { "to": "ssroad3", "zone": 223, "marks": [[224, 352]] },
+        { "to": "ssmedi2", "zone": 220, "marks": [[114, 144]] }
+      ]
+    },
+    "ssroad3": {
+      "size": [352, 384],
+      "exits": [
+        { "to": "ssroad2", "zone": 223, "marks": [[85, 0]] },
+        { "to": "sselone1", "zone": 225, "marks": [[273, 274]] },
+        { "to": "sslock1", "zone": 224, "marks": [[263, 40]] }
+      ]
+    },
+    "ssspace1": { "size": [320, 224], "exits": [] },
+    "ssspace2": { "size": [384, 288], "exits": [] },
+    "ssspace3": { "size": [384, 288], "exits": [] },
+    "rgcock4": { "size": [352, 256], "exits": [] },
+    "rgcock5": { "size": [352, 256], "exits": [] },
+    "bgmon_3": {
+      "size": [512, 128],
+      "exits": [{ "to": "bgryo1_1", "zone": 72, "marks": [[512, 118]] }]
+    },
+    "fe2f1": {
+      "size": [960, 224],
+      "exits": [
+        { "to": "ferrst1", "zone": 235, "marks": [[960, 215]] },
+        { "to": "felrele1", "zone": 234, "marks": [[0, 215]] }
+      ]
+    },
+    "feart1f1": {
+      "size": [448, 224],
+      "exits": [
+        { "to": "ferfst1", "zone": 235, "marks": [[285, 224], [200, 224]] },
+        { "to": "ferrst1", "zone": 235, "marks": [[177, 174]] },
+        { "to": "feart1f2", "zone": 238, "marks": [[374, 97]] },
+        { "to": "fepic1", "zone": 238, "marks": [[66, 200]] },
+        { "to": "fepic3", "zone": 238, "marks": [[149, 179], [392, 221]] },
+        { "to": "fepic2", "zone": 238, "marks": [[220, 178], [263, 179]] }
+      ]
+    },
+    "feart1f2": {
+      "size": [400, 224],
+      "exits": [
+        { "to": "feart2f1", "zone": 238, "marks": [[246, 133], [1, 138]] },
+        { "to": "feart1f1", "zone": 238, "marks": [[187, 224]] },
+        { "to": "fepic2", "zone": 238, "marks": [[23, 138]] },
+        { "to": "fepic3", "zone": 238, "marks": [[144, 145], [216, 148]] }
+      ]
+    },
+    "feart2f1": {
+      "size": [576, 320],
+      "exits": [
+        { "to": "feart1f2", "zone": 238, "marks": [[400, 86], [506, 167]] },
+        {
+          "to": "fepic2",
+          "zone": 238,
+          "marks": [[470, 246], [221, 65], [304, 65]]
+        },
+        { "to": "fepic3", "zone": 238, "marks": [[255, 65], [350, 67]] }
+      ]
+    },
+    "febarac1": {
+      "size": [320, 240],
+      "exits": [{ "to": "fegate1", "zone": 239, "marks": [[48, 240]] }]
+    },
+    "febrdg1": {
+      "size": [352, 352],
+      "exits": [
+        { "to": "feclock1", "zone": 245, "marks": [[146, 48]] },
+        { "to": "fewor1", "zone": 244, "marks": [[22, 352]] }
+      ]
+    },
+    "feclock1": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "febrdg1", "zone": 245, "marks": [[0, 372]] },
+        { "to": "feclock6", "zone": 245, "marks": [[261, 121]] }
+      ]
+    },
+    "feclock2": {
+      "size": [320, 320],
+      "exits": [
+        { "to": "feclock6", "zone": 245, "marks": [[130, 182]] },
+        { "to": "feclock3", "zone": 245, "marks": [[282, 123]] },
+        { "to": "feclock4", "zone": 245, "marks": [[320, 116]] }
+      ]
+    },
+    "feclock3": {
+      "size": [352, 224],
+      "exits": [{ "to": "feclock2", "zone": 245, "marks": [[0, 164]] }]
+    },
+    "feclock4": {
+      "size": [320, 320],
+      "exits": [
+        { "to": "feclock2", "zone": 245, "marks": [[44, 90]] },
+        { "to": "feclock5", "zone": 245, "marks": [[195, 286]] }
+      ]
+    },
+    "feclock5": {
+      "size": [368, 480],
+      "exits": [{ "to": "feclock4", "zone": 245, "marks": [[361, 97]] }]
+    },
+    "feclock6": {
+      "size": [352, 448],
+      "exits": [
+        { "to": "feclock2", "zone": 245, "marks": [[128, 21]] },
+        { "to": "feclock1", "zone": 245, "marks": [[106, 422]] }
+      ]
+    },
+    "fegate1": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "ferrst1", "zone": 235, "marks": [[0, 148]] },
+        { "to": "febarac1", "zone": 240, "marks": [[352, 127]] },
+        { "to": "fejail1", "zone": 241, "marks": [[63, 145]] }
+      ]
+    },
+    "fehall1": {
+      "size": [576, 448],
+      "exits": [
+        { "to": "ferfst1", "zone": 235, "marks": [[576, 209]] },
+        {
+          "to": "fehall2",
+          "zone": 229,
+          "marks": [[368, 104], [200, 123], [266, 148]]
+        },
+        { "to": "felfst1", "zone": 235, "marks": [[31, 153]] },
+        { "to": "fein1", "zone": 233, "marks": [[78, 260]] },
+        { "to": "ffbrdg1", "zone": 248, "marks": [[451, 448], [219, 448]] }
+      ]
+    },
+    "fehall2": {
+      "size": [496, 368],
+      "exits": [
+        {
+          "to": "fehall1",
+          "zone": 229,
+          "marks": [[241, 368], [122, 368], [196, 368], [0, 272], [496, 215]]
+        },
+        { "to": "feopen2", "zone": 230, "marks": [[255, 199]] }
+      ]
+    },
+    "fein1": {
+      "size": [320, 672],
+      "exits": [
+        { "to": "fehall1", "zone": 229, "marks": [[285, 516]] },
+        { "to": "feopen1", "zone": 230, "marks": [[268, 148]] }
+      ]
+    },
+    "fejail1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "fewater3", "zone": 242, "marks": [[11, 161]] },
+        { "to": "fegate1", "zone": 239, "marks": [[295, 168]] }
+      ]
+    },
+    "felast1": {
+      "size": [320, 224],
+      "exits": [{ "to": "feroad2", "zone": 246, "marks": [[0, 224]] }]
+    },
+    "felfst1": {
+      "size": [400, 416],
+      "exits": [
+        { "to": "feout1", "zone": 233, "marks": [[226, 122]] },
+        { "to": "fehall1", "zone": 229, "marks": [[400, 293]] }
+      ]
+    },
+    "felrele1": {
+      "size": [320, 368],
+      "exits": [
+        { "to": "fe2f1", "zone": 233, "marks": [[320, 188]] },
+        { "to": "feware1", "zone": 237, "marks": [[14, 127]] },
+        { "to": "feout1", "zone": 233, "marks": [[36, 368]] },
+        { "to": "fehall1", "zone": 229, "marks": [[204, 127]] },
+        { "to": "felfst1", "zone": 235, "marks": [[204, 127]] },
+        { "to": "ferrst1", "zone": 235, "marks": [[204, 127]] },
+        { "to": "ferfst1", "zone": 235, "marks": [[204, 127]] },
+        { "to": "feyard1", "zone": 243, "marks": [[204, 127]] },
+        { "to": "feopen1", "zone": 230, "marks": [[204, 127]] }
+      ]
+    },
+    "feopen1": {
+      "size": [432, 224],
+      "exits": [
+        { "to": "fein1", "zone": 233, "marks": [[9, 184]] },
+        { "to": "feyard1", "zone": 243, "marks": [[199, 180]] },
+        { "to": "fewine1", "zone": 232, "marks": [[259, 201]] }
+      ]
+    },
+    "feopen2": {
+      "size": [400, 368],
+      "exits": [
+        { "to": "feteras1", "zone": 231, "marks": [[302, 222]] },
+        { "to": "fehall2", "zone": 229, "marks": [[0, 368]] },
+        { "to": "feopen1", "zone": 230, "marks": [[303, 285], [162, 278]] }
+      ]
+    },
+    "feout1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "felrele1", "zone": 234, "marks": [[142, 124]] },
+        { "to": "fetre1", "zone": 236, "marks": [[80, 175]] },
+        { "to": "felfst1", "zone": 235, "marks": [[297, 224]] }
+      ]
+    },
+    "fepic1": { "size": [320, 224], "exits": [] },
+    "fepic2": { "size": [320, 224], "exits": [] },
+    "fepic3": { "size": [320, 224], "exits": [] },
+    "ferfst1": {
+      "size": [320, 336],
+      "exits": [
+        { "to": "feart1f1", "zone": 238, "marks": [[144, 260]] },
+        { "to": "fehall1", "zone": 229, "marks": [[0, 170]] }
+      ]
+    },
+    "feroad1": {
+      "size": [432, 224],
+      "exits": [{ "to": "felast1", "zone": 246, "marks": [[124, 118]] }]
+    },
+    "feroad2": { "size": [320, 224], "exits": [] },
+    "ferrst1": {
+      "size": [400, 384],
+      "exits": [
+        { "to": "fegate1", "zone": 239, "marks": [[225, 267]] },
+        { "to": "feart1f1", "zone": 238, "marks": [[56, 384]] },
+        { "to": "fe2f1", "zone": 233, "marks": [[52, 166]] }
+      ]
+    },
+    "feteras1": {
+      "size": [352, 224],
+      "exits": [{ "to": "feopen2", "zone": 230, "marks": [[0, 224]] }]
+    },
+    "fetre1": {
+      "size": [320, 224],
+      "exits": [{ "to": "feout1", "zone": 233, "marks": [[228, 224]] }]
+    },
+    "feware1": {
+      "size": [432, 224],
+      "exits": [{ "to": "felrele1", "zone": 234, "marks": [[391, 169]] }]
+    },
+    "fewater1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "feyard1", "zone": 243, "marks": [[23, 92]] },
+        { "to": "fewater2", "zone": 242, "marks": [[298, 163]] }
+      ]
+    },
+    "fewater2": {
+      "size": [416, 288],
+      "exits": [
+        { "to": "fewater1", "zone": 233, "marks": [[51, 288]] },
+        { "to": "fewater3", "zone": 242, "marks": [[401, 288]] }
+      ]
+    },
+    "fewater3": {
+      "size": [352, 224],
+      "exits": [
+        { "to": "fewater2", "zone": 242, "marks": [[0, 139]] },
+        { "to": "fejail1", "zone": 241, "marks": [[191, 212]] }
+      ]
+    },
+    "fewine1": {
+      "size": [384, 608],
+      "exits": [{ "to": "feopen1", "zone": 230, "marks": [[384, 27]] }]
+    },
+    "fewor1": {
+      "size": [480, 288],
+      "exits": [
+        { "to": "feyard1", "zone": 243, "marks": [[186, 288], [0, 288]] },
+        { "to": "fewor2", "zone": 244, "marks": [[268, 233], [199, 232]] },
+        { "to": "febrdg1", "zone": 245, "marks": [[411, 147]] }
+      ]
+    },
+    "fewor2": {
+      "size": [320, 448],
+      "exits": [
+        { "to": "fewor1", "zone": 244, "marks": [[0, 430], [320, 448]] }
+      ]
+    },
+    "feyard1": {
+      "size": [320, 224],
+      "exits": [
+        { "to": "feopen1", "zone": 230, "marks": [[320, 224]] },
+        { "to": "fewater1", "zone": 233, "marks": [[320, 112]] },
+        { "to": "fewor1", "zone": 244, "marks": [[152, 102]] }
+      ]
+    },
+    "ehenter4": { "size": [320, 224], "exits": [] }
   },
   "regions": [
     {
-      "id": 0,
-      "cells": [273],
-      "center": [1120, 544],
+      "id": 9,
+      "cells": [48, 49, 50, 51, 81],
+      "center": [1136, 110],
       "enemies": {
-        "bite-bug": ["plain"]
+        "mesmerize": ["snow", "plain", "slope"],
+        "snow-lion": ["snow", "beach", "slope"],
+        "forbidden": ["plain"],
+        "ochu": ["plain"],
+        "fastitocalon": ["beach"],
+        "fastitocalon-f": ["beach"],
+        "adamantoise": ["beach"],
+        "gayla": ["slope"],
+        "blue-dragon": ["slope"]
       }
+    },
+    {
+      "id": 17,
+      "cells": [79, 80, 111],
+      "center": [1019, 178],
+      "enemies": {
+        "mesmerize": ["snow"],
+        "snow-lion": ["snow"],
+        "gayla": ["snow"],
+        "forbidden": ["snow", "slope"]
+      }
+    },
+    {
+      "id": 8,
+      "cells": [
+        87, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 144, 145, 146,
+        147, 148, 149, 150, 151, 152, 153, 176, 177, 178, 179, 180, 181, 182,
+        183, 184, 185, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 246,
+        247, 248
+      ],
+      "center": [1364, 328],
+      "enemies": {
+        "mesmerize": ["snow", "plain", "forest", "slope"],
+        "snow-lion": ["snow", "forest"],
+        "bite-bug": ["snow", "plain", "forest", "slope", "rock"],
+        "gayla": ["snow", "plain", "forest", "slope"],
+        "blue-dragon": ["forest", "rock"],
+        "ochu": ["forest"],
+        "fastitocalon": ["beach"],
+        "fastitocalon-f": ["beach"]
+      }
+    },
+    {
+      "id": 11,
+      "cells": [
+        155, 186, 187, 218, 219, 220, 249, 250, 251, 252, 253, 278, 279, 280,
+        281, 282, 283, 284, 285, 310, 311, 312, 313, 314, 315, 316, 317, 349
+      ],
+      "center": [1690, 524],
+      "enemies": {
+        "fastitocalon": ["beach"],
+        "fastitocalon-f": ["beach"],
+        "glacial-eye": ["plain", "slope"],
+        "bite-bug": ["plain", "slope"],
+        "gayla": ["plain", "slope"],
+        "mesmerize": ["slope", "forest"],
+        "cockatrice": ["rock", "forest"],
+        "hexadragon": ["rock", "forest"],
+        "caterchipillar": ["forest"],
+        "forbidden": ["forest"],
+        "malboro": ["forest"]
+      }
+    },
+    {
+      "id": 1,
+      "cells": [168, 169, 170, 171, 172, 173, 204, 205, 235, 236, 237, 238],
+      "center": [795, 418],
+      "enemies": {
+        "geezard": ["plain", "rock", "slope", "track"],
+        "anacondaur": ["forest", "rock", "slope"],
+        "wendigo": ["forest"],
+        "funguar": ["forest"],
+        "fastitocalon-f": ["beach"],
+        "adamantoise": ["beach"]
+      }
+    },
+    {
+      "id": 18,
+      "cells": [188],
+      "center": [1817, 353],
+      "enemies": {
+        "tri-face": ["plain"],
+        "ochu": ["plain"],
+        "chimera": ["plain"],
+        "malboro": ["plain", "forest"],
+        "cockatrice": ["rock", "forest"],
+        "hexadragon": ["rock", "forest"],
+        "mesmerize": ["forest"],
+        "caterchipillar": ["forest"],
+        "forbidden": ["forest"]
+      }
+    },
+    {
+      "id": 4,
+      "cells": [231, 232, 233, 263, 264, 265, 296],
+      "center": [557, 551],
+      "enemies": {
+        "thrustaevis": ["plain", "rock", "slope"],
+        "geezard": ["plain", "rock", "slope", "track"],
+        "belhelmel": ["plain", "rock"],
+        "blood-soul": ["plain"],
+        "wendigo": ["plain"],
+        "fastitocalon": ["desert", "beach"],
+        "fastitocalon-f": ["desert", "beach"],
+        "abyss-worm": ["desert"],
+        "chimera": ["desert"],
+        "funguar": ["slope"]
+      }
+    },
+    {
+      "id": 19,
+      "cells": [
+        234, 262, 266, 292, 293, 294, 295, 297, 298, 324, 325, 326, 327, 328,
+        329, 330, 360, 361, 362
+      ],
+      "center": [550, 652],
+      "enemies": {
+        "thrustaevis": ["plain", "rock", "slope"],
+        "geezard": ["plain", "slope", "track"],
+        "funguar": ["plain"],
+        "belhelmel": ["plain"],
+        "blood-soul": ["plain"],
+        "fastitocalon": ["desert"],
+        "fastitocalon-f": ["desert", "beach"],
+        "abyss-worm": ["desert"],
+        "chimera": ["desert"],
+        "wendigo": ["rock"]
+      }
+    },
+    {
+      "id": 0,
+      "cells": [
+        241, 242, 243, 244, 272, 273, 274, 275, 276, 304, 305, 306, 307
+      ],
+      "center": [1187, 534],
+      "enemies": {
+        "glacial-eye": ["plain", "slope", "forest"],
+        "bite-bug": ["plain", "forest", "track"],
+        "caterchipillar": ["forest"],
+        "t-rexaur": ["forest"],
+        "fastitocalon-f": ["beach"]
+      }
+    },
+    {
+      "id": 3,
+      "cells": [267],
+      "center": [739, 549],
+      "enemies": {
+        "blood-soul": ["plain", "slope", "track"],
+        "thrustaevis": ["plain", "rock", "slope"],
+        "geezard": ["plain"],
+        "belhelmel": ["plain"],
+        "grendel": ["forest"]
+      }
+    },
+    {
+      "id": 2,
+      "cells": [
+        268, 269, 299, 300, 301, 302, 331, 332, 333, 334, 363, 364, 365, 366,
+        367, 398, 399
+      ],
+      "center": [826, 660],
+      "enemies": {
+        "thrustaevis": ["plain", "rock", "slope", "track"],
+        "geezard": ["plain", "slope"],
+        "funguar": ["plain", "forest"],
+        "anacondaur": ["forest"],
+        "cockatrice": ["forest"],
+        "wendigo": ["forest", "rock"],
+        "ochu": ["forest"],
+        "fastitocalon-f": ["beach"]
+      }
+    },
+    {
+      "id": 10,
+      "cells": [
+        342, 343, 344, 345, 346, 347, 348, 373, 374, 375, 376, 377, 378, 379,
+        380, 405, 406, 407, 408, 409, 410, 411, 412, 437, 438, 439, 440, 441,
+        442, 443, 444, 469, 470, 471, 472, 473, 474, 475, 476, 501, 502, 503,
+        504, 505, 506, 507
+      ],
+      "center": [1598, 814],
+      "enemies": {
+        "cockatrice": ["rock"],
+        "forbidden": ["rock"],
+        "ruby-dragon": ["rock"],
+        "glacial-eye": ["city", "slope"],
+        "bite-bug": ["city", "slope"],
+        "gayla": ["city", "slope"],
+        "mesmerize": ["plain", "slope"],
+        "malboro": ["plain", "slope"],
+        "caterchipillar": ["slope"],
+        "hexadragon": ["slope"]
+      },
+      "later": {
+        "cockatrice": ["rock"],
+        "forbidden": ["rock"],
+        "ruby-dragon": ["rock"],
+        "turtapod": ["city", "slope"],
+        "iron-giant": ["city", "plain", "slope"],
+        "torama": ["city", "plain", "slope"],
+        "imp": ["city", "plain", "slope"],
+        "elnoyle": ["city"],
+        "behemoth": ["plain", "slope"]
+      }
+    },
+    {
+      "id": 15,
+      "cells": [354, 355, 386, 387],
+      "center": [199, 748],
+      "enemies": {
+        "hexadragon": ["plain"],
+        "blue-dragon": ["plain"],
+        "malboro": ["plain", "slope", "rock"],
+        "t-rexaur": ["plain"],
+        "ruby-dragon": ["plain"],
+        "grendel": ["plain", "slope", "rock"]
+      }
+    },
+    {
+      "id": 6,
+      "cells": [
+        392, 393, 394, 395, 396, 422, 423, 424, 425, 426, 427, 456, 457
+      ],
+      "center": [639, 841],
+      "enemies": {
+        "blood-soul": ["plain", "slope"],
+        "lefty": ["plain", "beach", "slope"],
+        "righty": ["plain", "beach", "slope"],
+        "vysage": ["plain", "slope"],
+        "cockatrice": ["plain"],
+        "fastitocalon-f": ["beach"],
+        "grendel": ["rock"]
+      }
+    },
+    {
+      "id": 7,
+      "cells": [
+        461, 463, 464, 465, 466, 493, 494, 495, 496, 497, 498, 521, 522, 523,
+        524, 525, 526, 527, 528, 529, 530, 551, 552, 553, 554, 555, 556, 557,
+        558, 559, 560, 561, 562, 587, 588, 589, 590, 591, 592, 593, 594, 620,
+        621, 622, 623, 624, 625, 626, 652, 653, 654, 655, 656, 657, 658, 685,
+        686, 687, 688, 689, 690
+      ],
+      "center": [988, 1164],
+      "enemies": {
+        "fastitocalon": ["beach"],
+        "fastitocalon-f": ["beach"],
+        "geezard": ["plain", "forest"],
+        "jelleye": ["plain", "slope"],
+        "blitz": ["slope", "forest"],
+        "death-claw": ["forest"],
+        "grand-mantis": ["forest"],
+        "ruby-dragon": ["forest"]
+      }
+    },
+    {
+      "id": 13,
+      "cells": [533, 534, 535, 536, 537, 538, 539, 567, 568, 569],
+      "center": [1550, 1072],
+      "enemies": { "jelleye": ["plain"], "bomb": ["plain"] }
+    },
+    {
+      "id": 12,
+      "cells": [
+        564, 565, 566, 595, 596, 597, 598, 627, 628, 629, 659, 660, 661, 691,
+        692, 693, 722, 723, 724
+      ],
+      "center": [1327, 1261],
+      "enemies": {
+        "fastitocalon": ["beach"],
+        "fastitocalon-f": ["beach"],
+        "adamantoise": ["beach"],
+        "abyss-worm": ["desert"],
+        "chimera": ["desert"],
+        "cactuar": ["desert"],
+        "blitz": ["plain", "forest", "slope"],
+        "jelleye": ["plain", "forest"],
+        "grand-mantis": ["plain", "forest", "slope"],
+        "bomb": ["forest"],
+        "ruby-dragon": ["forest"]
+      }
+    },
+    {
+      "id": 14,
+      "cells": [630],
+      "center": [1435, 1239],
+      "enemies": { "cactuar": ["plain", "desert"] }
     }
   ],
   "entrances": [
+    { "x": 1121, "y": 112, "zone": 196, "period": [750, 3860] },
+    { "x": 1108, "y": 140, "zone": 227, "period": [750] },
+    { "x": 1114, "y": 266, "zone": 227, "period": [750] },
     {
-      "x": 1120,
+      "x": 1406,
+      "y": 304,
+      "zone": 190,
+      "area": "trabiaGarden",
+      "period": [750, 3860]
+    },
+    { "x": 1413, "y": 298, "zone": 227, "period": [750] },
+    { "x": 1788, "y": 388, "zone": 227, "period": [1750] },
+    { "x": 696, "y": 480, "zone": 145, "period": [315] },
+    { "x": 912, "y": 463, "zone": 93, "area": "dollet", "period": [315, 3860] },
+    {
+      "x": 544,
+      "y": 528,
+      "zone": 129,
+      "area": "deling",
+      "period": [350, 3860]
+    },
+    {
+      "x": 720,
+      "y": 574,
+      "zone": 111,
+      "area": "galbadiaGarden",
+      "period": [320, 900]
+    },
+    { "x": 774, "y": 565, "zone": 110, "period": [290, 315] },
+    { "x": 1120, "y": 562, "zone": 85, "area": "balamb", "period": [45, 3860] },
+    {
+      "x": 1216,
       "y": 544,
       "zone": 65,
-      "period": [0]
-    }
+      "area": "balambGarden",
+      "period": [0, 575],
+      "isApproximate": true
+    },
+    { "x": 1261, "y": 538, "zone": 92, "period": [20] },
+    { "x": 1494, "y": 523, "zone": 204, "period": [1750] },
+    {
+      "x": 480,
+      "y": 672,
+      "zone": 137,
+      "period": [456, 498],
+      "isApproximate": true
+    },
+    { "x": 592, "y": 719, "zone": 135, "period": [421, 454] },
+    {
+      "x": 851,
+      "y": 724,
+      "zone": 101,
+      "area": "timber",
+      "period": [315, 3860]
+    },
+    {
+      "x": 1184,
+      "y": 749,
+      "zone": 148,
+      "area": "fishermansHorizon",
+      "period": [640, 3860]
+    },
+    { "x": 1399, "y": 752, "zone": 156, "period": [1750, 3860] },
+    {
+      "x": 1440,
+      "y": 736,
+      "zone": 157,
+      "period": [1750, 3860],
+      "isApproximate": true
+    },
+    { "x": 1680, "y": 736, "zone": 178, "period": [1750, 3860] },
+    {
+      "x": 624,
+      "y": 817,
+      "zone": 138,
+      "area": "winhill",
+      "period": [750, 3860]
+    },
+    {
+      "x": 1452,
+      "y": 812,
+      "zone": 161,
+      "area": "esthar",
+      "period": [2300, 3860]
+    },
+    { "x": 1632, "y": 864, "zone": 173, "period": [3150, 3860] },
+    { "x": 1774, "y": 848, "zone": 170, "period": [2100, 3860] },
+    { "x": 1164, "y": 944, "zone": 227, "period": [750] },
+    { "x": 1696, "y": 976, "zone": 177, "period": [3150] },
+    { "x": 1072, "y": 1200, "zone": 189, "period": [750] },
+    {
+      "x": 793,
+      "y": 1315,
+      "zone": 183,
+      "area": "edeaHouse",
+      "period": [900, 3860]
+    },
+    { "x": 860, "y": 1312, "zone": 227, "period": [750] },
+    { "x": 1368, "y": 1360, "zone": 227, "period": [1750] },
+    { "x": 96, "y": 1440, "zone": 215, "period": [3500] }
   ]
 }

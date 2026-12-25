@@ -3,21 +3,1950 @@
     "id": 1,
     "spell": "cure",
     "zone": 65,
-    "periods": [[0]],
+    "periods": [[0, 893]],
     "refills": true,
     "pictures": [
-      {
-        "scene": "bggate_2",
-        "mark": [160, 112]
-      }
+      { "scene": "bggate_2", "mark": [61, 115] },
+      { "scene": "gggate1", "mark": [174, 208] }
     ]
   },
   {
     "id": 2,
+    "spell": "blizzard",
+    "zone": 78,
+    "periods": [[0, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "bgmon_4", "mark": [209, 144] }]
+  },
+  {
+    "id": 3,
+    "spell": "full",
+    "zone": 68,
+    "periods": [[525, 550]],
+    "isRich": true,
+    "pictures": [{ "scene": "bgmd2_3", "mark": [280, 135] }]
+  },
+  {
+    "id": 4,
+    "spell": "esuna",
+    "zone": 64,
+    "periods": [[0, 3860]],
+    "isRich": true,
+    "pictures": [{ "scene": "bgbook_2", "mark": [35, 241] }]
+  },
+  {
+    "id": 5,
+    "spell": "demi",
+    "zone": 67,
+    "periods": [[498, 3860]],
+    "pictures": [{ "scene": "bgeat_1", "mark": [50, 168] }],
+    "isHidden": true
+  },
+  {
+    "id": 6,
+    "spell": "bio",
+    "zone": 81,
+    "periods": [[610, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "bgmast_3", "mark": [136, 119] }],
+    "isHidden": true
+  },
+  {
+    "id": 7,
+    "spell": "thunder",
+    "zone": 85,
+    "periods": [[45, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "bccent_1", "mark": [82, 270] }]
+  },
+  {
+    "id": 8,
+    "spell": "cure",
+    "zone": 87,
+    "periods": [[45, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "bcport_2", "mark": [46, 146] }]
+  },
+  {
+    "id": 9,
     "spell": "fire",
+    "zone": 92,
+    "periods": [[22]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "bdin4", "mark": [434, 90] }]
+  },
+  {
+    "id": 10,
+    "spell": "silence",
+    "zone": 93,
+    "periods": [[125, 140], [315, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "doopen_1", "mark": [321, 300] }]
+  },
+  {
+    "id": 11,
+    "spell": "blind",
+    "zone": 99,
+    "periods": [[111, 140]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "doani1_1", "mark": [41, 138] },
+      { "scene": "doani1_2", "mark": [41, 138] }
+    ]
+  },
+  {
+    "id": 12,
+    "spell": "scan",
+    "zone": 101,
+    "periods": [[245, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "tiback1", "mark": [119, 79] }]
+  },
+  {
+    "id": 13,
+    "spell": "cure",
+    "zone": 182,
+    "periods": [[290, 315], [3800, 3860]],
+    "refills": true,
+    "pictures": [
+      { "scene": "ebroad41", "mark": [15, 292] },
+      { "scene": "titown6", "mark": [247, 137] }
+    ]
+  },
+  {
+    "id": 14,
+    "spell": "blizzaga",
+    "zone": 109,
+    "periods": [[270, 3860]],
+    "pictures": [{ "scene": "timania4", "mark": [119, 213] }],
+    "isHidden": true
+  },
+  {
+    "id": 15,
+    "spell": "haste",
+    "zone": 113,
+    "periods": [[320, 900]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gghall1", "mark": [254, 175] }]
+  },
+  {
+    "id": 16,
+    "spell": "life",
+    "zone": 117,
+    "periods": [[320, 900]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "ggroom3", "mark": [90, 103] }]
+  },
+  {
+    "id": 17,
+    "spell": "shell",
+    "zone": 122,
+    "periods": [[320, 900]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gggro1", "mark": [94, 156] }]
+  },
+  {
+    "id": 18,
+    "spell": "protect",
+    "zone": 125,
+    "periods": [[320, 900]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gggym2", "mark": [240, 161] }]
+  },
+  {
+    "id": 19,
+    "spell": "double",
+    "zone": 121,
+    "periods": [[320, 901]],
+    "pictures": [{ "scene": "ggkodo1", "mark": [195, 199] }],
+    "isHidden": true
+  },
+  {
+    "id": 20,
+    "spell": "aura",
+    "zone": 124,
+    "periods": [[893, 900]],
+    "isRich": true,
+    "pictures": [{ "scene": "ggback1", "mark": [300, 133] }],
+    "isHidden": true
+  },
+  {
+    "id": 21,
+    "spell": "cure",
+    "zone": 110,
+    "periods": [[216, 320]],
+    "refills": true,
+    "pictures": [{ "scene": "gwgrass1", "mark": [150, 120] }]
+  },
+  {
+    "id": 22,
+    "spell": "water",
+    "zone": 110,
+    "periods": [[216, 320]],
+    "refills": true,
+    "pictures": [{ "scene": "gwpool2", "mark": [170, 147] }]
+  },
+  {
+    "id": 23,
+    "spell": "tundara",
+    "zone": 129,
+    "periods": [[385, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "glroad1", "mark": [66, 150] }]
+  },
+  {
+    "id": 24,
+    "spell": "zombie",
+    "zone": 134,
+    "periods": [[385, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "glwater2", "mark": [45, 171] }]
+  },
+  {
+    "id": 25,
+    "spell": "esuna",
+    "zone": 134,
+    "periods": [[385, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "glwater3", "mark": [37, 144] }]
+  },
+  {
+    "id": 26,
+    "spell": "bio",
+    "zone": 134,
+    "periods": [[385, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "glwater5", "mark": [144, 109] }],
+    "isHidden": true
+  },
+  {
+    "id": 28,
+    "spell": "berserk",
+    "zone": 135,
+    "periods": [[427, 454]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gpbigin1", "mark": [200, 181] }]
+  },
+  {
+    "id": 29,
+    "spell": "thundaga",
+    "zone": 135,
+    "periods": [[427, 454]],
+    "pictures": [{ "scene": "gpbigin1", "mark": [200, 181] }]
+  },
+  {
+    "id": 30,
+    "spell": "aero",
+    "zone": 136,
+    "periods": [[454, 456]],
+    "refills": true,
+    "pictures": [{ "scene": "gdsand3", "mark": [133, 422] }]
+  },
+  {
+    "id": 31,
+    "spell": "blizzara",
+    "zone": 137,
+    "periods": [[457, 498]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gmden1", "mark": [239, 191] }]
+  },
+  {
+    "id": 32,
+    "spell": "blind",
+    "zone": 137,
+    "periods": [[457, 498]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gmhouse1", "mark": [72, 227] }]
+  },
+  {
+    "id": 33,
+    "spell": "full",
+    "zone": 137,
+    "periods": [[457, 498]],
+    "refills": true,
+    "pictures": [{ "scene": "gmshoot1", "mark": [88, 279] }],
+    "isHidden": true
+  },
+  {
+    "id": 34,
+    "spell": "drain",
+    "zone": 138,
+    "periods": [[750, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "gfcross1", "mark": [383, 259] },
+      { "scene": "gfcross2", "mark": [383, 259] }
+    ]
+  },
+  {
+    "id": 35,
+    "spell": "dispel",
+    "zone": 138,
+    "periods": [[750, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "gfvill21", "mark": [592, 425] },
+      { "scene": "gfvill24", "mark": [592, 425] }
+    ]
+  },
+  {
+    "id": 36,
+    "spell": "curaga",
+    "zone": 140,
+    "periods": [[750, 3860]],
+    "pictures": [
+      { "scene": "gfelone2", "mark": [166, 104] },
+      { "scene": "gfelone4", "mark": [166, 104] }
+    ],
+    "isHidden": true
+  },
+  {
+    "id": 37,
+    "spell": "reflect",
+    "zone": 138,
+    "periods": [[750, 3860]],
+    "pictures": [
+      { "scene": "gfvill31", "mark": [190, 194] },
+      { "scene": "gfvill32", "mark": [167, 199] }
+    ],
+    "isHidden": true
+  },
+  {
+    "id": 38,
+    "spell": "protect",
+    "zone": 145,
+    "periods": [[315]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gnview1", "mark": [57, 201] }]
+  },
+  {
+    "id": 39,
+    "spell": "float",
+    "zone": 145,
+    "periods": [[315]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "gnroom2", "mark": [85, 164] }]
+  },
+  {
+    "id": 40,
+    "spell": "cura",
+    "zone": 145,
+    "periods": [[315]],
+    "refills": true,
+    "pictures": [{ "scene": "gnroom3", "mark": [238, 185] }],
+    "isHidden": true
+  },
+  {
+    "id": 41,
+    "spell": "haste",
+    "zone": 154,
+    "periods": [[643, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "fhform1", "mark": [49, 165] }]
+  },
+  {
+    "id": 42,
+    "spell": "shell",
+    "zone": 147,
+    "periods": [[643, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "fhwater1", "mark": [372, 191] }]
+  },
+  {
+    "id": 43,
+    "spell": "regen",
+    "zone": 146,
+    "periods": [[643, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "fhedge2", "mark": [376, 126] }]
+  },
+  {
+    "id": 44,
+    "spell": "full",
+    "zone": 150,
+    "periods": [[643, 3860]],
+    "pictures": [{ "scene": "fhfish1", "mark": [155, 96] }]
+  },
+  {
+    "id": 45,
+    "spell": "ultima",
+    "zone": 149,
+    "periods": [[643, 3860]],
+    "isRich": true,
+    "pictures": [{ "scene": "fhwisef2", "mark": [367, 301] }],
+    "isHidden": true
+  },
+  {
+    "id": 46,
+    "spell": "thundaga",
+    "zone": 157,
+    "periods": [[1700, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "elroad1", "mark": [58, 180] }]
+  },
+  {
+    "id": 47,
+    "spell": "meteor",
+    "zone": 157,
+    "periods": [[1700, 3860]],
+    "pictures": [{ "scene": "elroad3", "mark": [180, 206] }],
+    "isHidden": true
+  },
+  {
+    "id": 48,
+    "spell": "curaga",
+    "zone": 159,
+    "periods": [[2300, 3860]],
+    "refills": true,
+    "pictures": [
+      { "scene": "eccway11", "mark": [133, 86] },
+      { "scene": "eccway13", "mark": [24, 140] }
+    ]
+  },
+  {
+    "id": 49,
+    "spell": "blizzard",
+    "zone": 159,
+    "periods": [[2300, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "ecopen1", "mark": [131, 189] }]
+  },
+  {
+    "id": 50,
+    "spell": "quake",
+    "zone": 160,
+    "periods": [[2300, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "ecmview1", "mark": [185, 148] },
+      { "scene": "ecmview2", "mark": [205, 140] }
+    ]
+  },
+  {
+    "id": 51,
+    "spell": "tornado",
+    "zone": 159,
+    "periods": [[2300, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "ecmall1", "mark": [55, 240] }],
+    "isHidden": true
+  },
+  {
+    "id": 52,
+    "spell": "double",
+    "zone": 167,
+    "periods": [[1750, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "emlobby1", "mark": [250, 256] },
+      { "scene": "emlobby3", "mark": [248, 256] }
+    ]
+  },
+  {
+    "id": 54,
+    "spell": "flare",
+    "zone": 167,
+    "periods": [[1750, 3860]],
+    "pictures": [
+      { "scene": "emlobby2", "mark": [62, 139] },
+      { "scene": "emlobby4", "mark": [62, 139] }
+    ],
+    "isHidden": true
+  },
+  {
+    "id": 55,
+    "spell": "stop",
+    "zone": 173,
+    "periods": [[3150, 3860]],
+    "refills": true,
+    "pictures": [
+      { "scene": "efenter1", "mark": [85, 178] },
+      { "scene": "efenter2", "mark": [85, 178] }
+    ]
+  },
+  {
+    "id": 57,
+    "spell": "life",
+    "zone": 177,
+    "periods": [[3150]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "eein1", "mark": [178, 179] },
+      { "scene": "eein11", "mark": [178, 179] },
+      { "scene": "eein12", "mark": [178, 179] }
+    ]
+  },
+  {
+    "id": 58,
+    "spell": "reflect",
+    "zone": 177,
+    "periods": [[3150]],
+    "pictures": [
+      { "scene": "eein3", "mark": [148, 70] },
+      { "scene": "eein31", "mark": [148, 70] },
+      { "scene": "eein32", "mark": [148, 70] }
+    ]
+  },
+  {
+    "id": 59,
+    "spell": "death",
+    "zone": 178,
+    "periods": [[1750, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [
+      { "scene": "edview1", "mark": [126, 161] },
+      { "scene": "edview1b", "mark": [126, 161] },
+      { "scene": "edview2", "mark": [126, 161] }
+    ]
+  },
+  {
+    "id": 60,
+    "spell": "holy",
+    "zone": 182,
+    "periods": [[3800]],
+    "pictures": [{ "scene": "ebroad42", "mark": [120, 280] }]
+  },
+  {
+    "id": 61,
+    "spell": "silence",
+    "zone": 182,
+    "periods": [[3800]],
+    "refills": true,
+    "pictures": [{ "scene": "ebroad12", "mark": [244, -12] }]
+  },
+  {
+    "id": 62,
+    "spell": "ultima",
+    "zone": 182,
+    "periods": [[3800]],
+    "pictures": [{ "scene": "ebroad6", "mark": [42, 146] }],
+    "isHidden": true
+  },
+  {
+    "id": 63,
+    "spell": "confuse",
+    "zone": 182,
+    "periods": [[3800]],
+    "refills": true,
+    "pictures": [{ "scene": "ebroad7", "mark": [216, 442] }]
+  },
+  {
+    "id": 64,
+    "spell": "break",
+    "zone": 181,
+    "periods": [[3800]],
+    "refills": true,
+    "pictures": [{ "scene": "ebinhi1", "mark": [229, 139] }]
+  },
+  {
+    "id": 65,
+    "spell": "meteor",
+    "zone": 181,
+    "periods": [[3800]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "ebgate3", "mark": [306, 399] }]
+  },
+  {
+    "id": 66,
+    "spell": "curaga",
+    "zone": 181,
+    "periods": [[3800]],
+    "refills": true,
+    "pictures": [{ "scene": "ebinlow1", "mark": [239, 391] }]
+  },
+  {
+    "id": 68,
+    "spell": "curaga",
+    "zone": 185,
+    "periods": [[900, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "ehdrug1", "mark": [229, 280] }]
+  },
+  {
+    "id": 71,
+    "spell": "sleep",
+    "zone": 182,
+    "periods": [[290, 315]],
+    "refills": true,
+    "pictures": [{ "scene": "cdfield2", "mark": [237, 203] }]
+  },
+  {
+    "id": 72,
+    "spell": "confuse",
+    "zone": 182,
+    "periods": [[290, 315]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "cdfield4", "mark": [357, 110] }]
+  },
+  {
+    "id": 73,
+    "spell": "aero",
+    "zone": 189,
+    "periods": [[750]],
+    "refills": true,
+    "pictures": [{ "scene": "crtower2", "mark": [299, 298] }]
+  },
+  {
+    "id": 74,
+    "spell": "drain",
+    "zone": 189,
+    "periods": [[750]],
+    "pictures": [{ "scene": "cropen1", "mark": [235, 131] }],
+    "isHidden": true
+  },
+  {
+    "id": 75,
+    "spell": "pain",
+    "zone": 189,
+    "periods": [[750]],
+    "pictures": [{ "scene": "crroof1", "mark": [285, 228] }],
+    "isHidden": true
+  },
+  {
+    "id": 76,
+    "spell": "thundaga",
+    "zone": 190,
+    "periods": [[750, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "tggate1", "mark": [206, 204] }]
+  },
+  {
+    "id": 77,
+    "spell": "zombie",
+    "zone": 191,
+    "periods": [[750, 3860]],
+    "pictures": [{ "scene": "tggrave1", "mark": [185, 129] }],
+    "isHidden": true
+  },
+  {
+    "id": 78,
+    "spell": "aura",
+    "zone": 193,
+    "periods": [[750, 3860]],
+    "pictures": [{ "scene": "tgstage1", "mark": [176, 206] }],
+    "isHidden": true
+  },
+  {
+    "id": 79,
+    "spell": "ultima",
+    "zone": 197,
+    "periods": [[750, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "tmsand1", "mark": [49, 349] }]
+  },
+  {
+    "id": 80,
+    "spell": "blizzaga",
+    "zone": 199,
+    "periods": [[750, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "tmmura1", "mark": [416, 158] }]
+  },
+  {
+    "id": 81,
+    "spell": "firaga",
+    "zone": 200,
+    "periods": [[750, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "tmkobo2", "mark": [164, 159] }]
+  },
+  {
+    "id": 83,
+    "spell": "holy",
+    "zone": 207,
+    "periods": [[1350, 3860]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "seroom1", "mark": [96, 225] }]
+  },
+  {
+    "id": 84,
+    "spell": "cura",
+    "zone": 210,
+    "periods": [[3007, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "rgroad2", "mark": [197, 162] }]
+  },
+  {
+    "id": 85,
+    "spell": "life",
+    "zone": 210,
+    "periods": [[3007, 3860]],
+    "refills": true,
+    "pictures": [{ "scene": "rgroad3", "mark": [67, 172] }]
+  },
+  {
+    "id": 86,
+    "spell": "full",
+    "zone": 211,
+    "periods": [[3007]],
+    "pictures": [{ "scene": "rghang2", "mark": [43, 189] }],
+    "isHidden": true
+  },
+  {
+    "id": 87,
+    "spell": "dispel",
+    "zone": 217,
+    "periods": [[3500]],
+    "refills": true,
+    "pictures": [{ "scene": "ddtower1", "mark": [172, 194] }]
+  },
+  {
+    "id": 88,
+    "spell": "esuna",
+    "zone": 217,
+    "periods": [[3500]],
+    "refills": true,
+    "pictures": [{ "scene": "ddsteam1", "mark": [25, 181] }]
+  },
+  {
+    "id": 89,
+    "spell": "triple",
+    "zone": 218,
+    "periods": [[3500]],
+    "isRich": true,
+    "pictures": [{ "scene": "ddruins3", "mark": [158, 104] }]
+  },
+  {
+    "id": 90,
+    "spell": "ultima",
+    "zone": 218,
+    "periods": [[3500]],
+    "pictures": [{ "scene": "ddruins5", "mark": [86, 266] }],
+    "isHidden": true
+  },
+  {
+    "id": 91,
+    "spell": "meltdown",
+    "zone": 221,
+    "periods": [[2504, 3000]],
+    "refills": true,
+    "isRich": true,
+    "pictures": [{ "scene": "sspod1", "mark": [-36, 157] }]
+  },
+  {
+    "id": 92,
+    "spell": "meteor",
+    "zone": 225,
+    "periods": [[2504, 2554]],
+    "pictures": [{ "scene": "sselone1", "mark": [143, 159] }],
+    "isHidden": true
+  },
+  {
+    "id": 100,
+    "spell": "triple",
+    "zone": 228,
+    "periods": [[4020]],
+    "pictures": [{ "scene": "ffseed1", "mark": [61, 322] }]
+  },
+  {
+    "id": 101,
+    "spell": "flare",
+    "zone": 248,
+    "periods": [[4020]],
+    "pictures": [{ "scene": "ffbrdg1", "mark": [267, 319] }],
+    "isHidden": true
+  },
+  {
+    "id": 102,
+    "spell": "curaga",
+    "zone": 237,
+    "periods": [[4050]],
+    "refills": true,
+    "pictures": [{ "scene": "feware1", "mark": [225, 183] }]
+  },
+  {
+    "id": 103,
+    "spell": "cura",
+    "zone": 233,
+    "periods": [[4050]],
+    "refills": true,
+    "pictures": [{ "scene": "fe2f1", "mark": [486, 208] }]
+  },
+  {
+    "id": 106,
+    "spell": "slow",
+    "zone": 243,
+    "periods": [[4050]],
+    "refills": true,
+    "pictures": [{ "scene": "feyard1", "mark": [65, 122] }]
+  },
+  {
+    "id": 107,
+    "spell": "dispel",
+    "zone": 244,
+    "periods": [[4050]],
+    "refills": true,
+    "pictures": [{ "scene": "fewor1", "mark": [92, 256] }]
+  },
+  {
+    "id": 108,
+    "spell": "stop",
+    "zone": 245,
+    "periods": [[4050]],
+    "refills": true,
+    "pictures": [{ "scene": "feclock4", "mark": [250, 44] }]
+  },
+  {
+    "id": 109,
+    "spell": "life",
+    "zone": 246,
+    "periods": [[4050]],
+    "refills": true,
+    "pictures": [{ "scene": "feroad2", "mark": [72, 196] }]
+  },
+  {
+    "id": 111,
+    "spell": "aura",
+    "zone": 232,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "fewine1", "mark": [298, 252] }],
+    "isHidden": true
+  },
+  {
+    "id": 112,
+    "spell": "holy",
+    "zone": 236,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "fetre1", "mark": [168, 106] }],
+    "isHidden": true
+  },
+  {
+    "id": 113,
+    "spell": "meteor",
+    "zone": 231,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "feteras1", "mark": [73, 206] }],
+    "isHidden": true
+  },
+  {
+    "id": 114,
+    "spell": "meltdown",
+    "zone": 238,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "feart2f1", "mark": [172, 344] }]
+  },
+  {
+    "id": 115,
+    "spell": "ultima",
+    "zone": 240,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "febarac1", "mark": [107, 187] }],
+    "isHidden": true
+  },
+  {
+    "id": 116,
+    "spell": "full",
+    "zone": 241,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "fejail1", "mark": [179, 180] }],
+    "isHidden": true
+  },
+  {
+    "id": 117,
+    "spell": "triple",
+    "zone": 245,
+    "periods": [[4050]],
+    "pictures": [{ "scene": "feclock3", "mark": [223, 106] }],
+    "isHidden": true
+  },
+  {
+    "id": 129,
+    "spell": "cure",
+    "zone": 2,
+    "periods": [[0]],
+    "refills": true,
+    "tile": [75, 31]
+  },
+  {
+    "id": 130,
+    "spell": "esuna",
+    "zone": 4,
+    "periods": [[0]],
+    "refills": true,
+    "tile": [67, 35]
+  },
+  {
+    "id": 131,
+    "spell": "thunder",
+    "zone": 6,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [58, 40]
+  },
+  {
+    "id": 132,
+    "spell": "fira",
+    "zone": 8,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [51, 45]
+  },
+  {
+    "id": 133,
+    "spell": "tundara",
+    "zone": 17,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [44, 49]
+  },
+  {
+    "id": 134,
+    "spell": "blizzara",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [44, 39]
+  },
+  {
+    "id": 135,
+    "spell": "blizzard",
+    "zone": 10,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [51, 39]
+  },
+  {
+    "id": 136,
+    "spell": "fire",
+    "zone": 10,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [50, 35]
+  },
+  {
+    "id": 137,
+    "spell": "cure",
+    "zone": 11,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [50, 24]
+  },
+  {
+    "id": 138,
+    "spell": "water",
+    "zone": 14,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [44, 29]
+  },
+  {
+    "id": 139,
+    "spell": "cura",
+    "zone": 11,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [48, 31]
+  },
+  {
+    "id": 140,
+    "spell": "esuna",
+    "zone": 20,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [33, 34]
+  },
+  {
+    "id": 141,
+    "spell": "scan",
+    "zone": 21,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [30, 35]
+  },
+  {
+    "id": 142,
+    "spell": "shell",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [45, 38]
+  },
+  {
+    "id": 143,
+    "spell": "haste",
+    "zone": 23,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [32, 47]
+  },
+  {
+    "id": 144,
+    "spell": "aero",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [43, 40]
+  },
+  {
+    "id": 145,
+    "spell": "bio",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [41, 38]
+  },
+  {
+    "id": 146,
+    "spell": "life",
+    "zone": 24,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [43, 54]
+  },
+  {
+    "id": 147,
+    "spell": "demi",
+    "zone": 62,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [61, 65]
+  },
+  {
+    "id": 148,
+    "spell": "protect",
+    "zone": 61,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [73, 58]
+  },
+  {
+    "id": 149,
+    "spell": "holy",
+    "zone": 57,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [49, 82]
+  },
+  {
+    "id": 150,
+    "spell": "thundaga",
+    "zone": 55,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [73, 86]
+  },
+  {
+    "id": 151,
+    "spell": "stop",
+    "zone": 53,
+    "periods": [[1750]],
+    "refills": true,
+    "tile": [73, 88]
+  },
+  {
+    "id": 152,
+    "spell": "firaga",
+    "zone": 50,
+    "periods": [[1750]],
+    "refills": true,
+    "tile": [81, 69]
+  },
+  {
+    "id": 153,
+    "spell": "regen",
+    "zone": 26,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [77, 6]
+  },
+  {
+    "id": 154,
+    "spell": "blizzaga",
+    "zone": 26,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [66, 5]
+  },
+  {
+    "id": 155,
+    "spell": "confuse",
+    "zone": 30,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [72, 20]
+  },
+  {
+    "id": 156,
+    "spell": "flare",
+    "zone": 32,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [81, 19]
+  },
+  {
+    "id": 157,
+    "spell": "dispel",
+    "zone": 32,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [85, 17]
+  },
+  {
+    "id": 158,
+    "spell": "slow",
+    "zone": 32,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [91, 13]
+  },
+  {
+    "id": 159,
+    "spell": "quake",
+    "zone": 37,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [97, 28]
+  },
+  {
+    "id": 160,
+    "spell": "curaga",
+    "zone": 46,
+    "periods": [[1750]],
+    "refills": true,
+    "tile": [86, 47]
+  },
+  {
+    "id": 161,
+    "spell": "tornado",
+    "zone": 39,
+    "periods": [[1750]],
+    "refills": true,
+    "tile": [89, 43]
+  },
+  {
+    "id": 162,
+    "spell": "full",
+    "zone": 39,
+    "periods": [[1750]],
+    "tile": [88, 42]
+  },
+  {
+    "id": 163,
+    "spell": "reflect",
+    "zone": 25,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [33, 59]
+  },
+  {
+    "id": 164,
+    "spell": "aura",
+    "zone": 13,
+    "periods": [[750]],
+    "tile": [34, 21]
+  },
+  {
+    "id": 165,
+    "spell": "quake",
+    "zone": 12,
+    "periods": [[315]],
+    "tile": [48, 20]
+  },
+  {
+    "id": 166,
+    "spell": "double",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [42, 39]
+  },
+  {
+    "id": 167,
+    "spell": "break",
+    "zone": 17,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [44, 45]
+  },
+  {
+    "id": 168,
+    "spell": "meteor",
+    "zone": 41,
+    "periods": [[1750]],
+    "tile": [119, 30]
+  },
+  {
+    "id": 169,
+    "spell": "ultima",
+    "zone": 41,
+    "periods": [[1750]],
+    "tile": [113, 33]
+  },
+  {
+    "id": 170,
+    "spell": "triple",
+    "zone": 41,
+    "periods": [[1750]],
+    "tile": [108, 36]
+  },
+  {
+    "id": 171,
+    "spell": "confuse",
+    "zone": 42,
+    "periods": [[1750]],
+    "refills": true,
+    "tile": [118, 35]
+  },
+  {
+    "id": 172,
+    "spell": "blind",
+    "zone": 41,
+    "periods": [[1750]],
+    "refills": true,
+    "tile": [111, 28]
+  },
+  {
+    "id": 173,
+    "spell": "quake",
+    "zone": 27,
+    "periods": [[750]],
+    "refills": true,
+    "isRich": true,
+    "tile": [64, 15]
+  },
+  {
+    "id": 174,
+    "spell": "sleep",
+    "zone": 26,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [65, 9]
+  },
+  {
+    "id": 175,
+    "spell": "silence",
+    "zone": 26,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [62, 8]
+  },
+  {
+    "id": 176,
+    "spell": "flare",
+    "zone": 32,
+    "periods": [[750]],
+    "refills": true,
+    "isRich": true,
+    "tile": [81, 13]
+  },
+  {
+    "id": 177,
+    "spell": "death",
+    "zone": 31,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [80, 34]
+  },
+  {
+    "id": 178,
+    "spell": "drain",
+    "zone": 12,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [48, 22]
+  },
+  {
+    "id": 179,
+    "spell": "pain",
+    "zone": 11,
+    "periods": [[315]],
+    "refills": true,
+    "isRich": true,
+    "tile": [55, 29]
+  },
+  {
+    "id": 180,
+    "spell": "berserk",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [41, 38]
+  },
+  {
+    "id": 181,
+    "spell": "float",
+    "zone": 21,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [25, 39]
+  },
+  {
+    "id": 182,
+    "spell": "zombie",
+    "zone": 22,
+    "periods": [[750]],
+    "refills": true,
+    "tile": [17, 41]
+  },
+  {
+    "id": 183,
+    "spell": "meltdown",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "tile": [36, 37]
+  },
+  {
+    "id": 184,
+    "spell": "ultima",
+    "zone": 16,
+    "periods": [[750]],
+    "isRich": true,
+    "tile": [41, 50]
+  },
+  {
+    "id": 185,
+    "spell": "tornado",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [112, 20]
+  },
+  {
+    "id": 186,
+    "spell": "quake",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [112, 20]
+  },
+  {
+    "id": 187,
+    "spell": "meteor",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 20]
+  },
+  {
+    "id": 188,
+    "spell": "holy",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 20]
+  },
+  {
+    "id": 189,
+    "spell": "flare",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 20]
+  },
+  {
+    "id": 190,
+    "spell": "aura",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 20]
+  },
+  {
+    "id": 191,
+    "spell": "ultima",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 20]
+  },
+  {
+    "id": 192,
+    "spell": "triple",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [112, 21]
+  },
+  {
+    "id": 193,
+    "spell": "full",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [112, 21]
+  },
+  {
+    "id": 194,
+    "spell": "tornado",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [112, 21]
+  },
+  {
+    "id": 195,
+    "spell": "quake",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 21]
+  },
+  {
+    "id": 196,
+    "spell": "meteor",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 21]
+  },
+  {
+    "id": 197,
+    "spell": "holy",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 21]
+  },
+  {
+    "id": 198,
+    "spell": "flare",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 21]
+  },
+  {
+    "id": 199,
+    "spell": "aura",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 21]
+  },
+  {
+    "id": 200,
+    "spell": "ultima",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 21]
+  },
+  {
+    "id": 201,
+    "spell": "triple",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 22]
+  },
+  {
+    "id": 202,
+    "spell": "full",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 22]
+  },
+  {
+    "id": 203,
+    "spell": "tornado",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 22]
+  },
+  {
+    "id": 204,
+    "spell": "quake",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [113, 22]
+  },
+  {
+    "id": 205,
+    "spell": "meteor",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 22]
+  },
+  {
+    "id": 206,
+    "spell": "holy",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 22]
+  },
+  {
+    "id": 207,
+    "spell": "flare",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 22]
+  },
+  {
+    "id": 208,
+    "spell": "aura",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 22]
+  },
+  {
+    "id": 209,
+    "spell": "ultima",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 22]
+  },
+  {
+    "id": 210,
+    "spell": "triple",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 23]
+  },
+  {
+    "id": 211,
+    "spell": "full",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [114, 23]
+  },
+  {
+    "id": 212,
+    "spell": "ultima",
+    "zone": 51,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [115, 23]
+  },
+  {
+    "id": 213,
+    "spell": "meteor",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [8, 51]
+  },
+  {
+    "id": 214,
+    "spell": "holy",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [8, 50]
+  },
+  {
+    "id": 215,
+    "spell": "flare",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [9, 49]
+  },
+  {
+    "id": 216,
+    "spell": "aura",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [9, 49]
+  },
+  {
+    "id": 217,
+    "spell": "ultima",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [9, 49]
+  },
+  {
+    "id": 218,
+    "spell": "triple",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [9, 48]
+  },
+  {
+    "id": 219,
+    "spell": "full",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [10, 48]
+  },
+  {
+    "id": 220,
+    "spell": "meteor",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [10, 47]
+  },
+  {
+    "id": 221,
+    "spell": "holy",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [11, 47]
+  },
+  {
+    "id": 222,
+    "spell": "triple",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [11, 47]
+  },
+  {
+    "id": 223,
+    "spell": "aura",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [11, 46]
+  },
+  {
+    "id": 224,
+    "spell": "ultima",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [11, 45]
+  },
+  {
+    "id": 225,
+    "spell": "triple",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 48]
+  },
+  {
+    "id": 226,
+    "spell": "full",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 48]
+  },
+  {
+    "id": 227,
+    "spell": "meteor",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 47]
+  },
+  {
+    "id": 228,
+    "spell": "holy",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 47]
+  },
+  {
+    "id": 229,
+    "spell": "flare",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 47]
+  },
+  {
+    "id": 230,
+    "spell": "aura",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 47]
+  },
+  {
+    "id": 231,
+    "spell": "ultima",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 46]
+  },
+  {
+    "id": 232,
+    "spell": "triple",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 46]
+  },
+  {
+    "id": 233,
+    "spell": "full",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 46]
+  },
+  {
+    "id": 234,
+    "spell": "meteor",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 46]
+  },
+  {
+    "id": 235,
+    "spell": "triple",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [14, 46]
+  },
+  {
+    "id": 236,
+    "spell": "flare",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [15, 45]
+  },
+  {
+    "id": 237,
+    "spell": "aura",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [14, 45]
+  },
+  {
+    "id": 238,
+    "spell": "ultima",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [14, 45]
+  },
+  {
+    "id": 239,
+    "spell": "triple",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [14, 45]
+  },
+  {
+    "id": 240,
+    "spell": "full",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 45]
+  },
+  {
+    "id": 241,
+    "spell": "meteor",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 44]
+  },
+  {
+    "id": 242,
+    "spell": "holy",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [13, 44]
+  },
+  {
+    "id": 243,
+    "spell": "flare",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 44]
+  },
+  {
+    "id": 244,
+    "spell": "aura",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 45]
+  },
+  {
+    "id": 245,
+    "spell": "ultima",
+    "zone": 19,
+    "periods": [[3500]],
+    "refills": true,
+    "isRich": true,
+    "tile": [12, 45]
+  },
+  {
+    "id": 246,
+    "spell": "blizzard",
     "zone": 1,
     "periods": [[0]],
     "refills": true,
-    "tile": [70, 34]
+    "tile": [78, 33]
+  },
+  {
+    "id": 247,
+    "spell": "cure",
+    "zone": 1,
+    "periods": [[0]],
+    "refills": true,
+    "tile": [78, 33]
+  },
+  {
+    "id": 248,
+    "spell": "dispel",
+    "zone": 15,
+    "periods": [[315]],
+    "refills": true,
+    "isRich": true,
+    "tile": [45, 34]
+  },
+  {
+    "id": 249,
+    "spell": "confuse",
+    "zone": 20,
+    "periods": [[315]],
+    "refills": true,
+    "isRich": true,
+    "tile": [28, 40]
+  },
+  {
+    "id": 250,
+    "spell": "meteor",
+    "zone": 43,
+    "periods": [[1750]],
+    "tile": [98, 52]
+  },
+  {
+    "id": 251,
+    "spell": "double",
+    "zone": 43,
+    "periods": [[1750]],
+    "tile": [108, 40]
+  },
+  {
+    "id": 252,
+    "spell": "aura",
+    "zone": 43,
+    "periods": [[1750]],
+    "tile": [105, 55]
+  },
+  {
+    "id": 253,
+    "spell": "holy",
+    "zone": 43,
+    "periods": [[1750]],
+    "tile": [101, 56]
+  },
+  {
+    "id": 254,
+    "spell": "flare",
+    "zone": 47,
+    "periods": [[1750]],
+    "tile": [97, 60]
+  },
+  {
+    "id": 255,
+    "spell": "ultima",
+    "zone": 48,
+    "periods": [[1750]],
+    "tile": [106, 62]
   }
 ]

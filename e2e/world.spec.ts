@@ -234,6 +234,89 @@ test('the strip goes to other zones', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 3 })).toHaveText(/Hotel/);
 });
 
+test('the letters on the picture show and open the linked places', async ({
+  page,
+}, { project }) => {
+  await open(page, `${zoneList}#zone-93`);
+  const picture = page.getByRole('img', { name: /^Picture/ });
+  const frame = page.locator('[data-still]').filter({ has: picture });
+  const hotel = frame.getByRole('link', { name: 'Exit D' });
+  const name = hotel.getByText('Hotel');
+  await expect(name).toBeHidden();
+  if (project.name === 'computer') {
+    await hotel.hover();
+    await expect(name).toBeVisible();
+  }
+  await hotel.click();
+  const title = page.getByRole('heading', { level: 3 });
+  await expect(title).toHaveText(/Hotel/);
+
+  await open(page, `${zoneList}#zone-83`);
+  const first = await picture.getAttribute('src');
+  await frame.getByRole('button', { name: 'Exit B' }).click();
+  await expect(picture).not.toHaveAttribute('src', first ?? '');
+});
+
+for (const from of ['letter', 'strip'])
+  test(`the ${from} of a draw point opens its own zone in the list`, async ({
+    page,
+  }) => {
+    await open(page, `${pointList}#point-10`);
+    const strip = page.getByRole('list', { name: 'Parts of the zone' });
+    const picture = page.getByRole('img', { name: /^Picture/ });
+    const place =
+      from === 'strip'
+        ? strip
+        : page.locator('[data-still]').filter({ has: picture });
+    await place.getByRole('link', { name: 'Exit A' }).click();
+    await expect(page).toHaveURL(zoneList);
+    await expect(page.locator('tr[data-selected]')).toHaveAttribute(
+      'data-name',
+      '93',
+    );
+  });
+
+for (const [kind, name, list, entry] of [
+  ['mark', 'a[data-point="10"]', pointList, '10'],
+  ['letter', 'a[data-placed]', zoneList, '97'],
+])
+  test(`the ${kind} of a large picture closes it and selects the entry`, async ({
+    page,
+  }) => {
+    // The phone shows only the part of the picture near the draw point.
+    if (kind === 'letter') onlyOn('computer', 'tablet');
+    await open(page, `${zoneList}#zone-93`);
+    await button(page, 'Enlarge the picture').click();
+    const viewer = page.getByRole('dialog', { name: /Dollet/ }).last();
+    await viewer.locator(name).first().click();
+    await expect(page).toHaveURL(list);
+    await expect(button(page, 'Zoom in')).toBeHidden();
+    await expect(page.locator('tr[data-selected]')).toHaveAttribute(
+      'data-name',
+      entry,
+    );
+  });
+
+test('the strip has a shadow only where it has more pictures', async ({
+  page,
+}) => {
+  await open(page, `${zoneList}#zone-93`);
+  const strip = page.getByRole('list', { name: 'Parts of the zone' });
+  const shadows = () =>
+    strip.evaluate((element) =>
+      ['::before', '::after'].map((name) =>
+        Number(
+          getComputedStyle(element.parentElement as Element, name).opacity,
+        ),
+      ),
+    );
+  await expect.poll(shadows).toEqual([0, 1]);
+  await strip.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth;
+  });
+  await expect.poll(shadows).toEqual([1, 0]);
+});
+
 test('a hidden place has a bar that shows its name', async ({ page }) => {
   await open(page, `${pointList}#point-10`, { spoilers: false, story: 0 });
   const hidden = button(page, /^Hidden place/);

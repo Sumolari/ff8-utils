@@ -74,7 +74,7 @@
   }
 }
 
-.mark:not([data-selected][data-named], :hover) > .name {
+:is(.mark:not([data-selected][data-named]), .exit):not(:hover) > .name {
   visibility: hidden;
 }
 
@@ -82,6 +82,7 @@
   z-index: 2;
 }
 
+.exit[data-placed]:hover,
 .marks:hover {
   z-index: 4;
 }
@@ -107,7 +108,19 @@
   text-shadow: none;
 }
 
+.exit > .name {
+  color: var(--text);
+  font-size: 18px;
+  line-height: 23px;
+  text-shadow: var(--text-outline);
+}
+
 @media (hover: hover) {
+  :is(a, button).exit:hover {
+    outline: 2px solid var(--selected);
+    outline-offset: 1px;
+  }
+
   .mark:hover::before {
     outline: 2px solid var(--selected);
     outline-offset: 3px;

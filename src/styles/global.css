@@ -32,6 +32,9 @@
   --preview-strength: 20 88 122;
   --line: #6e6e6e;
   --window: linear-gradient(100deg, #323232, #4b4b4b);
+  /* The colors into which the content fades at the edges of a scrolled area. */
+  --fade-start: linear-gradient(90deg, #323232, #454545);
+  --fade-end: linear-gradient(90deg, #383838, #4b4b4b);
   --window-border: #a2a2a2 #1a1a1a #1a1a1a #a2a2a2;
   --text-outline: 1px 0 0 #000, 0 1px 0 #000, 1px 1px 0 #000;
   color-scheme: dark;
@@ -214,7 +217,10 @@ input[type="checkbox"]:checked::before {
   }
 }
 
-/* Shadows at the ends of a scrolled area, only when there is more content on that side. */
+/*
+ * The ends of a scrolled area, only when there is more content on that side. The content fades into
+ * the background, and an ellipse makes the middle of the edge darker.
+ */
 @supports (animation-timeline: scroll()) {
   [data-scroll]::before,
   [data-scroll]::after {
@@ -233,22 +239,28 @@ input[type="checkbox"]:checked::before {
   [data-scroll="y"]::before,
   [data-scroll="y"]::after {
     display: block;
-    height: 24px;
+    height: 32px;
     animation-timeline: scroll(nearest block);
   }
 
   [data-scroll="y"]::before {
     top: calc(var(--head, 0px) - var(--scroll-top, 0px));
-    margin-bottom: -24px;
-    background: linear-gradient(rgb(0 0 0 / 0.8), transparent);
-    animation-range: 0 24px;
+    margin-bottom: -32px;
+    background:
+      radial-gradient(farthest-side at top, rgb(0 0 0 / 0.9), transparent),
+      var(--fade-start);
+    mask: linear-gradient(#000, transparent);
+    animation-range: 0 32px;
   }
 
   [data-scroll="y"]::after {
     bottom: calc(-1 * var(--scroll-bottom, 0px));
-    margin-top: -24px;
-    background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
-    animation-range: calc(100% - 24px) 100%;
+    margin-top: -32px;
+    background:
+      radial-gradient(farthest-side at bottom, rgb(0 0 0 / 0.9), transparent),
+      var(--fade-end);
+    mask: linear-gradient(transparent, #000);
+    animation-range: calc(100% - 32px) 100%;
   }
 }
 

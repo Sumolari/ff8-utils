@@ -25,6 +25,8 @@
 
 .scroller {
   --head: 44px;
+  --fade-start: linear-gradient(#242424, #242424);
+  --fade-end: var(--fade-start);
 
   flex: 1;
   min-width: 0;
@@ -149,6 +151,8 @@
 @media (width < 700px) {
   .scroller {
     --head: 0px;
+    --fade-start: linear-gradient(90deg, #323232, #454545);
+    --fade-end: linear-gradient(90deg, #383838, #4b4b4b);
 
     background: none;
     scrollbar-width: none;

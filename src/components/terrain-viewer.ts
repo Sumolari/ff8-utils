@@ -17,6 +17,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
+import { assetUrl } from '@/logic/asset-url';
 import type { Position } from '@/logic/draw-points';
 import type { Lens, View } from '@/logic/view';
 import { MAP_SIZE, REGION_TINTS } from '@/logic/world-map';
@@ -196,7 +197,7 @@ const ready = <T extends DataTexture>(texture: T) => {
 };
 
 const load = async (name: string | number) => {
-  const response = await fetch(`${FOLDER}/${name}.bin`);
+  const response = await fetch(assetUrl(`${FOLDER}/${name}.bin`));
   if (!response.ok || !response.body) throw new Error(`No terrain ${name}`);
   const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
   return new Response(stream).arrayBuffer();
@@ -249,7 +250,7 @@ export async function createTerrainViewer(canvas: HTMLCanvasElement) {
     renderer.forceContextLoss();
   };
   const files = await Promise.all([
-    new TextureLoader().loadAsync('/pictures/world-map.webp'),
+    new TextureLoader().loadAsync(assetUrl('/pictures/world-map.webp')),
     ...['indexes', 'palettes', 'heights'].map(load),
   ]).catch((error) => {
     release();

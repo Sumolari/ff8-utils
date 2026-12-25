@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { assetUrl } from '@/logic/asset-url';
 import type { EnemyName } from '@/logic/enemies';
 import type { ModelViewer } from './model-viewer';
 
@@ -53,7 +54,7 @@ export function useModelViewer(
     const timeout = setTimeout(
       () =>
         viewer
-          .show(`/models/enemies/${enemy}.glb`)
+          .show(assetUrl(`/models/enemies/${enemy}.glb`))
           .then(finish('ready'), finish('failed')),
       LOAD_DELAY,
     );

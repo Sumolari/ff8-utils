@@ -60,6 +60,18 @@
 
 .spoilers {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.reset {
+  padding: 0 10px;
+}
+
+.reset[aria-disabled="true"] {
+  border-color: #5f5f5f;
+  color: #bcbcbc;
+  cursor: default;
 }
 
 .spoilers label {
@@ -102,6 +114,14 @@
 
   .section .picker {
     display: flex;
+  }
+
+  .spoilers .info {
+    width: 32px;
+  }
+
+  .reset {
+    padding: 0 6px;
   }
 
   .close {

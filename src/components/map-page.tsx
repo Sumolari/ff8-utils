@@ -8,6 +8,7 @@ import {
 import { useLayoutEffect, useMemo, useRef } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { useEventName, useHiddenName } from '@/i18n/story-name';
+import { assetUrl } from '@/logic/asset-url';
 import { DRAW_POINTS, type Position, stateOfPoint } from '@/logic/draw-points';
 import type { EnemyName } from '@/logic/enemies';
 import { stateAt } from '@/logic/story';
@@ -221,7 +222,7 @@ function WorldMap() {
         <>
           <Layers />
           <MiniMap
-            source="/pictures/world-map-small.webp"
+            source={assetUrl('/pictures/world-map-small.webp')}
             image={MAP_SIZE}
             panZoom={panZoom}
           />

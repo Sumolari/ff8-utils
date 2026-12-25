@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
+import { assetUrl } from '@/logic/asset-url';
 import type { Position } from '@/logic/draw-points';
 import { boundsOf, MAP_SIZE, pathsOf, squaresOf } from '@/logic/world-map';
 import { ZONES, zoneOf } from '@/logic/zones';
@@ -14,7 +15,7 @@ export function WorldImage({ isSmall }: { isSmall?: boolean }) {
   const { zoneTexts } = useMessages();
   return (
     <StageImage
-      source={`/pictures/world-map${isSmall ? '-small' : ''}.webp`}
+      source={assetUrl(`/pictures/world-map${isSmall ? '-small' : ''}.webp`)}
       size={MAP_SIZE}
       label={zoneTexts.worldMap}
     />

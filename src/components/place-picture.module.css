@@ -174,20 +174,27 @@
     width: 44px;
     opacity: 0;
     animation: strip-shadow linear both;
-    animation-timeline: --strip;
     content: "";
     pointer-events: none;
   }
 
   .strips::before {
     left: 0;
-    background: linear-gradient(to right, rgb(0 0 0 / 0.87), transparent);
+    background:
+      radial-gradient(farthest-side at left, rgb(0 0 0 / 0.9), transparent),
+      #343434;
+    mask: linear-gradient(to right, #000, transparent);
+    animation-timeline: --strip;
     animation-range: 0 40px;
   }
 
   .strips::after {
     right: 0;
-    background: linear-gradient(to left, rgb(0 0 0 / 0.87), transparent);
+    background:
+      radial-gradient(farthest-side at right, rgb(0 0 0 / 0.9), transparent),
+      #484848;
+    mask: linear-gradient(to left, #000, transparent);
+    animation-timeline: --strip;
     animation-range: calc(100% - 40px) 100%;
     animation-direction: reverse;
   }

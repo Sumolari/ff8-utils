@@ -111,7 +111,14 @@ export const modelEnemy = signal<EnemyName | null>(null);
 
 /** A large picture of a place, or a large map of the world with some points. */
 export type Viewer =
-  | { type: 'picture'; scene: string; zone: number; points: number[] }
+  | {
+      type: 'picture';
+      scene: string;
+      zone: number;
+      points: number[];
+      /** The other pictures of the zone go to the list of zones. */
+      isFixed?: boolean;
+    }
   | { type: 'map'; title: string; points: number[]; zone?: number };
 export const viewer = signal<Viewer | null>(null);
 export const viewerOpen = signal(false);
@@ -186,6 +193,19 @@ export const isAreaHidden = (area: Area) =>
   !showSpoilers.value &&
   isAreaLater(area, storyPoint.value) &&
   ![...revealedZones.value].some((id) => zoneOf(id).area === area);
+export const hasRevealed = computed(
+  () =>
+    revealedEvents.value.size +
+      revealedEnemies.value.size +
+      revealedZones.value.size >
+    0,
+);
+export const hideRevealed = () =>
+  batch(() => {
+    revealedEvents.value = new Set();
+    revealedEnemies.value = new Set();
+    revealedZones.value = new Set();
+  });
 export const revealZone = (id: number) => {
   revealedZones.value = new Set([...revealedZones.value, id]);
 };
@@ -462,9 +482,7 @@ export const resetStore = () =>
     partyEvent.value = null;
     partyLevels.value = {};
     fighters.value = [];
-    revealedEvents.value = new Set();
-    revealedEnemies.value = new Set();
-    revealedZones.value = new Set();
+    hideRevealed();
     pointFilter.value = 'all';
     zoneFilter.value = 'all';
     mapLayers.value = new Set(FIRST_LAYERS);

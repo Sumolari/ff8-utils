@@ -1,15 +1,15 @@
 import { fill } from '@/i18n/format';
-import { PATHS } from '@/i18n/routes';
+import { type Language, PATHS } from '@/i18n/routes';
 import {
   type DrawPoint,
   type Position,
   stateOfPoint,
 } from '@/logic/draw-points';
-import type { Exit } from '@/logic/zones';
+import { type Exit, targetOf, zoneOf } from '@/logic/zones';
 import { isZoneHidden, storyPoint } from '@/state/store';
 import styles from './marks.module.css';
 import { useMessages, usePage } from './messages-context';
-import { usePlaceNames } from './place-name';
+import { PlaceLabel, usePlaceNames } from './place-name';
 import { at, onMap } from './stage';
 import stageStyles from './stage.module.css';
 
@@ -81,6 +81,7 @@ export function PointMarks({
               key={point.id}
               {...mark}
               {...action}
+              draggable={false}
               href={`${PATHS[language].pointList}#point-${point.id}`}
             />
           );
@@ -103,18 +104,30 @@ export function PointMarks({
 const EDGE = 14;
 const MAX_EDGE = 0.06;
 
+interface ExitProps {
+  zone: number;
+  /** Shows another picture of the zone. Without it, its letters go to the list of zones. */
+  onSelect?: (scene: string) => void;
+}
+
 /** Some exits are out of the picture, so their letters move to its edge. */
-export function ExitMarks({ exits, size }: { exits: Exit[]; size: Position }) {
+export function ExitMarks({
+  exits,
+  size,
+  ...props
+}: ExitProps & { exits: Exit[]; size: Position }) {
   const inside = (value: number, axis: 0 | 1) => {
     const edge = Math.min(EDGE, size[axis] * MAX_EDGE);
     return Math.min(size[axis] - edge, Math.max(edge, value));
   };
   return (
     <>
-      {exits.flatMap(({ marks }, index) =>
-        marks.map(([x, y]) => (
-          <ExitLetter
+      {exits.flatMap((exit, index) =>
+        exit.marks.map(([x, y]) => (
+          <ExitMark
             key={`${x} ${y}`}
+            {...props}
+            exit={exit}
             index={index}
             position={[inside(x, 0), inside(y, 1)]}
           />
@@ -124,20 +137,71 @@ export function ExitMarks({ exits, size }: { exits: Exit[]; size: Position }) {
   );
 }
 
-export function ExitLetter({
+export const partOf = (zone: number, scene: string) =>
+  (zoneOf(zone).scenes ?? []).indexOf(scene) + 1;
+
+export const zonePathOf = (language: Language, zone: number) =>
+  `${PATHS[language].zoneList}#zone-${zone}`;
+export const mapPathOf = (language: Language, zone: number) =>
+  `${PATHS[language].map}${zoneOf(zone).center ? `#zone-${zone}` : ''}`;
+
+function ExitMark({
+  exit,
   index,
   position,
-}: {
-  index: number;
-  position?: Position;
-}) {
+  zone,
+  onSelect,
+}: ExitProps & { exit: Exit; index: number; position: Position }) {
+  const { language, messages } = usePage();
+  const { zoneTexts } = messages;
+  const target = targetOf(exit, zone);
+  const canChange = target.kind === 'part' && onSelect;
+  const mark = {
+    class: styles.exit,
+    // The line of pictures below is the way to the exits with the keys.
+    tabIndex: -1,
+    'data-placed': '',
+    style: at(position),
+    onPointerEnter: showInside,
+    children: (
+      <>
+        <span class="visually-hidden">
+          {fill(zoneTexts.exit, { letter: letterOf(index) })}{' '}
+        </span>
+        <span aria-hidden="true">{letterOf(index)}</span>
+        <span class={styles.name}>
+          {target.kind === 'map' && zoneTexts.mapCell}
+          {target.kind !== 'map' &&
+            (canChange ? (
+              fill(zoneTexts.part, { number: partOf(zone, target.scene) })
+            ) : (
+              <PlaceLabel zone={target.zone} isShort />
+            ))}
+        </span>
+      </>
+    ),
+  };
+  if (canChange)
+    return (
+      <button type="button" {...mark} onClick={() => onSelect(target.scene)} />
+    );
   return (
-    <span
-      aria-hidden="true"
-      class={styles.exit}
-      data-placed={position && ''}
-      style={position && at(position)}
-    >
+    <a
+      {...mark}
+      draggable={false}
+      href={
+        target.kind === 'map'
+          ? mapPathOf(language, zone)
+          : zonePathOf(language, target.zone)
+      }
+    />
+  );
+}
+
+/** The letter of an exit on its small picture. */
+export function ExitLetter({ index }: { index: number }) {
+  return (
+    <span aria-hidden="true" class={styles.exit}>
       {letterOf(index)}
     </span>
   );

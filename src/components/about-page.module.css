@@ -2,6 +2,8 @@
 .page {
   --scroll-top: 14px;
   --scroll-bottom: 18px;
+  --fade-start: linear-gradient(var(--page), var(--page));
+  --fade-end: var(--fade-start);
 
   flex: 1;
   min-height: 0;

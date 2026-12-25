@@ -162,7 +162,7 @@ function ZonePicture({ zone }: { zone: Zone }) {
     );
   if (!scenes?.length) return null;
   return (
-    <PlacePicture zone={id} points={points} firstScene={scenes[0]} hasLinks />
+    <PlacePicture zone={id} points={points} firstScene={scenes[0]} canChange />
   );
 }
 

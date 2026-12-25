@@ -34,6 +34,10 @@ for (const language of LANGUAGES) {
     const path = PATHS[language][name];
     test(`${path} works without errors`, async ({ page }) => {
       const errors: string[] = [];
+      const files: string[] = [];
+      page.on('request', (request) =>
+        files.push(new URL(request.url()).pathname),
+      );
       page.on('pageerror', ({ message }) => errors.push(message));
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(message.text());
@@ -43,6 +47,11 @@ for (const language of LANGUAGES) {
       await expect(page).toHaveTitle(/ – .*Final Fantasy VIII/);
       await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
       expect(errors).toEqual([]);
+      // Astro gives a hash to the names of its own files.
+      const withoutHash = files.filter(
+        (file) => file !== path && !/^\/_astro\/|\.[\w-]{8}\.\w+$/.test(file),
+      );
+      expect(withoutHash).toEqual([]);
     });
   }
 }

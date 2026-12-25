@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import { Font } from 'astro:assets';
 import type { Language } from '@/i18n/routes';
+import { assetUrl } from '@/logic/asset-url';
 
 interface Props {
   language: Language;
@@ -22,8 +23,8 @@ const { language, title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="icon" href={assetUrl('/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={assetUrl('/apple-icon.png')} />
     <Font cssVariable="--font" preload />
   </head>
   <body>

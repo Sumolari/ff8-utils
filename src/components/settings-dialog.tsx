@@ -1,5 +1,7 @@
 import { useHiddenName, useStoryName } from '@/i18n/story-name';
 import {
+  hasRevealed,
+  hideRevealed,
   isEventHidden,
   settingsOpen,
   showSpoilers,
@@ -67,6 +69,14 @@ function StorySettings() {
           text={ui.spoilersHint}
           class={styles.info}
         />
+        <button
+          type="button"
+          class={`button ${styles.reset}`}
+          aria-disabled={!hasRevealed.value}
+          onClick={hideRevealed}
+        >
+          {ui.resetSpoilers}
+        </button>
       </div>
       <p class={styles.hint}>{ui.storyHint}</p>
       <StoryBar />

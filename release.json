@@ -135,17 +135,22 @@
     {
       "path": "/models/*",
       "name": "Cache-Control",
-      "value": "public, max-age=86400"
+      "value": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/portraits/*",
+      "name": "Cache-Control",
+      "value": "public, max-age=31536000, immutable"
     },
     {
       "path": "/terrain/*",
       "name": "Cache-Control",
-      "value": "public, max-age=86400"
+      "value": "public, max-age=31536000, immutable"
     },
     {
       "path": "/pictures/*",
       "name": "Cache-Control",
-      "value": "public, max-age=86400"
+      "value": "public, max-age=31536000, immutable"
     },
     {
       "path": "/es*",
@@ -161,6 +166,12 @@
   "languageRedirect": {
     "languages": ["en", "es"],
     "defaultLanguage": "es",
-    "excludePrefixes": ["/_astro", "/models", "/pictures", "/terrain"]
+    "excludePrefixes": [
+      "/_astro",
+      "/models",
+      "/pictures",
+      "/portraits",
+      "/terrain"
+    ]
   }
 }

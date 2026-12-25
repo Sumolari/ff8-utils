@@ -139,6 +139,14 @@ export const separateScenes = (zone: number, from: string): string[] => {
   return scenes.filter((scene) => !found.has(scene));
 };
 
+/** An exit goes to the map, to another picture of the same zone or to another zone. */
+export const targetOf = ({ to, zone: next }: Exit, zone: number) => {
+  if (!to || next === undefined) return { kind: 'map' } as const;
+  if (zoneOf(zone).scenes?.includes(to))
+    return { kind: 'part', scene: to, zone } as const;
+  return { kind: 'zone', scene: to, zone: next } as const;
+};
+
 export const isAreaLater = (area: Area, story: number) =>
   (zonesOfArea.get(area) ?? []).every(
     (zone) => stateOfZone(zone, story) === 'later',

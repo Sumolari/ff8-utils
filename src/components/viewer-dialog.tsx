@@ -1,3 +1,4 @@
+import { assetUrl } from '@/logic/asset-url';
 import type { Position } from '@/logic/draw-points';
 import { type Limits, type View, viewOf } from '@/logic/view';
 import { boundsOf, MAP_SIZE, squaresOf } from '@/logic/world-map';
@@ -28,6 +29,12 @@ export function ViewerDialog() {
   const { nameOf } = usePlaceNames();
   const shown = viewer.value;
   if (!shown) return null;
+  const onSelect =
+    shown.type === 'picture' && !shown.isFixed
+      ? (scene: string) => {
+          viewer.value = { ...shown, scene };
+        }
+      : undefined;
   const title = shown.type === 'map' ? shown.title : nameOf(shown.zone);
   return (
     <Dialog open={viewerOpen} label={title} class={styles.dialog}>
@@ -36,13 +43,11 @@ export function ViewerDialog() {
           <LargeMap {...shown} />
         ) : (
           <>
-            <LargePicture key={shown.scene} {...shown} />
+            <LargePicture key={shown.scene} {...shown} onSelect={onSelect} />
             <SceneStrip
               scene={shown.scene}
               zone={shown.zone}
-              onSelect={(scene) => {
-                viewer.value = { ...shown, scene };
-              }}
+              onSelect={onSelect}
             />
           </>
         )}
@@ -58,7 +63,12 @@ const close = () => {
 const LARGEST_PICTURE = 4;
 const NARROW = 700;
 
-function LargePicture({ scene, zone, points }: PictureViewer) {
+function LargePicture({
+  scene,
+  zone,
+  points,
+  onSelect,
+}: PictureViewer & { onSelect?: (scene: string) => void }) {
   const { nameOf } = usePlaceNames();
   const { size } = SCENES[scene];
   /** The narrow screen of a phone shows only a part of the picture, near its point. */
@@ -97,6 +107,7 @@ function LargePicture({ scene, zone, points }: PictureViewer) {
         points={points}
         selected={points.length === 1 ? points[0] : undefined}
         hasName
+        onSelect={onSelect}
       />
     </Stage>
   );
@@ -133,7 +144,7 @@ function LargeMap({ title, points, zone }: MapViewer) {
       class={styles.map}
       controls={
         <MiniMap
-          source="/pictures/world-map-small.webp"
+          source={assetUrl('/pictures/world-map-small.webp')}
           image={MAP_SIZE}
           panZoom={panZoom}
           points={points}
@@ -160,6 +171,7 @@ function LargeMap({ title, points, zone }: MapViewer) {
           {...square}
           selected={selected}
           hasName
+          hasLinks
         />
       ))}
       <ZoneNames

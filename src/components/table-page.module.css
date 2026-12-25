@@ -326,6 +326,9 @@
   }
 
   .table thead tr {
+    --fade-start: linear-gradient(#222, #222);
+    --fade-end: var(--fade-start);
+
     position: relative;
     display: flex;
     overflow-x: auto;
@@ -432,22 +435,28 @@
     .table thead tr::before,
     .table thead tr::after {
       flex: none;
-      width: 24px;
+      width: 32px;
       animation-timeline: scroll(nearest inline);
     }
 
     .table thead tr::before {
       left: 0;
-      margin-right: -24px;
-      background: linear-gradient(90deg, rgb(0 0 0 / 0.8), transparent);
-      animation-range: 0 24px;
+      margin-right: -32px;
+      background:
+        radial-gradient(farthest-side at left, rgb(0 0 0 / 0.9), transparent),
+        var(--fade-start);
+      mask: linear-gradient(90deg, #000, transparent);
+      animation-range: 0 32px;
     }
 
     .table thead tr::after {
       right: 0;
-      margin-left: -24px;
-      background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.8));
-      animation-range: calc(100% - 24px) 100%;
+      margin-left: -32px;
+      background:
+        radial-gradient(farthest-side at right, rgb(0 0 0 / 0.9), transparent),
+        var(--fade-end);
+      mask: linear-gradient(90deg, transparent, #000);
+      animation-range: calc(100% - 32px) 100%;
     }
   }
 }
@@ -455,6 +464,9 @@
 /* The colors are the same as in the table of the builder (spell-matrix.module.css). */
 @media (width >= 700px) {
   .scroller {
+    --fade-start: linear-gradient(#242424, #242424);
+    --fade-end: var(--fade-start);
+
     background: #242424;
   }
 

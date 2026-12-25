@@ -7,7 +7,7 @@ import {
 } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { STORAGE_KEY } from '@/state/browser';
+import { REVEALED_KEY, STORAGE_KEY } from '@/state/browser';
 import { renderPage } from '@/test/render';
 import { createModelViewer } from './model-viewer';
 
@@ -361,6 +361,29 @@ describe('story and party settings', () => {
     await user.click(button('Previous story point'));
     expect(bar).toHaveAttribute('aria-valuetext', 'Start of disc 1');
     expect(button('Previous story point')).toBeDisabled();
+  });
+
+  it('hides again the names that the user showed', async () => {
+    saveState({ spoilers: false, story: 22 });
+    const { user } = renderPage('enemyList');
+    await user.click(button('Settings'));
+    const bar = screen.getByRole('slider', { name: 'Story point' });
+    const reset = button('Reset spoilers');
+    fireEvent.input(bar, { target: { value: '2' } });
+    expect(reset).toHaveAttribute('aria-disabled', 'true');
+    await user.click(
+      screen.getAllByRole('button', { name: 'Show the name' })[0],
+    );
+    expect(bar.getAttribute('aria-valuetext')).toMatch(/^After/);
+    expect(sessionStorage.getItem(REVEALED_KEY)).toContain('"events":[');
+    await user.click(reset);
+    expect(bar).toHaveAttribute('aria-valuetext', 'Disc 1, hidden event 2');
+    expect(reset).toHaveAttribute('aria-disabled', 'true');
+    expect(JSON.parse(sessionStorage.getItem(REVEALED_KEY) ?? '')).toEqual({
+      events: [],
+      enemies: [],
+      zones: [],
+    });
   });
 
   it('shows the note about the spoilers after a click, until the next one', async () => {

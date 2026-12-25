@@ -1,21 +1,35 @@
 import { useId, useRef, useState } from 'preact/hooks';
 import { fill } from '@/i18n/format';
-import { PATHS } from '@/i18n/routes';
+import { assetUrl } from '@/logic/asset-url';
 import { type DrawPoint, drawPoint, type Position } from '@/logic/draw-points';
 import { MAP_SIZE } from '@/logic/world-map';
-import { type Exit, SCENES, separateScenes, zoneOf } from '@/logic/zones';
+import {
+  type Exit,
+  SCENES,
+  separateScenes,
+  targetOf,
+  zoneOf,
+} from '@/logic/zones';
 import { isZoneHidden, openViewer, revealZone } from '@/state/store';
 import { InfoTip } from './info-tip';
-import { ExitLetter, ExitMarks, letterOf, PointMarks } from './marks';
+import {
+  ExitLetter,
+  ExitMarks,
+  letterOf,
+  mapPathOf,
+  PointMarks,
+  partOf,
+  zonePathOf,
+} from './marks';
 import { useMessages, usePage } from './messages-context';
 import { PlaceLabel, usePlaceNames } from './place-name';
 import styles from './place-picture.module.css';
 import { StageImage, Still } from './stage';
 import { WorldImage } from './world-map';
 
-export const pictureOf = (scene: string) => `/pictures/${scene}.webp`;
+export const pictureOf = (scene: string) => assetUrl(`/pictures/${scene}.webp`);
 export const smallPictureOf = (scene: string) =>
-  `/pictures/small/${scene}.webp`;
+  assetUrl(`/pictures/small/${scene}.webp`);
 
 /** The points of a picture, together if they are at the same place. */
 export const pointsAt = (scene: string, ids: number[]) =>
@@ -42,7 +56,8 @@ interface SceneProps {
   selected?: number;
   /** Shows the spell of the selected point. */
   hasName?: boolean;
-  hasLinks?: boolean;
+  /** Shows another picture of the zone. Without it, the pictures of the zone go to the list of zones. */
+  onSelect?: (scene: string) => void;
 }
 
 export function SceneContent({
@@ -51,7 +66,7 @@ export function SceneContent({
   points,
   selected,
   hasName,
-  hasLinks,
+  onSelect,
 }: SceneProps) {
   const { zoneTexts } = useMessages();
   const { nameOf } = usePlaceNames();
@@ -63,7 +78,7 @@ export function SceneContent({
         size={size}
         label={fill(zoneTexts.picture, { place: nameOf(zone) })}
       />
-      <ExitMarks exits={exits} size={size} />
+      <ExitMarks exits={exits} size={size} zone={zone} onSelect={onSelect} />
       {pointsAt(scene, points).map(({ position, points: own }) => (
         <PointMarks
           key={own[0].id}
@@ -71,7 +86,7 @@ export function SceneContent({
           points={own}
           selected={selected}
           hasName={hasName}
-          hasLinks={hasLinks}
+          hasLinks={!!onSelect}
         />
       ))}
     </>
@@ -104,8 +119,8 @@ interface Props {
   points: number[];
   selected?: number;
   firstScene: string;
-  /** The marks of the points go to the list of points. */
-  hasLinks?: boolean;
+  /** The user can see the other pictures of the zone here. */
+  canChange?: boolean;
 }
 
 /** A picture of a place, and a line with the pictures around it. */
@@ -114,11 +129,12 @@ export function PlacePicture({
   points,
   selected,
   firstScene,
-  hasLinks,
+  canChange,
 }: Props) {
   const { zoneTexts } = useMessages();
   const [scene, setScene] = useState(firstScene);
   if (isZoneHidden(zone)) return <HiddenPicture zone={zone} />;
+  const onSelect = canChange ? setScene : undefined;
   const { size } = SCENES[scene];
   const width = Math.max(size[0], size[1] * SMALLEST_RATIO);
   return (
@@ -130,15 +146,23 @@ export function PlacePicture({
             zone={zone}
             points={points}
             selected={selected}
-            hasLinks={hasLinks}
+            onSelect={onSelect}
           />
         </Still>
         <EnlargeButton
           label={zoneTexts.enlargePicture}
-          onClick={() => openViewer({ type: 'picture', scene, zone, points })}
+          onClick={() =>
+            openViewer({
+              type: 'picture',
+              scene,
+              zone,
+              points,
+              isFixed: !canChange,
+            })
+          }
         />
       </div>
-      <SceneStrip scene={scene} zone={zone} onSelect={setScene} />
+      <SceneStrip scene={scene} zone={zone} onSelect={onSelect} />
     </div>
   );
 }
@@ -169,16 +193,17 @@ export function HiddenPicture({ zone }: { zone: number }) {
 interface StripProps {
   scene: string;
   zone: number;
-  onSelect: (scene: string) => void;
+  onSelect?: (scene: string) => void;
 }
 
 const MAP_PART: Position = [287, 187];
 
 /** The present picture, the places after its exits and the pictures that no exit reaches. */
 export function SceneStrip({ scene, zone, onSelect }: StripProps) {
-  const { zoneTexts } = useMessages();
+  const { language, messages } = usePage();
+  const { zoneTexts } = messages;
   const { exits } = SCENES[scene];
-  const { scenes = [], center } = zoneOf(zone);
+  const { center } = zoneOf(zone);
   const hasMapExit = exits.some(({ to }) => !to);
   const others = separateScenes(zone, scene);
   if (!exits.length && !others.length && !center) return null;
@@ -198,19 +223,25 @@ export function SceneStrip({ scene, zone, onSelect }: StripProps) {
             onSelect={onSelect}
           />
         ))}
-        {others.map((name) => (
-          <li key={name} data-separate>
-            <button
-              type="button"
-              aria-label={fill(zoneTexts.part, {
-                number: scenes.indexOf(name) + 1,
-              })}
-              onClick={() => onSelect(name)}
-            >
-              <SceneImage scene={name} />
-            </button>
-          </li>
-        ))}
+        {others.map((name) => {
+          const cell = {
+            'aria-label': fill(zoneTexts.part, { number: partOf(zone, name) }),
+            children: <SceneImage scene={name} />,
+          };
+          return (
+            <li key={name} data-separate>
+              {onSelect ? (
+                <button
+                  type="button"
+                  {...cell}
+                  onClick={() => onSelect(name)}
+                />
+              ) : (
+                <a {...cell} href={zonePathOf(language, zone)} />
+              )}
+            </li>
+          );
+        })}
         {!hasMapExit && center && (
           <li data-map>
             <MapCell zone={zone} />
@@ -231,7 +262,7 @@ interface ExitCellProps {
   exit: Exit;
   index: number;
   zone: number;
-  onSelect: (scene: string) => void;
+  onSelect?: (scene: string) => void;
 }
 
 function ExitCell({ exit, index, zone, onSelect }: ExitCellProps) {
@@ -243,20 +274,21 @@ function ExitCell({ exit, index, zone, onSelect }: ExitCellProps) {
     </span>
   );
   const letter = <ExitLetter index={index} />;
-  if (!exit.to || exit.zone === undefined)
+  const target = targetOf(exit, zone);
+  if (target.kind === 'map')
     return (
       <li>
         {letter}
         <MapCell zone={zone} />
       </li>
     );
-  const { to, zone: next } = exit;
-  if (zoneOf(zone).scenes?.includes(to))
+  const { scene, zone: next } = target;
+  if (target.kind === 'part' && onSelect)
     return (
       <li>
         {letter}
-        <button type="button" onClick={() => onSelect(to)}>
-          <SceneImage scene={to} />
+        <button type="button" onClick={() => onSelect(scene)}>
+          <SceneImage scene={scene} />
           {label}
         </button>
       </li>
@@ -264,11 +296,11 @@ function ExitCell({ exit, index, zone, onSelect }: ExitCellProps) {
   return (
     <li>
       {letter}
-      <a href={`${PATHS[language].zoneList}#zone-${next}`}>
+      <a href={zonePathOf(language, next)}>
         {isZoneHidden(next) ? (
           <span class={styles.cell} />
         ) : (
-          <SceneImage scene={to} />
+          <SceneImage scene={scene} />
         )}
         <small>
           {label}
@@ -283,7 +315,7 @@ function MapCell({ zone }: { zone: number }) {
   const { language, messages } = usePage();
   const { center } = zoneOf(zone);
   return (
-    <a href={`${PATHS[language].map}${center ? `#zone-${zone}` : ''}`}>
+    <a href={mapPathOf(language, zone)}>
       <span class={styles.cell}>
         <Still image={MAP_SIZE} center={center} part={MAP_PART}>
           <WorldImage isSmall />

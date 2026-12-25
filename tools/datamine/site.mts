@@ -7,7 +7,6 @@ import { DISC_STORY } from './access.mts';
 import {
   appearances,
   battleStory,
-  drawPointSpells,
   encounterType,
   PARTIES,
   periodsOf,
@@ -19,6 +18,7 @@ import monsters from './output/enemies.json' with { type: 'json' };
 import attacks from './output/enemy-attacks.json' with { type: 'json' };
 import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import spanishNames from './output/names.json' with { type: 'json' };
+import { sitePlaces } from './site-places.mts';
 import storyNames from './story-names.json' with { type: 'json' };
 import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
@@ -33,10 +33,15 @@ const GF_NAMES: Record<string, TwoNames> = englishNames.guardianForces;
 const ITEM_NAMES: Record<string, string> = englishNames.items;
 const CARD_NAMES: Record<string, string> = englishNames.cards;
 const ATTACK_NAMES: Record<string, string> = englishNames.attacks;
+const PLACE_NAMES: Record<string, string> = englishNames.places;
 const SCRIPTS = scripts as unknown as Record<string, EnemyScript>;
 const MONSTERS = monsters as unknown as Record<string, Monster>;
 const STORY_NAMES: Record<string, TwoNames> = storyNames;
 const APPEARANCES = appearances();
+
+/** The Spanish disc has some letters with a wrong accent. */
+const spanishPlace = (id: number) =>
+  spanishNames.places[id].trim().replace('mâs', 'más');
 
 const FIRST_GF_DRAW = 64;
 /** The site has icons and names only for the statuses that junctions can give. */
@@ -231,11 +236,18 @@ export function siteFiles(): Record<string, object> {
   const all = Object.values(enemies);
   const behaviors = siteScripts();
   const inScripts = scriptObjects(Object.values(behaviors));
+  const {
+    zones,
+    points: drawPoints,
+    ...map
+  } = sitePlaces((id) => slug(ENEMY_NAMES[id].en));
+  const periods = [...zones, ...drawPoints].flatMap((entry) => entry.periods);
   const items = new Set([
     ...all.flatMap(({ mug, drop }) =>
       [...mug, ...drop].flat().map(([id]) => id),
     ),
     ...inScripts.items,
+    ...zones.flatMap((zone) => zone.items),
   ]);
   const cards = new Set([
     ...all.flatMap((enemy) => enemy.cards),
@@ -249,6 +261,7 @@ export function siteFiles(): Record<string, object> {
     ...new Set([
       ...Object.values(points).flat(),
       ...PARTIES.map(({ rule }) => rule.from),
+      ...periods.flat().filter((story) => story !== undefined),
     ]),
   ]
     .filter((story) => !discStarts.includes(story))
@@ -279,6 +292,12 @@ export function siteFiles(): Record<string, object> {
         language === 'en' ? name : spanishNames.enemyAttacks[Number(id)].trim(),
       ]),
     ),
+    places: Object.fromEntries(
+      zones.map(({ id }) => [
+        id,
+        language === 'en' ? PLACE_NAMES[id] : spanishPlace(id),
+      ]),
+    ),
     events: Object.fromEntries(
       events.map((story) => [story, STORY_NAMES[story][language]]),
     ),
@@ -286,7 +305,9 @@ export function siteFiles(): Record<string, object> {
   return {
     'src/data/enemies.json': enemies,
     'src/data/enemy-scripts.json': behaviors,
-    'src/data/draw-points.json': drawPointSpells(),
+    'src/data/zones.json': zones,
+    'src/data/points.json': drawPoints,
+    'src/data/map.json': map,
     'src/data/story.json': {
       points,
       parties: PARTIES.map(({ rule, members }) => ({

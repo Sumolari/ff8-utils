@@ -4,7 +4,6 @@ import {
   appearances,
   BATTLE_RULES,
   DRAW_POINT_RULES,
-  drawPointSpells,
   encounterType,
   FIELD_RULES,
   LAST_RULES,
@@ -20,6 +19,7 @@ import encounters from './output/encounters.json' with { type: 'json' };
 import fieldRewards from './output/field-rewards.json' with { type: 'json' };
 import fields from './output/fields.json' with { type: 'json' };
 import world from './output/world.json' with { type: 'json' };
+import { ZONE_RULES } from './places.mts';
 import type { Encounter } from './tables.mts';
 
 const RULES: Rule[] = [
@@ -30,6 +30,9 @@ const RULES: Rule[] = [
   ...LAST_RULES,
   ...PERIODS.flatMap(({ first, last }) => [first, last]),
   ...PARTIES.map(({ rule }) => rule),
+  ...ZONE_RULES.flatMap(({ periods }) =>
+    periods.flat().filter((rule) => rule !== undefined),
+  ),
 ];
 
 const fieldOf = (name: string) => {
@@ -68,16 +71,6 @@ describe('the first story values', () => {
   it('are estimates only for the start and for the Ragnarok', () => {
     const estimates = RULES.filter(({ proof }) => 'estimate' in proof);
     expect([...new Set(estimates.map(({ from }) => from))]).toEqual([3500, 0]);
-  });
-});
-
-describe('the draw points', () => {
-  it.each([
-    ['cure', [[0]]],
-    ['aura', [[750]]],
-    ['blind', [[111, 395], [457, 901], [1750]]],
-  ])('give %s in parts of the story', (spell, periods) => {
-    expect(drawPointSpells()[spell]).toEqual(periods);
   });
 });
 

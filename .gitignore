@@ -34,3 +34,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# the pictures of the disc, which pictures.mts makes smaller for the site
+/tools/datamine/output/pictures

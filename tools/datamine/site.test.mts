@@ -8,6 +8,14 @@ import {
   siteModels,
   sitePortraits,
 } from './site.mts';
+import {
+  PICTURE_FOLDER,
+  PICTURES,
+  THUMBNAIL_HEIGHT,
+  ZONE_COLUMNS,
+  ZONE_THUMBNAIL,
+  zoneThumbnails,
+} from './site-places.mts';
 
 it('the files of the site are up to date', () => {
   for (const [path, content] of Object.entries(siteFiles())) {
@@ -32,13 +40,46 @@ it.each([
     );
 });
 
+const sizeOf = (path: string) => {
+  const image = readFileSync(resolve(import.meta.dirname, '../..', path));
+  expect(image.toString('latin1', 12, 16)).toBe('VP8X');
+  return [image.readUIntLE(24, 3) + 1, image.readUIntLE(27, 3) + 1];
+};
+
 it('the image of the thumbnails has a cell for each enemy', () => {
-  const root = resolve(import.meta.dirname, '../..');
-  const image = readFileSync(resolve(root, 'public/models/thumbnails.webp'));
   const enemies = siteFiles()['src/data/enemies.json'];
   const [columns, cell] = [12, 80];
   const rows = Math.ceil(Object.keys(enemies).length / columns);
-  expect(image.toString('latin1', 12, 16)).toBe('VP8X');
-  expect(image.readUIntLE(24, 3) + 1).toBe(columns * cell);
-  expect(image.readUIntLE(27, 3) + 1).toBe(rows * cell);
+  expect(sizeOf('public/models/thumbnails.webp')).toEqual([
+    columns * cell,
+    rows * cell,
+  ]);
+});
+
+it('there is a picture and a small one for each scene of the zones', () => {
+  const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
+  const names = Object.keys(PICTURES).map((name) => `${name}.webp`);
+  const others = [
+    'small',
+    'world-map.webp',
+    'world-map-small.webp',
+    'zones.webp',
+  ];
+  expect(readdirSync(root).sort()).toEqual([...names, ...others].sort());
+  expect(readdirSync(`${root}/small`).sort()).toEqual(names.toSorted());
+  for (const [name, { width, height }] of Object.entries(PICTURES)) {
+    expect(sizeOf(`${PICTURE_FOLDER}/${name}.webp`)).toEqual([width, height]);
+    expect(sizeOf(`${PICTURE_FOLDER}/small/${name}.webp`)[1]).toBe(
+      Math.min(height, THUMBNAIL_HEIGHT),
+    );
+  }
+});
+
+it('the image of the zones has a cell for each zone', () => {
+  const [width, height] = ZONE_THUMBNAIL;
+  const rows = Math.ceil(zoneThumbnails().length / ZONE_COLUMNS);
+  expect(sizeOf(`${PICTURE_FOLDER}/zones.webp`)).toEqual([
+    width * ZONE_COLUMNS,
+    height * rows,
+  ]);
 });

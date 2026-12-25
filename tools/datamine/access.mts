@@ -30,7 +30,7 @@ export const DISC_STORY = [
   { disc: 4, first: 3860, last: STORY_MAX },
 ];
 const FIRST_FIELD = 'bghoke_2';
-const DEBUG_FIELD = /^(test|start|logo|ending|gover)/;
+export const DEBUG_FIELD = /^(test|start|logo|ending|gover)/;
 const WORLD_JUMP = 0x10d;
 const WORLD_MAP = 0;
 /** The position of the target field, counted from the last operand. */

@@ -12,16 +12,20 @@ const PORTRAITS =
 const PORTRAIT_WIDTH = 32;
 const PORTRAIT_HEIGHT = 48;
 
+/** Return the four bytes of a 16-bit color. The color 0 is transparent. */
+export const rgbaOf = (color: number) => {
+  const channel = (index: number) => {
+    const value = (color >> (5 * index)) & 31;
+    return (value << 3) | (value >> 2);
+  };
+  return [channel(0), channel(1), channel(2), color ? 255 : 0];
+};
+
 /** Return the RGBA pixels of an image that has a palette of 16-bit colors. */
 export function indexedPixels(palette: Buffer, indexes: Buffer): Buffer {
   const out = Buffer.alloc(indexes.length * 4);
   for (const [i, index] of indexes.entries()) {
-    const color = palette.readUInt16LE((2 * index) % palette.length);
-    for (const channel of [0, 1, 2]) {
-      const value = (color >> (5 * channel)) & 31;
-      out[4 * i + channel] = (value << 3) | (value >> 2);
-    }
-    out[4 * i + 3] = color ? 255 : 0;
+    out.set(rgbaOf(palette.readUInt16LE((2 * index) % palette.length)), 4 * i);
   }
   return out;
 }

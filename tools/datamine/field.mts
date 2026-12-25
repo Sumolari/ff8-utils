@@ -1,5 +1,5 @@
 // Decode the script and the random encounters of a field.
-import { type Disc, findFileTables, unlzs } from './disc.mts';
+import { type Disc, type FileEntry, findFileTables, unlzs } from './disc.mts';
 import type { Instruction } from './story.mts';
 
 const SECTIONS = [
@@ -35,7 +35,14 @@ export type FieldSections = Record<(typeof SECTIONS)[number], Buffer>;
 export interface FieldData {
   name: string;
   parts: FieldSections;
+  /** The file with the picture. */
+  picture: FileEntry;
 }
+export interface GatewayLine {
+  to: number;
+  line: [start: Vector, end: Vector];
+}
+type Vector = [x: number, y: number, z: number];
 /** Method 0 of an entity prepares it. */
 export interface Script {
   entity: number;
@@ -75,13 +82,25 @@ function instruction(word: number): Instruction {
     : { opcode: word, argument: null };
 }
 
-/** Return the numbers of the fields to which the door lines of a field go. */
-export function gateways(inf: Buffer): Set<number> {
-  const targets = Array.from({ length: GATEWAY_COUNT }, (_, i) =>
-    inf.readUInt16LE(GATEWAY_OFFSET + GATEWAY_SIZE * i + GATEWAY_TARGET),
-  );
-  return new Set(targets.filter((target) => target !== UNUSED_GATEWAY));
+/** Return the lines that change the field when the player walks on them. */
+export function gatewayLines(inf: Buffer): GatewayLine[] {
+  const vector = (offset: number): Vector => [
+    inf.readInt16LE(offset),
+    inf.readInt16LE(offset + 2),
+    inf.readInt16LE(offset + 4),
+  ];
+  return Array.from({ length: GATEWAY_COUNT }, (_, i): GatewayLine => {
+    const offset = GATEWAY_OFFSET + GATEWAY_SIZE * i;
+    return {
+      to: inf.readUInt16LE(offset + GATEWAY_TARGET),
+      line: [vector(offset), vector(offset + 6)],
+    };
+  }).filter(({ to }) => to !== UNUSED_GATEWAY);
 }
+
+/** Return the numbers of the fields to which the door lines of a field go. */
+export const gateways = (inf: Buffer): Set<number> =>
+  new Set(gatewayLines(inf).map(({ to }) => to));
 
 export function scripts(jsm: Buffer): Script[] {
   const [positions, start] = readWords(jsm, 4, 2);
@@ -132,7 +151,11 @@ export function loadFields(disc: Disc): Map<number, FieldData> {
         unlzs(disc.read(...files[index * FILES_PER_FIELD + 1])),
       );
       const name = parts?.inf.toString('latin1', 0, NAME_SIZE).split('\0')[0];
-      found = parts && { name: name ?? '', parts };
+      found = parts && {
+        name: name ?? '',
+        parts,
+        picture: files[index * FILES_PER_FIELD],
+      };
       cache.set(index, found);
     }
     if (found && found.parts.jsm.length > EMPTY_SCRIPT_SIZE) {

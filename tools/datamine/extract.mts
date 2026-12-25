@@ -11,7 +11,8 @@ import {
 import { Disc, unlzs } from './disc.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
-import { portraits } from './images.mts';
+import { loadScenes } from './field-scenes.mts';
+import { pngImage, portraits } from './images.mts';
 import { modelFile, readModel, textureImage } from './models.mts';
 import {
   buildSources,
@@ -51,12 +52,16 @@ import {
 } from './tables.mts';
 import {
   ENTRANCE_FILE,
+  entranceFields,
   loadWorld,
+  PLACE_SECTION,
+  REGION_SECTION,
   worldDrawPoints,
   worldEncounters,
   worldEntrances,
   worldScriptBattles,
 } from './world.mts';
+import { areasOf, drawTerrain, MAP_WIDTH, mapEntrances } from './world-map.mts';
 
 interface StoryName {
   en: string;
@@ -206,6 +211,8 @@ export function extract(source: string): Record<string, object> {
   const worldBattles = worldEncounters(worldSections);
   const entrances = worldEntrances(worldSections, disc.rootFile(ENTRANCE_FILE));
   const analysis = analyseFields(source, entrances);
+  const scenes = loadScenes(source);
+  const terrain = drawTerrain(disc, worldSections);
   const { events, randomEncounters } = analysis;
 
   const files = battleFiles(disc.rootFile(ROOT_FILE.battleCode));
@@ -262,6 +269,18 @@ export function extract(source: string): Record<string, object> {
         story: ranges(entrance.story),
       })),
     },
+    'world-map': {
+      places: areasOf(worldSections[PLACE_SECTION], terrain.land),
+      regions: areasOf(worldSections[REGION_SECTION], terrain.land),
+      entrances: mapEntrances(
+        disc,
+        worldSections,
+        entranceFields(disc.rootFile(ENTRANCE_FILE)),
+      ),
+    },
+    scenes: new Map(
+      [...scenes].map(([name, { pixels, ...scene }]) => [name, scene]),
+    ),
     fields: analysis.fields,
     'field-rewards': {
       items: events.items,
@@ -296,6 +315,13 @@ export function extract(source: string): Record<string, object> {
     timeline: analysis.timeline,
     ...modelFiles(monsterFiles),
     ...portraits(disc),
+    'pictures/world-map.png': pngImage(MAP_WIDTH, terrain.pixels),
+    ...Object.fromEntries(
+      [...scenes].map(([name, { width, pixels }]) => [
+        `pictures/${name}.png`,
+        pngImage(width, pixels),
+      ]),
+    ),
   };
 }
 

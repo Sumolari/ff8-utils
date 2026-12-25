@@ -12,6 +12,8 @@ const COLUMNS = 12;
 const CELL = 80;
 const DRAWN = 320;
 const QUALITY = 0.85;
+/** The small pictures need more light than the 3D models. */
+const BRIGHTNESS = 1.4;
 
 const ENEMIES: Record<string, { hasModel: boolean }> = JSON.parse(
   readFileSync(join(ROOT, 'src/data/enemies.json'), 'utf8'),
@@ -47,13 +49,14 @@ try {
     hasModel ? name : null,
   );
   const image = await page.evaluate(
-    async ({ names, columns, cell, quality }) => {
+    async ({ names, columns, cell, quality, brightness }) => {
       const canvas = document.querySelector('canvas') as HTMLCanvasElement;
       const sheet = document.createElement('canvas');
       sheet.width = columns * cell;
       sheet.height = Math.ceil(names.length / columns) * cell;
       const context = sheet.getContext('2d') as CanvasRenderingContext2D;
       context.imageSmoothingQuality = 'high';
+      context.filter = `brightness(${brightness})`;
       const { createModelViewer } = await import('/viewer.js' as string);
       const viewer = createModelViewer(canvas, false);
       viewer.setPlaying(false);
@@ -75,7 +78,13 @@ try {
       }
       return sheet.toDataURL('image/webp', quality);
     },
-    { names, columns: COLUMNS, cell: CELL, quality: QUALITY },
+    {
+      names,
+      columns: COLUMNS,
+      cell: CELL,
+      quality: QUALITY,
+      brightness: BRIGHTNESS,
+    },
   );
   writeFileSync(OUTPUT, Buffer.from(image.split(',')[1], 'base64'));
 } finally {

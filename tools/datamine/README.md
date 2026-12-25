@@ -53,9 +53,12 @@ If the extraction finds a value without a name, it stops with an error.
 | `card-players.json`  | Card players, their levels and the first owner of each rare card.                    |
 | `card-ai.json`       | Search and strategy profiles of the card players.                                    |
 | `world.json`         | World map battles (by region and ground) and entrances.                              |
+| `scenes.json`        | Size, draw points and exits of the picture of each field.                            |
+| `world-map.json`     | The squares of each place and region of the world map, and the entrances to places.  |
 | `timeline.json`      | Each story value, its name and the fields that set it.                               |
 | `models/*.glb`       | The 3D model of each enemy, with its textures and one animation.                     |
 | `portraits/*.png`    | The portrait of each character that the player controls, from the menu file.         |
+| `pictures/*.png`     | The picture of each field and of the world map. Git ignores them (68 MB).            |
 | `textures/*.png`     | The textures of each model, one below the other.                                     |
 
 A draw entry with an ID of 64 or more is a Guardian Force.
@@ -120,9 +123,11 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/draw-points.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/enemies.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
 
 `thumbnails.mts` draws `public/models/thumbnails.webp` from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
+
+`pictures.mts` makes the WebP images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, a small version of it, the world map and one image with the thumbnails of all the zones. `extract.mts` must run first, because Git ignores its pictures. A unit test compares the names and the sizes of the images.
 
 - The disc has only the Spanish names. The English names are in `english-names.json`. They come from [IfritEnhanced](https://github.com/HobbitDur/IfritEnhanced), and some have a note to make them different, for example "(1st battle)".
 - The site does not show the enemies that the player can never select.
@@ -141,7 +146,7 @@ It writes `src/data/enemies.json`, `src/data/draw-points.json`, `src/data/story.
 
 Some enemies have their own attack for a spell of the player, with the same name and a different power. In the scripts of the site, such an attack is the spell, so its name has a link.
 
-`src/data/draw-points.json` has the parts of the story in which a draw point gives each spell, but not the place. A part stops when the next disc does not have the field. `DRAW_POINT_RULES` of `availability.mts` has the fields that open before their battles. The islands and the region of Winhill use the value at which the Garden can travel (750), because the discs do not prove that the player can go there on foot.
+`DRAW_POINT_RULES` of `availability.mts` has the fields that open before their battles. The islands and the region of Winhill use the value at which the Garden can travel (750), because the discs do not prove that the player can go there on foot.
 
 The first story value of a field in `fields.json` is frequently too low. Thus `availability.mts` has a table with the first story value of each group of battles. Each rule has a proof, and a unit test compares the proof with the extracted data:
 
@@ -160,6 +165,54 @@ Limits of the proofs:
 - The value of each region of the world map is the event that gives access to it: the arrival in Galbadia (315), the mobile Garden (750) or Esthar (1750). The discs prove the events, but the tool does not calculate the paths on the map.
 - The places that need the Ragnarok (3500) are estimates.
 - No table or script that the tool reads has the battle of the Jumbo Cactuar (712). Its place is an estimate.
+
+## Zones, draw points and map
+
+A zone is a place name of the game. A zone of the map has squares of the world map, and the other zones have fields. `places.mts` finds them, and `site-places.mts` writes them for the site.
+
+- `periods` are the parts of the story in which the player can go to a zone. `ZONE_RULES` of `places.mts` has them, with their proofs. When no script proves an earlier end, it is the start of the first disc that does not have the fields of the zone.
+- A draw point is open only while its zone is open.
+- A draw point is hidden if its script calls the function `0x155` with the argument 0. Then the player needs the ability Move-Find.
+- The position of a draw point and of an exit on a picture comes from the scripts, the walk mesh and the camera of the field.
+- The enemies of a region with `later` change after the story value 3150, but not on the rock.
+- The English names of the places come from [Hyne](https://github.com/myst6re/hyne), and not from a disc.
+
+The site does not include the zones 108 (`domt6_1`) and 144 (`gfcar1`), because the game does not use them. No door and no script goes to them, except the test field `test2`, which goes to the zone 108.
+
+The discs do not prove these data:
+
+- The draw points of the world map are always invisible.
+- The positions of the entrances with `isApproximate`: Balamb Garden, the missile base and the Great Salt Lake.
+- The zones of the fields without a name. `UNNAMED_FIELDS` of `places.mts` uses the zone of the fields next to them.
+
+## 3D model of the world
+
+`terrain.mts` converts the 3D model of the world map for the site. It reads the disc, and not the files in `output`:
+
+```bash
+node tools/datamine/terrain.mts <folder with the discs>
+```
+
+It writes these files, and the heights of the marks of the map in `src/data/heights.json`. Run it after `site.mts` when the positions of the zones or of the points change:
+
+| File in `public/terrain` | Contents                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `0.bin` to `47.bin`      | The triangles of each part of the map, in 8 columns and 6 rows, without the sea.                  |
+| `indexes.bin`            | The textures of the ground, the beaches and the roads, with one number of a color for each point. |
+| `palettes.bin`           | The 285 palettes, with 16 colors in each one.                                                     |
+| `heights.bin`            | The height of the ground at each 8 pixels of the map. The site uses it for clicks.                |
+
+The byte 12 of a triangle selects its texture, and the flags in the byte 14 tell where it is:
+
+- Without the flags `0x20` and `0x40`: the 4 high bits are the number of a picture of 128 × 128, and the 4 low bits are the number of a square of 32 × 32 and of its palette. The coordinates have two times the size of the picture. The first 8 textures of the section 37 have two pictures each.
+- With `0x40` only: a palette of the ninth texture of the section 37, for the beaches.
+- With `0x20`: one of the 13 textures of the section 38, for the roads and the rails.
+
+All of them have the compression gzip, and the site decompresses them (`src/components/terrain-viewer.ts`).
+
+## Exits of the pictures
+
+The exits come from the door lines of a field and from its scripts. A script has a door if one of its entities has a line (`0x39`) and an instruction that changes the field (`0x29`, `0x2a` or `0x5c`). Some doors are out of the picture, so their marks are at its edge. An exit without a line, for example a scene of the story or an elevator with a menu, is not in the data.
 
 ## Levels of the enemies
 

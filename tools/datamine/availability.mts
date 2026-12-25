@@ -1,12 +1,9 @@
 // Find the first story value at which the player can fight in each battle.
-import { DISC_STORY } from './access.mts';
-import drawPoints from './output/draw-points.json' with { type: 'json' };
 import encounters from './output/encounters.json' with { type: 'json' };
 import fieldRewards from './output/field-rewards.json' with { type: 'json' };
 import fields from './output/fields.json' with { type: 'json' };
-import names from './output/names.json' with { type: 'json' };
 import world from './output/world.json' with { type: 'json' };
-import { type Encounter, SPELL_KEYS } from './tables.mts';
+import type { Encounter } from './tables.mts';
 
 /** Why a first story value is correct. The tests compare each proof with the data of the discs. */
 export type Proof =
@@ -35,12 +32,15 @@ interface RegionRule extends Rule {
   regions: number[];
 }
 
-const START: Rule = { from: 0, proof: { estimate: 'the game starts here' } };
-const GALBADIA: Rule = { from: 315, proof: { event: 'gwroad1' } };
-const GARDEN: Rule = { from: 750, proof: { event: 'bgsido_7' } };
-const ESTHAR: Rule = { from: 1750, proof: { event: 'ewbrdg1' } };
-const LUNAR_CRY: Rule = { from: 3150, proof: { event: 'eaplane1' } };
-const RAGNAROK: Rule = {
+export const START: Rule = {
+  from: 0,
+  proof: { estimate: 'the game starts here' },
+};
+export const GALBADIA: Rule = { from: 315, proof: { event: 'gwroad1' } };
+export const GARDEN: Rule = { from: 750, proof: { event: 'bgsido_7' } };
+export const ESTHAR: Rule = { from: 1750, proof: { event: 'ewbrdg1' } };
+export const LUNAR_CRY: Rule = { from: 3150, proof: { event: 'eaplane1' } };
+export const RAGNAROK: Rule = {
   from: 3500,
   proof: { estimate: 'the player must fly the Ragnarok to get there' },
 };
@@ -159,13 +159,13 @@ const ofBattle = new Map(
   BATTLE_RULES.flatMap(({ battles, from }) => battles.map((id) => [id, from])),
 );
 
-function fieldStart(name: string): number {
+export function fieldStart(name: string): number {
   const rule = FIELD_RULES.find(({ fields }) => fields.test(name));
   if (!rule) throw new Error(`The field ${name} has battles but no rule`);
   return rule.from;
 }
 
-function regionStart(region: number): number {
+export function regionStart(region: number): number {
   const rule = REGION_RULES.find(({ regions }) => regions.includes(region));
   if (!rule) throw new Error(`The region ${region} has battles but no rule`);
   return rule.from;
@@ -219,68 +219,6 @@ export function battleStory(battle: number): BattleStory {
 }
 
 const LAST_DISC = 4;
-
-type StoryPeriod = [from: number, until?: number];
-
-interface DrawPoint {
-  spell: number;
-  world: { region: number; place: number } | null;
-  fields: { field: number }[];
-}
-
-/** The discs do not prove that the player can get to these places on foot, before the Garden can travel. */
-const isFar = (region: number, place: number) =>
-  region === WINHILL_REGION || /^(Isla|Archip)/.test(names.places[place]);
-const WINHILL_REGION = 6;
-
-/** The parts of the story with a draw point. A field is only on some discs. */
-function* drawPointPeriods({
-  world: place,
-  fields: places,
-}: DrawPoint): Generator<StoryPeriod> {
-  if (place) {
-    const from = regionStart(place.region);
-    yield [
-      isFar(place.region, place.place) ? Math.max(from, GARDEN.from) : from,
-    ];
-  }
-  for (const { field } of places) {
-    const { name, discs } = (
-      fields as Record<string, { name: string; discs: number[] }>
-    )[field];
-    const rule = DRAW_POINT_RULES.find(({ fields }) => fields.test(name));
-    const next = DISC_STORY.find(({ disc }) => disc > Math.max(...discs));
-    const from = rule?.from ?? fieldStart(name);
-    yield next ? [from, next.first] : [from];
-  }
-}
-
-/** The parts of the story in which a draw point gives each spell. */
-export function drawPointSpells(): Record<string, StoryPeriod[]> {
-  const found: Record<string, StoryPeriod[]> = {};
-  for (const point of Object.values(drawPoints) as DrawPoint[]) {
-    const spell = SPELL_KEYS[point.spell - 1];
-    found[spell] = [...(found[spell] ?? []), ...drawPointPeriods(point)];
-  }
-  return Object.fromEntries(
-    Object.entries(found).map(([spell, all]) => [spell, joined(all)]),
-  );
-}
-
-/** Join the parts that touch. */
-function joined(periods: StoryPeriod[]): StoryPeriod[] {
-  const parts: StoryPeriod[] = [];
-  for (const [from, until] of periods.sort(([a], [b]) => a - b)) {
-    const last = parts.at(-1);
-    const end = last?.[1];
-    if (!last || (end !== undefined && end < from))
-      parts.push(until === undefined ? [from] : [from, until]);
-    else if (end !== undefined)
-      parts[parts.length - 1] =
-        until === undefined ? [last[0]] : [last[0], Math.max(end, until)];
-  }
-  return parts;
-}
 
 /**
  * The enemies of the scripted battles that the player can meet several times. The scripts prove it:
@@ -370,11 +308,14 @@ export function appearances(): Map<number, Appearance[]> {
   );
 }
 
-const at = (from: number, event: string): Rule => ({ from, proof: { event } });
+export const at = (from: number, event: string): Rule => ({
+  from,
+  proof: { event },
+});
 const DISC_2: Rule = { from: 395, proof: { disc: 2 } };
-const DISC_3: Rule = { from: 901, proof: { disc: 3 } };
-const DISC_4: Rule = { from: 3860, proof: { disc: 4 } };
-const PRISON_END = at(454, 'gdsand3');
+export const DISC_3: Rule = { from: 901, proof: { disc: 3 } };
+export const DISC_4: Rule = { from: 3860, proof: { disc: 4 } };
+export const PRISON_END = at(454, 'gdsand3');
 
 interface LastRule extends Rule {
   enemies: number[];

@@ -59,6 +59,10 @@ export interface WorldScriptBattle {
   region: number | null;
 }
 
+/** The sections with the number of the region and of the name of each segment of the map. */
+export const REGION_SECTION = 1;
+export const PLACE_SECTION = 18;
+
 export function loadWorld(disc: Disc): Buffer[] {
   const data = disc.read(WORLD_FILE_SECTOR, WORLD_FILE_SIZE);
   const offset = (i: number) =>
@@ -116,8 +120,8 @@ export function worldDrawPoints(
       const tile = table.readUInt16LE(offset);
       out.set(FIRST_WORLD_DRAW_POINT + (offset - first) / 4, {
         tile,
-        place: sections[18][regionIndex(tile)],
-        region: sections[1][regionIndex(tile)],
+        place: sections[PLACE_SECTION][regionIndex(tile)],
+        region: sections[REGION_SECTION][regionIndex(tile)],
         block,
       });
     }
@@ -155,11 +159,15 @@ function scriptEntrances(
   return out;
 }
 
-/** Return the scripts of the world map that go to a field. */
-export function worldEntrances(sections: Buffer[], table: Buffer): Entrance[] {
-  const fields = Array.from({ length: table.length / ENTRANCE_SIZE }, (_, i) =>
+/** Return the number of the field of each entrance. */
+export const entranceFields = (table: Buffer): number[] =>
+  Array.from({ length: table.length / ENTRANCE_SIZE }, (_, i) =>
     table.readInt16LE(i * ENTRANCE_SIZE + 6),
   );
+
+/** Return the scripts of the world map that go to a field. */
+export function worldEntrances(sections: Buffer[], table: Buffer): Entrance[] {
+  const fields = entranceFields(table);
   return ENTRY_SCRIPTS.flatMap((number) => {
     const section = sections[number];
     const out: Entrance[] = [];
@@ -182,7 +190,7 @@ export function worldScriptBattles(sections: Buffer[]): WorldScriptBattle[] {
       offset += 4
     ) {
       const [opcode, value] = readWords(section, offset, 2);
-      if (opcode === PLACE) region = sections[1][value];
+      if (opcode === PLACE) region = sections[REGION_SECTION][value];
       else if (opcode === BATTLE) out.push({ encounter: value, region });
       else if (opcode === RETURN) break;
     }

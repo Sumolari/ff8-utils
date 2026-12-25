@@ -151,6 +151,12 @@ describe('the zones', () => {
   it('have links with their number', () => {
     expect(parseEntry('zone-93')).toEqual({ kind: 'zone', id: 93 });
     expect(parseEntry('point-10')).toEqual({ kind: 'point', id: 10 });
+    expect(parseEntry('zone-93-part-2')).toEqual({
+      kind: 'zone',
+      id: 93,
+      scene: zoneOf(93).scenes?.[1],
+    });
+    expect(parseEntry('zone-93-part-99')).toEqual({ kind: 'zone', id: 93 });
     for (const name of ['zone-0', 'point-999', 'zone-', 'ultima'])
       expect(parseEntry(name)).toBeUndefined();
   });

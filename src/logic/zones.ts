@@ -110,12 +110,14 @@ const BY_ID = new Map(ZONES.map((zone) => [zone.id, zone]));
 export const isZone = (id: number) => BY_ID.has(id);
 export const zoneOf = (id: number) => BY_ID.get(id) as Zone;
 
-/** The kind and the number of a link such as "zone-93". Numbers do not reveal a hidden name. */
+/** The parts of a link such as "point-10", "zone-93" or "zone-93-part-2". Numbers do not reveal a hidden name. */
 export const parseEntry = (name: string) => {
-  const [, kind, digits] = /^(point|zone)-(\d+)$/.exec(name) ?? [];
+  const [, kind, digits, part] =
+    /^(point|zone)-(\d+)(?:-part-(\d+))?$/.exec(name) ?? [];
   const id = Number(digits);
   if (kind === 'point' && isDrawPoint(id)) return { kind, id } as const;
-  if (kind === 'zone' && isZone(id)) return { kind, id } as const;
+  if (kind === 'zone' && isZone(id))
+    return { kind, id, scene: zoneOf(id).scenes?.[Number(part) - 1] } as const;
   return undefined;
 };
 

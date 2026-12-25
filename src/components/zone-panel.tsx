@@ -11,6 +11,7 @@ import { pointsOfZone, type Zone, zoneOf } from '@/logic/zones';
 import {
   isZoneHidden,
   layout,
+  linkedScene,
   openViewer,
   storyPoint,
   zoneDetail,
@@ -161,8 +162,16 @@ function ZonePicture({ zone }: { zone: Zone }) {
       </div>
     );
   if (!scenes?.length) return null;
+  const firstScene =
+    scenes.find((scene) => scene === linkedScene.value) ?? scenes[0];
   return (
-    <PlacePicture zone={id} points={points} firstScene={scenes[0]} canChange />
+    <PlacePicture
+      key={firstScene}
+      zone={id}
+      points={points}
+      firstScene={firstScene}
+      canChange
+    />
   );
 }
 

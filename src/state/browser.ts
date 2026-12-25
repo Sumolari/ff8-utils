@@ -16,6 +16,7 @@ import {
   junctions,
   type Layout,
   layout,
+  linkedScene,
   partyEvent,
   partyLevels,
   pointDetail,
@@ -146,12 +147,13 @@ const readEntry = (name: string, page: Page) => {
   }
   if (page === 'zoneList' && kind === 'zone') {
     zoneFilter.value = 'all';
+    linkedScene.value = entry.scene ?? null;
     zoneDetail.lock(id);
   }
   if (page === 'map') {
     if (kind === 'point') setLayer('points', true);
     else setLayer(zoneOf(id).cells ? 'zones' : 'entrances', true);
-    showOnMap(name);
+    showOnMap(`${kind}-${id}`);
   }
 };
 

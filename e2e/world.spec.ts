@@ -242,6 +242,13 @@ test('the letters on the picture show and open the linked places', async ({
   const frame = page.locator('[data-still]').filter({ has: picture });
   const hotel = frame.getByRole('link', { name: 'Exit D' });
   const name = hotel.getByText('Hotel');
+  const target = `/${sceneOf(
+    await page
+      .getByRole('list', { name: 'Parts of the zone' })
+      .getByRole('link', { name: 'Exit D' })
+      .locator('img')
+      .getAttribute('src'),
+  )}.`;
   await expect(name).toBeHidden();
   if (project.name === 'computer') {
     await hotel.hover();
@@ -250,6 +257,7 @@ test('the letters on the picture show and open the linked places', async ({
   await hotel.click();
   const title = page.getByRole('heading', { level: 3 });
   await expect(title).toHaveText(/Hotel/);
+  await expect.poll(() => picture.getAttribute('src')).toContain(target);
 
   await open(page, `${zoneList}#zone-83`);
   const first = await picture.getAttribute('src');
@@ -257,8 +265,11 @@ test('the letters on the picture show and open the linked places', async ({
   await expect(picture).not.toHaveAttribute('src', first ?? '');
 });
 
+const sceneOf = (source: string | null) =>
+  source?.split('/').at(-1)?.split('.')[0];
+
 for (const from of ['letter', 'strip'])
-  test(`the ${from} of a draw point opens its own zone in the list`, async ({
+  test(`the ${from} of a draw point opens the linked picture in the list`, async ({
     page,
   }) => {
     await open(page, `${pointList}#point-10`);
@@ -268,8 +279,15 @@ for (const from of ['letter', 'strip'])
       from === 'strip'
         ? strip
         : page.locator('[data-still]').filter({ has: picture });
+    const first = await picture.getAttribute('src');
+    const target = await strip
+      .getByRole('link', { name: 'Exit A' })
+      .locator('img')
+      .getAttribute('src');
     await place.getByRole('link', { name: 'Exit A' }).click();
     await expect(page).toHaveURL(zoneList);
+    await expect(picture).not.toHaveAttribute('src', first ?? '');
+    expect(sceneOf(await picture.getAttribute('src'))).toBe(sceneOf(target));
     await expect(page.locator('tr[data-selected]')).toHaveAttribute(
       'data-name',
       '93',

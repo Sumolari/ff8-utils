@@ -87,6 +87,8 @@ export const spellDetail = createDetail<SpellName>(layout);
 export const enemyDetail = createDetail<EnemyName>(layout);
 export const pointDetail = createDetail<number>(layout);
 export const zoneDetail = createDetail<number>(layout);
+/** The picture of a zone to which a link goes. */
+export const linkedScene = signal<string | null>(null);
 /** The map shows points and zones, for example "point-10" and "zone-93". */
 export const mapDetail = createDetail<string>(layout);
 export const pointFilter = signal<PointFilter>('all');
@@ -487,6 +489,7 @@ export const resetStore = () =>
     zoneFilter.value = 'all';
     mapLayers.value = new Set(FIRST_LAYERS);
     mapTarget.value = null;
+    linkedScene.value = null;
     selectedSlot.value = null;
     tab.value = 'spells';
     for (const state of [

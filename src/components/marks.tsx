@@ -140,8 +140,9 @@ export function ExitMarks({
 export const partOf = (zone: number, scene: string) =>
   (zoneOf(zone).scenes ?? []).indexOf(scene) + 1;
 
-export const zonePathOf = (language: Language, zone: number) =>
-  `${PATHS[language].zoneList}#zone-${zone}`;
+/** The list of zones opens the zone at this picture. */
+export const zonePathOf = (language: Language, zone: number, scene: string) =>
+  `${PATHS[language].zoneList}#zone-${zone}-part-${partOf(zone, scene)}`;
 export const mapPathOf = (language: Language, zone: number) =>
   `${PATHS[language].map}${zoneOf(zone).center ? `#zone-${zone}` : ''}`;
 
@@ -171,12 +172,9 @@ function ExitMark({
         <span aria-hidden="true">{letterOf(index)}</span>
         <span class={styles.name}>
           {target.kind === 'map' && zoneTexts.mapCell}
-          {target.kind !== 'map' &&
-            (canChange ? (
-              fill(zoneTexts.part, { number: partOf(zone, target.scene) })
-            ) : (
-              <PlaceLabel zone={target.zone} isShort />
-            ))}
+          {target.kind === 'part' &&
+            fill(zoneTexts.part, { number: partOf(zone, target.scene) })}
+          {target.kind === 'zone' && <PlaceLabel zone={target.zone} isShort />}
         </span>
       </>
     ),
@@ -192,7 +190,7 @@ function ExitMark({
       href={
         target.kind === 'map'
           ? mapPathOf(language, zone)
-          : zonePathOf(language, target.zone)
+          : zonePathOf(language, target.zone, target.scene)
       }
     />
   );

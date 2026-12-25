@@ -237,7 +237,7 @@ export function SceneStrip({ scene, zone, onSelect }: StripProps) {
                   onClick={() => onSelect(name)}
                 />
               ) : (
-                <a {...cell} href={zonePathOf(language, zone)} />
+                <a {...cell} href={zonePathOf(language, zone, name)} />
               )}
             </li>
           );
@@ -296,7 +296,7 @@ function ExitCell({ exit, index, zone, onSelect }: ExitCellProps) {
   return (
     <li>
       {letter}
-      <a href={zonePathOf(language, next)}>
+      <a href={zonePathOf(language, next, scene)}>
         {isZoneHidden(next) ? (
           <span class={styles.cell} />
         ) : (
@@ -304,7 +304,11 @@ function ExitCell({ exit, index, zone, onSelect }: ExitCellProps) {
         )}
         <small>
           {label}
-          <PlaceLabel zone={next} isShort />
+          {target.kind === 'part' ? (
+            fill(zoneTexts.part, { number: partOf(zone, scene) })
+          ) : (
+            <PlaceLabel zone={next} isShort />
+          )}
         </small>
       </a>
     </li>

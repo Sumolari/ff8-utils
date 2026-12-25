@@ -17,6 +17,7 @@ env:
 
 jobs:
   lint:
+    name: lint and type check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,6 +31,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec biome ci
+      - run: pnpm run typecheck
 
   unit:
     name: unit tests
@@ -47,10 +49,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:coverage
 
-  build:
-    name: type check, build and browser tests
+  browser:
+    name: build and browser tests (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,9 +67,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run typecheck
       - run: pnpm exec playwright install --with-deps chromium-headless-shell
-      - run: pnpm run test:e2e
+      - run: pnpm run test:e2e --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   commitlint:
     runs-on: ubuntu-latest

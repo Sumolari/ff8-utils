@@ -37,6 +37,8 @@ export interface FieldData {
   parts: FieldSections;
   /** The file with the picture. */
   picture: FileEntry;
+  /** The file with the 3D models of the characters. */
+  characters: FileEntry;
 }
 export interface GatewayLine {
   to: number;
@@ -155,6 +157,7 @@ export function loadFields(disc: Disc): Map<number, FieldData> {
         name: name ?? '',
         parts,
         picture: files[index * FILES_PER_FIELD],
+        characters: files[index * FILES_PER_FIELD + 2],
       };
       cache.set(index, found);
     }

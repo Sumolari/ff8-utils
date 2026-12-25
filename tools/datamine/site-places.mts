@@ -4,7 +4,6 @@ import cardPlayers from './output/card-players.json' with { type: 'json' };
 import encounters from './output/encounters.json' with { type: 'json' };
 import fieldRewards from './output/field-rewards.json' with { type: 'json' };
 import sceneTable from './output/scenes.json' with { type: 'json' };
-import shops from './output/shops.json' with { type: 'json' };
 import world from './output/world.json' with { type: 'json' };
 import worldMap from './output/world-map.json' with { type: 'json' };
 import {
@@ -52,7 +51,7 @@ function firstVersion(name: string): string {
   );
   return found ?? name;
 }
-const sceneOfField = new Map(
+export const sceneOfField = new Map(
   Object.entries(SCENES).flatMap(([name, { fields }]) =>
     fields.map((field) => [field, firstVersion(name)] as const),
   ),
@@ -182,7 +181,6 @@ function siteZones(nameOf: (id: string) => string) {
       enemies: enemiesOf(battlesOfZone(zone), nameOf),
       items,
       cards: inZone(cardPlayers.players).length,
-      shops: inZone(shops.fields).length,
     };
   });
 }

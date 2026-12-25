@@ -368,7 +368,7 @@ export function drawPointPeriods(point: DrawPoint): StoryPeriod[] {
 }
 
 /** Join the parts that touch. */
-function joined(periods: StoryPeriod[]): StoryPeriod[] {
+export function joined(periods: StoryPeriod[]): StoryPeriod[] {
   const parts: StoryPeriod[] = [];
   for (const [from, until] of periods.sort(([a], [b]) => a - b)) {
     const last = parts.at(-1);

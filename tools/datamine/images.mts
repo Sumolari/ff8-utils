@@ -58,6 +58,44 @@ export function pngImage(width: number, pixels: Buffer): Buffer {
   ]);
 }
 
+const CARD_PICTURES_OFFSET = 128600;
+const CARD_PICTURES_WIDTH = 1792;
+const CARD_COLORS = 256;
+export const CARD_SIZE = 64;
+export const CARD_COLUMNS = 11;
+const CARDS_IN_COLUMN = 8;
+
+/** Return one image with the pictures of all the cards, in rows. */
+export function cardPictures(cardGame: Buffer, count: number): Buffer {
+  const data = cardGame.subarray(CARD_PICTURES_OFFSET);
+  const indexes = data.subarray(8 + data.readUInt32LE(8) + 12);
+  // Two cards, one next to the other, use the same palette.
+  const palette = (card: number) =>
+    data.subarray(20 + 2 * CARD_COLORS * (card >> 1));
+  const width = CARD_COLUMNS * CARD_SIZE;
+  const out = Buffer.alloc(
+    width * Math.ceil(count / CARD_COLUMNS) * CARD_SIZE * 4,
+  );
+  for (let card = 0; card < count; card++) {
+    const column = 2 * Math.floor(card / CARDS_IN_COLUMN) + (card % 2);
+    const row = (card % CARDS_IN_COLUMN) >> 1;
+    const left = (card % CARD_COLUMNS) * CARD_SIZE;
+    const top = Math.floor(card / CARD_COLUMNS) * CARD_SIZE;
+    for (let y = 0; y < CARD_SIZE; y++) {
+      const start =
+        (row * CARD_SIZE + y) * CARD_PICTURES_WIDTH + column * CARD_SIZE;
+      const line = indexes.subarray(start, start + CARD_SIZE);
+      for (const [x, index] of line.entries()) {
+        const [red, green, blue] = rgbaOf(
+          palette(card).readUInt16LE(2 * index),
+        );
+        out.set([red, green, blue, 255], ((top + y) * width + left + x) * 4);
+      }
+    }
+  }
+  return pngImage(width, out);
+}
+
 /** Return the portrait of each character, by file name. */
 export function portraits(disc: Disc): Record<string, Buffer> {
   const data = disc.rootFile(MENU_FILE).subarray(PORTRAITS_OFFSET);

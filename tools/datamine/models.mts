@@ -17,9 +17,9 @@ const PALETTE_COLORS = 256;
 const FIRST_PALETTE_ROW = 224;
 const SEE_THROUGH = 0xfe00;
 
-type Vector = [x: number, y: number, z: number];
+export type Vector = [x: number, y: number, z: number];
 /** The rows of a 3×3 matrix. */
-type Matrix = [Vector, Vector, Vector];
+export type Matrix = [Vector, Vector, Vector];
 
 interface Bone {
   parent: number;
@@ -27,7 +27,7 @@ interface Bone {
 }
 
 /** The place of a bone in the world. Its children do not get its scale from this matrix. */
-interface Pose {
+export interface Pose {
   translation: Vector;
   rotation: Matrix;
   scale: Vector;
@@ -39,7 +39,7 @@ interface Corner {
   v: number;
 }
 
-interface Triangle {
+export interface Triangle {
   corners: [Corner, Corner, Corner];
   texture: number;
   isSeeThrough: boolean;
@@ -58,7 +58,7 @@ export interface Model {
   textures: Buffer[];
 }
 
-const range = <T,>(length: number, create: (index: number) => T) =>
+export const range = <T,>(length: number, create: (index: number) => T) =>
   Array.from({ length }, (_, index) => create(index));
 
 /** The bits go from the lowest one of each byte. All the values have a sign. */
@@ -101,7 +101,7 @@ export class BitReader {
   }
 }
 
-const multiply = (a: Matrix, b: Matrix) =>
+export const multiply = (a: Matrix, b: Matrix) =>
   a.map((row) =>
     [0, 1, 2].map((column) =>
       row.reduce((sum, value, i) => sum + value * b[i][column], 0),
@@ -130,7 +130,7 @@ function rotationOf(angles: Vector): Matrix {
   return multiply(multiply(aroundY, aroundX), aroundZ);
 }
 
-function readBones(data: Buffer): Bone[] {
+export function readBones(data: Buffer): Bone[] {
   return range(data[0], (i) => ({
     parent: data.readUInt16LE(16 + BONE_SIZE * i),
     length: data.readInt16LE(18 + BONE_SIZE * i) / UNITS,
@@ -176,7 +176,11 @@ function posesOf(
 }
 
 /** Each frame has the changes from the previous one, but the scales are complete values. */
-function readFrames(data: Buffer, animation: number, bones: Bone[]): Pose[][] {
+export function readFrames(
+  data: Buffer,
+  animation: number,
+  bones: Bone[],
+): Pose[][] {
   const start = data.readUInt32LE(4 + 4 * animation);
   const bits = new BitReader(data, start + 1);
   const root: Vector = [0, 0, 0];
@@ -211,7 +215,7 @@ export function idleAnimation(data: Buffer): number {
   return next === PLAY_WITHOUT_PAUSE ? animation : next;
 }
 
-function readGeometry(data: Buffer) {
+export function readGeometry(data: Buffer) {
   const vertices: Vertex[] = [];
   const triangles: Triangle[] = [];
   for (const object of range(data.readUInt32LE(0), (i) => 4 + 4 * i)) {
@@ -265,7 +269,7 @@ function readGeometry(data: Buffer) {
 }
 
 /** Return the RGBA pixels of a texture. */
-function readTexture(data: Buffer): Buffer {
+export function readTexture(data: Buffer): Buffer {
   const image = 8 + data.readUInt32LE(8);
   return indexedPixels(
     data.subarray(20, 20 + 2 * PALETTE_COLORS),

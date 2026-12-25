@@ -8,11 +8,12 @@ import {
   loadAllFields,
   type Result,
 } from './access.mts';
+import { loadActors } from './actors.mts';
 import { Disc, unlzs } from './disc.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
-import { pngImage, portraits } from './images.mts';
+import { cardPictures, pngImage, portraits } from './images.mts';
 import { modelFile, readModel, textureImage } from './models.mts';
 import {
   buildSources,
@@ -40,6 +41,8 @@ import {
   drawPoints,
   enemyAttacks,
   FIRST_MONSTER_FILE,
+  itemTexts,
+  itemUses,
   junctions,
   kernelNames,
   MONSTER_COUNT,
@@ -49,7 +52,9 @@ import {
   encounters as readEncounters,
   refinements as readRefinements,
   shops,
+  weapons,
 } from './tables.mts';
+import { weaponPictures } from './weapons.mts';
 import {
   ENTRANCE_FILE,
   entranceFields,
@@ -59,6 +64,7 @@ import {
   worldDrawPoints,
   worldEncounters,
   worldEntrances,
+  worldItems,
   worldScriptBattles,
 } from './world.mts';
 import { areasOf, drawTerrain, MAP_WIDTH, mapEntrances } from './world-map.mts';
@@ -204,7 +210,10 @@ export function extract(source: string): Record<string, object> {
   const executable = disc.executable();
   const kernel = disc.rootFile(ROOT_FILE.kernel);
   const names = kernelNames(kernel);
-  const { stock, price } = shops(disc.rootFile(ROOT_FILE.menuCode));
+  const menuCode = disc.rootFile(ROOT_FILE.menuCode);
+  const { stock, price } = shops(menuCode);
+  const uses = itemUses(disc.rootFile(ROOT_FILE.placeTexts));
+  const cardGame = unlzs(disc.rootFile(ROOT_FILE.cardGame));
   const refinements = readRefinements(disc.rootFile(ROOT_FILE.menuData));
 
   const worldSections = loadWorld(disc);
@@ -212,6 +221,7 @@ export function extract(source: string): Record<string, object> {
   const entrances = worldEntrances(worldSections, disc.rootFile(ENTRANCE_FILE));
   const analysis = analyseFields(source, entrances);
   const scenes = loadScenes(source);
+  const { actors, models } = loadActors(source);
   const terrain = drawTerrain(disc, worldSections);
   const { events, randomEncounters } = analysis;
 
@@ -245,6 +255,7 @@ export function extract(source: string): Record<string, object> {
   return {
     names: {
       ...names,
+      ...itemTexts(kernel, disc.rootFile(ROOT_FILE.names)),
       cards: cardNames(executable),
       places: placeNames(
         disc.rootFile(ROOT_FILE.placeTexts),
@@ -252,8 +263,10 @@ export function extract(source: string): Record<string, object> {
       ),
     },
     refinements,
-    items: names.items.map((_, id) => price(id)),
+    items: names.items.map((_, id) => ({ ...price(id), ...uses[id] })),
     shops: { stock, fields: events.shops },
+    weapons: weapons(menuCode),
+    actors,
     'draw-points': points,
     enemies: monsters,
     'enemy-attacks': enemyAttacks(kernel),
@@ -262,6 +275,7 @@ export function extract(source: string): Record<string, object> {
     world: {
       encounters: worldBattles,
       scriptBattles: worldScriptBattles(worldSections),
+      items: worldItems(worldSections),
       story: analysis.worldStory,
       phaseChanges: analysis.phases,
       entrances: entrances.map((entrance) => ({
@@ -299,7 +313,7 @@ export function extract(source: string): Record<string, object> {
         }),
       ),
     },
-    'card-ai': cardAi(unlzs(disc.rootFile(ROOT_FILE.cardGame))),
+    'card-ai': cardAi(cardGame),
     junctions: junctions(kernel),
     sources: buildSources({
       points,
@@ -315,6 +329,11 @@ export function extract(source: string): Record<string, object> {
     timeline: analysis.timeline,
     ...modelFiles(monsterFiles),
     ...portraits(disc),
+    ...Object.fromEntries(
+      [...models].map(([name, model]) => [`characters/${name}.glb`, model]),
+    ),
+    'pictures/cards.png': cardPictures(cardGame, CARD_COUNT),
+    'pictures/weapons.png': weaponPictures((file) => disc.read(...files[file])),
     'pictures/world-map.png': pngImage(MAP_WIDTH, terrain.pixels),
     ...Object.fromEntries(
       [...scenes].map(([name, { width, pixels }]) => [

@@ -19,6 +19,12 @@ export const ROOT_FILE = {
   names: 131,
 };
 const SPELL_COUNT = 57;
+const USE_TABLE_OFFSET = 37395;
+const MENU_ABILITY_COUNT = 24;
+export const WEAPON_COUNT = 28;
+const WEAPON_OFFSET = 17312;
+const WEAPON_SIZE = 12;
+const WEAPON_ITEMS = 4;
 const BATTLE_ITEM_COUNT = 33;
 const OTHER_ITEM_COUNT = 166;
 const ENEMY_ATTACK_COUNT = 384;
@@ -94,6 +100,15 @@ export interface Refinement {
 export interface ShopEntry {
   item: number;
   familiarOnly: boolean;
+}
+export interface ItemUse {
+  /** The number of the icon and of the group in the menu of the game. */
+  kind: number;
+  inMenu: boolean;
+}
+export interface Weapon {
+  price: number;
+  items: ItemEntry[];
 }
 export interface DrawPoint {
   spell: number;
@@ -187,17 +202,45 @@ const REFINEMENTS: {
   { sector: 1109, from: 'card', to: 'item', groups: [['Card Mod', 110]] },
 ];
 
-export function kernelNames(kernel: Buffer) {
+const EMPTY_TEXT = 0xffff;
+
+/** Return a reader of the texts of the kernel: a data section has the position of each text in a text section. */
+function kernelTexts(kernel: Buffer, words: string[] = []) {
   const count = kernel.readUInt32LE(0);
   const section = (i: number) =>
     kernel.subarray(
       kernel.readUInt32LE(4 + 4 * i),
       i + 1 < count ? kernel.readUInt32LE(8 + 4 * i) : kernel.length,
     );
-  const names = (data: number, texts: number, size: number, amount: number) =>
-    Array.from({ length: amount }, (_, i) =>
-      decode(section(texts), section(data).readUInt16LE(size * i)),
-    );
+  return (
+    data: number,
+    texts: number,
+    size: number,
+    amount: number,
+    field = 0,
+  ) =>
+    Array.from({ length: amount }, (_, i) => {
+      const at = section(data).readUInt16LE(size * i + field);
+      return at === EMPTY_TEXT ? '' : decode(section(texts), at, words);
+    });
+}
+
+/** Return the descriptions of the items, and the names of the weapons and of the abilities of the menu. */
+export function itemTexts(kernel: Buffer, namesFile: Buffer) {
+  const texts = kernelTexts(kernel, words(namesFile));
+  const oneLine = (text: string) => text.replaceAll('\n', ' ');
+  return {
+    itemDescriptions: [
+      ...texts(7, 38, 24, BATTLE_ITEM_COUNT, 2),
+      ...texts(8, 39, 4, OTHER_ITEM_COUNT, 2),
+    ].map(oneLine),
+    weapons: texts(4, 35, 12, WEAPON_COUNT),
+    menuAbilities: texts(17, 47, 8, MENU_ABILITY_COUNT),
+  };
+}
+
+export function kernelNames(kernel: Buffer) {
+  const names = kernelTexts(kernel);
   return {
     spells: names(1, 32, 60, SPELL_COUNT),
     items: [
@@ -289,11 +332,14 @@ export function cardAi(cardGame: Buffer) {
   return { search, strategy };
 }
 
-/** The texts of places contain references to the names file, for example "Balamb". */
-export function placeNames(texts: Buffer, namesFile: Buffer): string[] {
-  const names = Array.from({ length: namesFile.readUInt16LE(0) }, (_, i) =>
+const words = (namesFile: Buffer) =>
+  Array.from({ length: namesFile.readUInt16LE(0) }, (_, i) =>
     decode(namesFile, namesFile.readUInt16LE(2 + 2 * i)),
   );
+
+/** The texts of places contain references to the names file, for example "Balamb". */
+export function placeNames(texts: Buffer, namesFile: Buffer): string[] {
+  const names = words(namesFile);
   return splitTexts(texts.subarray(PLACE_TEXT_OFFSET), PLACE_COUNT).map(
     (text) => decode(text, 0, names).replaceAll('\n', ' '),
   );
@@ -334,6 +380,26 @@ export function shops(code: Buffer) {
   });
   return { stock, price };
 }
+
+/** Return the kind of each item, and if the player can use it in the menu. */
+export const itemUses = (menu: Buffer): ItemUse[] =>
+  Array.from({ length: BATTLE_ITEM_COUNT + OTHER_ITEM_COUNT }, (_, id) => {
+    const [, kind, flags] = menu.subarray(USE_TABLE_OFFSET + 4 * id);
+    return { kind, inMenu: flags !== 0 };
+  });
+
+/** Return the price and the items for the improvement of each weapon. */
+export const weapons = (code: Buffer): Weapon[] =>
+  Array.from({ length: WEAPON_COUNT }, (_, i) => {
+    const entry = code.subarray(WEAPON_OFFSET + WEAPON_SIZE * i);
+    return {
+      price: 10 * entry[3],
+      items: Array.from(
+        { length: WEAPON_ITEMS },
+        (_, slot): ItemEntry => [entry[4 + 2 * slot], entry[5 + 2 * slot]],
+      ).filter(([, amount]) => amount),
+    };
+  });
 
 export function drawPoints(executable: Buffer): Map<number, DrawPoint> {
   const table = executable.subarray(

@@ -19,6 +19,8 @@ import type { WorldBattles, WorldDrawPoint } from './world.mts';
 
 const UNUSE = 0x1a;
 const SET_PLACE = 0x133;
+export const OPEN_SHOP = 0x11e;
+export const GIVE_ITEM = 0x125;
 export const RARE_CARD_DECK_OFFSET = 123;
 export const FIRST_RARE_CARD = 77;
 const FIRST_GF_DRAW = 64;
@@ -26,8 +28,8 @@ const FIRST_GF_DRAW = 64;
 /** The operands are in the order in which the script gives them. */
 const EVENTS = {
   battles: { opcode: 0x69, operands: ['encounter', 'flags'] },
-  shops: { opcode: 0x11e, operands: ['shop'] },
-  items: { opcode: 0x125, operands: ['amount', 'item'] },
+  shops: { opcode: OPEN_SHOP, operands: ['shop'] },
+  items: { opcode: GIVE_ITEM, operands: ['amount', 'item'] },
   cards: { opcode: 0x136, operands: ['card'] },
   cardMoves: { opcode: 0x15e, operands: ['deck', 'card'] },
   spells: { opcode: 0x161, operands: ['character', 'spell', 'amount'] },

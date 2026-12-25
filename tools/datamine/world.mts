@@ -29,8 +29,9 @@ const ELSE_IF = 0xff0c;
 const ELSE = 0xff0d;
 const RETURN = 0xff16;
 const BATTLE = 0xff2b;
+const GIVE_ITEM = 0xff37;
 const ENTRY_SCRIPTS = [7, 9, 11, 36];
-const BATTLE_SCRIPTS = 36;
+const PLACE_SCRIPTS = 36;
 
 interface BattleGroup {
   rate: number;
@@ -178,22 +179,41 @@ export function worldEntrances(sections: Buffer[], table: Buffer): Entrance[] {
   });
 }
 
-/** Return the battles that the scripts of the world map start in a fixed place. */
-export function worldScriptBattles(sections: Buffer[]): WorldScriptBattle[] {
-  const section = sections[BATTLE_SCRIPTS];
-  const out: WorldScriptBattle[] = [];
+/** Return an operand of the scripts of the world map, with the segment of the map that the script names before it. */
+function placedOperands(sections: Buffer[], wanted: number) {
+  const section = sections[PLACE_SCRIPTS];
+  const out: { value: number; segment: number | null }[] = [];
   for (let i = 0; section.readUInt32LE(i); i += 4) {
-    let region: number | null = null;
+    let segment: number | null = null;
     for (
       let offset = section.readUInt32LE(i);
       offset < section.length - 3;
       offset += 4
     ) {
       const [opcode, value] = readWords(section, offset, 2);
-      if (opcode === PLACE) region = sections[REGION_SECTION][value];
-      else if (opcode === BATTLE) out.push({ encounter: value, region });
+      if (opcode === PLACE) segment = value;
+      else if (opcode === wanted) out.push({ value, segment });
       else if (opcode === RETURN) break;
     }
   }
   return out;
 }
+
+/** Return the battles that the scripts of the world map start in a fixed place. */
+export const worldScriptBattles = (sections: Buffer[]): WorldScriptBattle[] =>
+  placedOperands(sections, BATTLE).map(({ value, segment }) => ({
+    encounter: value,
+    region: segment === null ? null : sections[REGION_SECTION][segment],
+  }));
+
+export interface WorldItem {
+  item: number;
+  amount: number;
+}
+
+/** Return the items that the scripts of the world map give. The script with the place is a different one. */
+export const worldItems = (sections: Buffer[]): WorldItem[] =>
+  placedOperands(sections, GIVE_ITEM).map(({ value }) => ({
+    item: value & 0xff,
+    amount: value >> 8,
+  }));

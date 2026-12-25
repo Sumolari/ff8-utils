@@ -2,12 +2,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import {
+  CHARACTER_FOLDER,
   MODEL_FOLDER,
   PORTRAIT_FOLDER,
+  siteCharacters,
   siteFiles,
   siteModels,
   sitePortraits,
 } from './site.mts';
+import { GIVER_MODELS } from './site-items.mts';
 import {
   PICTURE_FOLDER,
   PICTURES,
@@ -28,6 +31,7 @@ it('the files of the site are up to date', () => {
 
 it.each([
   ['3D models', MODEL_FOLDER, siteModels()],
+  ['3D models of characters', CHARACTER_FOLDER, siteCharacters()],
   ['portraits', PORTRAIT_FOLDER, sitePortraits()],
 ])('the %s of the site are up to date', (_, folder, files) => {
   const root = resolve(import.meta.dirname, '../..');
@@ -46,20 +50,32 @@ const sizeOf = (path: string) => {
   return [image.readUIntLE(24, 3) + 1, image.readUIntLE(27, 3) + 1];
 };
 
-it('the image of the thumbnails has a cell for each enemy', () => {
+it('the images of the thumbnails have a cell for each model', () => {
   const enemies = siteFiles()['src/data/enemies.json'];
   const [columns, cell] = [12, 80];
-  const rows = Math.ceil(Object.keys(enemies).length / columns);
-  expect(sizeOf('public/models/thumbnails.webp')).toEqual([
+  const sizeFor = (count: number) => [
     columns * cell,
-    rows * cell,
-  ]);
+    Math.ceil(count / columns) * cell,
+  ];
+  expect(sizeOf('public/models/thumbnails.webp')).toEqual(
+    sizeFor(Object.keys(enemies).length),
+  );
+  expect(sizeOf('public/models/characters.webp')).toEqual(
+    sizeFor(GIVER_MODELS.length),
+  );
+});
+
+it('the images of the cards and of the weapons have all their cells', () => {
+  expect(sizeOf(`${PICTURE_FOLDER}/cards.webp`)).toEqual([11 * 64, 10 * 64]);
+  expect(sizeOf(`${PICTURE_FOLDER}/weapons.webp`)).toEqual([7 * 96, 4 * 96]);
 });
 
 it('there is a picture and a small one for each scene of the zones', () => {
   const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
   const names = Object.keys(PICTURES).map((name) => `${name}.webp`);
   const others = [
+    'cards.webp',
+    'weapons.webp',
     'small',
     'world-map.webp',
     'world-map-small.webp',

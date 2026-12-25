@@ -18,6 +18,8 @@ import monsters from './output/enemies.json' with { type: 'json' };
 import attacks from './output/enemy-attacks.json' with { type: 'json' };
 import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import spanishNames from './output/names.json' with { type: 'json' };
+import timeline from './output/timeline.json' with { type: 'json' };
+import { GIVER_MODELS, itemNames, siteItems } from './site-items.mts';
 import { sitePlaces } from './site-places.mts';
 import storyNames from './story-names.json' with { type: 'json' };
 import type { Ability, ItemEntry, Monster } from './tables.mts';
@@ -192,6 +194,17 @@ export function siteModels(): Record<string, string> {
   );
 }
 
+export const CHARACTER_FOLDER = 'public/models/characters';
+
+/** Return the source file of the 3D model of each character that gives an item. */
+export const siteCharacters = (): Record<string, string> =>
+  Object.fromEntries(
+    GIVER_MODELS.map((name) => [
+      `${CHARACTER_FOLDER}/${name}.glb`,
+      join(import.meta.dirname, `output/characters/${name}.glb`),
+    ]),
+  );
+
 export const PORTRAIT_FOLDER = 'public/portraits';
 
 /** Return the source file of the portrait of each character in the parties and in the scripts. */
@@ -241,17 +254,21 @@ export function siteFiles(): Record<string, object> {
     points: drawPoints,
     ...map
   } = sitePlaces((id) => slug(ENEMY_NAMES[id].en));
-  const periods = [...zones, ...drawPoints].flatMap((entry) => entry.periods);
-  const items = new Set([
-    ...all.flatMap(({ mug, drop }) =>
-      [...mug, ...drop].flat().map(([id]) => id),
-    ),
-    ...inScripts.items,
-    ...zones.flatMap((zone) => zone.items),
-  ]);
+  const { items, shops, gifts } = siteItems();
+  const periods = [
+    ...zones,
+    ...drawPoints,
+    ...shops.shops,
+    ...gifts.gifts,
+    ...gifts.gifts.flatMap((gift) => gift.items),
+  ].flatMap((entry) => entry.periods ?? []);
   const cards = new Set([
     ...all.flatMap((enemy) => enemy.cards),
     ...inScripts.cards,
+    ...items.refinements.flatMap(({ from }) =>
+      from.type === 'card' ? [Number(from.id)] : [],
+    ),
+    ...gifts.gifts.flatMap((gift) => gift.cards?.map(({ card }) => card) ?? []),
   ]);
   const byId = (used: Set<number>, name: (id: number) => string) =>
     Object.fromEntries([...used].map((id) => [id, name(id)]));
@@ -280,9 +297,10 @@ export function siteFiles(): Record<string, object> {
         own[language] ?? own.en,
       ]),
     ),
-    items: byId(items, (id) =>
+    items: byId(new Set(items.items.map(({ id }) => id)), (id) =>
       language === 'en' ? ITEM_NAMES[id] : spanishNames.items[id],
     ),
+    ...itemNames(language),
     cards: byId(cards, (id) =>
       language === 'en' ? CARD_NAMES[id] : spanishNames.cards[id],
     ),
@@ -308,8 +326,12 @@ export function siteFiles(): Record<string, object> {
     'src/data/zones.json': zones,
     'src/data/points.json': drawPoints,
     'src/data/map.json': map,
+    'src/data/items.json': items,
+    'src/data/shops.json': shops,
+    'src/data/gifts.json': gifts,
     'src/data/story.json': {
       points,
+      timeline: timeline.map(({ story }) => story),
       parties: PARTIES.map(({ rule, members }) => ({
         from: rule.from,
         members: members.split(' ').filter(Boolean),
@@ -327,6 +349,7 @@ if (import.meta.main) {
     writeFileSync(inProject(path), `${JSON.stringify(content)}\n`);
   for (const [path, source] of Object.entries({
     ...siteModels(),
+    ...siteCharacters(),
     ...sitePortraits(),
   })) {
     mkdirSync(dirname(inProject(path)), { recursive: true });

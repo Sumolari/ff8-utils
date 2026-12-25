@@ -30,8 +30,8 @@ const NO_ANIMATION = 255;
 
 const DRAW_POINT = 0x137;
 const DRAW_POINT_VISIBILITY = 0x155;
-const SET_POSITION = 0x1e;
-const SET_LINE = 0x39;
+export const SET_POSITION = 0x1e;
+export const SET_LINE = 0x39;
 /** The instructions that change the field, and their number of operands. The first one is the field. */
 const MAP_JUMPS = [
   [0x29, 4],
@@ -44,7 +44,7 @@ const FIXED_POINT = 4096;
 /** The smallest distance to the camera: a door can be behind it. */
 const NEAREST = 1;
 
-type Vector = [x: number, y: number, z: number];
+export type Vector = [x: number, y: number, z: number];
 export interface Mark {
   x: number;
   y: number;
@@ -139,7 +139,7 @@ function camera(ca: Buffer, left: number, top: number) {
   };
 }
 
-const middle = ([a, b]: GatewayLine['line']): Vector =>
+export const middle = ([a, b]: GatewayLine['line']): Vector =>
   a.map((value, i) => (value + b[i]) / 2) as Vector;
 
 /** The numbers that a script gives to an instruction, if all of them are fixed. */
@@ -160,7 +160,7 @@ function fixedOperands(
   return operands;
 }
 
-function operandsIn(own: Script[], opcode: number, count: number) {
+export function operandsIn(own: Script[], opcode: number, count: number) {
   return own.flatMap((script) =>
     script.code.flatMap((instruction, index) => {
       if (instruction.opcode !== opcode) return [];
@@ -170,7 +170,7 @@ function operandsIn(own: Script[], opcode: number, count: number) {
   );
 }
 
-const byEntity = (all: Script[]) =>
+export const byEntity = (all: Script[]) =>
   Object.values(Object.groupBy(all, ({ entity }) => entity)) as Script[][];
 
 /** The scripts change the field when the player walks on a line. */
@@ -203,13 +203,26 @@ function drawPointsOf(
   });
 }
 
-export function readScene(parts: FieldSections, image: Buffer): Scene | null {
+/** The size of the picture of a field, and a function that gives the position of a place on it. */
+export function readView(parts: FieldSections) {
   const tiles = visibleTiles(parts.map);
   if (!tiles.length) return null;
   const left = Math.min(...tiles.map(({ x }) => x));
   const top = Math.min(...tiles.map(({ y }) => y));
-  const width = Math.max(...tiles.map(({ x }) => x)) + TILE - left;
-  const height = Math.max(...tiles.map(({ y }) => y)) + TILE - top;
+  return {
+    tiles,
+    left,
+    top,
+    width: Math.max(...tiles.map(({ x }) => x)) + TILE - left,
+    height: Math.max(...tiles.map(({ y }) => y)) + TILE - top,
+    markOf: camera(parts.ca, left, top),
+  };
+}
+
+export function readScene(parts: FieldSections, image: Buffer): Scene | null {
+  const view = readView(parts);
+  if (!view) return null;
+  const { tiles, left, top, width, height, markOf } = view;
   const pixels = Buffer.alloc(width * height * 4);
   for (let i = 3; i < pixels.length; i += 4) pixels[i] = 255;
   for (const tile of tiles
@@ -218,7 +231,6 @@ export function readScene(parts: FieldSections, image: Buffer): Scene | null {
     drawTile(tile, image, (x, y, color) =>
       pixels.set(rgbaOf(color), ((y - top) * width + x - left) * 4),
     );
-  const markOf = camera(parts.ca, left, top);
   const all = scripts(parts.jsm);
   // Some doors are out of the picture, so their marks are at its edge.
   const inside = (value: number, length: number) =>

@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
+import { CARD_COLUMNS, CARD_SIZE } from './images.mts';
 import {
   PICTURE_FOLDER,
   PICTURES,
@@ -17,6 +18,8 @@ import {
   ZONE_THUMBNAIL,
   zoneThumbnails,
 } from './site-places.mts';
+import { CARD_COUNT, WEAPON_COUNT } from './tables.mts';
+import { WEAPON_CELL, WEAPON_COLUMNS } from './weapons.mts';
 
 const ROOT = join(import.meta.dirname, '../..');
 const OUTPUT = join(ROOT, PICTURE_FOLDER);
@@ -59,11 +62,21 @@ function scaled(
   };
 }
 
+const CARDS = [
+  CARD_COLUMNS * CARD_SIZE,
+  Math.ceil(CARD_COUNT / CARD_COLUMNS) * CARD_SIZE,
+];
+const WEAPONS = [
+  WEAPON_COLUMNS * WEAPON_CELL,
+  Math.ceil(WEAPON_COUNT / WEAPON_COLUMNS) * WEAPON_CELL,
+];
 const [cellWidth, cellHeight] = ZONE_THUMBNAIL;
 const cells = zoneThumbnails();
 const DRAWINGS: Drawing[] = [
   scaled(`${WORLD}.webp`, WORLD, [2048, 1536], 1, 0.8),
   scaled(`${WORLD}-small.webp`, WORLD, [2048, 1536], 0.5, 0.8),
+  scaled('cards.webp', 'cards', CARDS, 1, 0.85),
+  scaled('weapons.webp', 'weapons', WEAPONS, 1, 0.85),
   ...Object.entries(PICTURES).flatMap(([name, { width, height }]) => [
     scaled(`${name}.webp`, name, [width, height], 1, 0.75),
     scaled(

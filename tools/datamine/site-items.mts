@@ -78,7 +78,7 @@ const periodsOfZone = (id: number | undefined): StoryPeriod[] => {
   return zone.periods;
 };
 
-function placeOf(
+export function placeOf(
   field: number,
   actor: Actor | undefined,
   known?: [x: number, y: number],

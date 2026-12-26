@@ -201,3 +201,21 @@
   font-size: 14px;
   font-weight: 400;
 }
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr));
+  gap: 4px 14px;
+}
+
+.players li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.players a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}

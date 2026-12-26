@@ -1,9 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import type { Detail } from '@/state/detail';
-import styles from './detail-sheet.module.css';
-import { Dialog } from './dialog';
-import { useMessages } from './messages-context';
-import { Window } from './window';
+import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 
 interface Props<Name extends string | number> {
   detail: Detail<Name>;
@@ -17,27 +14,13 @@ export function DetailSheet<Name extends string | number>({
   title,
   children,
 }: Props<Name>) {
-  const { ui } = useMessages();
   const name = detail.shown.value;
-  if (!name) return null;
+  if (name === null) return null;
   return (
-    <Dialog open={detail.open} label={title} class="sheet">
-      <Window title={title} class={styles.window}>
-        {/* Safari keeps the shadows of the previous entry if the area is the same element. */}
-        <div key={name} class={styles.body} data-scroll="y">
-          {children(name)}
-        </div>
-        <button
-          type="button"
-          autofocus
-          class="button"
-          onClick={() => {
-            detail.open.value = false;
-          }}
-        >
-          {ui.close}
-        </button>
-      </Window>
-    </Dialog>
+    <DialogWindow open={detail.open} title={title}>
+      {/* Safari keeps the shadows of the previous entry if the area is the same element. */}
+      <DialogBody key={name}>{children(name)}</DialogBody>
+      <DialogActions autofocus />
+    </DialogWindow>
   );
 }

@@ -1,6 +1,7 @@
 import { useId } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
+import { playersOfZone } from '@/logic/card-players';
 import {
   amountOf,
   type DrawPoint,
@@ -11,25 +12,30 @@ import { itemOf } from '@/logic/items';
 import { shopsOfZone } from '@/logic/shops';
 import { pointsOfZone, type Zone, zoneOf } from '@/logic/zones';
 import {
+  isPlayerHidden,
   isZoneHidden,
   layout,
   linkedScene,
   openViewer,
+  revealPlayer,
   storyPoint,
   zoneDetail,
 } from '@/state/store';
 import detailStyles from './detail-panel.module.css';
 import { EnemyLinks } from './enemy-link';
 import { StoryPeriods } from './enemy-story';
+import { PlayerPicture } from './giver-picture';
 import { InfoTip } from './info-tip';
 import { ItemIcon } from './item-icon';
 import { ItemLink, useItemName } from './item-name';
-import { ShopEntry } from './item-panel';
+import { hiddenLast, ShopEntry } from './item-panel';
 import { useMessages, usePage } from './messages-context';
 import { PanelGroup } from './panel-group';
 import { AreaLabel, PlaceTitle, usePlaceNames } from './place-name';
 import styles from './place-panel.module.css';
 import { EnlargeButton, HiddenPicture, PlacePicture } from './place-picture';
+import { LevelBoxes, usePlayerTexts } from './player-name';
+import { Secret } from './secret';
 import { SmallMap } from './world-map';
 
 /** The details of the zone that the user points at or touches. */
@@ -131,7 +137,7 @@ export function ZoneDetails({ id, isOnMap }: Props) {
                     </ul>
                   </PanelGroup>
                 )}
-                <CardPlayers count={zone.cards} />
+                <CardPlayers zone={id} />
               </>
             )}
           </div>
@@ -226,13 +232,34 @@ function PointEntry({ point }: { point: DrawPoint }) {
   );
 }
 
-function CardPlayers({ count }: { count: number }) {
-  const { zoneTexts } = useMessages();
-  if (!count) return null;
-  const { one, other } = zoneTexts.playerCount;
+function CardPlayers({ zone }: { zone: number }) {
+  const { language, messages } = usePage();
+  const { playerTexts, zoneTexts } = messages;
+  const { nameOf } = usePlayerTexts();
+  const players = playersOfZone(zone);
+  if (!players.length) return null;
   return (
     <PanelGroup title={zoneTexts.cards}>
-      <p>{fill(count === 1 ? one : other, { count })}</p>
+      <ul class={styles.players}>
+        {hiddenLast(players, isPlayerHidden).map((player) => (
+          <li key={player.number}>
+            <PlayerPicture player={player} isHidden={isPlayerHidden(player)} />
+            <Secret
+              isHidden={isPlayerHidden(player)}
+              label={playerTexts.hidden}
+              onReveal={() => revealPlayer(player.number)}
+            >
+              <a
+                class={detailStyles.link}
+                href={`${PATHS[language].playerList}#player-${player.number}`}
+              >
+                {nameOf(player)}
+              </a>
+            </Secret>
+            <LevelBoxes levels={player.levels} />
+          </li>
+        ))}
+      </ul>
     </PanelGroup>
   );
 }

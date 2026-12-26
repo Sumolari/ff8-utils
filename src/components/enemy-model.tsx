@@ -2,11 +2,10 @@ import { fill } from '@/i18n/format';
 import { assetUrl } from '@/logic/asset-url';
 import type { EnemyName } from '@/logic/enemies';
 import { modelEnemy, modelOpen, openModel } from '@/state/store';
-import { Dialog } from './dialog';
+import { CloseButton, DialogWindow } from './dialog-window';
 import styles from './enemy-model.module.css';
 import { useMessages } from './messages-context';
 import { useModelViewer } from './use-model-viewer';
-import { Window } from './window';
 
 const ROTATION_STEP = Math.PI / 8;
 const ZOOM_STEP = 0.8;
@@ -44,18 +43,14 @@ export function EnemyModelDialog() {
   const enemy = modelEnemy.value;
   if (!enemy) return null;
   return (
-    <Dialog open={modelOpen} label={enemies[enemy]} class={styles.dialog}>
-      <Window title={enemies[enemy]} class={styles.window}>
-        <LargeModel
-          url={urlOf(enemy)}
-          name={enemies[enemy]}
-          isAnimated
-          onClose={() => {
-            modelOpen.value = false;
-          }}
-        />
-      </Window>
-    </Dialog>
+    <DialogWindow open={modelOpen} title={enemies[enemy]} class={styles.dialog}>
+      <LargeModel
+        url={urlOf(enemy)}
+        name={enemies[enemy]}
+        isAnimated
+        hasClose
+      />
+    </DialogWindow>
   );
 }
 
@@ -63,7 +58,7 @@ interface LargeModelProps {
   url: string;
   name: string;
   isAnimated?: boolean;
-  onClose?: () => void;
+  hasClose?: boolean;
 }
 
 /** A 3D model that the user can turn and enlarge. */
@@ -71,7 +66,7 @@ export function LargeModel({
   url,
   name,
   isAnimated,
-  onClose,
+  hasClose,
 }: LargeModelProps) {
   const { ui } = useMessages();
   const { canvas, viewer, status, isPlaying, setPlaying } = useModelViewer(
@@ -149,16 +144,7 @@ export function LargeModel({
             onClick={action}
           />
         ))}
-        {onClose && (
-          <button
-            type="button"
-            autofocus
-            class={`button ${styles.close}`}
-            onClick={onClose}
-          >
-            {ui.close}
-          </button>
-        )}
+        {hasClose && <CloseButton autofocus class={styles.close} />}
       </div>
     </fieldset>
   );

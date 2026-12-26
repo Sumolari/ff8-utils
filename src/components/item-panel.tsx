@@ -5,6 +5,7 @@ import {
   type EnemySource,
   enemiesWith,
   type Gift,
+  type GiftSource,
   giftsOf,
   itemOf,
   percentOf,
@@ -45,6 +46,7 @@ import placeStyles from './place-panel.module.css';
 import { Portrait } from './portrait';
 import { Secret } from './secret';
 import { SourceTimeline } from './source-timeline';
+import { SourceTitle } from './source-title';
 import { WeaponPicture } from './weapon-picture';
 
 /** The details of the item that the user points at or touches. */
@@ -157,19 +159,17 @@ interface GroupProps {
 export function SourceGroup({ icon, title, count, children }: GroupProps) {
   return (
     <div class={detailStyles.group}>
-      <h4 class={`${detailStyles.sectionTitle} ${styles.title}`}>
-        <ItemIcon name={icon} />
-        <span>
-          {title} <small>{count}</small>
-        </span>
-      </h4>
+      <SourceTitle icon={icon} title={title} count={count} />
       {children}
     </div>
   );
 }
 
 /** The entries that are spoilers go to the end. */
-const hiddenLast = <T,>(entries: T[], isHidden: (entry: T) => boolean) => [
+export const hiddenLast = <T,>(
+  entries: T[],
+  isHidden: (entry: T) => boolean,
+) => [
   ...entries.filter((entry) => !isHidden(entry)),
   ...entries.filter(isHidden),
 ];
@@ -273,16 +273,19 @@ function Gifts({ id }: { id: number }) {
     <SourceGroup icon="gift" title={itemTexts.giftOrFind} count={gifts.length}>
       <ul class={styles.gifts}>
         {inOrder.map((source) => (
-          <GiftEntry key={source.gift.id} id={id} {...source} />
+          <GiftEntry key={source.gift.id} item={id} {...source} />
         ))}
       </ul>
     </SourceGroup>
   );
 }
 
-type GiftProps = ReturnType<typeof giftsOf>[number] & { id: number };
+interface GiftProps extends GiftSource {
+  item?: number;
+  card?: number;
+}
 
-function GiftEntry({ id, gift, entry, periods }: GiftProps) {
+export function GiftEntry({ item, card, gift, entry, periods }: GiftProps) {
   const { itemTexts, zoneTexts } = useMessages();
   const textsOf = useGiftTexts();
   if (isGiftHidden(gift, periods))
@@ -316,7 +319,7 @@ function GiftEntry({ id, gift, entry, periods }: GiftProps) {
               type="button"
               class={styles.who}
               aria-haspopup="dialog"
-              onClick={() => openSource({ type: 'giver', item: id, gift })}
+              onClick={() => openSource({ type: 'giver', item, card, gift })}
             >
               <GiverPicture gift={gift} />
               <span class={detailStyles.link}>{who}</span>
@@ -334,7 +337,7 @@ function GiftEntry({ id, gift, entry, periods }: GiftProps) {
                 type="button"
                 class={`${detailStyles.link} ${styles.others}`}
                 aria-haspopup="dialog"
-                onClick={() => openSource({ type: 'others', item: id, gift })}
+                onClick={() => openSource({ type: 'others', item, card, gift })}
               >
                 {itemTexts.others[gift.relation]}
               </button>
@@ -342,7 +345,9 @@ function GiftEntry({ id, gift, entry, periods }: GiftProps) {
           </dd>
           <dt>{itemTexts.amount}</dt>
           <dd>
-            {fill(isOnce ? itemTexts.once : itemTexts.always, { amount })}
+            {fill(isOnce ? itemTexts.once : itemTexts.always, {
+              amount: amount ?? 1,
+            })}
             {chance !== undefined &&
               `. ${fill(itemTexts.chance, { percent: percentOf(chance) })}`}
           </dd>
@@ -393,30 +398,42 @@ const isThingHidden = ({ type, id }: Refinement['from']) =>
   (type === 'item' && isItemHidden(id)) ||
   (type === 'card' && isCardHidden(id));
 
-function Refinements({ title, list }: { title: string; list: Refinement[] }) {
-  const { itemTexts, menuAbilities } = useMessages();
+export function Refinements({
+  title,
+  list,
+}: {
+  title: string;
+  list: Refinement[];
+}) {
   if (!list.length) return null;
+  return (
+    <SourceGroup icon="refine" title={title} count={list.length}>
+      <RefinementList list={list} />
+    </SourceGroup>
+  );
+}
+
+export function RefinementList({ list }: { list: Refinement[] }) {
+  const { itemTexts, menuAbilities } = useMessages();
   const inOrder = hiddenLast(
     list,
     ({ from, to }) => isThingHidden(from) || isThingHidden(to),
   );
   return (
-    <SourceGroup icon="refine" title={title} count={list.length}>
-      <ul class={styles.refinements}>
-        {inOrder.map(({ ability, from, to }) => (
-          <li key={`${from.type} ${from.id} ${to.type} ${to.id}`}>
-            <Thing thing={from} />
-            <span class={styles.arrow}>
-              <span class="visually-hidden">{itemTexts.into}</span>
-            </span>
-            <Thing thing={to} />
-            <small>
-              {fill(itemTexts.ability, { ability: menuAbilities[ability] })}
-            </small>
-          </li>
-        ))}
-      </ul>
-    </SourceGroup>
+    <ul class={styles.refinements}>
+      {inOrder.map(({ ability, from, to }) => (
+        <li key={`${from.type} ${from.id} ${to.type} ${to.id}`}>
+          <Thing thing={from} />
+          <span class={styles.arrow}>
+            <span class="visually-hidden">{itemTexts.into}</span>
+          </span>
+          <Thing thing={to} />
+          <small>
+            {fill(itemTexts.ability, { ability: menuAbilities[ability] })}
+          </small>
+        </li>
+      ))}
+    </ul>
   );
 }
 

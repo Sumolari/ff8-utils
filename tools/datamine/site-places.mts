@@ -2,7 +2,6 @@
 
 import { type Period, placesOf } from './enemy-places.mts';
 import enemyNames from './english-names.json' with { type: 'json' };
-import cardPlayers from './output/card-players.json' with { type: 'json' };
 import encounters from './output/encounters.json' with { type: 'json' };
 import fieldRewards from './output/field-rewards.json' with { type: 'json' };
 import sceneTable from './output/scenes.json' with { type: 'json' };
@@ -182,7 +181,6 @@ function siteZones(nameOf: (id: string) => string) {
       points: pointsOfZone(zone),
       enemies: enemiesOf(battlesOfZone(zone), nameOf),
       items,
-      cards: inZone(cardPlayers.players).length,
     };
   });
 }

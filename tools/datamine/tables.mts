@@ -32,6 +32,8 @@ const ENEMY_ATTACK_SECTION = 3;
 const ENEMY_ATTACK_SIZE = 20;
 const ENEMY_ATTACK_TYPE_OFFSET = 6;
 export const CARD_COUNT = 110;
+const CARD_VALUES_OFFSET = 960576;
+const CARD_VALUES_SIZE = 8;
 const CARD_SEARCH_OFFSET = 961983;
 const CARD_STRATEGY_OFFSET = 962056;
 const CARD_PROFILE_COUNT = 8;
@@ -227,7 +229,7 @@ function kernelTexts(kernel: Buffer, words: string[] = []) {
 
 /** Return the descriptions of the items, and the names of the weapons and of the abilities of the menu. */
 export function itemTexts(kernel: Buffer, namesFile: Buffer) {
-  const texts = kernelTexts(kernel, words(namesFile));
+  const texts = kernelTexts(kernel, nameWords(namesFile));
   const oneLine = (text: string) => text.replaceAll('\n', ' ');
   return {
     itemDescriptions: [
@@ -314,6 +316,21 @@ export function cardNames(executable: Buffer): string[] {
   return splitTexts(texts, CARD_COUNT).map((text) => decode(text));
 }
 
+/** Return the numbers of the four sides of each card, and its element. */
+export function cardValues(cardGame: Buffer) {
+  return Array.from({ length: CARD_COUNT }, (_, card) => {
+    const start = CARD_VALUES_OFFSET + card * CARD_VALUES_SIZE;
+    const [top, bottom, left, right, element] = cardGame.subarray(start);
+    return {
+      top,
+      left,
+      right,
+      bottom,
+      ...(element && { element: ELEMENTS[Math.log2(element)] }),
+    };
+  });
+}
+
 /** Return the profiles that the computer uses to play cards. */
 export function cardAi(cardGame: Buffer) {
   const search = Array.from({ length: CARD_PROFILE_COUNT }, (_, profile) => {
@@ -332,14 +349,15 @@ export function cardAi(cardGame: Buffer) {
   return { search, strategy };
 }
 
-const words = (namesFile: Buffer) =>
+/** The names of characters and places that the texts refer to by number. */
+export const nameWords = (namesFile: Buffer) =>
   Array.from({ length: namesFile.readUInt16LE(0) }, (_, i) =>
     decode(namesFile, namesFile.readUInt16LE(2 + 2 * i)),
   );
 
 /** The texts of places contain references to the names file, for example "Balamb". */
 export function placeNames(texts: Buffer, namesFile: Buffer): string[] {
-  const names = words(namesFile);
+  const names = nameWords(namesFile);
   return splitTexts(texts.subarray(PLACE_TEXT_OFFSET), PLACE_COUNT).map(
     (text) => decode(text, 0, names).replaceAll('\n', ' '),
   );

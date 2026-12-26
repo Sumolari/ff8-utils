@@ -436,10 +436,15 @@
 }
 
 /* The draw points of a spell. */
-.points {
+.points,
+.refinements {
   display: grid;
   gap: 6px;
   min-width: 0;
+}
+
+.past[data-refinements] li > * {
+  opacity: 0.6;
 }
 
 .entryText {
@@ -647,7 +652,23 @@ section:has(> .details[data-locked]) {
     grid-area: points;
   }
 
+  .refinements {
+    grid-column: 1 / -1;
+  }
+
   .stats {
     row-gap: 12px;
   }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.cards li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

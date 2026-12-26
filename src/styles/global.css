@@ -151,11 +151,6 @@ label {
   line-height: 29px;
 }
 
-.sheet {
-  width: 100%;
-  margin: auto 0 0;
-}
-
 .for-touch {
   display: none;
 }

@@ -1,0 +1,61 @@
+.dialog {
+  width: min(var(--dialog-width, 620px), 100% - 36px);
+  margin: auto;
+}
+
+.window {
+  --panel-space: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: var(--dialog-height, auto);
+  max-height: calc(100dvh - 40px);
+  padding: var(--panel-space) var(--panel-space)
+    max(var(--panel-space), env(safe-area-inset-bottom));
+}
+
+/* The area and its shadows reach the edges of the window, through its padding. */
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--panel-space));
+  padding-inline: var(--panel-space);
+  overflow-y: auto;
+}
+
+.window > h2 + .body {
+  --scroll-top: var(--panel-space);
+
+  margin-top: calc(-1 * var(--panel-space));
+  padding-top: var(--panel-space);
+}
+
+.body::before,
+.body::after {
+  margin-inline: calc(-1 * var(--panel-space));
+}
+
+/* All the content scrolls together, so its parts have no shadows. */
+.body [data-scroll="y"]::before,
+.body [data-scroll="y"]::after {
+  content: none;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (width < 700px) {
+  .dialog {
+    width: 100%;
+    margin: auto 0 0;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

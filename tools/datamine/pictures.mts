@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
+import { drawCards, FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import { CARD_COLUMNS, CARD_SIZE } from './images.mts';
 import {
   PICTURE_FOLDER,
@@ -62,10 +63,6 @@ function scaled(
   };
 }
 
-const CARDS = [
-  CARD_COLUMNS * CARD_SIZE,
-  Math.ceil(CARD_COUNT / CARD_COLUMNS) * CARD_SIZE,
-];
 const WEAPONS = [
   WEAPON_COLUMNS * WEAPON_CELL,
   Math.ceil(WEAPON_COUNT / WEAPON_COLUMNS) * WEAPON_CELL,
@@ -75,7 +72,6 @@ const cells = zoneThumbnails();
 const DRAWINGS: Drawing[] = [
   scaled(`${WORLD}.webp`, WORLD, [2048, 1536], 1, 0.8),
   scaled(`${WORLD}-small.webp`, WORLD, [2048, 1536], 0.5, 0.8),
-  scaled('cards.webp', 'cards', CARDS, 1, 0.85),
   scaled('weapons.webp', 'weapons', WEAPONS, 1, 0.85),
   ...Object.entries(PICTURES).flatMap(([name, { width, height }]) => [
     scaled(`${name}.webp`, name, [width, height], 1, 0.75),
@@ -130,12 +126,30 @@ const draw = ({ width, height, quality, parts }: Drawing, page: Page) =>
     { width, height, quality, parts },
   );
 
+const CARDS = 'cards.webp';
+const FRAMES = 'card-frames.webp';
+const save = (path: string, image: string) =>
+  writeFileSync(join(OUTPUT, path), Buffer.from(image.split(',')[1], 'base64'));
+
+async function drawAllCards(page: Page) {
+  const { cards, frames } = await page.evaluate(drawCards, {
+    source: '/cards.png',
+    groups: FRAME_GROUPS,
+    count: CARD_COUNT,
+    columns: CARD_COLUMNS,
+    cell: CARD_SIZE,
+    size: FRAME_SIZE,
+  });
+  save(CARDS, cards);
+  save(FRAMES, frames);
+}
+
 const browser = await chromium.launch();
 try {
   mkdirSync(join(OUTPUT, 'small'), { recursive: true });
   const waiting = [...DRAWINGS];
   await Promise.all(
-    Array.from({ length: PAGES }, async () => {
+    Array.from({ length: PAGES }, async (_, index) => {
       const page = await browser.newPage();
       await page.route('**/*', (route) => {
         const { pathname } = new URL(route.request().url());
@@ -149,16 +163,13 @@ try {
         );
       });
       await page.goto(`${HOST}/`);
+      if (!index) await drawAllCards(page);
       for (let next = waiting.shift(); next; next = waiting.shift()) {
-        const image = await draw(next, page);
-        writeFileSync(
-          join(OUTPUT, next.path),
-          Buffer.from(image.split(',')[1], 'base64'),
-        );
+        save(next.path, await draw(next, page));
       }
     }),
   );
-  const paths = new Set(DRAWINGS.map(({ path }) => path));
+  const paths = new Set([CARDS, FRAMES, ...DRAWINGS.map(({ path }) => path)]);
   for (const folder of ['', 'small/'])
     for (const file of readdirSync(join(OUTPUT, folder)))
       if (file.endsWith('.webp') && !paths.has(folder + file))

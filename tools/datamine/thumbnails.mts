@@ -1,10 +1,11 @@
-// Draw the 3D models with the viewer of the site: one image with the enemies, and one with the heads of the
-// characters that give items.
+// Draw the 3D models with the viewer of the site: one image with the enemies, and one each with the heads of
+// the characters that give items and of the card players.
 // Usage: node thumbnails.mts
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { extname, join } from 'node:path';
 import { type Browser, chromium, type Page } from '@playwright/test';
+import { PLAYER_MODELS } from './site-cards.mts';
 import { GIVER_MODELS } from './site-items.mts';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -24,6 +25,8 @@ const ENEMIES: Record<string, { hasModel: boolean }> = JSON.parse(
 );
 /** The largest part of a person that shows only the head, as a part of the height. */
 const HEAD = 0.21;
+/** Odine has a wide collar, and the girl is on her knees. */
+const HEADS: Record<string, number> = { p008: 0.36, p075: 0.42 };
 /** The picture shows the complete body of the animals. */
 const ANIMALS = ['p003', 'p018', 'p115'];
 const pageOf = (size: number) => `<!doctype html>
@@ -38,6 +41,11 @@ const answer = (path: string, size: number) => {
       body: stripTypeScriptTypes(
         readFileSync(join(ROOT, 'src/components/model-viewer.ts'), 'utf8'),
       ),
+    };
+  if (path.startsWith('/characters/'))
+    return {
+      contentType: 'model/gltf-binary',
+      body: readFileSync(join(import.meta.dirname, 'output', path)),
     };
   const isScript = extname(path) === '.js';
   return {
@@ -148,6 +156,12 @@ async function writeSheet(
   await page.close();
 }
 
+const headsOf = (models: string[]) =>
+  models.map((name) => ({
+    url: `/characters/${name}.glb`,
+    ...(!ANIMALS.includes(name) && { head: HEADS[name] ?? HEAD }),
+  }));
+
 const browser = await chromium.launch();
 try {
   await writeSheet(
@@ -158,15 +172,11 @@ try {
       hasModel ? { url: `/models/enemies/${name}.glb` } : null,
     ),
   );
-  await writeSheet(
-    browser,
-    'characters.webp',
-    DRAWN_WITH_HEAD,
-    GIVER_MODELS.map((name) => ({
-      url: `/models/characters/${name}.glb`,
-      ...(!ANIMALS.includes(name) && { head: HEAD }),
-    })),
-  );
+  for (const [name, models] of [
+    ['characters.webp', GIVER_MODELS],
+    ['players.webp', PLAYER_MODELS],
+  ] as const)
+    await writeSheet(browser, name, DRAWN_WITH_HEAD, headsOf(models));
 } finally {
   await browser.close();
 }

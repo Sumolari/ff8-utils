@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
+import { FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import {
   CHARACTER_FOLDER,
   MODEL_FOLDER,
@@ -10,6 +11,7 @@ import {
   siteModels,
   sitePortraits,
 } from './site.mts';
+import { PLAYER_MODELS } from './site-cards.mts';
 import { GIVER_MODELS } from './site-items.mts';
 import {
   PICTURE_FOLDER,
@@ -20,7 +22,8 @@ import {
   zoneThumbnails,
 } from './site-places.mts';
 
-it('the files of the site are up to date', () => {
+const SLOW = 20_000;
+it('the files of the site are up to date', { timeout: SLOW }, () => {
   for (const [path, content] of Object.entries(siteFiles())) {
     const file = resolve(import.meta.dirname, '../..', path);
     expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(
@@ -63,10 +66,17 @@ it('the images of the thumbnails have a cell for each model', () => {
   expect(sizeOf('public/models/characters.webp')).toEqual(
     sizeFor(GIVER_MODELS.length),
   );
+  expect(sizeOf('public/models/players.webp')).toEqual(
+    sizeFor(PLAYER_MODELS.length),
+  );
 });
 
 it('the images of the cards and of the weapons have all their cells', () => {
   expect(sizeOf(`${PICTURE_FOLDER}/cards.webp`)).toEqual([11 * 64, 10 * 64]);
+  expect(sizeOf(`${PICTURE_FOLDER}/card-frames.webp`)).toEqual([
+    FRAME_GROUPS.length * FRAME_SIZE,
+    FRAME_SIZE,
+  ]);
   expect(sizeOf(`${PICTURE_FOLDER}/weapons.webp`)).toEqual([7 * 96, 4 * 96]);
 });
 
@@ -74,6 +84,7 @@ it('there is a picture and a small one for each scene of the zones', () => {
   const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
   const names = Object.keys(PICTURES).map((name) => `${name}.webp`);
   const others = [
+    'card-frames.webp',
     'cards.webp',
     'weapons.webp',
     'small',

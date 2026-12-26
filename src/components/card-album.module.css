@@ -1,0 +1,91 @@
+.album {
+  padding: 0 14px 14px;
+}
+
+.group h2 {
+  margin: 0;
+  padding: 12px 0 6px;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.group small {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+/* A level has 11 cards, so a line never has more. */
+.group ul {
+  --gap: 2px;
+
+  display: grid;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(64px, (100% - 10 * var(--gap)) / 11), 1fr)
+    );
+  gap: 8px var(--gap);
+}
+
+.group li > * {
+  display: block;
+  width: 100%;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  scroll-margin: 48px 0 24px;
+}
+
+.name {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 2px 1px;
+  background: #151515;
+  font-size: 14px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.name[data-size="small"] {
+  font-size: 12.5px;
+  letter-spacing: -0.2px;
+}
+
+.name[data-size="smallest"] {
+  font-size: 11.5px;
+  letter-spacing: -0.3px;
+}
+
+.name > span {
+  max-width: 100%;
+}
+
+.name > span:has(:global(.hidden-name)) {
+  width: 80%;
+}
+
+.name span:global(.hidden-name) {
+  width: 100%;
+  min-width: 0;
+  height: 12px;
+}
+
+.group li > [data-selected] {
+  outline: 3px solid var(--selected);
+  outline-offset: 1px;
+}
+
+.group li > [data-dim]:not([data-selected], :hover) {
+  color: #a6a6a6;
+
+  & > :first-child {
+    filter: brightness(0.55) saturate(0.5);
+  }
+}
+
+@media (hover: hover) {
+  .group li > :is(a, button):hover .name {
+    color: var(--accent);
+  }
+}

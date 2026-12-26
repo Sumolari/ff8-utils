@@ -12,6 +12,7 @@
     "enemies": "Enemies",
     "items": "Items",
     "world": "World",
+    "cards": "Triple Triad",
     "about": "About"
   },
   "pages": {
@@ -25,6 +26,8 @@
     "map": "Map",
     "zoneList": "Zones list",
     "shopList": "Shops",
+    "cardList": "Cards list",
+    "playerList": "Players",
     "about": "About"
   },
   "about": {
@@ -108,7 +111,7 @@
     "helpPhone": "Touch a stat, then a spell. Hold a spell to compare.",
     "breadcrumb": "Breadcrumb",
     "search": "Search",
-    "searchHint": "Search for a page, a spell, an enemy, an item or a place",
+    "searchHint": "Find a page, a spell, an enemy, an item, a card or a place",
     "searchResults": "Results",
     "searchCount": "{count} results",
     "noResults": "There are no results for “{query}”.",
@@ -161,9 +164,10 @@
     "settings": "Settings",
     "spoilers": "Show spoilers",
     "resetSpoilers": "Reset spoilers",
-    "moreInformation": "More information",
     "moreInformationAbout": "More information: {title}",
     "spoilersHint": "Without spoilers, the names of the events, enemies, places, characters and items that come later in the story are hidden. \"Reset spoilers\" hides again the names that you showed.",
+    "countCards": "Count card refinement",
+    "countCardsHint": "If you do not count it, the spells that you can get only from cards at this point of the story are shown as not available: they are dim, and they are not among the best spells. The icons and the details of each spell still show the cards.",
     "story": "Story point",
     "storyHint": "The site shows only what you can find until this point.",
     "lastBattle": "Before the last battle",
@@ -192,7 +196,8 @@
     "noAverage": "Without levels, the site shows all the levels.",
     "drawFrom": "Draw from enemies",
     "enemyIsGone": "You cannot find this enemy at this point of the story.",
-    "spellIsGone": "No enemy at your levels and no draw point gives this spell at this point of the story.",
+    "spellIsGone": "You cannot draw or refine this spell at this point of the story, with the levels of your party.",
+    "spellNeedsCards": "At this point of the story, you can get this spell only from cards, and your settings do not count them.",
     "noObtainable": "You cannot get spells for this stat at this point of the story.",
     "outOfRange": "Out of your level range",
     "earlierInStory": "Earlier in the story",
@@ -206,7 +211,19 @@
     "levelOptions": "This enemy appears at one of these levels: {levels}.",
     "levelOfStats": "The stats shown are for level {level}.",
     "levelWithoutParty": "This is the highest level of this enemy, and the stats shown are for this level. To see the levels that it can have with your party, enter the party levels in the settings.",
-    "spellSources": "Effects and enemies"
+    "spellSources": "Effects and ways to get it",
+    "sources": "Sources",
+    "sourceNames": {
+      "enemy": "Draw from enemies",
+      "point": "Draw points",
+      "refine": "Refine from items or spells",
+      "card": "Refine from cards"
+    },
+    "sourceNotNow": "{source} (not now)",
+    "refineFrom": "Refine from items or spells",
+    "refineFromCards": "Cards that become these items",
+    "noRefinement": "None at this point of the story.",
+    "notNow": "Not available at this point of the story"
   },
   "stats": {
     "hp": {
@@ -640,10 +657,6 @@
     "enemies": "Enemies",
     "noEnemies": "There are no enemies in this zone.",
     "items": "Items",
-    "playerCount": {
-      "one": "{count} card player",
-      "other": "{count} card players"
-    },
     "spells": "{amount} spells",
     "refills": "refills",
     "onlyOnce": "one time only",
@@ -686,7 +699,7 @@
     "now": "Now: {event}",
     "nowMark": "(now)",
     "shops": "Shops",
-    "cards": "Cards"
+    "cards": "Card players"
   },
   "areas": {
     "balambGarden": "Balamb Garden",
@@ -836,6 +849,7 @@
       "story": "The item depends on the point of the story."
     },
     "thisItem": "This item",
+    "thisCard": "This card",
     "nothing": "Nothing",
     "disc": "Disc {disc}",
     "discs": "Discs {first}–{last}",
@@ -886,5 +900,176 @@
     "always": "Always for sale",
     "onlyFamiliar": "Only with the ability “Familiar”",
     "noEntries": "This list has no shops at this point of the story."
+  },
+  "cardTexts": {
+    "card": "Card",
+    "data": "Data of the card",
+    "noCard": "No card selected",
+    "noCardMouse": "Point at a card to see its details here.",
+    "noCardTouch": "Touch a card to see its details here.",
+    "view": "View of the list",
+    "views": {
+      "table": "Table",
+      "album": "Album"
+    },
+    "level": "Level {level}",
+    "columns": {
+      "values": "Values",
+      "total": "Total",
+      "element": "Element",
+      "ways": "How to get it",
+      "times": "Times"
+    },
+    "values": "Top {top}, left {left}, right {right}, bottom {bottom}",
+    "kinds": {
+      "monster": "Monster",
+      "boss": "Boss",
+      "guardianForce": "GF",
+      "character": "Character"
+    },
+    "groups": {
+      "monster": "Monsters",
+      "boss": "Bosses",
+      "guardianForce": "GFs",
+      "character": "Characters"
+    },
+    "kind": "Type",
+    "element": "Element",
+    "noElement": "None",
+    "total": "Sum of the values",
+    "times": "Times that you can get it",
+    "noLimit": "No limit",
+    "once": "1",
+    "sources": {
+      "change": "Change into a card",
+      "drop": "Drop",
+      "play": "Win against a player",
+      "gift": "Gift or find"
+    },
+    "changeFrom": "Change into a card",
+    "dropFrom": "Dropped by",
+    "winFrom": "Win against a player",
+    "given": "Gift of",
+    "users": "{count} players can use this card.",
+    "showPlayers": "Show the players",
+    "chance": "Chance: {percent}%",
+    "chances": "Chance: {from}–{to}%",
+    "queenHint": "First, the Queen of Cards must win the {card} from you. Then her father draws this card, and this player gets it. You can win the other card back from her son in Dollet.",
+    "noSource": "The data of the discs has no way to get this card."
+  },
+  "playerTexts": {
+    "player": "Player",
+    "numbered": "Player {number}",
+    "title": "{player}, {place}",
+    "data": "Data of the player",
+    "noPlayer": "No player selected",
+    "noPlayerMouse": "Point at a player to see their details here.",
+    "noPlayerTouch": "Touch a player to see their details here.",
+    "hidden": "Hidden player",
+    "filters": {
+      "all": "All",
+      "unique": "With a unique card",
+      "available": "Available now"
+    },
+    "columns": {
+      "place": "Place",
+      "levels": "Levels",
+      "unique": "Unique card",
+      "difficulty": "Difficulty",
+      "available": "Available"
+    },
+    "levels": "Levels of their cards",
+    "levelList": "Levels: {levels}",
+    "highestLevel": "Highest level",
+    "showCards": "Show the {count} cards",
+    "cardsOf": "Cards of {player}",
+    "deckHint": "The player uses 5 cards in each game. Each card has one of these levels, at random.",
+    "inGames": "In {percent}% of the games",
+    "inGamesRange": "In {from}% to {to}% of the games",
+    "unique": "Unique card",
+    "uniqueText": "Level {level}. The player uses it in {percent}% of the games.",
+    "uniqueRange": "Level {level}. The player uses it in {from}% to {to}% of the games, because they do not always play in the same way.",
+    "queenNote": "The player only has this card after the Queen of Cards wins the {card} from you.",
+    "rinoaNote": "The player only uses this card after they win the Ifrit Card from you.",
+    "changes": "This player does not always play in the same way.",
+    "difficulty": "Difficulty",
+    "difficulties": [
+      {
+        "name": "Trivial",
+        "hint": "Thinks only about their own move. Never foresees your answer."
+      },
+      {
+        "name": "Very easy",
+        "hint": "Thinks only about their own move. Between turns 5 and 7, also foresees your answer."
+      },
+      {
+        "name": "Easy",
+        "hint": "Foresees their move and your answer from the start, but never more."
+      },
+      {
+        "name": "Manageable",
+        "hint": "Foresees their move and your answer. Between turns 4 and 6, foresees 3 moves."
+      },
+      {
+        "name": "Normal",
+        "hint": "Foresees 3 moves between turns 2 and 6: their own, your answer and their next one."
+      },
+      {
+        "name": "Challenging",
+        "hint": "Foresees 3 moves from turn 2. On turn 5, foresees 4: two of their own and two of yours."
+      },
+      {
+        "name": "Hard",
+        "hint": "Foresees 3 moves from the start. On turns 4 and 5, foresees 4: two of their own and two of yours."
+      },
+      {
+        "name": "Very hard",
+        "hint": "Foresees 3 moves at the start. Between turns 2 and 5, foresees 4: two of their own and two of yours."
+      }
+    ],
+    "cheater": {
+      "name": "Cheater",
+      "hint": "Always sees your cards, also when they are hidden."
+    },
+    "regionRules": "Rules of the region",
+    "ownRules": "Rules of the player",
+    "ownRulesHint": "This player always uses these rules. The rules of the regions do not change them.",
+    "tradeRule": "Trade rule",
+    "rulesHint": "These are the rules at the start of the game. They can change when you play in other regions.",
+    "rules": {
+      "open": {
+        "name": "Open",
+        "hint": "You can see the cards of the opponent from the start."
+      },
+      "same": {
+        "name": "Same",
+        "hint": "If two or more numbers of your card are equal to the numbers of the cards next to them, the cards of the opponent change sides."
+      },
+      "plus": {
+        "name": "Plus",
+        "hint": "If two or more numbers of your card give the same sum with the numbers of the cards next to them, the cards of the opponent change sides."
+      },
+      "random": {
+        "name": "Random",
+        "hint": "The game selects your cards at random."
+      },
+      "suddenDeath": {
+        "name": "Sudden Death",
+        "hint": "After a draw, a new game starts immediately."
+      },
+      "sameWall": {
+        "name": "Same Wall",
+        "hint": "For the rule Same, the edge of the board is also a number: an A."
+      },
+      "elemental": {
+        "name": "Elemental",
+        "hint": "The numbers of the cards change with the element of the card and of its place on the board."
+      },
+      "one": {
+        "name": "One",
+        "hint": "The winner selects one of the cards that the loser used in the game."
+      }
+    },
+    "noEntries": "This list has no players at this point of the story."
   }
 }

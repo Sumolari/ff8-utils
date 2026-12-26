@@ -1,10 +1,9 @@
 import { LANGUAGES, PATHS, type Page, sectionOf } from '@/i18n/routes';
 import { menuOpen, openSearch, settingsOpen } from '@/state/store';
 import { Breadcrumb } from './breadcrumb';
-import { Dialog } from './dialog';
+import { DialogActions, DialogWindow } from './dialog-window';
 import { usePage } from './messages-context';
 import styles from './site-header.module.css';
-import { Window } from './window';
 
 const openSettings = () => {
   menuOpen.value = false;
@@ -75,28 +74,18 @@ function LanguageLinks({ page, short }: { page: Page; short?: boolean }) {
 export function PhoneMenu({ page }: { page: Page }) {
   const { ui } = usePage().messages;
   return (
-    <Dialog open={menuOpen} label={ui.menu} class="sheet">
-      <Window title={ui.menu} class={styles.menu}>
-        {hasSettings(page) && (
-          <button
-            type="button"
-            class={styles.menuSettings}
-            onClick={openSettings}
-          >
-            {ui.settings}
-          </button>
-        )}
-        <LanguageLinks page={page} />
+    <DialogWindow open={menuOpen} title={ui.menu} class={styles.menu}>
+      {hasSettings(page) && (
         <button
           type="button"
-          class="button"
-          onClick={() => {
-            menuOpen.value = false;
-          }}
+          class={styles.menuSettings}
+          onClick={openSettings}
         >
-          {ui.close}
+          {ui.settings}
         </button>
-      </Window>
-    </Dialog>
+      )}
+      <LanguageLinks page={page} />
+      <DialogActions />
+    </DialogWindow>
   );
 }

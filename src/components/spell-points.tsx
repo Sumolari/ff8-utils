@@ -16,6 +16,7 @@ import { useMessages } from './messages-context';
 import { PlaceLink } from './place-name';
 import styles from './place-panel.module.css';
 import { EnlargeButton, smallPictureOf } from './place-picture';
+import { SourceTitle } from './source-title';
 import { at, StageImage, Still } from './stage';
 import { SmallMap, WorldImage } from './world-map';
 
@@ -35,10 +36,11 @@ export function SpellPoints({ spell }: { spell: SpellName }) {
     .map(({ id }) => id);
   return (
     <div class={detailStyles.points}>
-      <h4 class={detailStyles.sectionTitle}>
-        {zoneTexts.points}
-        <small class={detailStyles.count}>{points.length}</small>
-      </h4>
+      <SourceTitle
+        icon="point"
+        title={zoneTexts.points}
+        count={points.length}
+      />
       {onMap.length > 0 && (
         <div class={styles.map}>
           <SmallMap points={onMap} />

@@ -61,6 +61,16 @@
       "status": 308
     },
     {
+      "from": "/en/triple-triad",
+      "to": "/en/triple-triad/cards",
+      "status": 308
+    },
+    {
+      "from": "/es/triple-triad",
+      "to": "/es/triple-triad/cartas",
+      "status": 308
+    },
+    {
       "from": "/en/spells/best-in-slot",
       "to": "/en/spells/best-junctions",
       "status": 308

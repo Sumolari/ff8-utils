@@ -103,3 +103,23 @@
 .icon[data-icon="weapons"] {
   --image: url("./icons/source-weapons.svg");
 }
+
+.icon[data-icon="change"] {
+  --image: url("./icons/source-change.svg");
+}
+
+.icon[data-icon="play"] {
+  --image: url("./icons/source-play.svg");
+}
+
+.icon[data-icon="enemy"] {
+  --image: url("./icons/source-enemy.svg");
+}
+
+.icon[data-icon="point"] {
+  --image: url("./icons/source-point.svg");
+}
+
+.icon[data-icon="card"] {
+  --image: url("./icons/source-card.svg");
+}

@@ -107,25 +107,26 @@ test('the dialog gives the focus back', async ({ page }) => {
   await expect(opener).toBeFocused();
 });
 
-test('the scrolled area of the dialog reaches the edges of the window', async ({
+test('the scrolled area of the dialog reaches the edges of the window and its button', async ({
   page,
 }) => {
   await open(page, `${itemList}#item-7`);
   await button(page, /magazines$/).click();
-  const area = page.getByText('×', { exact: true }).locator('+ [data-scroll]');
+  const area = page.getByRole('dialog').last().locator('[data-scroll]').first();
   await expect(area).toBeVisible();
   const gaps = await area.evaluate((element) => {
     const inner = element.getBoundingClientRect();
     const outer = element.parentElement?.getBoundingClientRect();
-    if (!outer) return [];
+    const buttons = element.nextElementSibling?.getBoundingClientRect();
+    if (!outer || !buttons) return [];
     return [
       inner.top - outer.top,
       outer.right - inner.right,
-      outer.bottom - inner.bottom,
+      buttons.top - inner.bottom,
       inner.left - outer.left,
     ].map(Math.round);
   });
-  expect(gaps).toEqual([2, 2, 2, 2]);
+  expect(gaps).toEqual([2, 2, 12, 2]);
 });
 
 for (const path of [itemList, shopList, shopMatrix, zoneList, pointList])

@@ -1,28 +1,6 @@
 .dialog {
-  width: 770px;
-  height: min(960px, 100dvh - 32px);
-  margin: auto;
-}
-
-.window {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.scroller {
-  --scroll-top: 14px;
-  --scroll-bottom: 14px;
-
-  flex: 1;
-  min-height: 0;
-  padding: 14px;
-  overflow-y: auto;
-}
-
-.scroller::before,
-.scroller::after {
-  margin-inline: -14px;
+  --dialog-width: 770px;
+  --dialog-height: 960px;
 }
 
 .sections {
@@ -58,7 +36,7 @@
   color: var(--accent);
 }
 
-.spoilers {
+.options {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -68,13 +46,19 @@
   padding: 0 10px;
 }
 
+.cards {
+  display: flex;
+  align-items: center;
+  margin-left: 28px;
+}
+
 .reset[aria-disabled="true"] {
   border-color: #5f5f5f;
   color: #bcbcbc;
   cursor: default;
 }
 
-.spoilers label {
+.options label {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -82,16 +66,10 @@
   cursor: pointer;
 }
 
-.close {
-  flex: none;
-  align-self: flex-end;
-  margin: 12px 14px 14px;
-}
-
 @media (width >= 1000px) and (orientation: landscape) {
   .dialog {
-    width: min(1080px, 100% - 36px);
-    height: min(780px, 100dvh - 32px);
+    --dialog-width: 1080px;
+    --dialog-height: 780px;
   }
 
   .sections {
@@ -106,26 +84,20 @@
 }
 
 @media (width < 700px) {
-  .dialog {
-    width: calc(100% - 12px);
-    height: calc(100dvh - 24px);
-    margin: 16px auto 8px;
-  }
-
   .section .picker {
     display: flex;
   }
 
-  .spoilers .info {
+  .options .info {
     width: 32px;
+  }
+
+  .cards {
+    margin-left: 0;
   }
 
   .reset {
     padding: 0 6px;
-  }
-
-  .close {
-    align-self: stretch;
   }
 }
 

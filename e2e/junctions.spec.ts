@@ -348,7 +348,7 @@ for (const path of [PATHS.en.spellList, PATHS.en.best])
     await expect(title).not.toHaveCSS('color', blue);
   });
 
-test('the table of all junctions is equal to the table of the builder', async ({
+test('the table of all junctions has the look of the table of the builder, and the sources', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -363,14 +363,22 @@ test('the table of all junctions is equal to the table of the builder', async ({
         const row = [...table.querySelectorAll('tbody tr')].find(
           ({ textContent }) => textContent?.startsWith(spell),
         );
-        const cells = [...(row?.children ?? [])];
-        return [table.querySelector('thead th'), ...cells].map((cell) => {
-          if (!cell) return null;
-          const { color, backgroundColor, fontSize } = getComputedStyle(cell);
-          const { x, y, width, height } = cell.getBoundingClientRect();
-          const box = [x, y, width, height].map(Math.round);
-          return [spell, color, backgroundColor, fontSize, ...box].join();
-        });
+        const cells = [...(row?.children ?? [])].filter(
+          (cell) => !cell.querySelector('[data-icon]'),
+        );
+        return [table.querySelector('thead th'), ...cells].map(
+          (cell, index, all) => {
+            if (!cell) return null;
+            const { color, backgroundColor, fontSize } = getComputedStyle(cell);
+            const { y, width, height } = cell.getBoundingClientRect();
+            // The names have a different width, and the last column can have a space for the scroll bar.
+            const hasSameWidth = cell.matches('td') && index < all.length - 1;
+            const box = [y, height, ...(hasSameWidth ? [width] : [])].map(
+              Math.round,
+            );
+            return [spell, color, backgroundColor, fontSize, ...box].join();
+          },
+        );
       }),
     );
   };

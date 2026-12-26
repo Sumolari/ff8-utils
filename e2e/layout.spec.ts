@@ -14,3 +14,16 @@ for (const language of LANGUAGES) {
     });
   }
 }
+
+test('the table of the spells fits in its window', async ({ page }) => {
+  await page.goto('/es/magias/lista');
+  for (const width of [1920, 1540, 1539, 1440, 1239, 1000, 820, 700]) {
+    await page.setViewportSize({ width, height: 900 });
+    const extra = await page
+      .getByRole('table')
+      .evaluate(({ parentElement: area }) =>
+        area ? area.scrollWidth - area.clientWidth : undefined,
+      );
+    expect(extra, String(width)).toBe(0);
+  }
+});

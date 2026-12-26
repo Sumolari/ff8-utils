@@ -7,6 +7,7 @@ export const PAGES_OF = {
   enemies: ['enemyList'],
   items: ['itemList', 'shopMatrix'],
   world: ['map', 'zoneList', 'shopList'],
+  cards: ['cardList', 'playerList'],
   about: ['about'],
 } as const;
 export type Section = keyof typeof PAGES_OF;
@@ -33,6 +34,7 @@ export const FIRST_PAGE: Record<Section, Page> = {
   enemies: 'enemyList',
   items: 'itemList',
   world: 'map',
+  cards: 'cardList',
   about: 'about',
 };
 
@@ -48,6 +50,8 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     map: '/en/world/map',
     zoneList: '/en/world/zones',
     shopList: '/en/world/shops',
+    cardList: '/en/triple-triad/cards',
+    playerList: '/en/triple-triad/players',
     about: '/en/about',
   },
   es: {
@@ -61,6 +65,8 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     map: '/es/mundo/mapa',
     zoneList: '/es/mundo/zonas',
     shopList: '/es/mundo/tiendas',
+    cardList: '/es/triple-triad/cartas',
+    playerList: '/es/triple-triad/jugadores',
     about: '/es/acerca-de',
   },
 };
@@ -81,6 +87,8 @@ export const REDIRECTS: Record<string, string> = {
   '/es/objetos': PATHS.es.itemList,
   '/en/world': PATHS.en.map,
   '/es/mundo': PATHS.es.map,
+  '/en/triple-triad': PATHS.en.cardList,
+  '/es/triple-triad': PATHS.es.cardList,
   // The addresses of the previous versions of the site.
   '/en/spells/best-in-slot': PATHS.en.best,
   '/junctions': PATHS.en.spellList,

@@ -1,14 +1,41 @@
 .head {
   --size: 40px;
+  --sheet: url("/models/characters.webp");
 
   flex: none;
   width: var(--size);
   height: var(--size);
   border: 1px solid #8a8a8a;
   background:
-    url("/models/characters.webp") calc(var(--column) * -1 * var(--size))
+    var(--sheet) calc(var(--column) * -1 * var(--size))
     calc(var(--row) * -1 * var(--size)) / calc(12 * var(--size)) auto no-repeat
     border-box #333;
+}
+
+.head[data-sheet="players"] {
+  --sheet: url("/models/players.webp");
+}
+
+.button {
+  display: flex;
+  flex: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    outline: 2px solid var(--accent);
+  }
+}
+
+.unknown {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #5a5a5a;
+  background: #2b2b2b;
 }
 
 .portrait {

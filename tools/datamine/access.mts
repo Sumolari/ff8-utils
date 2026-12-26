@@ -20,6 +20,7 @@ import {
   type StorySet,
   type Trace,
   usesStory,
+  type VariableTest,
 } from './story.mts';
 import type { Entrance } from './world.mts';
 
@@ -125,6 +126,15 @@ export class Field {
       }
     }
     return { story, exits };
+  }
+
+  /** Run all the methods again, with the story values of the variables that they test. */
+  analyseVariables(entry: StorySet, test?: VariableTest): Result[] {
+    const { story } = this.#runStoryMethods(entry);
+    return this.#scripts.map((script) => ({
+      ...script,
+      ...run(script.code, story, test),
+    }));
   }
 
   analyse(entry: StorySet): Result[] {

@@ -1,6 +1,5 @@
 import { useId } from 'preact/hooks';
 import { fill } from '@/i18n/format';
-import { assetUrl } from '@/logic/asset-url';
 import {
   chanceOfNothing,
   type Gift,
@@ -15,7 +14,8 @@ import {
   sourceOpen,
 } from '@/state/store';
 import { CardPicture } from './card-picture';
-import { Dialog } from './dialog';
+import { characterModelUrl } from './character-model';
+import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 import { LargeModel } from './enemy-model';
 import { StoryPeriods } from './enemy-story';
 import { GiverPicture } from './giver-picture';
@@ -26,16 +26,11 @@ import { MarkedPicture } from './marked-picture';
 import { useMessages } from './messages-context';
 import { PlaceLink, ZoneThumbnail } from './place-name';
 import styles from './source-dialog.module.css';
-import { Window } from './window';
 import { SmallMap } from './world-map';
-
-const close = () => {
-  sourceOpen.value = false;
-};
 
 /** More information about a source of an item. */
 export function SourceDialog() {
-  const { itemTexts, ui } = useMessages();
+  const { itemTexts } = useMessages();
   const textsOf = useGiftTexts();
   const info = sourceInfo.value;
   if (!info) return null;
@@ -45,26 +40,16 @@ export function SourceDialog() {
       : textsOf(info.gift).who;
   const isWide = info.type === 'giver' && info.gift.model;
   return (
-    <Dialog
+    <DialogWindow
       open={sourceOpen}
-      label={title}
-      class={isWide ? styles.wide : styles.dialog}
+      title={title}
+      class={isWide ? styles.wide : undefined}
     >
-      <Window title={title} class={styles.window}>
-        <button
-          type="button"
-          autofocus
-          class={styles.close}
-          aria-label={ui.close}
-          onClick={close}
-        >
-          ×
-        </button>
-        <div class={styles.body} data-scroll="y">
-          <Content info={info} />
-        </div>
-      </Window>
-    </Dialog>
+      <DialogBody>
+        <Content info={info} />
+      </DialogBody>
+      <DialogActions autofocus />
+    </DialogWindow>
   );
 }
 
@@ -76,7 +61,9 @@ function Content({ info }: { info: SourceInfo }) {
 }
 
 interface Props {
-  item: number;
+  /** The item or the card from which the user opened the dialog. */
+  item?: number;
+  card?: number;
   gift: Gift;
 }
 
@@ -106,10 +93,7 @@ function Giver({ item, gift }: Props) {
       </div>
       {model && (
         <div class={styles.model}>
-          <LargeModel
-            url={assetUrl(`/models/characters/${model}.glb`)}
-            name={who}
-          />
+          <LargeModel url={characterModelUrl(model)} name={who} />
         </div>
       )}
     </div>
@@ -117,7 +101,7 @@ function Giver({ item, gift }: Props) {
 }
 
 /** All the things that the same source gives, and why. */
-function Others({ item, gift }: Props) {
+function Others({ item, card: current, gift }: Props) {
   const { itemTexts } = useMessages();
   const { how } = useGiftTexts()(gift);
   const id = useId();
@@ -156,15 +140,19 @@ function Others({ item, gift }: Props) {
             </div>
           </li>
         ))}
-        {cards.map(({ card, chance }) => (
-          <li key={`card-${card}`}>
+        {cards.map(({ amount = 1, card, chance, isOnce }) => (
+          <li key={`card-${card}`} data-current={card === current || undefined}>
             <CardPicture id={card} isHidden={isCardHidden(card)} />
             <div>
               <CardName id={card} />
+              {card === current && (
+                <span class={styles.tag}>{itemTexts.thisCard}</span>
+              )}
               <small>
                 {[
-                  fill(itemTexts.quantity, { amount: 1 }),
+                  fill(itemTexts.quantity, { amount }),
                   ...percentText(chance),
+                  ...(isOnce ? [itemTexts.onlyOnce] : []),
                 ].join(' · ')}
               </small>
             </div>

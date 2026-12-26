@@ -50,13 +50,8 @@
 }
 
 .dialog {
-  width: min(860px, 100% - 36px);
-  margin: auto;
-}
-
-.window {
-  height: min(760px, 100dvh - 60px);
-  padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+  --dialog-width: 860px;
+  --dialog-height: 760px;
 }
 
 .content {
@@ -165,12 +160,7 @@
 
 @media (width < 700px) {
   .dialog {
-    width: 100%;
-    margin: auto 0 0;
-  }
-
-  .window {
-    height: calc(100dvh - 20px);
+    --dialog-height: 100dvh;
   }
 
   .controls .control {

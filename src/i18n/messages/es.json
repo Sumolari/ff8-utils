@@ -12,6 +12,7 @@
     "enemies": "Enemigos",
     "items": "Objetos",
     "world": "Mundo",
+    "cards": "Triple Triad",
     "about": "Acerca de"
   },
   "pages": {
@@ -25,6 +26,8 @@
     "map": "Mapa",
     "zoneList": "Lista de zonas",
     "shopList": "Tiendas",
+    "cardList": "Lista de cartas",
+    "playerList": "Jugadores",
     "about": "Acerca de"
   },
   "about": {
@@ -108,7 +111,7 @@
     "helpPhone": "Toca un atributo y después una magia. Mantén pulsada una magia para comparar.",
     "breadcrumb": "Ruta de navegación",
     "search": "Buscar",
-    "searchHint": "Busca una página, una magia, un enemigo, un objeto o un lugar",
+    "searchHint": "Busca una página, una magia, un enemigo, un objeto, una carta o un lugar",
     "searchResults": "Resultados",
     "searchCount": "{count} resultados",
     "noResults": "No hay resultados para «{query}».",
@@ -161,9 +164,10 @@
     "settings": "Ajustes",
     "spoilers": "Mostrar destripes",
     "resetSpoilers": "Restablecer destripes",
-    "moreInformation": "Más información",
     "moreInformationAbout": "Más información: {title}",
     "spoilersHint": "Sin destripes, los nombres de los sucesos, los enemigos, los lugares, los personajes y los objetos que aparecen más adelante en la historia están ocultos. «Restablecer destripes» vuelve a ocultar los nombres que has mostrado.",
+    "countCards": "Contar el refinamiento de cartas",
+    "countCardsHint": "Si no lo cuentas, las magias que en este punto de la historia solo puedes conseguir refinando cartas aparecen como no disponibles: están atenuadas y no se tienen en cuenta entre las mejores. Los iconos y los detalles de cada magia siguen mostrando las cartas.",
     "story": "Punto de la historia",
     "storyHint": "La página solo muestra lo que puedes encontrar hasta este punto.",
     "lastBattle": "Antes del combate final",
@@ -192,7 +196,8 @@
     "noAverage": "Sin niveles, la página muestra todos los niveles.",
     "drawFrom": "Extraer de enemigos",
     "enemyIsGone": "No puedes encontrar a este enemigo en este punto de la historia.",
-    "spellIsGone": "Ningún enemigo de tu rango de niveles ni ningún punto de extracción da esta magia en este punto de la historia.",
+    "spellIsGone": "No puedes extraer ni refinar esta magia en este punto de la historia, con los niveles de tu grupo.",
+    "spellNeedsCards": "En este punto de la historia, solo puedes conseguir esta magia refinando cartas, y en los ajustes has elegido no contarlas.",
     "noObtainable": "No puedes conseguir magias para este atributo en este punto de la historia.",
     "outOfRange": "Fuera de tu rango de niveles",
     "earlierInStory": "Antes en la historia",
@@ -206,7 +211,19 @@
     "levelOptions": "Este enemigo aparece con uno de estos niveles: {levels}.",
     "levelOfStats": "Los atributos mostrados son los del nivel {level}.",
     "levelWithoutParty": "Este es el nivel más alto de este enemigo, y los atributos mostrados son los de ese nivel. Para ver los niveles que puede tener con tu grupo, indica los niveles del grupo en los ajustes.",
-    "spellSources": "Efectos y enemigos"
+    "spellSources": "Efectos y formas de conseguirla",
+    "sources": "Fuentes",
+    "sourceNames": {
+      "enemy": "Extraer de enemigos",
+      "point": "Puntos de extracción",
+      "refine": "Refinar de objetos o magias",
+      "card": "Refinar de cartas"
+    },
+    "sourceNotNow": "{source} (ahora no)",
+    "refineFrom": "Refinar de objetos o magias",
+    "refineFromCards": "Cartas que dan esos objetos",
+    "noRefinement": "Ninguno en este punto de la historia.",
+    "notNow": "No disponibles en este punto de la historia"
   },
   "stats": {
     "hp": {
@@ -640,10 +657,6 @@
     "enemies": "Enemigos",
     "noEnemies": "En esta zona no hay enemigos.",
     "items": "Objetos",
-    "playerCount": {
-      "one": "{count} jugador de cartas",
-      "other": "{count} jugadores de cartas"
-    },
     "spells": "{amount} magias",
     "refills": "se recarga",
     "onlyOnce": "una sola vez",
@@ -686,7 +699,7 @@
     "now": "Ahora: {event}",
     "nowMark": "(ahora)",
     "shops": "Tiendas",
-    "cards": "Cartas"
+    "cards": "Jugadores de cartas"
   },
   "areas": {
     "balambGarden": "Jardín de Balamb",
@@ -836,6 +849,7 @@
       "story": "El objeto depende del punto de la historia."
     },
     "thisItem": "Este objeto",
+    "thisCard": "Esta carta",
     "nothing": "Nada",
     "disc": "Disco {disc}",
     "discs": "Discos {first}–{last}",
@@ -886,5 +900,176 @@
     "always": "Siempre a la venta",
     "onlyFamiliar": "Solo con la habilidad «Buen cliente»",
     "noEntries": "No hay ninguna tienda en esta lista en este punto de la historia."
+  },
+  "cardTexts": {
+    "card": "Carta",
+    "data": "Datos de la carta",
+    "noCard": "Ninguna carta seleccionada",
+    "noCardMouse": "Apunta a una carta para ver aquí sus detalles.",
+    "noCardTouch": "Toca una carta para ver aquí sus detalles.",
+    "view": "Vista de la lista",
+    "views": {
+      "table": "Tabla",
+      "album": "Álbum"
+    },
+    "level": "Nivel {level}",
+    "columns": {
+      "values": "Valores",
+      "total": "Total",
+      "element": "Elemento",
+      "ways": "Cómo se consigue",
+      "times": "Veces"
+    },
+    "values": "Arriba {top}, izquierda {left}, derecha {right}, abajo {bottom}",
+    "kinds": {
+      "monster": "Monstruo",
+      "boss": "Jefe",
+      "guardianForce": "G. F.",
+      "character": "Personaje"
+    },
+    "groups": {
+      "monster": "Monstruos",
+      "boss": "Jefes",
+      "guardianForce": "G. F.",
+      "character": "Personajes"
+    },
+    "kind": "Tipo",
+    "element": "Elemento",
+    "noElement": "Ninguno",
+    "total": "Suma de valores",
+    "times": "Veces que se consigue",
+    "noLimit": "Sin límite",
+    "once": "1",
+    "sources": {
+      "change": "Convertir en carta",
+      "drop": "Botín",
+      "play": "Ganar a un jugador",
+      "gift": "Regalo o hallazgo"
+    },
+    "changeFrom": "Convertir en carta",
+    "dropFrom": "Botín de",
+    "winFrom": "Ganar a un jugador",
+    "given": "Regalo de",
+    "users": "{count} jugadores pueden usar esta carta.",
+    "showPlayers": "Ver los jugadores",
+    "chance": "Probabilidad: {percent} %",
+    "chances": "Probabilidad: {from}–{to} %",
+    "queenHint": "Antes, la Reina de las cartas debe ganarte la {card}. Después, su padre dibuja esta carta y la recibe este jugador. Puedes recuperar la otra carta si ganas al hijo de la Reina, en Dollet.",
+    "noSource": "Los datos de los discos no dan ninguna forma de conseguir esta carta."
+  },
+  "playerTexts": {
+    "player": "Jugador",
+    "numbered": "Jugador {number}",
+    "title": "{player}, {place}",
+    "data": "Datos del jugador",
+    "noPlayer": "Ningún jugador seleccionado",
+    "noPlayerMouse": "Apunta a un jugador para ver aquí sus detalles.",
+    "noPlayerTouch": "Toca un jugador para ver aquí sus detalles.",
+    "hidden": "Jugador oculto",
+    "filters": {
+      "all": "Todos",
+      "unique": "Con carta única",
+      "available": "Disponibles ahora"
+    },
+    "columns": {
+      "place": "Lugar",
+      "levels": "Niveles",
+      "unique": "Carta única",
+      "difficulty": "Dificultad",
+      "available": "Disponible"
+    },
+    "levels": "Niveles de sus cartas",
+    "levelList": "Niveles: {levels}",
+    "highestLevel": "Nivel más alto",
+    "showCards": "Ver las {count} cartas",
+    "cardsOf": "Cartas de {player}",
+    "deckHint": "Usa 5 cartas en cada partida. Cada carta es de uno de estos niveles, al azar.",
+    "inGames": "En el {percent} % de las partidas",
+    "inGamesRange": "Entre el {from} % y el {to} % de las partidas",
+    "unique": "Carta única",
+    "uniqueText": "Nivel {level}. La usa en el {percent} % de las partidas.",
+    "uniqueRange": "Nivel {level}. La usa entre el {from} % y el {to} % de las partidas, porque no siempre juega igual.",
+    "queenNote": "Solo tiene esta carta después de que la Reina de las cartas te gane la {card}.",
+    "rinoaNote": "Solo usa esta carta después de ganarte la Carta de Ifrit.",
+    "changes": "Este jugador no siempre juega igual.",
+    "difficulty": "Dificultad",
+    "difficulties": [
+      {
+        "name": "Trivial",
+        "hint": "Piensa solo en su jugada. Nunca prevé tu respuesta."
+      },
+      {
+        "name": "Muy fácil",
+        "hint": "Piensa solo en su jugada. Entre los turnos 5 y 7, prevé también tu respuesta."
+      },
+      {
+        "name": "Fácil",
+        "hint": "Prevé su jugada y tu respuesta desde el principio, pero nunca más allá."
+      },
+      {
+        "name": "Asequible",
+        "hint": "Prevé su jugada y tu respuesta. Entre los turnos 4 y 6, prevé 3 jugadas."
+      },
+      {
+        "name": "Normal",
+        "hint": "Prevé 3 jugadas entre los turnos 2 y 6: la suya, tu respuesta y la suya siguiente."
+      },
+      {
+        "name": "Exigente",
+        "hint": "Prevé 3 jugadas desde el turno 2. En el turno 5, prevé 4: dos suyas y dos tuyas."
+      },
+      {
+        "name": "Difícil",
+        "hint": "Prevé 3 jugadas desde el principio. En los turnos 4 y 5, prevé 4: dos suyas y dos tuyas."
+      },
+      {
+        "name": "Muy difícil",
+        "hint": "Prevé 3 jugadas al principio. Entre los turnos 2 y 5, prevé 4: dos suyas y dos tuyas."
+      }
+    ],
+    "cheater": {
+      "name": "Tramposo",
+      "hint": "Siempre ve tus cartas, aunque estén ocultas."
+    },
+    "regionRules": "Reglas de la región",
+    "ownRules": "Reglas del jugador",
+    "ownRulesHint": "Este jugador siempre usa estas reglas. Las reglas de las regiones no las cambian.",
+    "tradeRule": "Regla de pago",
+    "rulesHint": "Reglas al principio del juego. Pueden cambiar cuando juegas en otras regiones.",
+    "rules": {
+      "open": {
+        "name": "Abierto",
+        "hint": "Las cartas a utilizar están a la vista desde el principio."
+      },
+      "same": {
+        "name": "Igual",
+        "hint": "Si dos o más valores de tu carta igualan los de las cartas adyacentes, las del rival dan la vuelta."
+      },
+      "plus": {
+        "name": "Suma",
+        "hint": "Si dos o más valores de tu carta dan el mismo resultado sumados a los de las cartas adyacentes, las del rival dan la vuelta."
+      },
+      "random": {
+        "name": "Mano mezclada",
+        "hint": "Las cartas a utilizar son elegidas al azar."
+      },
+      "suddenDeath": {
+        "name": "Hasta la muerte",
+        "hint": "En caso de empate, comienza de inmediato otra partida."
+      },
+      "sameWall": {
+        "name": "Pared",
+        "hint": "Para la regla Igual, el borde del campo de batalla también es un valor: una A."
+      },
+      "elemental": {
+        "name": "Elemental",
+        "hint": "Los valores de las cartas varían de acuerdo a su afinidad elemental."
+      },
+      "one": {
+        "name": "Una",
+        "hint": "El ganador elige una de las cartas que el perdedor ha utilizado en la partida."
+      }
+    },
+    "noEntries": "No hay ningún jugador en esta lista en este punto de la historia."
   }
 }

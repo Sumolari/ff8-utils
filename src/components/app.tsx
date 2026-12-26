@@ -4,10 +4,12 @@ import type { Language, Page } from '@/i18n/routes';
 import { connectBrowser } from '@/state/browser';
 import {
   cancelMove,
+  cardDetail,
   enemyDetail,
   itemDetail,
   mapDetail,
   openSearch,
+  playerDetail,
   pointDetail,
   shopDetail,
   spellDetail,
@@ -17,6 +19,9 @@ import { AboutPage } from './about-page';
 import styles from './app.module.css';
 import { BestPage } from './best-page';
 import { BuilderPage } from './builder-page';
+import { CardListPage } from './card-list-page';
+import { CardDetails } from './card-panel';
+import { DeckDialog } from './deck-dialog';
 import { DetailSheet } from './detail-sheet';
 import { EnemyListPage } from './enemy-list-page';
 import { EnemyModelDialog } from './enemy-model';
@@ -25,6 +30,9 @@ import { ItemListPage } from './item-list-page';
 import { ItemDetails } from './item-panel';
 import { MapEntryDetails, MapPage } from './map-page';
 import { PageContext } from './messages-context';
+import { PlayerListPage } from './player-list-page';
+import { PlayerModelDialog } from './player-model';
+import { PlayerDetails } from './player-panel';
 import { PointListPage } from './point-list-page';
 import { PointDetails } from './point-panel';
 import { SearchDialog } from './search-dialog';
@@ -53,6 +61,8 @@ const CONTENT = {
   map: MapPage,
   zoneList: ZoneListPage,
   shopList: ShopListPage,
+  cardList: CardListPage,
+  playerList: PlayerListPage,
   about: AboutPage,
 };
 
@@ -115,6 +125,14 @@ export function App({ language, page: firstPage, messages }: Props) {
       <DetailSheet detail={shopDetail} title={messages.shopTexts.shop}>
         {(shop) => <ShopDetails key={shop} number={shop} />}
       </DetailSheet>
+      <DetailSheet detail={cardDetail} title={messages.cardTexts.card}>
+        {(card) => <CardDetails key={card} id={card} />}
+      </DetailSheet>
+      <DetailSheet detail={playerDetail} title={messages.playerTexts.player}>
+        {(player) => <PlayerDetails key={player} number={player} />}
+      </DetailSheet>
+      <DeckDialog />
+      <PlayerModelDialog />
       <SourceDialog />
       <EnemyModelDialog />
       <ViewerDialog />

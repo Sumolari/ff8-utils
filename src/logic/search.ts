@@ -8,6 +8,7 @@ export interface SearchEntry {
   enemy?: EnemyName;
   zone?: number;
   item?: number;
+  card?: number;
 }
 
 /** The kinds of match, from the best one. */

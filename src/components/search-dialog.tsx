@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
 import { type Language, PAGES, PATHS, sectionOf } from '@/i18n/routes';
+import { CARDS } from '@/logic/cards';
 import type { EnemyName } from '@/logic/enemies';
 import { ITEMS, itemOf } from '@/logic/items';
 import {
@@ -15,12 +16,15 @@ import { ALL_SPELLS } from '@/logic/spells';
 import { ZONES, zoneOf } from '@/logic/zones';
 import {
   availableEnemies,
+  isCardHidden,
   isItemHidden,
   isShopHidden,
   isZoneHidden,
   searchOpen,
 } from '@/state/store';
+import { CardPicture } from './card-picture';
 import { Dialog } from './dialog';
+import { CloseButton } from './dialog-window';
 import { EnemyThumbnail } from './enemy-thumbnail';
 import { ItemIcon } from './item-icon';
 import { useMessages, usePage } from './messages-context';
@@ -32,6 +36,7 @@ const MAX_RESULTS = 30;
 
 /** The things that are not spoilers. */
 interface Known {
+  cards: typeof CARDS;
   enemyNames: EnemyName[];
   items: typeof ITEMS;
   shops: typeof SHOPS;
@@ -41,7 +46,7 @@ interface Known {
 const entriesOf = (
   language: Language,
   messages: Messages,
-  { enemyNames, items, shops, zones }: Known,
+  { cards, enemyNames, items, shops, zones }: Known,
 ): { pages: SearchEntry[]; all: SearchEntry[] } => {
   const { areas, enemies, pages, places, sections, spells } = messages;
   const paths = PATHS[language];
@@ -77,6 +82,14 @@ const entriesOf = (
         href: `${paths.itemList}#item-${id}`,
         item: id,
       })),
+      ...cards.map(({ id }) => ({
+        text: fill(messages.itemTexts.card, {
+          name: (messages.cards as Record<string, string>)[id],
+        }),
+        place: sections.cards,
+        href: `${paths.cardList}#card-${id}`,
+        card: id,
+      })),
       ...shops.map(({ id, number, zone }) => ({
         text: fill(messages.shopTexts.title, {
           name: messages.shops[id as keyof typeof messages.shops].name,
@@ -96,6 +109,7 @@ export function SearchDialog() {
     <Dialog open={searchOpen} label={ui.search} class={styles.dialog}>
       <Window title={ui.search} class={styles.window}>
         <Search
+          cards={CARDS.filter(({ id }) => !isCardHidden(id))}
           enemyNames={availableEnemies.value}
           items={ITEMS.filter(({ id }) => !isItemHidden(id))}
           shops={SHOPS.filter((shop) => !isShopHidden(shop))}
@@ -106,15 +120,22 @@ export function SearchDialog() {
   );
 }
 
-function Search({ enemyNames, items, shops, zones }: Known) {
+function Search({ cards, enemyNames, items, shops, zones }: Known) {
   const { language, messages } = usePage();
   const { ui } = messages;
   const id = useId();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const entries = useMemo(
-    () => entriesOf(language, messages, { enemyNames, items, shops, zones }),
-    [language, messages, enemyNames, items, shops, zones],
+    () =>
+      entriesOf(language, messages, {
+        cards,
+        enemyNames,
+        items,
+        shops,
+        zones,
+      }),
+    [language, messages, cards, enemyNames, items, shops, zones],
   );
   const hasQuery = query.trim() !== '';
   const results: (SearchEntry | SearchResult<SearchEntry>)[] = useMemo(
@@ -167,15 +188,7 @@ function Search({ enemyNames, items, shops, zones }: Known) {
           }}
           onKeyDown={onKeyDown}
         />
-        <button
-          type="button"
-          class="button"
-          onClick={() => {
-            searchOpen.value = false;
-          }}
-        >
-          {ui.close}
-        </button>
+        <CloseButton />
       </div>
       <div
         id={id}
@@ -184,7 +197,10 @@ function Search({ enemyNames, items, shops, zones }: Known) {
         class={styles.results}
       >
         {results.map(
-          ({ enemy, href, item, place, text, zone, ...result }, index) => (
+          (
+            { card, enemy, href, item, place, text, zone, ...result },
+            index,
+          ) => (
             <a
               key={href}
               id={optionId(index)}
@@ -195,6 +211,7 @@ function Search({ enemyNames, items, shops, zones }: Known) {
               onPointerMove={() => setActive(index)}
             >
               <span class={styles.name}>
+                {card !== undefined && <CardPicture id={card} />}
                 {enemy && <EnemyThumbnail enemy={enemy} />}
                 {item && <ItemIcon name={itemOf(item).kind} />}
                 {zone !== undefined && <ZoneThumbnail zone={zone} />}

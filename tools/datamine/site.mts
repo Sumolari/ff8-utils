@@ -19,6 +19,7 @@ import attacks from './output/enemy-attacks.json' with { type: 'json' };
 import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import spanishNames from './output/names.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
+import { PLAYER_MODELS, playerNames, siteCards } from './site-cards.mts';
 import { GIVER_MODELS, itemNames, siteItems } from './site-items.mts';
 import { enemyPlaces, sitePlaces } from './site-places.mts';
 import storyNames from './story-names.json' with { type: 'json' };
@@ -145,30 +146,6 @@ function siteScripts(): Record<string, Behavior> {
   });
 }
 
-/** The items and cards that the enemies use, give or answer in their scripts. */
-function scriptObjects(behaviors: Behavior[]) {
-  const steps = behaviors
-    .flatMap((own) => Object.values(own))
-    .flatMap((own) => [...allSteps(own)]);
-  const used = steps
-    .flatMap((step) => ('use' in step ? step.use : []))
-    .filter((key) => key?.startsWith('item:'))
-    .map((key) => key?.slice('item:'.length));
-  const given = (action: string) =>
-    steps.flatMap((step) =>
-      'do' in step && step.do === action ? [step.value] : [],
-    );
-  const answered = steps
-    .flatMap((step) => ('if' in step ? step.if : []))
-    .flatMap(({ when = [] }) => when)
-    .filter(({ type }) => type === 'attackItem')
-    .map(({ value }) => value);
-  return {
-    items: [...used, ...given('giveItem'), ...answered].map(Number),
-    cards: given('giveCard').map(Number),
-  };
-}
-
 /** When each battle in the conditions of the scripts occurs. */
 function scriptBattles(behaviors: Behavior[]) {
   const numbers = behaviors
@@ -196,10 +173,10 @@ export function siteModels(): Record<string, string> {
 
 export const CHARACTER_FOLDER = 'public/models/characters';
 
-/** Return the source file of the 3D model of each character that gives an item. */
+/** Return the source file of the 3D model of each character that gives an item or plays cards. */
 export const siteCharacters = (): Record<string, string> =>
   Object.fromEntries(
-    GIVER_MODELS.map((name) => [
+    [...new Set([...GIVER_MODELS, ...PLAYER_MODELS])].map((name) => [
       `${CHARACTER_FOLDER}/${name}.glb`,
       join(import.meta.dirname, `output/characters/${name}.glb`),
     ]),
@@ -246,7 +223,6 @@ export function siteFiles(): Record<string, object> {
   const enemies = Object.fromEntries(
     ids.map((id) => [slug(ENEMY_NAMES[id].en), siteEnemy(id)]),
   );
-  const all = Object.values(enemies);
   const places = Object.fromEntries(
     ids.map((id) => {
       const { appearances: found, periods } = siteEnemy(id);
@@ -257,29 +233,25 @@ export function siteFiles(): Record<string, object> {
     }),
   );
   const behaviors = siteScripts();
-  const inScripts = scriptObjects(Object.values(behaviors));
   const {
     zones,
     points: drawPoints,
     ...map
   } = sitePlaces((id) => slug(ENEMY_NAMES[id].en));
   const { items, shops, gifts } = siteItems();
+  const cardData = siteCards(
+    (id) => ENEMY_NAMES[id] && slug(ENEMY_NAMES[id].en),
+  );
   const periods = [
     ...zones,
     ...drawPoints,
     ...shops.shops,
     ...gifts.gifts,
     ...gifts.gifts.flatMap((gift) => gift.items),
+    ...cardData.players,
     ...Object.values(places).flat(),
   ].flatMap((entry) => entry.periods ?? []);
-  const cards = new Set([
-    ...all.flatMap((enemy) => enemy.cards),
-    ...inScripts.cards,
-    ...items.refinements.flatMap(({ from }) =>
-      from.type === 'card' ? [Number(from.id)] : [],
-    ),
-    ...gifts.gifts.flatMap((gift) => gift.cards?.map(({ card }) => card) ?? []),
-  ]);
+  const cards = new Set(cardData.cards.keys());
   const byId = (used: Set<number>, name: (id: number) => string) =>
     Object.fromEntries([...used].map((id) => [id, name(id)]));
   const points = storyPoints();
@@ -314,6 +286,7 @@ export function siteFiles(): Record<string, object> {
     cards: byId(cards, (id) =>
       language === 'en' ? CARD_NAMES[id] : spanishNames.cards[id],
     ),
+    playerNames: playerNames(language),
     attacks: Object.fromEntries(
       Object.entries(ATTACK_NAMES).map(([id, name]) => [
         id,
@@ -340,6 +313,7 @@ export function siteFiles(): Record<string, object> {
     'src/data/items.json': items,
     'src/data/shops.json': shops,
     'src/data/gifts.json': gifts,
+    'src/data/cards.json': cardData,
     'src/data/story.json': {
       points,
       timeline: timeline.map(({ story }) => story),

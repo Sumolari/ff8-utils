@@ -233,6 +233,74 @@
       ]
     },
     {
+      "id": "garden-first-cards",
+      "zone": 69,
+      "scene": "bg2f_1",
+      "mark": [180, 110],
+      "model": "p062",
+      "relation": "all",
+      "cards": [
+        { "card": 0, "isOnce": true },
+        { "card": 1, "isOnce": true },
+        { "card": 3, "isOnce": true },
+        { "card": 5, "isOnce": true },
+        { "card": 6, "isOnce": true },
+        { "card": 7, "isOnce": true },
+        { "card": 9, "isOnce": true }
+      ],
+      "periods": [[0, 3860]],
+      "items": []
+    },
+    {
+      "id": "dollet-pub-owner",
+      "zone": 96,
+      "scene": "dopub_3",
+      "mark": [202, 125],
+      "model": "p092",
+      "relation": "all",
+      "cards": [
+        { "card": 0, "amount": 5, "isOnce": true },
+        { "card": 3, "amount": 4, "isOnce": true },
+        { "card": 12, "amount": 3, "isOnce": true },
+        { "card": 17, "amount": 2, "isOnce": true },
+        { "card": 30, "amount": 1, "isOnce": true }
+      ],
+      "periods": [[315, 3860]],
+      "items": []
+    },
+    {
+      "id": "timber-pub-traveler",
+      "zone": 104,
+      "scene": "tipub1",
+      "mark": [101, 167],
+      "model": "p092",
+      "relation": "one",
+      "cards": [
+        { "card": 22, "isOnce": true },
+        { "card": 31, "isOnce": true },
+        { "card": 1, "isOnce": true }
+      ],
+      "periods": [[270, 285]],
+      "items": []
+    },
+    {
+      "id": "timber-robbery",
+      "zone": 101,
+      "scene": "titown6",
+      "cards": [{ "card": 12, "isOnce": true }],
+      "periods": [[235, 285]],
+      "items": []
+    },
+    {
+      "id": "tomb-minotaur",
+      "zone": 145,
+      "scene": "gnroom4",
+      "mark": [162, 297],
+      "cards": [{ "card": 87, "isOnce": true }],
+      "periods": [[315]],
+      "items": []
+    },
+    {
       "id": "dollet-pub",
       "zone": 96,
       "scene": "dopub_3",
@@ -490,6 +558,7 @@
       "zone": 200,
       "scene": "tmelder1",
       "mark": [164, 170],
+      "model": "p161",
       "periods": [[750, 3860]],
       "items": [{ "item": 53, "isOnce": true, "amount": 1 }]
     },
@@ -509,7 +578,7 @@
       "mark": [129, 163],
       "model": "p063",
       "relation": "all",
-      "cards": [{ "card": 83 }],
+      "cards": [{ "card": 83, "isOnce": true }],
       "periods": [[1350, 3860]],
       "items": [{ "item": 40, "isOnce": true, "amount": 1 }]
     },
@@ -588,6 +657,8 @@
       "scene": "cwwood4",
       "mark": [140, 133],
       "model": "p003",
+      "relation": "all",
+      "cards": [{ "card": 81, "isOnce": true }],
       "periods": [[750]],
       "items": [{ "item": 30, "amount": 1 }]
     },
@@ -711,12 +782,14 @@
     "p045",
     "p046",
     "p047",
+    "p062",
     "p063",
     "p065",
     "p073",
     "p074",
     "p078",
     "p086",
+    "p092",
     "p098",
     "p101",
     "p115",
@@ -726,6 +799,7 @@
     "p148",
     "p157",
     "p159",
+    "p161",
     "p177"
   ]
 }

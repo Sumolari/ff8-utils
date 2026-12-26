@@ -25,6 +25,7 @@ import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
 import styles from './spell-cards.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
+import { useGoneHint } from './use-gone-hint';
 import { useReveal } from './use-reveal';
 
 /** The spells for the selected slot, the best first, or all the spells, on tablets and phones. */
@@ -51,6 +52,7 @@ function SpellCard({ spell, slot }: { spell: SpellName; slot: Slot | null }) {
   const messages = useMessages();
   const { formatValue } = useFormats();
   const { spells, ui } = messages;
+  const goneHint = useGoneHint();
   const stat = slot && statOfSlot(slot);
   const usedSlot = slotOfSpell(junctions.value, spell);
   const isCurrent = usedSlot === slot;
@@ -72,7 +74,7 @@ function SpellCard({ spell, slot }: { spell: SpellName; slot: Slot | null }) {
       class={styles.card}
       data-spell={spell}
       data-gone={isGone || undefined}
-      title={isGone ? ui.spellIsGone : undefined}
+      title={goneHint(spell)}
       data-current={isCurrent || undefined}
       data-held={held.value === spell || undefined}
       aria-pressed={slot ? isCurrent : held.value === spell}

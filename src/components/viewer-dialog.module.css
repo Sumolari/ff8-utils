@@ -1,21 +1,11 @@
 .dialog {
-  width: min(1272px, 100% - 36px);
-  margin: auto;
-}
-
-.dialog:has(.picture) {
-  width: min(996px, 100% - 36px);
-}
-
-.window {
-  --panel-space: 16px;
+  --dialog-width: 996px;
   --cell-width: 112px;
   --cell-height: 72px;
+}
 
-  display: flex;
-  flex-direction: column;
-  max-height: calc(100dvh - 40px);
-  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+.wide {
+  --dialog-width: 1272px;
 }
 
 .map,
@@ -36,12 +26,7 @@
 }
 
 @media (width < 700px) {
-  .dialog.dialog {
-    width: 100%;
-    margin: auto 0 0;
-  }
-
-  .window {
+  .dialog {
     --cell-width: 86px;
     --cell-height: 56px;
   }

@@ -1,5 +1,6 @@
 import map from '@/data/map.json';
 import data from '@/data/zones.json';
+import { playersOfZone } from './card-players';
 import {
   type DrawPoint,
   drawPoint,
@@ -51,8 +52,6 @@ export interface Zone {
   points: number[];
   enemies: EnemyName[];
   items: number[];
-  /** The number of card players. */
-  cards: number;
 }
 
 export interface Exit {
@@ -203,6 +202,6 @@ export const ZONE_COLUMN_NAMES = [
 export type ZoneColumn = (typeof ZONE_COLUMN_NAMES)[number];
 export const zoneCount = (zone: Zone, column: ZoneColumn) => {
   if (column === 'shops') return shopsOfZone(zone.id).length;
-  const value = zone[column];
-  return typeof value === 'number' ? value : value.length;
+  if (column === 'cards') return playersOfZone(zone.id).length;
+  return zone[column].length;
 };

@@ -7,6 +7,7 @@ import {
 } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { PAGES } from '@/i18n/routes';
 import { REVEALED_KEY, STORAGE_KEY } from '@/state/browser';
 import { renderPage } from '@/test/render';
 import { createModelViewer } from './model-viewer';
@@ -180,6 +181,37 @@ describe('spells list', () => {
     ).toHaveAttribute('href', '/en/spells/junction-builder#firaga');
   });
 
+  it('has an icon for each way to get a spell', () => {
+    renderPage('spellList');
+    const row = button(/^Fira$/).closest('tr') as HTMLElement;
+    for (const name of [
+      /^Draw from enemies/,
+      /^Draw points/,
+      /^Refine from items or spells/,
+      /^Refine from cards/,
+    ])
+      expect(within(row).getByRole('img', { name })).toBeInTheDocument();
+  });
+
+  it('shows the refinements of a spell, and hides the spoilers', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ spoilers: false, story: 0 }),
+    );
+    const { user } = renderPage('spellList');
+    await user.click(button(/^Ultima$/));
+    const panel = screen.getByRole('region', { name: 'Spell' });
+    expect(
+      within(panel).getByRole('heading', { name: /^Refine from items/ }),
+    ).toBeInTheDocument();
+    expect(
+      within(panel).getAllByText('Not available at this point of the story')[0],
+    ).toBeInTheDocument();
+    expect(
+      within(panel).getAllByRole('button', { name: /^Hidden card/ })[0],
+    ).toBeInTheDocument();
+  });
+
   it('shows the details in a dialog on the phone', async () => {
     useScreen(PHONE);
     const { user } = renderPage('spellList', 'es');
@@ -208,13 +240,14 @@ describe('best junctions', () => {
     saveState({ story: 0 });
     renderPage('best');
     const strength = screen.getByRole('region', { name: 'Strength' });
-    expect(within(strength).queryByText('Ultima')).toBeNull();
+    expect(within(strength).queryByText('Apocalypse')).toBeNull();
+    expect(within(strength).getByText('Ultima')).toBeInTheDocument();
     expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
   });
 });
 
 describe('a spell that the player cannot get', () => {
-  const hint = /^No enemy at your levels and no draw point/;
+  const hint = /^You cannot draw or refine this spell/;
   it.each([
     ['spellList', COMPUTER],
     ['builder', COMPUTER],
@@ -226,18 +259,61 @@ describe('a spell that the player cannot get', () => {
     const names = screen
       .getAllByTitle(hint)
       .map(({ textContent }) => textContent);
-    expect(names).toContain('Ultima');
+    expect(names).toContain('Float');
     expect(names).not.toContain('Cure');
+    // Only the cards give it.
+    expect(names).not.toContain('Ultima');
   });
 
-  it('depends on the levels of the party', () => {
+  it('ignores the cards if the user does not count them', async () => {
+    saveState({ story: 0 });
+    const { user } = renderPage('spellList');
+    const nameOf = (spell: string) =>
+      within(screen.getByRole('rowheader', { name: spell })).getByRole(
+        'button',
+      );
+    const ultima = nameOf('Ultima');
+    const cardIcons = () =>
+      screen.getAllByRole('img', { name: 'Refine from cards' }).length;
+    const before = cardIcons();
+    expect(ultima).not.toHaveAttribute('title');
+    await user.click(button('Settings'));
+    const option = screen.getByRole('checkbox', {
+      name: 'Count card refinement',
+    });
+    expect(option).toBeChecked();
+    await user.click(option);
+    expect(ultima).toHaveAttribute(
+      'title',
+      expect.stringMatching(/only from cards/),
+    );
+    expect(nameOf('Float')).toHaveAttribute(
+      'title',
+      expect.stringMatching(hint),
+    );
+    expect(nameOf('Cure')).not.toHaveAttribute('title');
+    expect(cardIcons()).toBe(before);
+    expect(localStorage.getItem(STORAGE_KEY)).toContain('"countsCards":false');
+  });
+
+  it('is not in the best junctions without the cards', () => {
+    saveState({ story: 0, countsCards: false });
+    renderPage('best');
+    const strength = screen.getByRole('region', { name: 'Strength' });
+    expect(within(strength).queryByText('Ultima')).toBeNull();
+    expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
+  });
+
+  it('has a dim icon for the enemies, if the levels of the party are too low', () => {
+    const dimIcons = () =>
+      screen.getAllByRole('img', { name: 'Draw from enemies (not now)' });
     saveState({ story: 0, levels: { squall: 7 }, fighters: ['squall'] });
     renderPage('spellList');
-    const low = screen.getAllByTitle(hint).length;
+    const low = dimIcons().length;
     cleanup();
     saveState({ story: 0, levels: { squall: 100 }, fighters: ['squall'] });
     renderPage('spellList');
-    expect(screen.getAllByTitle(hint).length).toBeLessThan(low);
+    expect(dimIcons().length).toBeLessThan(low);
   });
 });
 
@@ -390,7 +466,7 @@ describe('story and party settings', () => {
   it('shows the note about the spoilers after a click, until the next one', async () => {
     const { user } = renderPage('enemyList');
     await user.click(button('Settings'));
-    const info = button('More information');
+    const info = button('More information: Show spoilers');
     await user.click(info);
     expect(info).toHaveAttribute('aria-expanded', 'true');
     await user.click(screen.getByRole('heading', { name: 'Story point' }));
@@ -603,12 +679,13 @@ describe('search', () => {
   it('shows the pages first, and then the results', async () => {
     const { user } = renderPage('about');
     await user.click(button('Search'));
-    expect(options()).toHaveLength(11);
+    expect(options()).toHaveLength(PAGES.length);
     await user.type(screen.getByRole('combobox'), 'bomb');
     expect(options()).toEqual([
       'BombEnemies',
       'Bomb SpiritItems',
       'Bomb FragmentItems',
+      'Bomb CardTriple Triad',
     ]);
     expect(screen.getAllByRole('option')[0]).toHaveAttribute(
       'href',

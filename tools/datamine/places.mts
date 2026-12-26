@@ -120,6 +120,8 @@ const UNNAMED_FIELDS: { fields: RegExp; place: number }[] = [
   { fields: /^fepic/, place: 238 },
   { fields: /^feroad2$/, place: 246 },
   { fields: /^ehenter4$/, place: 183 },
+  /** The world map has its entrance on a square of this place. */
+  { fields: /^eapod1$/, place: 48 },
 ];
 /** The test fields have the names of places where they are not. */
 const TEST_FIELDS = /^laguna/;
@@ -283,6 +285,11 @@ export interface Zone {
   fields: number[];
 }
 
+const FIELDS_BY_ZONE = Map.groupBy(
+  Object.keys(FIELDS).map(Number),
+  zoneOfField,
+);
+
 function mapZones(): Zone[] {
   return worldMap.places.flatMap(({ id, cells, center }) => {
     if (zoneOfPlace(id) === undefined) return [];
@@ -297,7 +304,7 @@ function mapZones(): Zone[] {
         periods: [period(smallest(starts))],
         cells,
         center,
-        fields: [],
+        fields: FIELDS_BY_ZONE.get(id) ?? [],
       },
     ];
   });
@@ -317,20 +324,22 @@ function periodsOfFields(id: number, own: Field[]): StoryPeriod[] {
 }
 
 function placeZones(): Zone[] {
-  const byZone = new Map<number, number[]>();
-  for (const id of Object.keys(FIELDS).map(Number)) {
-    const zone = zoneOfField(id);
-    if (zone !== undefined) byZone.set(zone, [...(byZone.get(zone) ?? []), id]);
-  }
-  return [...byZone].map(([id, ids]) => ({
-    id,
-    area: areaOf(id),
-    periods: periodsOfFields(
-      id,
-      ids.map((field) => FIELDS[field]),
-    ),
-    fields: ids,
-  }));
+  const onMap = new Set(worldMap.places.map(({ id }) => id));
+  return [...FIELDS_BY_ZONE].flatMap(([id, ids]) =>
+    id === undefined || onMap.has(id)
+      ? []
+      : [
+          {
+            id,
+            area: areaOf(id),
+            periods: periodsOfFields(
+              id,
+              ids.map((field) => FIELDS[field]),
+            ),
+            fields: ids,
+          },
+        ],
+  );
 }
 
 export const ZONES: Zone[] = [...mapZones(), ...placeZones()].sort(

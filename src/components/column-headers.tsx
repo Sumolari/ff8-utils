@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import type { Sort } from '@/state/detail';
 import styles from './table-page.module.css';
@@ -7,12 +8,15 @@ interface Props<Column extends string> {
   title: string;
   columns: { name: Column; group: string; short: string; full: string }[];
   sort: Sort<Column>;
+  /** The last header, without an order. */
+  children?: ComponentChildren;
 }
 
 export function ColumnHeaders<Column extends string>({
   title,
   columns,
   sort,
+  children,
 }: Props<Column>) {
   const sorted = sort.sorted.value;
   const shown = sort.shown.value;
@@ -58,6 +62,7 @@ export function ColumnHeaders<Column extends string>({
           </th>
         );
       })}
+      {children}
     </tr>
   );
 }

@@ -70,12 +70,6 @@
   display: none;
 }
 
-.menu {
-  display: flex;
-  flex-direction: column;
-  padding: 14px 14px max(16px, env(safe-area-inset-bottom));
-}
-
 .menuSettings {
   display: flex;
   align-items: center;

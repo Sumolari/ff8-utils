@@ -1,0 +1,57 @@
+.table {
+  --card-size: 40px;
+}
+
+.table tr[data-name] th button {
+  min-height: 52px;
+}
+
+.table td[data-column="values"] {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.table [data-column="total"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.table [data-effect] {
+  --icon: 18px;
+
+  background: none;
+}
+
+@media (1240px <= width < 1280px) {
+  .table {
+    --card-size: 36px;
+  }
+}
+
+@media (width < 700px) {
+  .table tr[data-name] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .table tr[data-name] th button {
+    gap: 12px;
+    min-height: 48px;
+  }
+
+  .table td:not([data-column="values"], [data-column="ways"]) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .table tr[data-name] {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  /* The levels need no space for the bar at the side. */
+  .views {
+    border-bottom: 1px solid var(--line);
+  }
+}

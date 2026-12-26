@@ -1,0 +1,149 @@
+.table {
+  --card-size: 40px;
+}
+
+.table :is(td, thead th) {
+  padding-inline: 7px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+
+.table tr[data-name] .name > :last-child {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding-inline: 8px;
+  text-align: left;
+}
+
+/* The picture is a button of its own, next to the one of the row. */
+.table tr[data-name] .name > button:first-child {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+}
+
+/* Long names use two lines if the list is narrow. */
+.table :is(.name > :last-child, [data-column="place"], [data-column="unique"]) {
+  line-height: 21px;
+  white-space: normal;
+}
+
+@media (700px <= width < 1440px) {
+  .table :is(td, thead th) {
+    padding-inline: 4px;
+  }
+}
+
+/* The rows of the players that are not available are also dim, and the details tell when they are. */
+@media (700px <= width < 820px),
+  (1000px <= width < 1180px) and (orientation: landscape),
+  (1240px <= width < 1440px) and (pointer: fine) {
+  .table {
+    --level-width: 14px;
+    --card-size: 32px;
+  }
+
+  .name {
+    padding-left: 6px;
+  }
+
+  .table tr[data-name] .name > :last-child {
+    padding-inline: 6px;
+  }
+
+  .table :is(td, thead th):last-child,
+  .table [data-column="place"] > span > :first-child {
+    display: none;
+  }
+}
+
+/* The difficulties are below each other. */
+.table td[data-column="difficulty"] > span {
+  align-items: flex-start;
+  gap: 0;
+}
+
+.levels {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+@media (hover: hover) {
+  .levels:hover {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* The phone shows the player at the left, and the name above the place. */
+@media (width < 700px) {
+  .table tr[data-name] {
+    grid-template:
+      "name levels" auto
+      "place levels" auto / minmax(0, 1fr) auto;
+    column-gap: 12px;
+    padding-left: 68px;
+  }
+
+  .table tr[data-name] th {
+    grid-area: name;
+  }
+
+  .name {
+    padding-left: 0;
+  }
+
+  .table tr[data-name] .name > :last-child {
+    min-height: 24px;
+    padding: 0;
+  }
+
+  .table [data-column="place"],
+  .table [data-column="place"] > span {
+    display: contents;
+  }
+
+  .table [data-column="place"] > span > :first-child {
+    display: none;
+  }
+
+  .table tr[data-name] .name > :first-child {
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - 20px);
+    left: 14px;
+  }
+
+  .table tr[data-name] .name > button:first-child::after {
+    content: none;
+  }
+
+  .table [data-column="place"] > span > :last-child {
+    grid-area: place;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .table [data-column="levels"] {
+    grid-area: levels;
+  }
+
+  .table
+    :is(
+      [data-column="unique"],
+      [data-column="difficulty"],
+      [data-column="available"]
+    ) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

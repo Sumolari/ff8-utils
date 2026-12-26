@@ -1,0 +1,40 @@
+.levels {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.levels b {
+  display: grid;
+  place-items: center;
+  width: var(--level-width, 16px);
+  height: 22px;
+  border: 1px solid #4a4a4a;
+  background: #1b1b1b;
+  color: #8e8e8e;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.levels [data-on] {
+  border-color: var(--accent);
+  background: var(--junctioned-row);
+  color: var(--text);
+}
+
+.difficulties {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.explained {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
+.button {
+  min-width: 24px;
+  min-height: 24px;
+  text-align: left;
+}

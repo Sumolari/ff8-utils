@@ -61,6 +61,18 @@ describe('the gifts', () => {
     expect(actorOf(gift)).toBeDefined();
   });
 
+  it('have all the cards of the scripts', () => {
+    const pairs = GIFTS.flatMap((gift) =>
+      fieldsOf(gift).flatMap((field) =>
+        (gift.cards ?? []).map(({ card }) => `${field} ${card}`),
+      ),
+    );
+    const given = fieldRewards.cards.map(
+      ({ field, card }) => `${field} ${card}`,
+    );
+    expect(new Set(pairs)).toEqual(new Set(given));
+  });
+
   it('are all the ones of the scripts', () => {
     const known = new Set([
       ...GIFTS.flatMap((gift) =>
@@ -84,7 +96,7 @@ describe('the gifts', () => {
   it('are random only with a chance, and the chances are at most 256', () => {
     for (const { cards = [], items: own, relation } of GIFTS) {
       const chances = own.map(({ chance = 0 }) => chance);
-      if (relation !== 'random') expect(Math.max(...chances)).toBe(0);
+      if (relation !== 'random') expect(Math.max(0, ...chances)).toBe(0);
       if (own.length + cards.length === 1) expect(relation).toBeUndefined();
       else expect(relation).toBeDefined();
     }

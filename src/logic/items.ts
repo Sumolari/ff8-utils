@@ -1,6 +1,7 @@
 import giftData from '@/data/gifts.json';
 import data from '@/data/items.json';
 import type { SpellName } from '@/models/spell';
+import { PLAYERS } from './card-players';
 import { DRAW_POINTS, type Position } from './draw-points';
 import {
   ALL_ENEMIES,
@@ -15,6 +16,7 @@ import { SHOPS, shopsOfItem, stateOfShop, stockOf } from './shops';
 import {
   type Character,
   discOf,
+  isCharacterLater,
   joinedPeriods,
   LAST_POINT,
   nextPoint,
@@ -62,13 +64,16 @@ export interface Refinement {
   from: RefinedThing;
   to: RefinedThing;
 }
-const REFINEMENTS = data.refinements as Refinement[];
+export const REFINEMENTS = data.refinements as Refinement[];
 const isThing = (thing: RefinedThing, id: number) =>
   thing.type === 'item' && thing.id === id;
 export const refinedFrom = (item: number) =>
   REFINEMENTS.filter(({ to }) => isThing(to, item));
 export const refinedInto = (item: number) =>
   REFINEMENTS.filter(({ from }) => isThing(from, item));
+
+export const refinedFromCard = (card: number) =>
+  REFINEMENTS.filter(({ from }) => from.type === 'card' && from.id === card);
 
 export interface Weapon {
   /** The place in the names of the weapons and in their picture. */
@@ -107,10 +112,21 @@ export interface Gift {
   relation?: GiftRelation;
   periods: Period[];
   items: GiftItem[];
-  cards?: { card: number; chance?: number }[];
+  cards?: {
+    card: number;
+    amount?: number;
+    chance?: number;
+    isOnce?: boolean;
+  }[];
 }
 export const GIFTS = giftData.gifts as unknown as Gift[];
 export const GIVER_MODELS: string[] = giftData.models;
+/** The source of an item or of a card. */
+export interface GiftSource {
+  gift: Gift;
+  entry: { amount?: number; chance?: number; isOnce?: boolean };
+  periods: Period[];
+}
 export const giftsOf = (id: number) =>
   GIFTS.flatMap((gift) => {
     const entry = gift.items.find(({ item }) => item === id);
@@ -300,6 +316,7 @@ const PERIOD_ENDS = new Set(
     ...SHOPS,
     ...GIFTS,
     ...GIFTS.flatMap(({ items }) => items),
+    ...PLAYERS,
   ].flatMap(({ periods }) => periods?.flat()),
 );
 /** The story values at which something of the site opens or closes. */
@@ -314,9 +331,19 @@ const CARD_ENEMIES = Map.groupBy(
 );
 /** The player has these two Guardian Forces from the start: Quezacotl and Shiva. */
 const FIRST_CARDS = [82, 83];
+const CHARACTER_CARDS: Record<number, Character> = {
+  102: 'selphie',
+  103: 'quistis',
+  104: 'irvine',
+  105: 'zell',
+  106: 'rinoa',
+  109: 'squall',
+};
 /** A card has the name of an enemy, of a Guardian Force or of a character. */
 export const isCardLater = (card: number, story: number) => {
   if (FIRST_CARDS.includes(card) || story === LAST_POINT) return false;
+  if (CHARACTER_CARDS[card])
+    return isCharacterLater(CHARACTER_CARDS[card], story);
   const enemies = CARD_ENEMIES.get(card) ?? [];
   return !enemies.some(({ enemy }) => firstStory(enemy) <= story);
 };

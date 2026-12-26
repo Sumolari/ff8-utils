@@ -1,0 +1,17 @@
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  & i {
+    width: 18px;
+    height: 18px;
+    color: var(--text-soft);
+  }
+
+  & small {
+    margin-left: 2px;
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+}

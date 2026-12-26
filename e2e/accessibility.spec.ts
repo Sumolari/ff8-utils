@@ -311,7 +311,7 @@ test.describe('the states of the pages have no defects', () => {
   test('note about the spoilers', async ({ page }) => {
     await open(page, spellList);
     await openSettings(page);
-    const info = button(page, 'More information');
+    const info = button(page, 'More information: Show spoilers');
     const note = page
       .getByRole('tooltip')
       .filter({ hasText: 'Without spoilers' });

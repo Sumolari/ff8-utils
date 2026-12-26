@@ -50,6 +50,7 @@ If the extraction finds a value without a name, it stops with an error.
 | `shops.json`         | Stock of each shop and the fields that open it.                                      |
 | `fields.json`        | Discs, places, story values and random battles of each field.                        |
 | `field-rewards.json` | Items, cards, spells and battles that the scripts give.                              |
+| `cards.json`         | The four numbers and the element of each card.                                       |
 | `card-players.json`  | Card players, their levels and the first owner of each rare card.                    |
 | `card-ai.json`       | Search and strategy profiles of the card players.                                    |
 | `world.json`         | World map battles (by region and ground) and entrances.                              |
@@ -67,6 +68,7 @@ A draw entry with an ID of 64 or more is a Guardian Force.
 
 The name of each file is the ID of the enemy. The files are glTF 2.0, and most 3D programs can open them. The enemy 127 (the lower part of the last enemy) has no model on the disc.
 
+- The fields use a different format (`characters.mts`). The field files have the complete models of the most persons, but only the animations of the main characters (`d000` to `d075`). The shapes and the textures of the main characters are in a table of 76 files, whose position is in the field code (`FIELD_CODE`).
 - The animation is the one that repeats while the enemy waits for its turn. The disc has more animations, but the tool does not write them.
 - The enemies look at the camera (+Z). In the files of the disc they look at the opposite side.
 - The game adds the color of some faces to the color behind them, for example the lantern of the Tonberry. glTF does not have this mode, so these faces have a material with the name `additive`. A viewer must select the mode from this name.
@@ -113,6 +115,14 @@ The card players do not have scripts, as the enemies do. All of them use the sam
 | `ownTurn`    | prefer the results of their own moves.        |
 | `hand`       | keep strong cards in their hand.              |
 
+`levels` in `card-players.json` has one bit for each level of cards that the player can use. The code of the card game on the disc reads only the first 7 bits, and it never selects the card 47. The players get the unique cards (levels 8 to 10) in a different way: `rareChance` is the probability, in percent.
+
+The first method of a player can remove the person from the field (instruction `0x1a`), frequently with a condition of the story. The party cannot speak to an absent person, so `story` does not include these values. The rule is only for the card players, because other scripts can start the battles and the gifts of an absent person.
+
+The conditions of the card players also use other variables than the story, for example a bit that a rest in the bed sets before Quistis comes. `variables.mts` finds the instructions that change each variable and their story values, two times. A value is possible from the first of these story values until the end of the story. For this reason, `story` is an upper limit: the player can also have to do an optional task before.
+
+`site-cards.mts` makes `cards.json` from this file and from `actors.json`. It has these corrections, each with its reason: the Ragnarok on disc 4, the escape pod (`eapod1`), and the fields that change the story when the party arrives. The name of a player is the one before its messages. The English names in `players` of `english-names.json` are translations of the Spanish ones, or names of characters that are known in English. They are not checked on an English disc. The last form of the Queen of Cards, on disc 4, uses fixed rules.
+
 The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDur/FF8ModdingWiki) of the FF8 Modding Wiki (opcode `13A`) gives their meaning, and it describes the PC version.
 
 ## Data of the site
@@ -123,13 +133,13 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
 
-`thumbnails.mts` draws `public/models/thumbnails.webp` and `public/models/characters.webp` from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
+`thumbnails.mts` draws `public/models/thumbnails.webp`, `public/models/characters.webp` and `public/models/players.webp` (the card players) from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
 
-`pictures.mts` makes the WebP images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, a small version of it, the world map and one image each for the thumbnails of the zones, the weapons and the cards. `extract.mts` must run first, because Git ignores its pictures. A unit test compares the names and the sizes of the images.
+`pictures.mts` makes the WebP images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, a small version of it, the world map and one image each for the thumbnails of the zones, the weapons and the cards. The frames of the cards on the disc are too small for large screens, so `card-frames.mts` removes them from the pictures and draws new ones in `card-frames.webp`. `extract.mts` must run first, because Git ignores its pictures. A unit test compares the names and the sizes of the images.
 
-- `item-sources.mts` has the shops, the persons and the places that give items: the field, the periods and the texts. The scripts of the discs are the source of these data. `site-items.mts` joins them with the prices, the refinements and the weapons, and makes `items.json`, `shops.json` and `gifts.json`. `site.mts` also makes a 3D model for each person in `public/models/characters`, with `characters.mts`.
+- `item-sources.mts` has the shops, the persons and the places that give items: the field, the periods and the texts. The scripts of the discs are the source of these data. `site-items.mts` joins them with the prices, the refinements and the weapons, and makes `items.json`, `shops.json` and `gifts.json`. `site.mts` also makes a 3D model for each of these persons and for each card player in `public/models/characters`, with `characters.mts`.
 - `enemy-places.mts` finds the zones and the parts of the story in which each enemy appears in random battles. `random-battles.mts` gives the story values of each field with random battles: the scripts start them with the instruction `0x6b` and stop them with `0x6c`. A field without these instructions always has battles. In Balamb Garden, the variable 479 also starts and stops them.
 - The filter **Available** of the items uses the shops, the enemies and the gifts. It does not include the refinement, because that needs an ability.
 - The English descriptions of the items are translations of the Spanish texts. The English names of the weapons and of the menu abilities are not checked on an English disc.

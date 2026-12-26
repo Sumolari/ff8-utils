@@ -1,5 +1,7 @@
 import { batch, effect } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
+import { isPlayer } from '@/logic/card-players';
+import { isCard, isCardView } from '@/logic/cards';
 import { isEnemy } from '@/logic/enemies';
 import { isItem, isPeriodEnd, isWeapon } from '@/logic/items';
 import { parseJunctions } from '@/logic/junctions';
@@ -10,6 +12,8 @@ import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import {
+  cardDetail,
+  countsCards,
   enemyDetail,
   enemyOfHash,
   fighters,
@@ -25,12 +29,15 @@ import {
   linkedWeapon,
   partyEvent,
   partyLevels,
+  playerDetail,
+  playerFilter,
   pointDetail,
   pointFilter,
   revealedEnemies,
   revealedEvents,
   revealedNames,
   revealedZones,
+  selectedView,
   setLayer,
   shopDetail,
   shopFilter,
@@ -58,7 +65,9 @@ const restore = () => {
     if (Array.isArray(saved.hidden))
       hiddenSpells.value = new Set(saved.hidden.filter(isSpell));
     showSpoilers.value = saved.spoilers !== false;
+    countsCards.value = saved.countsCards !== false;
     if (isStoryPoint(saved.story)) storyPoint.value = saved.story;
+    if (isCardView(saved.cards)) selectedView.value = saved.cards;
     if (isEvent(saved.party)) partyEvent.value = saved.party;
     const levels = Object(saved.levels);
     partyLevels.value = Object.fromEntries(
@@ -81,8 +90,10 @@ const save = () => {
     junctions: junctions.value,
     hidden: [...hiddenSpells.value],
     spoilers: showSpoilers.value,
+    countsCards: countsCards.value,
     story: storyPoint.value,
     party: partyEvent.value,
+    cards: selectedView.value,
     levels: partyLevels.value,
     fighters: fighters.value,
   });
@@ -170,11 +181,18 @@ const readEntry = (name: string, page: Page) => {
 };
 
 const readNumber = (name: string, page: Page) => {
-  const [, kind, digits] = /^(item|shop|weapon)-(\d+)$/.exec(name) ?? [];
+  const [, kind, digits] =
+    /^(item|shop|weapon|card|player)-(\d+)$/.exec(name) ?? [];
   const number = Number(digits);
   if (page === 'itemList' && kind === 'item' && isItem(number)) {
     itemFilter.value = 'all';
     itemDetail.lock(number);
+  }
+  if (page === 'cardList' && kind === 'card' && isCard(number))
+    cardDetail.lock(number);
+  if (page === 'playerList' && kind === 'player' && isPlayer(number)) {
+    playerFilter.value = 'all';
+    playerDetail.lock(number);
   }
   if (page !== 'shopList') return;
   if (kind === 'shop' && isShop(number)) {
@@ -192,7 +210,7 @@ const readNumber = (name: string, page: Page) => {
 /**
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
  * an enemy to show (enemies list), a draw point or a zone (their lists and the map), an item (items list),
- * or a shop or a weapon (shops list).
+ * a shop or a weapon (shops list), a card (cards list), or a card player (players list).
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);

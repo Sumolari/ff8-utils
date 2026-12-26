@@ -1,4 +1,10 @@
 import { batch, computed, signal } from '@preact/signals';
+import {
+  type CardPlayer,
+  type PlayerFilter,
+  playerOf,
+} from '@/logic/card-players';
+import type { CardView } from '@/logic/cards';
 import { hasDrawPoint, type PointFilter } from '@/logic/draw-points';
 import {
   ALL_ENEMIES,
@@ -38,6 +44,13 @@ import {
   statOfSlot,
   tabOfSlot,
 } from '@/logic/slots';
+import {
+  cardsForSpell,
+  refinableAt,
+  refinedIntoSpell,
+  SPELL_SOURCES,
+  type SpellSource,
+} from '@/logic/spell-sources';
 import { ALL_SPELLS } from '@/logic/spells';
 import {
   type Character,
@@ -78,6 +91,8 @@ export const hiddenSpells = signal<ReadonlySet<SpellName>>(
 
 /** Without spoilers, the site hides the names of the events. */
 export const showSpoilers = signal(true);
+/** Without it, a spell that needs the refinement of cards counts as not available. */
+export const countsCards = signal(true);
 export const storyPoint = signal(LAST_POINT);
 /** The event that selects one of the parties of the story point. Null is the first one. */
 export const partyEvent = signal<number | null>(null);
@@ -102,6 +117,9 @@ export const zoneDetail = createDetail<number>(layout);
 export const itemDetail = createDetail<number>(layout);
 /** The number of the shop. */
 export const shopDetail = createDetail<number>(layout);
+export const cardDetail = createDetail<number>(layout);
+/** The number of the player. */
+export const playerDetail = createDetail<number>(layout);
 /** The weapon to which a link goes. */
 export const linkedWeapon = signal<number | null>(null);
 /** The picture of a zone to which a link goes. */
@@ -112,6 +130,12 @@ export const pointFilter = signal<PointFilter>('all');
 export const zoneFilter = signal<ZoneFilter>('all');
 export const itemFilter = signal<ItemFilter>('all');
 export const shopFilter = signal<ShopFilter>('all');
+export const playerFilter = signal<PlayerFilter>('all');
+/** The list of cards that the user selected. Without it, the layout decides. */
+export const selectedView = signal<CardView | null>(null);
+export const cardView = computed<CardView>(
+  () => selectedView.value ?? (layout.value === 'phone' ? 'album' : 'table'),
+);
 export const MAP_LAYERS = ['zones', 'points', 'entrances', 'enemies'] as const;
 export type MapLayer = (typeof MAP_LAYERS)[number];
 const FIRST_LAYERS: MapLayer[] = ['zones', 'points'];
@@ -134,12 +158,19 @@ export const modelOpen = signal(false);
 export const modelEnemy = signal<EnemyName | null>(null);
 
 /** The dialogs with more information about a source of an item. */
-export type SourceInfo = { item: number } & (
-  | { type: 'periods'; source: StorySource }
-  | { type: 'giver' | 'others'; gift: Gift }
-);
+export type SourceInfo =
+  | { type: 'periods'; item: number; source: StorySource }
+  | { type: 'giver' | 'others'; gift: Gift; item?: number; card?: number };
 export const sourceInfo = signal<SourceInfo | null>(null);
 export const sourceOpen = signal(false);
+
+/** The dialog with the 3D model of a card player. */
+export const modelPlayer = signal<number | null>(null);
+export const playerModelOpen = signal(false);
+
+/** The dialog with all the cards of a player. */
+export const deckPlayer = signal<number | null>(null);
+export const deckOpen = signal(false);
 
 /** A large picture of a place, or a large map of the world with some points. */
 export type Viewer =
@@ -186,19 +217,39 @@ const availableLevels = computed(
 export const availableEnemies = computed(() => [
   ...availableLevels.value.keys(),
 ]);
-/** The spells of the enemies and of the draw points, at the point of the story and with the levels of the party. */
-const obtainableSpells = computed(() => {
-  const ofEnemies = new Set(
-    [...availableLevels.value].flatMap(([enemy, levels]) =>
-      isPresent(enemy, situation.value) ? drawsAt(enemy, levels) : [],
+/** The spells of the enemies, at the point of the story and with the levels of the party. */
+const spellsOfEnemies = computed(
+  () =>
+    new Set(
+      [...availableLevels.value].flatMap(([enemy, levels]) =>
+        isPresent(enemy, situation.value) ? drawsAt(enemy, levels) : [],
+      ),
     ),
-  );
-  return new Set(
-    ALL_SPELLS.filter(
-      (spell) => ofEnemies.has(spell) || hasDrawPoint(spell, storyPoint.value),
+);
+const isDrawable = (spell: SpellName) =>
+  spellsOfEnemies.value.has(spell) || hasDrawPoint(spell, storyPoint.value);
+export const isRefinable = computed(() =>
+  refinableAt(storyPoint.value, isDrawable),
+);
+export const isSourceAvailable = (spell: SpellName, source: SpellSource) => {
+  if (source === 'enemy') return spellsOfEnemies.value.has(spell);
+  if (source === 'point') return hasDrawPoint(spell, storyPoint.value);
+  const list =
+    source === 'refine' ? refinedIntoSpell(spell) : cardsForSpell(spell);
+  return list.some(isRefinable.value);
+};
+const obtainableSpells = computed(
+  () =>
+    new Set(
+      ALL_SPELLS.filter((spell) =>
+        SPELL_SOURCES.some(
+          (source) =>
+            (source !== 'card' || countsCards.value) &&
+            isSourceAvailable(spell, source),
+        ),
+      ),
     ),
-  );
-});
+);
 export const isObtainable = (spell: SpellName) =>
   obtainableSpells.value.has(spell);
 
@@ -243,10 +294,12 @@ export const hideRevealed = () =>
 export const revealZone = (id: number) => {
   revealedZones.value = new Set([...revealedZones.value, id]);
 };
-export type SecretKind = 'item' | 'shop' | 'gift' | 'character' | 'card';
+export type SecretKind =
+  'item' | 'shop' | 'gift' | 'character' | 'card' | 'player';
 const keyOf = (kind: SecretKind, id: string | number) => `${kind}-${id}`;
 export const isSecretKey = (value: unknown): value is string =>
-  typeof value === 'string' && /^(item|shop|gift|character|card)-/.test(value);
+  typeof value === 'string' &&
+  /^(item|shop|gift|character|card|player)-/.test(value);
 const isSecret = (kind: SecretKind, id: string | number) =>
   !showSpoilers.value && !revealedNames.value.has(keyOf(kind, id));
 const isLater = (periods: Period[]) =>
@@ -261,6 +314,8 @@ export const isCharacterHidden = (name: Character) =>
 /** A shop of a dream opens before the story reaches its place, whose name is still a spoiler. */
 export const isShopHidden = ({ number, periods, zone }: Shop) =>
   isSecret('shop', number) && (isLater(periods) || isZoneHidden(zone));
+export const isPlayerHidden = ({ number, periods, zone }: CardPlayer) =>
+  isSecret('player', number) && (isLater(periods) || isZoneHidden(zone));
 export const isGiftHidden = ({ id }: Gift, periods: Period[]) =>
   isSecret('gift', id) && isLater(periods);
 
@@ -276,6 +331,8 @@ export const revealSecret = (
   });
 export const revealShop = (number: number) =>
   revealSecret('shop', number, shopOf(number).zone);
+export const revealPlayer = (number: number) =>
+  revealSecret('player', number, playerOf(number).zone);
 const HIDDEN_ENEMY = 'hidden-';
 /** The part of a link that names an enemy. The browser shows it, so it does not reveal a hidden enemy. */
 export const enemyHash = (enemy: EnemyName) =>
@@ -351,7 +408,11 @@ export const closeTemporary = () =>
     mapDetail.open.value = false;
     itemDetail.open.value = false;
     shopDetail.open.value = false;
+    cardDetail.open.value = false;
+    playerDetail.open.value = false;
     sourceOpen.value = false;
+    deckOpen.value = false;
+    playerModelOpen.value = false;
     viewerOpen.value = false;
     settingsOpen.value = false;
     storyPickerOpen.value = false;
@@ -376,6 +437,18 @@ export const openSource = (next: SourceInfo) =>
   batch(() => {
     sourceInfo.value = next;
     sourceOpen.value = true;
+  });
+
+export const openDeck = (player: number) =>
+  batch(() => {
+    deckPlayer.value = player;
+    deckOpen.value = true;
+  });
+
+export const openPlayerModel = (player: number) =>
+  batch(() => {
+    modelPlayer.value = player;
+    playerModelOpen.value = true;
   });
 
 export const openViewer = (next: Viewer) =>
@@ -554,6 +627,7 @@ export const resetStore = () =>
     junctions.value = {};
     hiddenSpells.value = new Set(DEFAULT_HIDDEN);
     showSpoilers.value = true;
+    countsCards.value = true;
     storyPoint.value = LAST_POINT;
     partyEvent.value = null;
     partyLevels.value = {};
@@ -563,6 +637,8 @@ export const resetStore = () =>
     zoneFilter.value = 'all';
     itemFilter.value = 'all';
     shopFilter.value = 'all';
+    playerFilter.value = 'all';
+    selectedView.value = null;
     linkedWeapon.value = null;
     mapLayers.value = new Set(FIRST_LAYERS);
     mapTarget.value = null;
@@ -577,6 +653,8 @@ export const resetStore = () =>
       mapDetail,
       itemDetail,
       shopDetail,
+      cardDetail,
+      playerDetail,
       spellSort,
       enemySort,
       itemSort,

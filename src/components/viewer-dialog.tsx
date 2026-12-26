@@ -4,7 +4,7 @@ import { type Limits, type View, viewOf } from '@/logic/view';
 import { boundsOf, MAP_SIZE, squaresOf } from '@/logic/world-map';
 import { SCENES, zoneOf } from '@/logic/zones';
 import { type Viewer, viewer, viewerOpen } from '@/state/store';
-import { Dialog } from './dialog';
+import { DialogWindow } from './dialog-window';
 import { MapStage, useMapPanZoom } from './map-stage';
 import { PointMarks } from './marks';
 import { MiniMap } from './mini-map';
@@ -18,7 +18,6 @@ import {
 import { Stage } from './stage';
 import { usePanZoom } from './use-pan-zoom';
 import styles from './viewer-dialog.module.css';
-import { Window } from './window';
 import { CellArea, ZoneNames } from './world-map';
 
 type PictureViewer = Extract<Viewer, { type: 'picture' }>;
@@ -37,22 +36,24 @@ export function ViewerDialog() {
       : undefined;
   const title = shown.type === 'map' ? shown.title : nameOf(shown.zone);
   return (
-    <Dialog open={viewerOpen} label={title} class={styles.dialog}>
-      <Window title={title} class={styles.window}>
-        {shown.type === 'map' ? (
-          <LargeMap {...shown} />
-        ) : (
-          <>
-            <LargePicture key={shown.scene} {...shown} onSelect={onSelect} />
-            <SceneStrip
-              scene={shown.scene}
-              zone={shown.zone}
-              onSelect={onSelect}
-            />
-          </>
-        )}
-      </Window>
-    </Dialog>
+    <DialogWindow
+      open={viewerOpen}
+      title={title}
+      class={`${styles.dialog} ${shown.type === 'map' ? styles.wide : ''}`}
+    >
+      {shown.type === 'map' ? (
+        <LargeMap {...shown} />
+      ) : (
+        <>
+          <LargePicture key={shown.scene} {...shown} onSelect={onSelect} />
+          <SceneStrip
+            scene={shown.scene}
+            zone={shown.zone}
+            onSelect={onSelect}
+          />
+        </>
+      )}
+    </DialogWindow>
   );
 }
 

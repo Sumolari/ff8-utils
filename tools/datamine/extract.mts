@@ -39,6 +39,7 @@ import {
   CARD_COUNT,
   cardAi,
   cardNames,
+  cardValues,
   drawPoints,
   enemyAttacks,
   FIRST_MONSTER_FILE,
@@ -55,6 +56,7 @@ import {
   shops,
   weapons,
 } from './tables.mts';
+import { variableTests } from './variables.mts';
 import { weaponPictures } from './weapons.mts';
 import {
   ENTRANCE_FILE,
@@ -102,6 +104,7 @@ function analyseFields(
 ) {
   const fields = loadAllFields(source);
   const { access, world } = findAccess(fields, entrances);
+  const testFor = variableTests(fields, access);
   const out = new Map<number, unknown>();
   const randomEncounters = new Map<number, number[]>();
   const timeline = new Map<number, number[]>();
@@ -114,6 +117,21 @@ function analyseFields(
     const everything = field.analyse(ANY);
     const results = story ? field.analyse(story) : everything;
     const found = fieldEvents(results);
+    if (
+      story &&
+      [...found.events.values()].some(({ kind }) => kind === 'cardPlayers')
+    ) {
+      const test = testFor(id);
+      const known = fieldEvents(field.analyseVariables(story, test), test);
+      for (const [key, event] of found.events) {
+        if (event.kind === 'cardPlayers') {
+          found.events.set(key, {
+            ...event,
+            story: known.events.get(key)?.story ?? 0n,
+          });
+        }
+      }
+    }
     // An event without story values is in the scripts, but the analysis found no path to it.
     for (const [key, event] of fieldEvents(everything).events) {
       if (!found.events.has(key)) {
@@ -307,6 +325,7 @@ export function extract(source: string): Record<string, object> {
       spells: events.spells,
       battles: events.battles,
     },
+    cards: cardValues(cardGame),
     'card-players': {
       players: events.cardPlayers,
       moves: events.cardMoves,

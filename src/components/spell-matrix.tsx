@@ -22,6 +22,7 @@ import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
 import styles from './spell-matrix.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
+import { useGoneHint } from './use-gone-hint';
 import { useReveal } from './use-reveal';
 
 let lastClick = { x: -1, y: -1 };
@@ -114,7 +115,8 @@ interface RowProps {
 }
 
 function MatrixRow({ spell, slot, selectedStat }: RowProps) {
-  const { spells, stats, ui } = useMessages();
+  const { spells, stats } = useMessages();
+  const goneHint = useGoneHint();
   const { formatValue } = useFormats();
   // The row renders again only when its own part of these values changes.
   const isActive = useComputed(() => activeSpell.value === spell).value;
@@ -134,7 +136,7 @@ function MatrixRow({ spell, slot, selectedStat }: RowProps) {
     >
       <th
         scope="row"
-        title={isGone ? ui.spellIsGone : undefined}
+        title={goneHint(spell)}
         onPointerDown={(event) => startDrag(event, spell, null)}
         {...hoverWithMouse(spell)}
       >

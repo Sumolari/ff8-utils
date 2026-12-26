@@ -23,6 +23,7 @@ import {
   layout,
 } from '@/state/store';
 import { Bar } from './bar';
+import { CardPicture } from './card-picture';
 import styles from './detail-panel.module.css';
 import { EffectIcon } from './effect-icons';
 import { EnemyLabel } from './enemy-label';
@@ -32,7 +33,7 @@ import { EnemyPlacesList } from './enemy-places';
 import { EnemyScript } from './enemy-script';
 import { EnemyStory } from './enemy-story';
 import { InfoTip } from './info-tip';
-import { ItemLink } from './item-name';
+import { CardName, ItemLink } from './item-name';
 import { useFormats, useMessages, usePage } from './messages-context';
 
 /** The details of the enemy that the user points at or touches. The phone shows them in a dialog. */
@@ -54,7 +55,7 @@ export function EnemyPanel() {
 export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
   const { language, messages } = usePage();
   const { formatNumber } = useFormats();
-  const { cards, guardianForces, script, spells, stats, ui } = messages;
+  const { guardianForces, script, spells, stats, ui } = messages;
   const data = ENEMIES[enemy];
   const levels = enemyLevels(enemy);
   const allLevels = enemyLevelsForAnyParty(enemy);
@@ -80,7 +81,6 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
       </>
     );
   };
-  const nameOfCard = (card: number) => (cards as Record<string, string>)[card];
   const elements = Object.entries(data.elements) as [Element, number][];
   const weaknesses = elements.filter(([, damage]) => damage > 100);
   const resistances = elements
@@ -179,7 +179,14 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
           />
           {data.cards.length > 0 && !isHidden && (
             <Group title={ui.cards}>
-              <p>{data.cards.map(nameOfCard).join(', ')}</p>
+              <ul class={styles.cards}>
+                {data.cards.map((card) => (
+                  <li key={card}>
+                    <CardPicture id={card} />
+                    <CardName id={card} />
+                  </li>
+                ))}
+              </ul>
             </Group>
           )}
           <Group title={ui.enemyStory} hint={ui.enemyStoryHint}>

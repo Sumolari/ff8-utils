@@ -1,0 +1,68 @@
+.heading {
+  align-items: center;
+  justify-content: start;
+
+  & > :last-child {
+    margin-left: auto;
+  }
+}
+
+.facts.facts dd {
+  align-items: start;
+}
+
+.facts.facts dd > :last-child:not(i) {
+  margin-left: 0;
+}
+
+.levels {
+  --level-width: 20px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.show {
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid #8a8a8a;
+}
+
+.unique {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.card {
+  flex: none;
+  width: 96px;
+}
+
+.unique p,
+.hint {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 21px;
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rules li {
+  border: 1px solid #6e6e6e;
+}
+
+.rules button {
+  min-height: 32px;
+  padding: 0 10px;
+}

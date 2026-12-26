@@ -1,5 +1,8 @@
+import type { Signal } from '@preact/signals';
+import { fill } from '@/i18n/format';
 import { useHiddenName, useStoryName } from '@/i18n/story-name';
 import {
+  countsCards,
   hasRevealed,
   hideRevealed,
   isEventHidden,
@@ -8,38 +11,27 @@ import {
   storyPickerOpen,
   storyPoint,
 } from '@/state/store';
-import { Dialog } from './dialog';
+import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 import { InfoTip } from './info-tip';
 import { useMessages } from './messages-context';
 import { PartyLevels } from './party-levels';
 import styles from './settings-dialog.module.css';
 import { SpellFilter } from './spell-filter';
 import { StoryBar } from './story-bar';
-import { Window } from './window';
 
 export function SettingsDialog() {
   const { ui } = useMessages();
   return (
-    <Dialog open={settingsOpen} label={ui.settings} class={styles.dialog}>
-      <Window title={ui.settings} class={styles.window}>
-        <div class={styles.scroller} data-scroll="y">
-          <div class={styles.sections}>
-            <StorySettings />
-            <PartyLevels />
-            <SpellFilter />
-          </div>
+    <DialogWindow open={settingsOpen} title={ui.settings} class={styles.dialog}>
+      <DialogBody>
+        <div class={styles.sections}>
+          <StorySettings />
+          <PartyLevels />
+          <SpellFilter />
         </div>
-        <button
-          type="button"
-          class={`button button-main ${styles.close}`}
-          onClick={() => {
-            settingsOpen.value = false;
-          }}
-        >
-          {ui.close}
-        </button>
-      </Window>
-    </Dialog>
+      </DialogBody>
+      <DialogActions />
+    </DialogWindow>
   );
 }
 
@@ -51,23 +43,12 @@ function StorySettings() {
   return (
     <section class={`${styles.section} ${styles.story}`}>
       <h3>{ui.story}</h3>
-      <div class={styles.spoilers}>
-        <label>
-          <input
-            type="checkbox"
-            aria-describedby="spoilers-hint"
-            checked={showSpoilers.value}
-            onChange={({ currentTarget }) => {
-              showSpoilers.value = currentTarget.checked;
-            }}
-          />
-          {ui.spoilers}
-        </label>
-        <InfoTip
+      <div class={styles.options}>
+        <Option
           id="spoilers-hint"
-          label={ui.moreInformation}
-          text={ui.spoilersHint}
-          class={styles.info}
+          value={showSpoilers}
+          label={ui.spoilers}
+          hint={ui.spoilersHint}
         />
         <button
           type="button"
@@ -77,6 +58,14 @@ function StorySettings() {
         >
           {ui.resetSpoilers}
         </button>
+        <div class={styles.cards}>
+          <Option
+            id="cards-hint"
+            value={countsCards}
+            label={ui.countCards}
+            hint={ui.countCardsHint}
+          />
+        </div>
       </div>
       <p class={styles.hint}>{ui.storyHint}</p>
       <StoryBar />
@@ -99,5 +88,37 @@ function StorySettings() {
         <span class={styles.change}>{ui.change}</span>
       </button>
     </section>
+  );
+}
+
+interface OptionProps {
+  id: string;
+  value: Signal<boolean>;
+  label: string;
+  hint: string;
+}
+
+function Option({ id, value, label, hint }: OptionProps) {
+  const { ui } = useMessages();
+  return (
+    <>
+      <label>
+        <input
+          type="checkbox"
+          aria-describedby={id}
+          checked={value.value}
+          onChange={({ currentTarget }) => {
+            value.value = currentTarget.checked;
+          }}
+        />
+        {label}
+      </label>
+      <InfoTip
+        id={id}
+        label={fill(ui.moreInformationAbout, { title: label })}
+        text={hint}
+        class={styles.info}
+      />
+    </>
   );
 }

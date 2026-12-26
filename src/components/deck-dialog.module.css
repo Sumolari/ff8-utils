@@ -1,0 +1,16 @@
+.dialog {
+  --dialog-width: 850px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+}
+
+@media (width < 700px) {
+  .body > div {
+    padding-inline: 0;
+  }
+}

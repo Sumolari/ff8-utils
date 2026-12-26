@@ -1,6 +1,6 @@
 import type { Signal } from '@preact/signals';
-import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { type ComponentChildren, createContext } from 'preact';
+import { useContext, useEffect, useRef } from 'preact/hooks';
 import styles from './dialog.module.css';
 
 interface Props {
@@ -24,6 +24,11 @@ const focusOpener = () => {
   opener?.focus({ preventScroll: true });
   if (document.activeElement === opener) opener = null;
 };
+
+const CloseContext = createContext(() => {});
+
+/** Returns the function that closes the dialog around the component. */
+export const useCloseDialog = () => useContext(CloseContext);
 
 /** A modal dialog. The browser keeps the focus inside it and closes it with the Escape key. */
 export function Dialog({
@@ -63,7 +68,7 @@ export function Dialog({
         if (event.target === event.currentTarget) close();
       }}
     >
-      {children}
+      <CloseContext.Provider value={close}>{children}</CloseContext.Provider>
     </dialog>
   );
 }

@@ -1,7 +1,8 @@
 import { useComputed } from '@preact/signals';
-import { slotShortName } from '@/i18n/format';
+import { fill, slotShortName } from '@/i18n/format';
 import { slotOfSpell, statOfSpell } from '@/logic/junctions';
 import { groupOfStat, statOfSlot } from '@/logic/slots';
+import { SPELL_SOURCES, sourcesOfSpell } from '@/logic/spell-sources';
 import {
   barWidths,
   hasEffect,
@@ -15,6 +16,7 @@ import type { SpellName } from '@/models/spell';
 import { ALL_STATS } from '@/models/stat';
 import {
   isObtainable,
+  isSourceAvailable,
   isVisible,
   junctions,
   layout,
@@ -25,11 +27,14 @@ import {
 import { Bar } from './bar';
 import { ColumnHeaders } from './column-headers';
 import { EffectIcons } from './effect-icons';
+import { HoverTip } from './hover-tip';
+import { ItemIcon } from './item-icon';
 import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
 import { SpellPanel } from './spell-panel';
 import styles from './table-page.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
+import { useGoneHint } from './use-gone-hint';
 import { useRevealLocked } from './use-reveal-locked';
 import { Window } from './window';
 
@@ -42,7 +47,7 @@ const GROUPS = [
 export function SpellListPage() {
   const { pages, ui } = useMessages();
   return (
-    <main class={styles.page}>
+    <main class={styles.page} data-table="wide">
       <Window title={pages.spellList} class={styles.list}>
         <div class={styles.groups}>
           {GROUPS.map(({ group, text }) => (
@@ -83,10 +88,15 @@ function SpellTable() {
       <table
         class={styles.table}
         data-shown-group={groupOfStat(shown)}
+        data-sources
         style={{ '--icon-columns': MAX_ICON_COLUMNS[shown] }}
       >
         <thead>
-          <ColumnHeaders title={ui.spell} columns={columns} sort={spellSort} />
+          <ColumnHeaders title={ui.spell} columns={columns} sort={spellSort}>
+            <th scope="col" class={styles.sources}>
+              {ui.sources}
+            </th>
+          </ColumnHeaders>
         </thead>
         <tbody ref={ref}>
           {order.filter(isVisible).map((spell) => (
@@ -99,7 +109,8 @@ function SpellTable() {
 }
 
 function SpellRow({ spell }: { spell: SpellName }) {
-  const { spells, ui } = useMessages();
+  const { spells } = useMessages();
+  const goneHint = useGoneHint();
   const { formatValue } = useFormats();
   const sorted = spellSort.sorted.value;
   const isSelected = useComputed(() => spellDetail.shown.value === spell).value;
@@ -121,7 +132,7 @@ function SpellRow({ spell }: { spell: SpellName }) {
       <th scope="row">
         <button
           type="button"
-          title={isGone ? ui.spellIsGone : undefined}
+          title={goneHint(spell)}
           aria-pressed={layout.value === 'phone' ? undefined : isLocked}
         >
           {spells[spell]}
@@ -151,7 +162,34 @@ function SpellRow({ spell }: { spell: SpellName }) {
           <Bar {...barWidths(spell, stat)} class={styles.bar} />
         </td>
       ))}
+      <td class={styles.sources}>
+        <Sources spell={spell} />
+      </td>
     </tr>
+  );
+}
+
+/** The ways to get the spell. The ones that are not possible at this point of the story are dim. */
+function Sources({ spell }: { spell: SpellName }) {
+  const { ui } = useMessages();
+  const sources = sourcesOfSpell(spell);
+  return (
+    <span class={styles.ways}>
+      {SPELL_SOURCES.map((source) => {
+        if (!sources.includes(source)) return <i key={source} />;
+        const isAvailable = isSourceAvailable(spell, source);
+        const name = ui.sourceNames[source];
+        return (
+          <HoverTip
+            key={source}
+            text={isAvailable ? name : fill(ui.sourceNotNow, { source: name })}
+            class={isAvailable ? undefined : styles.dimWay}
+          >
+            <ItemIcon name={source} />
+          </HoverTip>
+        );
+      })}
+    </span>
   );
 }
 

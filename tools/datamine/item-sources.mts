@@ -164,11 +164,21 @@ export interface GiftSource {
   relation?: Relation;
   items: GiftItem[];
   /** The cards that the same source gives. */
-  cards?: { card: number; chance?: number }[];
+  cards?: {
+    card: number;
+    chance?: number;
+    amount?: number;
+    isOnce?: boolean;
+  }[];
   periods?: StoryPeriod[];
 }
 
 const RIOT: StoryPeriod[] = [[498, 575]];
+const cardOnce = (card: number, amount?: number) => ({
+  card,
+  ...(amount && { amount }),
+  isOnce: true,
+});
 const once = (item: number, amount?: number): GiftItem => ({
   item,
   ...(amount && { amount }),
@@ -439,6 +449,79 @@ export const GIFTS: GiftSource[] = [
   bone('dollet-dog-square', 331, [1, 5]),
   bone('dollet-dog-street', 341, [12, 9]),
   bone('dollet-dog-alley', 343, [7, 6]),
+  {
+    id: 'garden-first-cards',
+    field: 137,
+    entity: 18,
+    who: { en: 'A student', es: 'Un estudiante' },
+    how: {
+      en: 'Talk to him near the elevator. He does not like to play cards.',
+      es: 'Habla con él cerca del ascensor. No le gusta jugar a las cartas.',
+    },
+    relation: 'all',
+    items: [],
+    cards: [0, 1, 3, 5, 6, 7, 9].map((card) => cardOnce(card)),
+  },
+  {
+    id: 'dollet-pub-owner',
+    field: 337,
+    entity: 8,
+    who: { en: 'The owner of the pub', es: 'El dueño del bar' },
+    how: {
+      en: 'Win a card game against him, and then talk to him in his private room. He gives you the cards only once.',
+      es: 'Gánale una partida de cartas y después habla con él en su cuarto privado. Solo te da las cartas una vez.',
+    },
+    relation: 'all',
+    items: [],
+    cards: [
+      cardOnce(0, 5),
+      cardOnce(3, 4),
+      cardOnce(12, 3),
+      cardOnce(17, 2),
+      cardOnce(30, 1),
+    ],
+  },
+  {
+    id: 'timber-pub-traveler',
+    field: 912,
+    entity: 14,
+    who: { en: 'A drunk traveler', es: 'Un viajero borracho' },
+    how: {
+      en: 'Buy him the wine that he likes: he gives you the Forbidden Card. Or tell him that you found his Buel Card: he gives you the Tonberry Card, or the Funguar Card if you do not have his card any more.',
+      es: 'Págale el vino que le gusta: te da la carta de Esqueleto. O confiesa que has encontrado su carta de Buel: te da la carta de Tomberi, o la de Fungo si ya no tienes la suya.',
+    },
+    relation: 'one',
+    items: [],
+    cards: [cardOnce(22), cardOnce(31), cardOnce(1)],
+    periods: [[270, 285]],
+  },
+  {
+    id: 'timber-robbery',
+    field: 922,
+    entity: 25,
+    isFound: true,
+    who: { en: 'A robbery in the street', es: 'Un robo en la calle' },
+    how: {
+      en: 'You see two men attack a traveler. Then you get the card.',
+      es: 'Ves cómo unos hombres atacan a un viajero. Después recibes la carta.',
+    },
+    items: [],
+    cards: [cardOnce(12)],
+    periods: [[235, 285]],
+  },
+  {
+    id: 'tomb-minotaur',
+    field: 791,
+    entity: 0,
+    isFound: true,
+    who: { en: 'Minotaur', es: 'Minotauro' },
+    how: {
+      en: 'Win the battle against the two brothers in the tomb.',
+      es: 'Gana el combate contra los dos hermanos en la tumba.',
+    },
+    items: [],
+    cards: [cardOnce(87)],
+  },
   {
     id: 'dollet-pub',
     field: 337,
@@ -777,7 +860,7 @@ export const GIFTS: GiftSource[] = [
     },
     relation: 'all',
     items: [once(40)],
-    cards: [{ card: 83 }],
+    cards: [cardOnce(83)],
   },
   forest(287, [24]),
   forest(288, [27]),
@@ -805,7 +888,9 @@ export const GIFTS: GiftSource[] = [
       en: 'Talk to it again after it gives you its card. It takes 600 gil.',
       es: 'Habla con él otra vez después de que te dé su carta. Te quita 600 guiles.',
     },
+    relation: 'all',
     items: [always(30)],
+    cards: [cardOnce(81)],
   },
   {
     id: 'esthar-soldier',

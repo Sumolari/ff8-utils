@@ -16,20 +16,17 @@ import {
   storyPickerOpen,
   storyPoint,
 } from '@/state/store';
-import { Dialog } from './dialog';
+import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 import { useMessages } from './messages-context';
 import styles from './story-picker.module.css';
-import { Window } from './window';
 
 /** First the disc, which is not a spoiler, and then an event of the disc. */
 export function StoryPicker() {
   const { ui } = useMessages();
   return (
-    <Dialog open={storyPickerOpen} label={ui.story} class={styles.dialog}>
-      <Window title={ui.story} class={styles.window}>
-        <Levels />
-      </Window>
-    </Dialog>
+    <DialogWindow open={storyPickerOpen} title={ui.story}>
+      <Levels />
+    </DialogWindow>
   );
 }
 
@@ -52,29 +49,22 @@ function Levels() {
       {disc && !showSpoilers.value && (
         <p class={styles.hint}>{ui.storyPickerHint}</p>
       )}
-      <div ref={options} class={styles.scroller} data-scroll="y">
-        {disc ? (
-          <Events key={disc} disc={disc} />
-        ) : (
-          <Discs onSelect={setDisc} />
-        )}
-      </div>
-      <div class={styles.actions}>
+      <DialogBody>
+        <div ref={options}>
+          {disc ? (
+            <Events key={disc} disc={disc} />
+          ) : (
+            <Discs onSelect={setDisc} />
+          )}
+        </div>
+      </DialogBody>
+      <DialogActions>
         {disc && (
           <button type="button" class="button" onClick={() => setDisc(null)}>
             {ui.back}
           </button>
         )}
-        <button
-          type="button"
-          class="button button-main"
-          onClick={() => {
-            storyPickerOpen.value = false;
-          }}
-        >
-          {ui.close}
-        </button>
-      </div>
+      </DialogActions>
     </>
   );
 }

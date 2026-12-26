@@ -35,15 +35,29 @@ export function ItemLink({ id }: { id: number }) {
   );
 }
 
+/** Returns a function that gives the name of a card. */
+export const useCardName = () => {
+  const { cards } = usePage().messages;
+  return (id: number) => (cards as Record<string, string>)[id];
+};
+
+/** A link to the details of a card. A hidden name is a button that shows it. */
 export function CardName({ id }: { id: number }) {
-  const { cards, itemTexts } = usePage().messages;
+  const { language, messages } = usePage();
+  const { itemTexts } = messages;
+  const nameOf = useCardName();
   return (
     <Secret
       isHidden={isCardHidden(id)}
       label={itemTexts.hidden.card}
       onReveal={() => revealSecret('card', id)}
     >
-      {fill(itemTexts.card, { name: (cards as Record<string, string>)[id] })}
+      <a
+        class={`${detailStyles.link} ${styles.link}`}
+        href={`${PATHS[language].cardList}#card-${id}`}
+      >
+        {fill(itemTexts.card, { name: nameOf(id) })}
+      </a>
     </Secret>
   );
 }

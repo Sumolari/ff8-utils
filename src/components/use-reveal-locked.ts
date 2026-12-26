@@ -11,7 +11,7 @@ export const useRevealLocked = <
 }: Detail<Name>) => {
   const ref = useRef<Element>(null);
   useSignalEffect(() => {
-    if (!locked.value) return;
+    if (locked.value === null) return;
     ref.current
       ?.querySelector(`[data-name="${locked.value}"]`)
       ?.scrollIntoView({ block: 'nearest' });

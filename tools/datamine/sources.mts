@@ -2,10 +2,13 @@
 import type { Result } from './access.mts';
 import { argumentsOf, type EnemyScript } from './enemy-scripts.mts';
 import {
+  HALT,
   type Operands,
   RET,
+  run,
   type StoryRange,
   type StorySet,
+  type VariableTest,
 } from './story.mts';
 import type {
   DrawPoint,
@@ -21,6 +24,8 @@ const UNUSE = 0x1a;
 const SET_PLACE = 0x133;
 export const OPEN_SHOP = 0x11e;
 export const GIVE_ITEM = 0x125;
+export const GIVE_CARD = 0x136;
+export const PLAY_CARDS = 0x13a;
 export const RARE_CARD_DECK_OFFSET = 123;
 export const FIRST_RARE_CARD = 77;
 const FIRST_GF_DRAW = 64;
@@ -30,12 +35,12 @@ const EVENTS = {
   battles: { opcode: 0x69, operands: ['encounter', 'flags'] },
   shops: { opcode: OPEN_SHOP, operands: ['shop'] },
   items: { opcode: GIVE_ITEM, operands: ['amount', 'item'] },
-  cards: { opcode: 0x136, operands: ['card'] },
+  cards: { opcode: GIVE_CARD, operands: ['card'] },
   cardMoves: { opcode: 0x15e, operands: ['deck', 'card'] },
   spells: { opcode: 0x161, operands: ['character', 'spell', 'amount'] },
   drawPoints: { opcode: 0x137, operands: ['drawPoint'] },
   cardPlayers: {
-    opcode: 0x13a,
+    opcode: PLAY_CARDS,
     operands: [
       'deck',
       'rules',
@@ -74,25 +79,36 @@ export function createEvent(
   return { field, ...Object.fromEntries(operands), story };
 }
 
-/** Return the first story values for which a method runs an instruction. */
-function firstRun({ code, masks }: Result, opcode: number): StorySet {
-  for (const [index, story] of masks) {
-    if (code[index].opcode === opcode) {
-      return story;
-    }
-  }
-  return 0n;
+/** Return the story values for which the first method of an entity always removes it from the field. */
+export function absentStory(
+  { code, masks }: Result,
+  test?: VariableTest,
+): StorySet {
+  const stopped = code.map((instruction) =>
+    instruction.opcode === UNUSE
+      ? { opcode: HALT, argument: null }
+      : instruction,
+  );
+  const entry = masks.get(0) ?? 0n;
+  const reached = run(stopped, entry, test).masks;
+  const storyAt = (opcode: number) =>
+    [...reached].reduce(
+      (all, [index, story]) =>
+        code[index].opcode === opcode ? all | story : all,
+      0n,
+    );
+  return storyAt(UNUSE) & ~storyAt(RET);
 }
 
-/** Return the events of a field with the story values for which its entity is present. */
-export function fieldEvents(results: Result[]) {
+/**
+ * Return the events of a field with their story values. The party cannot speak to an absent card player,
+ * but other scripts can start the rest of the events of an absent entity.
+ */
+export function fieldEvents(results: Result[], test?: VariableTest) {
   const absent = new Map<number, StorySet>();
   for (const result of results) {
     if (result.method === 0) {
-      absent.set(
-        result.entity,
-        firstRun(result, UNUSE) & ~firstRun(result, RET),
-      );
+      absent.set(result.entity, absentStory(result, test));
     }
   }
   const events = new Map<string, EventStory>();
@@ -101,7 +117,8 @@ export function fieldEvents(results: Result[]) {
     for (const [index, paths] of operands) {
       const { opcode } = code[index];
       const kind = KIND_BY_OPCODE.get(opcode);
-      const story = (masks.get(index) ?? 0n) & ~(absent.get(entity) ?? 0n);
+      const without = kind === 'cardPlayers' ? (absent.get(entity) ?? 0n) : 0n;
+      const story = (masks.get(index) ?? 0n) & ~without;
       for (const known of paths) {
         const place = known.at(-1) ?? null;
         if (opcode === SET_PLACE && place !== null) {

@@ -97,14 +97,14 @@ describe('enemies of a spell', () => {
     const list = title().parentElement?.querySelector(':scope > ul');
     const count = list?.children.length;
     expect(count).toBeGreaterThan(0);
-    expect(title()).toHaveTextContent(`Draw from enemies${count}`);
+    expect(title()).toHaveTextContent(`Draw from enemies ${count}`);
   });
 
   it('are zero if all of them come later', () => {
     storyPoint.value = 0;
     location.hash = '#ultima';
     renderPage('spellList');
-    expect(title()).toHaveTextContent('Draw from enemies0');
+    expect(title()).toHaveTextContent('Draw from enemies 0');
   });
 });
 

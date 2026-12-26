@@ -28,6 +28,9 @@
     "shopList": "Tiendas",
     "cardList": "Lista de cartas",
     "playerList": "Jugadores",
+    "gameRules": "Reglas",
+    "arena": "Simulador de partidas",
+    "solver": "Solucionador de partidas",
     "about": "Acerca de"
   },
   "about": {
@@ -1071,5 +1074,174 @@
       }
     },
     "noEntries": "No hay ningún jugador en esta lista en este punto de la historia."
+  },
+  "arenaTexts": {
+    "board": "Tablero",
+    "rules": "Reglas",
+    "cards": "Cartas",
+    "owner": "Dueño de la carta",
+    "owners": {
+      "player": "Tú",
+      "rival": "Rival"
+    },
+    "cardsOf": {
+      "player": "Tus cartas",
+      "rival": "Cartas del rival"
+    },
+    "giveTo": {
+      "player": "Pasar a tu bando",
+      "rival": "Pasar al rival"
+    },
+    "cell": "Fila {row}, columna {column}",
+    "empty": "Vacía",
+    "goal": "Vacía, para tu carta",
+    "cellElement": "Elemento de la casilla",
+    "help": "Arrastra una carta al tablero, o selecciónala y luego elige una casilla.",
+    "selectCell": "Elige una casilla vacía para ver el resultado.",
+    "selectElement": "Selecciona una casilla para elegir su elemento.",
+    "preview": "Vista previa",
+    "shout": "¡{word}!",
+    "noCapture": "La jugada no captura ninguna carta.",
+    "causes": {
+      "same": "Igual",
+      "plus": "Suma",
+      "normal": "Captura",
+      "combo": "Cadena"
+    },
+    "ruleHints": {
+      "same": "Si dos o más valores de tu carta igualan los de las cartas adyacentes, capturas las del rival. También capturas las adyacentes con un valor menor. Tus propias cartas también cuentan para igualar.",
+      "plus": "Si dos o más valores de tu carta dan el mismo resultado sumados a los de las cartas adyacentes, capturas las del rival. Si hay dos parejas distintas, solo cuenta una. Tus propias cartas también cuentan para la suma.",
+      "sameWall": "Para la regla Igual, el borde del tablero vale como una A. Sin la regla Igual no tiene efecto.",
+      "elemental": "En una casilla con elemento, los valores de una carta de ese elemento suben 1 y los de las demás bajan 1. No afecta a las reglas Igual y Suma. Selecciona una casilla para elegir su elemento."
+    },
+    "wallNeedsSame": "Pared solo tiene efecto junto con Igual.",
+    "learnRules": "Ver las reglas con ejemplos",
+    "remove": "Quitar carta",
+    "undo": "Deshacer",
+    "clear": "Vaciar tablero",
+    "dropToRemove": "Suelta aquí la carta para quitarla",
+    "search": "Buscar una carta",
+    "noCards": "No hay ninguna carta con ese nombre."
+  },
+  "gameRuleTexts": {
+    "intro": "Las reglas especiales de Triple Triad cambian qué cartas capturas al hacer una jugada. Aquí tienes cada una con un ejemplo que puedes jugar: arrastra tu carta a la casilla marcada y reinicia el ejemplo las veces que quieras. Las tuyas son azules y las del rival, rojas.",
+    "capture": "Captura normal",
+    "example": "Ejemplo interactivo",
+    "yourCard": "Tu carta",
+    "restart": "Reiniciar",
+    "task": "Arrastra tu carta a la casilla marcada, o selecciona la carta y luego la casilla.",
+    "drop": "Pon la carta en la casilla marcada.",
+    "steps": "Detalle de la jugada",
+    "noSteps": "Pon una carta junto a otra para ver aquí los valores que compara el juego.",
+    "sides": {
+      "top": "Arriba",
+      "bottom": "Abajo",
+      "left": "Izquierda",
+      "right": "Derecha"
+    },
+    "noCapture": "No captura",
+    "ownCard": "Ya es tuya",
+    "edge": "borde",
+    "combo": "{from} contra {to}",
+    "examples": {
+      "capture": {
+        "title": "El valor mayor gana",
+        "text": [
+          "Cada carta tiene cuatro valores, uno por lado. La A es el más alto y vale 10.",
+          "Cuando pones una carta, el juego compara cada uno de sus valores con el que tiene enfrente en la carta de al lado. Si el tuyo es mayor, capturas esa carta. Si es igual o menor, no pasa nada.",
+          "Esta comparación se hace en todas las partidas, con o sin reglas especiales."
+        ],
+        "result": "Tu 5 supera al 2, así que capturas la carta de abajo. Tu 4 no supera al 7, así que la carta de la derecha sigue siendo del rival."
+      },
+      "same": {
+        "title": "Dos valores iguales",
+        "text": [
+          "Si dos o más valores de tu carta son iguales a los que tienen enfrente, capturas las cartas del rival que forman esas igualdades.",
+          "Un solo valor igual no basta: hacen falta al menos dos."
+        ],
+        "result": "El 4 y el 3 de tu carta son iguales a los que tienen enfrente. Con una captura normal no ganarías ninguna de las dos cartas."
+      },
+      "sameOwn": {
+        "title": "Tus cartas también cuentan",
+        "text": [
+          "Una de las cartas que forman la igualdad puede ser tuya. Así solo necesitas una carta del rival con el mismo valor."
+        ],
+        "result": "El 2 coincide con el de tu propia carta y el 4, con el de la carta del rival. Ya son dos igualdades, y capturas la del rival."
+      },
+      "plus": {
+        "title": "Dos sumas iguales",
+        "text": [
+          "El juego suma cada valor de tu carta con el que tiene enfrente. Si dos o más sumas dan el mismo resultado, capturas las cartas del rival que las forman, aunque sus valores sean mayores que los tuyos.",
+          "Tus cartas también cuentan para las sumas. Si hay dos parejas con resultados distintos, solo vale una."
+        ],
+        "result": "1 + 7 y 2 + 6 dan 8, así que capturas las dos cartas aunque sus valores sean mucho mayores que los tuyos."
+      },
+      "sameWall": {
+        "title": "El borde vale como una A",
+        "text": [
+          "Pared amplía la regla Igual: el borde del tablero cuenta como una A. Si pones una A contra el borde, ya tienes una igualdad y solo te falta otra.",
+          "Pared no tiene efecto sin la regla Igual, y el borde no cuenta para la regla Suma."
+        ],
+        "result": "La A de Squall es igual al borde y su 6 es igual al 6 de la carta de abajo. Son dos igualdades, y capturas la carta."
+      },
+      "combo": {
+        "title": "Las cartas capturadas también atacan",
+        "text": [
+          "Cadena no es una regla que se active aparte: ocurre después de Igual o de Suma. Cada carta que acabas de capturar compara sus valores con los de las cartas de al lado y captura las que tengan un valor menor. Las nuevas cartas capturadas hacen lo mismo, hasta que no quede ninguna captura posible.",
+          "En una cadena solo gana el valor mayor: Igual y Suma no se aplican otra vez. Si la jugada no activa Igual ni Suma, no hay cadena."
+        ],
+        "result": "Igual captura las dos cartas que tocan la tuya. Después, una de ellas captura la de la esquina, y esta captura la de debajo: cuatro cartas con una sola jugada."
+      }
+    },
+    "sandbox": "Zona de pruebas",
+    "sandboxText": "Practica aquí con las reglas que quieras. Pon cartas tuyas y del rival, y mira el detalle de cada jugada antes de soltar la carta.",
+    "otherCards": "Cambiar cartas",
+    "allCards": "Para jugar con todas las cartas y con los elementos:"
+  },
+  "solverTexts": {
+    "match": "Partida",
+    "solution": "Solución",
+    "player": "Jugador rival",
+    "anyPlayer": "Cualquier jugador",
+    "starter": "Quién empieza",
+    "starts": {
+      "player": "Empiezas tú",
+      "rival": "Empieza el rival"
+    },
+    "slot": "Carta {number}",
+    "emptySlot": {
+      "player": "Sin elegir",
+      "rival": "Desconocida"
+    },
+    "played": "Ya jugada",
+    "remove": "Quitar de la mano",
+    "newMatch": "Empezar de nuevo",
+    "emptyHands": "Vaciar las manos",
+    "needHand": "Pon tus cinco cartas para calcular la solución. Cada carta única solo puede estar una vez.",
+    "rivalHint": "Si conoces alguna carta del rival, añádela a su mano. Las que no conozcas se calculan con las cartas que puede tener.",
+    "working": "Calculando…",
+    "checking": "Comprobando si alguna jugada gana siempre…",
+    "failed": "No se ha podido calcular la solución. Vuelve a cargar la página.",
+    "sure": "Puedes ganar siempre",
+    "sureText": "Con esta jugada, el rival no puede evitar tu victoria, tenga las cartas que tenga.",
+    "sureRival": "Juegue lo que juegue el rival, puedes ganar.",
+    "chance": "Ganas contra el {percent} % de las manos",
+    "chanceText": "Probado con {hands} manos posibles del rival, si no comete ningún error.",
+    "mistake": "Solo ganas si el rival se equivoca",
+    "mistakeText": "Contra las manos probadas ({hands}), no puedes ganar si el rival juega sin errores. Estas jugadas son las que más victorias dan contra un rival que juega al azar.",
+    "mistakeRival": "Contra las manos probadas ({hands}), no puedes ganar si el rival juega sin errores. Contra un rival que juega al azar, ganas el {percent} % de las veces.",
+    "impossible": "Es imposible ganar",
+    "impossibleText": "Ninguna secuencia de jugadas te da la victoria.",
+    "way": "Opción {number}",
+    "wins": "{percent} % de victorias",
+    "holds": "Sigue sirviendo tras el {percent} % de las respuestas del rival",
+    "play": "Hacer esta jugada",
+    "adapt": "Las jugadas siguientes dependen de lo que haga el rival. Pon cada jugada suya en el tablero y la solución se ajustará.",
+    "rivalTurn": "Turno del rival: pon su carta en el tablero para saber qué jugar.",
+    "over": {
+      "player": "Has ganado",
+      "rival": "Ha ganado el rival",
+      "draw": "Empate"
+    }
   }
 }

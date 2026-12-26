@@ -7,7 +7,7 @@ export const PAGES_OF = {
   enemies: ['enemyList'],
   items: ['itemList', 'shopMatrix'],
   world: ['map', 'zoneList', 'shopList'],
-  cards: ['cardList', 'playerList'],
+  cards: ['cardList', 'playerList', 'gameRules', 'arena', 'solver'],
   about: ['about'],
 } as const;
 export type Section = keyof typeof PAGES_OF;
@@ -52,6 +52,9 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     shopList: '/en/world/shops',
     cardList: '/en/triple-triad/cards',
     playerList: '/en/triple-triad/players',
+    gameRules: '/en/triple-triad/rules',
+    arena: '/en/triple-triad/simulator',
+    solver: '/en/triple-triad/solver',
     about: '/en/about',
   },
   es: {
@@ -67,6 +70,9 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     shopList: '/es/mundo/tiendas',
     cardList: '/es/triple-triad/cartas',
     playerList: '/es/triple-triad/jugadores',
+    gameRules: '/es/triple-triad/reglas',
+    arena: '/es/triple-triad/simulador',
+    solver: '/es/triple-triad/solucionador',
     about: '/es/acerca-de',
   },
 };

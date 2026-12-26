@@ -1,6 +1,8 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/preact';
 import { afterEach, beforeEach, vi } from 'vitest';
+import { simulator } from '@/state/arena';
+import { resetSolver } from '@/state/solver';
 import { resetStore } from '@/state/store';
 
 // jsdom has no media queries, no layout, no modal dialogs and no scroll.
@@ -26,6 +28,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   resetStore();
+  simulator.restart();
+  resetSolver();
   localStorage.clear();
   vi.unstubAllGlobals();
 });

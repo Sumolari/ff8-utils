@@ -115,9 +115,38 @@ label {
   white-space: nowrap;
 }
 
+.button-icon::before {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  background: currentColor;
+  content: "";
+  mask: var(--image) center / contain no-repeat;
+}
+
 .button-main {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* The colors of the two owners of the cards in Triple Triad. */
+:root {
+  --player-top: #c0e0ff;
+  --player-bottom: #304080;
+  --rival-top: #ffc0e0;
+  --rival-bottom: #803040;
+}
+
+[data-owner="player"] {
+  --owner: #6fa8ff;
+  --card-top: var(--player-top);
+  --card-bottom: var(--player-bottom);
+}
+
+[data-owner="rival"] {
+  --owner: #ff8a8a;
+  --card-top: var(--rival-top);
+  --card-bottom: var(--rival-bottom);
 }
 
 /* The bar always has the same width, so it does not tell the length of the name. */

@@ -13,6 +13,10 @@
   min-height: 1180px;
 }
 
+.app[data-page="arena"] {
+  min-height: 900px;
+}
+
 /* Only for screen readers: without a new document, they do not say the name of the page. */
 .announcement {
   position: absolute;
@@ -27,6 +31,10 @@
 @media (width >= 1000px) and (orientation: landscape) {
   .app[data-page="builder"] {
     min-height: 820px;
+  }
+
+  .app[data-page="arena"] {
+    min-height: 640px;
   }
 }
 
@@ -49,5 +57,10 @@
 
   .app[data-page="builder"] {
     min-height: 780px;
+  }
+
+  .app[data-page="arena"] {
+    height: auto;
+    min-height: 100dvh;
   }
 }

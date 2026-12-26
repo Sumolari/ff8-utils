@@ -13,7 +13,7 @@ import { Disc, unlzs } from './disc.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
-import { cardPictures, pngImage, portraits } from './images.mts';
+import { cardBack, cardPictures, pngImage, portraits } from './images.mts';
 import { modelFile, readModel, textureImage } from './models.mts';
 import { randomBattleStory, usesGardenBattles } from './random-battles.mts';
 import {
@@ -357,6 +357,7 @@ export function extract(source: string): Record<string, object> {
       [...models].map(([name, model]) => [`characters/${name}.glb`, model]),
     ),
     'pictures/cards.png': cardPictures(cardGame, CARD_COUNT),
+    'pictures/card-back.png': cardBack(cardGame),
     'pictures/weapons.png': weaponPictures((file) => disc.read(...files[file])),
     'pictures/world-map.png': pngImage(MAP_WIDTH, terrain.pixels),
     ...Object.fromEntries(

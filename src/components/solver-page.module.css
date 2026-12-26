@@ -1,0 +1,309 @@
+.page {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+.cards,
+.match,
+.solution {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.match {
+  gap: 10px;
+  padding: 14px 12px 12px;
+}
+
+.setup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+}
+
+.select {
+  display: grid;
+  flex: 1 1 220px;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.select select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #111;
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.starter {
+  display: flex;
+  background: #222;
+}
+
+.starter button {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.starter [aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  color: var(--accent);
+}
+
+/* The rival is at the left and the user at the right, as in the game. */
+.table {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  min-height: 380px;
+}
+
+.table > :nth-child(2) {
+  height: 100%;
+}
+
+.hand {
+  /* Five cards have the height of the board. */
+  --slot: clamp(56px, min(7vw, (100vh - 390px) / 5), 104px);
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+
+.hand h3 {
+  border-bottom: 3px solid var(--owner);
+  font-size: 17px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.hand[data-turn] h3 {
+  color: var(--accent);
+}
+
+.hand ul {
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--slot);
+  align-content: center;
+  gap: 5px;
+}
+
+.hand li {
+  aspect-ratio: 1;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.slot > * {
+  grid-area: 1 / 1;
+}
+
+.slot[data-empty] {
+  place-items: center;
+  border: 2px dashed var(--line);
+  color: var(--text-dim);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.slot[data-over] {
+  outline: 3px solid var(--selected);
+}
+
+.slot[data-played] {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.slot[data-lifted] {
+  outline: 3px solid var(--selected);
+  outline-offset: 1px;
+}
+
+.slot[data-best] {
+  outline: 3px dashed var(--accent);
+  outline-offset: 1px;
+}
+
+.element {
+  min-height: 48px;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scroller {
+  --fade-start: linear-gradient(90deg, #323232, #454545);
+  --fade-end: linear-gradient(90deg, #383838, #4b4b4b);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 14px 14px;
+}
+
+.result h3 {
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.result p + p {
+  margin-top: 8px;
+}
+
+.note {
+  color: var(--text-soft);
+  font-size: 16px;
+}
+
+.way h4 {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.way h4 small {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.way li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #222;
+}
+
+.way li b {
+  display: block;
+  font-weight: 400;
+}
+
+.text > span,
+.way li small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.way > button {
+  margin-top: 10px;
+}
+
+.face {
+  width: 48px;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(3, 12px);
+  gap: 2px;
+}
+
+.map i {
+  aspect-ratio: 1;
+  background: #333;
+}
+
+.map [data-on] {
+  background: var(--accent);
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .page {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns:
+      clamp(250px, 24vw, 420px) minmax(0, 1fr)
+      clamp(270px, 24vw, 380px);
+    gap: 18px;
+    min-height: 0;
+  }
+
+  .scroller {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+@media not ((width >= 1000px) and (orientation: landscape)) {
+  .match {
+    order: -1;
+  }
+
+  /* Here the page scrolls, and not the solution. */
+  .scroller::before,
+  .scroller::after {
+    content: none;
+  }
+}
+
+@media (width < 700px) {
+  .page {
+    --strip-card: 76px;
+
+    gap: 16px;
+    padding-top: 10px;
+  }
+
+  .match {
+    padding: 12px 8px 8px;
+  }
+
+  .table {
+    grid-template-rows: auto auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .table > :nth-child(2) {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .hand ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

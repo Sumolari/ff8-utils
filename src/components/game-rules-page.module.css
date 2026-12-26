@@ -1,0 +1,68 @@
+/* The negative margins give room to the titles, which are above their windows. */
+.page {
+  --scroll-top: 14px;
+  --scroll-bottom: 18px;
+  --fade-start: linear-gradient(var(--page), var(--page));
+  --fade-end: var(--fade-start);
+
+  flex: 1;
+  min-height: 0;
+  margin: -14px 0 -18px;
+  padding: 14px 0 18px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.blocks {
+  display: grid;
+  gap: 26px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.blocks > p {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.blocks > p,
+.rule > p,
+.explanation p {
+  max-width: 68ch;
+  line-height: 1.45;
+}
+
+.rule {
+  padding: 20px 16px 16px;
+}
+
+.explanation + .explanation {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.explanation h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.explanation p + p {
+  margin-top: 10px;
+}
+
+@media (width < 700px) {
+  .page {
+    --scroll-top: 16px;
+    --scroll-bottom: 16px;
+
+    margin: 0;
+    padding: 16px 8px;
+  }
+
+  .rule {
+    padding: 18px 10px 12px;
+  }
+}

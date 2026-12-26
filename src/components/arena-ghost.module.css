@@ -1,0 +1,22 @@
+.ghost {
+  position: fixed;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 96px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);
+  opacity: 0.9;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.ghost[data-visible] {
+  visibility: visible;
+}
+
+@media (width < 700px) {
+  .ghost {
+    width: 84px;
+  }
+}

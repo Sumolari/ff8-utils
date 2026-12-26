@@ -35,7 +35,7 @@ const SHORTEST_TYPO = 4;
 const SHORTEST_DOUBLE_TYPO = 8;
 
 /** Each character stays in its position, so that the page can highlight it. */
-const normalize = (text: string) =>
+export const normalize = (text: string) =>
   [...text.normalize('NFC')]
     .map((letter) =>
       letter.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),

@@ -17,6 +17,7 @@ import {
 } from '@/state/store';
 import { AboutPage } from './about-page';
 import styles from './app.module.css';
+import { ArenaPage } from './arena-page';
 import { BestPage } from './best-page';
 import { BuilderPage } from './builder-page';
 import { CardListPage } from './card-list-page';
@@ -26,6 +27,7 @@ import { DetailSheet } from './detail-sheet';
 import { EnemyListPage } from './enemy-list-page';
 import { EnemyModelDialog } from './enemy-model';
 import { EnemyDetails } from './enemy-panel';
+import { GameRulesPage } from './game-rules-page';
 import { ItemListPage } from './item-list-page';
 import { ItemDetails } from './item-panel';
 import { MapEntryDetails, MapPage } from './map-page';
@@ -41,6 +43,7 @@ import { ShopListPage } from './shop-list-page';
 import { ShopMatrixPage } from './shop-matrix-page';
 import { ShopDetails } from './shop-panel';
 import { PhoneMenu, SiteHeader } from './site-header';
+import { SolverPage } from './solver-page';
 import { SourceDialog } from './source-dialog';
 import { SpellListPage } from './spell-list-page';
 import { SpellDetails } from './spell-panel';
@@ -63,6 +66,9 @@ const CONTENT = {
   shopList: ShopListPage,
   cardList: CardListPage,
   playerList: PlayerListPage,
+  gameRules: GameRulesPage,
+  arena: ArenaPage,
+  solver: SolverPage,
   about: AboutPage,
 };
 

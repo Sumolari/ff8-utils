@@ -1,0 +1,106 @@
+.example {
+  display: grid;
+  grid-template-areas:
+    "text hand board"
+    "outcome hand board";
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) 112px 330px;
+  gap: 16px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.text {
+  grid-area: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.hand {
+  display: flex;
+  align-self: start;
+  grid-area: hand;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 330px;
+}
+
+.card {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.card > div {
+  aspect-ratio: 1;
+  margin-top: 4px;
+  outline: 2px dashed var(--line);
+  outline-offset: -2px;
+}
+
+.card button {
+  display: block;
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.card [aria-pressed="true"] {
+  outline: 3px solid var(--selected);
+  outline-offset: 1px;
+}
+
+.restart {
+  --image: url("./icons/rotate-left.svg");
+}
+
+/* The space of the board gets its size from this grid. */
+.board {
+  align-self: start;
+  --space-height: auto;
+
+  display: grid;
+  grid-area: board;
+  aspect-ratio: 1;
+}
+
+.outcome {
+  grid-area: outcome;
+}
+
+.status {
+  display: grid;
+  margin-bottom: 6px;
+}
+
+.status > p {
+  grid-area: 1 / 1;
+}
+
+.outcome [data-off] {
+  visibility: hidden;
+}
+
+@media (width < 900px) {
+  .example {
+    grid-template-areas: "text" "hand" "board" "outcome";
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hand,
+  .board {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .hand {
+    flex-direction: row;
+    align-items: flex-end;
+    height: auto;
+  }
+
+  .card {
+    width: 84px;
+  }
+}

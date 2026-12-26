@@ -17,6 +17,9 @@ This website is a reference for Final Fantasy VIII. You can use it in English an
 - **Triple Triad**
   - **Cards list**: a table or an album of all the cards, with their numbers, element and all the ways to get them. The cards that you cannot get at the story point are dim.
   - **Players**: find the card players, with their place, difficulty, cards, unique card, rules and time in the story. A dialog shows all the cards that a player can use.
+  - **Rules**: an explanation of the capture, Same, Plus, Same Wall and Combo. Each rule has an example in which you drag a card to a marked cell, see the play with its movements, and restart it. A sandbox has a free board to test the rules, with the numbers that each play compares.
+  - **Match solver**: select your five cards, the player and the cards of the rival that you know. The page finds the plays that win against all the possible hands, or else the ones with the most victories. Put the plays on the board, and the solution changes with them.
+  - **Match simulator**: drag cards to the board, select the owner of each card and the active rules (Same, Plus, Same Wall and Elemental). Before you drop a card, the board shows which cards it captures, and the rule that captures each one. After the drop, the cards move as in the game. The rules and the movements follow the code of the card game on the disc.
 - **World**
   - **Map**: move and enlarge the map of the world. When you are near, the map shows the 3D model of the game. It has layers for the zones, the draw points, the entrances to places and the enemies of each region.
   - **Zones list**: see the draw points, enemies, items, card players and shops of each zone, and when you can go there. If you disable the spoilers, the names and the pictures of the zones that come later stay hidden until you show them.

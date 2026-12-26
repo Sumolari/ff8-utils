@@ -28,6 +28,9 @@
     "shopList": "Shops",
     "cardList": "Cards list",
     "playerList": "Players",
+    "gameRules": "Rules",
+    "arena": "Match simulator",
+    "solver": "Match solver",
     "about": "About"
   },
   "about": {
@@ -1071,5 +1074,174 @@
       }
     },
     "noEntries": "This list has no players at this point of the story."
+  },
+  "arenaTexts": {
+    "board": "Board",
+    "rules": "Rules",
+    "cards": "Cards",
+    "owner": "Owner of the card",
+    "owners": {
+      "player": "You",
+      "rival": "Opponent"
+    },
+    "cardsOf": {
+      "player": "Your cards",
+      "rival": "Opponent's cards"
+    },
+    "giveTo": {
+      "player": "Give to you",
+      "rival": "Give to the opponent"
+    },
+    "cell": "Row {row}, column {column}",
+    "empty": "Empty",
+    "goal": "Empty, for your card",
+    "cellElement": "Element of the cell",
+    "help": "Drag a card to the board, or select it and then select a cell.",
+    "selectCell": "Select an empty cell to see the result.",
+    "selectElement": "Select a cell to select its element.",
+    "preview": "Preview",
+    "shout": "{word}!",
+    "noCapture": "The play does not capture a card.",
+    "causes": {
+      "same": "Same",
+      "plus": "Plus",
+      "normal": "Capture",
+      "combo": "Combo"
+    },
+    "ruleHints": {
+      "same": "If two or more numbers of your card are equal to the numbers of the cards next to them, you capture the cards of the opponent. You also capture the cards next to it with a lower number. Your own cards also count for the equal numbers.",
+      "plus": "If two or more numbers of your card give the same sum with the numbers of the cards next to them, you capture the cards of the opponent. If there are two different pairs, only one counts. Your own cards also count for the sums.",
+      "sameWall": "For the rule Same, the edge of the board counts as an A. It has no effect without the rule Same.",
+      "elemental": "On a cell with an element, the numbers of a card with that element increase by 1 and the numbers of the other cards decrease by 1. It has no effect on the rules Same and Plus. Select a cell to select its element."
+    },
+    "wallNeedsSame": "Same Wall has an effect only together with Same.",
+    "learnRules": "See the rules with examples",
+    "remove": "Remove card",
+    "undo": "Undo",
+    "clear": "Clear the board",
+    "dropToRemove": "Drop the card here to remove it",
+    "search": "Find a card",
+    "noCards": "There are no cards with this name."
+  },
+  "gameRuleTexts": {
+    "intro": "The special rules of Triple Triad change which cards you capture with a play. Each one has an example that you can play here: drag your card to the marked cell, and restart the example as many times as you want. Your cards are blue and the cards of the opponent are red.",
+    "capture": "Normal capture",
+    "example": "Interactive example",
+    "yourCard": "Your card",
+    "restart": "Restart",
+    "task": "Drag your card to the marked cell, or select the card and then the cell.",
+    "drop": "Put the card on the marked cell.",
+    "steps": "Details of the play",
+    "noSteps": "Put a card next to another one to see here the numbers that the game compares.",
+    "sides": {
+      "top": "Top",
+      "bottom": "Bottom",
+      "left": "Left",
+      "right": "Right"
+    },
+    "noCapture": "No capture",
+    "ownCard": "Already yours",
+    "edge": "edge",
+    "combo": "{from} against {to}",
+    "examples": {
+      "capture": {
+        "title": "The higher number wins",
+        "text": [
+          "Each card has four numbers, one for each side. The A is the highest one, and it counts as 10.",
+          "When you put a card on the board, the game compares each of its numbers with the number opposite it on the next card. If your number is higher, you capture that card. If it is equal or lower, nothing happens.",
+          "The game always makes this comparison, with or without special rules."
+        ],
+        "result": "Your 5 is higher than the 2, so you capture the card below. Your 4 is not higher than the 7, so the card on the right stays with the opponent."
+      },
+      "same": {
+        "title": "Two equal numbers",
+        "text": [
+          "If two or more numbers of your card are equal to the numbers opposite them, you capture the cards of the opponent that make these pairs.",
+          "One equal number is not sufficient: you need two or more."
+        ],
+        "result": "The 4 and the 3 of your card are equal to the numbers opposite them. With a normal capture, you would not win these cards."
+      },
+      "sameOwn": {
+        "title": "Your own cards also count",
+        "text": [
+          "One of the cards that make the equal pairs can be yours. Then you need only one card of the opponent with the same number."
+        ],
+        "result": "The 2 is equal to the number of your own card, and the 4 is equal to the number of the card of the opponent. These are two pairs, so you capture the card of the opponent."
+      },
+      "plus": {
+        "title": "Two equal sums",
+        "text": [
+          "The game adds each number of your card to the number opposite it. If two or more sums are equal, you capture the cards of the opponent that make them, also when their numbers are higher than yours.",
+          "Your own cards also count for the sums. If there are two pairs with different sums, only one pair counts."
+        ],
+        "result": "1 + 7 and 2 + 6 are 8, so you capture the two cards, although their numbers are much higher than yours."
+      },
+      "sameWall": {
+        "title": "The edge counts as an A",
+        "text": [
+          "Same Wall extends the rule Same: the edge of the board counts as an A. If you put an A against the edge, you already have one equal pair, and you need only one more.",
+          "Same Wall has no effect without the rule Same, and the edge does not count for the rule Plus."
+        ],
+        "result": "The A of Squall is equal to the edge, and the 6 is equal to the 6 of the card below. These are two pairs, so you capture the card."
+      },
+      "combo": {
+        "title": "The captured cards also attack",
+        "text": [
+          "Combo is not a rule that you activate: it occurs after Same or Plus. Each card that you captured compares its numbers with the cards next to it, and captures those with a lower number. The new captured cards do the same, until no more captures are possible.",
+          "In a combo, only the higher number wins: Same and Plus do not apply again. If the play does not activate Same or Plus, there is no combo."
+        ],
+        "result": "Same captures the two cards that touch yours. Then one of them captures the card in the corner, and that card captures the one below it: four cards with only one play."
+      }
+    },
+    "sandbox": "Sandbox",
+    "sandboxText": "Practice here with the rules that you want. Put your cards and the cards of the opponent on the board, and see the details of each play before you drop the card.",
+    "otherCards": "Change the cards",
+    "allCards": "To play with all the cards and with the elements:"
+  },
+  "solverTexts": {
+    "match": "Match",
+    "solution": "Solution",
+    "player": "Opponent",
+    "anyPlayer": "Any player",
+    "starter": "Who starts",
+    "starts": {
+      "player": "You start",
+      "rival": "The opponent starts"
+    },
+    "slot": "Card {number}",
+    "emptySlot": {
+      "player": "Not selected",
+      "rival": "Unknown"
+    },
+    "played": "Already played",
+    "remove": "Remove from the hand",
+    "newMatch": "Start again",
+    "emptyHands": "Empty the hands",
+    "needHand": "Add your five cards to calculate the solution. Each unique card can be there only once.",
+    "rivalHint": "If you know a card of the opponent, add it to its hand. The unknown ones are calculated from the cards that it can have.",
+    "working": "Calculating…",
+    "checking": "Checking if a play always wins…",
+    "failed": "The solution could not be calculated. Load the page again.",
+    "sure": "You can always win",
+    "sureText": "With this play, the opponent cannot prevent your victory, whatever cards it has.",
+    "sureRival": "Whatever the opponent plays, you can win.",
+    "chance": "You win against {percent}% of the hands",
+    "chanceText": "Tested with {hands} possible hands of the opponent, if it makes no mistakes.",
+    "mistake": "You win only if the opponent makes a mistake",
+    "mistakeText": "Against the tested hands ({hands}), you cannot win if the opponent makes no mistakes. These plays give the most victories against a rival that plays at random.",
+    "mistakeRival": "Against the tested hands ({hands}), you cannot win if the opponent makes no mistakes. Against a rival that plays at random, you win {percent}% of the time.",
+    "impossible": "It is impossible to win",
+    "impossibleText": "No sequence of plays gives you the victory.",
+    "way": "Option {number}",
+    "wins": "{percent}% of victories",
+    "holds": "Still works after {percent}% of the answers of the opponent",
+    "play": "Make this play",
+    "adapt": "The next plays depend on what the opponent does. Put each of its plays on the board, and the solution changes.",
+    "rivalTurn": "Turn of the opponent: put its card on the board to know what to play.",
+    "over": {
+      "player": "You won",
+      "rival": "The opponent won",
+      "draw": "Draw"
+    }
   }
 }

@@ -1,0 +1,196 @@
+.page {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+}
+
+.board {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+}
+
+.cards {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.owners {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  background: #222;
+}
+
+.owners button {
+  min-height: 44px;
+  text-align: center;
+}
+
+.owners button::before {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 1px solid #000;
+  background: linear-gradient(to bottom, var(--card-top), var(--card-bottom));
+  content: "";
+  vertical-align: -1px;
+}
+
+.owners [aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  color: var(--accent);
+}
+
+.search {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+  appearance: none;
+  background: #111;
+  color: var(--text);
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.search::placeholder {
+  color: var(--text-weak);
+  opacity: 1;
+}
+
+.search:focus-visible {
+  outline-offset: -2px;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.list [data-card] {
+  cursor: grab;
+}
+
+.none {
+  padding: 20px 14px;
+  color: var(--text-soft);
+}
+
+.out {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 2px dashed var(--down);
+  background: rgb(28 28 28 / 0.94);
+  font-size: 20px;
+  text-align: center;
+}
+
+.out[data-over] {
+  background: #6b3a12;
+}
+
+/* Below the board, the cards are one row, so that only the page scrolls vertically. */
+@media not ((width >= 1000px) and (orientation: landscape)) {
+  .strip {
+    display: flex;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+  }
+
+  .strip > div {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    padding-bottom: 10px;
+  }
+
+  .strip section h2 {
+    position: sticky;
+    left: 14px;
+    width: max-content;
+  }
+
+  .strip section ul {
+    grid-template-columns: none;
+    grid-auto-columns: var(--strip-card, 92px);
+    grid-auto-flow: column;
+  }
+
+  .strip [data-card] {
+    touch-action: pan-x;
+  }
+
+  .list .strip::before,
+  .list .strip::after {
+    flex: none;
+    width: 32px;
+    height: auto;
+    animation-timeline: scroll(nearest inline);
+  }
+
+  .list .strip::before {
+    left: 0;
+    margin: 0 -32px 0 0;
+    background:
+      radial-gradient(farthest-side at left, rgb(0 0 0 / 0.9), transparent),
+      var(--fade-start);
+    mask: linear-gradient(to right, #000, transparent);
+  }
+
+  .list .strip::after {
+    right: 0;
+    margin: 0 0 0 -32px;
+    background:
+      radial-gradient(farthest-side at right, rgb(0 0 0 / 0.9), transparent),
+      var(--fade-end);
+    mask: linear-gradient(to left, #000, transparent);
+  }
+}
+
+@media (width >= 1000px) and (orientation: landscape) {
+  .page {
+    flex: 1;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .board {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cards {
+    flex: 0 0 clamp(400px, 40vw, 620px);
+  }
+}
+
+@media (width < 700px) {
+  .page {
+    --strip-card: 76px;
+
+    gap: 16px;
+    padding-top: 10px;
+  }
+
+  .board {
+    flex: none;
+    padding: 10px 8px 8px;
+  }
+}

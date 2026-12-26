@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
+import { MATS } from './card-board.mts';
 import { drawCards, FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import { CARD_COLUMNS, CARD_SIZE } from './images.mts';
 import {
@@ -73,6 +74,7 @@ const DRAWINGS: Drawing[] = [
   scaled(`${WORLD}.webp`, WORLD, [2048, 1536], 1, 0.8),
   scaled(`${WORLD}-small.webp`, WORLD, [2048, 1536], 0.5, 0.8),
   scaled('weapons.webp', 'weapons', WEAPONS, 1, 0.85),
+  scaled('card-back.webp', 'card-back', [CARD_SIZE, CARD_SIZE], 4, 0.9),
   ...Object.entries(PICTURES).flatMap(([name, { width, height }]) => [
     scaled(`${name}.webp`, name, [width, height], 1, 0.75),
     scaled(
@@ -147,6 +149,8 @@ async function drawAllCards(page: Page) {
 const browser = await chromium.launch();
 try {
   mkdirSync(join(OUTPUT, 'small'), { recursive: true });
+  for (const [path, svg] of Object.entries(MATS))
+    writeFileSync(join(OUTPUT, path), svg);
   const waiting = [...DRAWINGS];
   await Promise.all(
     Array.from({ length: PAGES }, async (_, index) => {
@@ -163,7 +167,7 @@ try {
         );
       });
       await page.goto(`${HOST}/`);
-      if (!index) await drawAllCards(page);
+      if (index === 0) await drawAllCards(page);
       for (let next = waiting.shift(); next; next = waiting.shift()) {
         save(next.path, await draw(next, page));
       }

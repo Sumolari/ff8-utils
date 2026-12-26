@@ -2,6 +2,7 @@ import { cardOf, kindOfLevel, levelOfCard } from '@/logic/cards';
 import { ElementalStat } from '@/models/stat';
 import styles from './card-face.module.css';
 import { EffectIcon } from './effect-icons';
+import { ElementOutline } from './element-outline';
 
 const COLUMNS = 11;
 const HIGHEST_VALUE = 10;
@@ -35,6 +36,7 @@ export function CardFace({ id, isHidden, isSmall }: Props) {
       {!isSmall && <CardValues values={values} class={styles.values} />}
       {element && !isSmall && (
         <span class={styles.element}>
+          <ElementOutline element={element} />
           <EffectIcon effect={element} stat={ElementalStat.atk} />
         </span>
       )}

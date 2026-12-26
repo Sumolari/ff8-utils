@@ -1,6 +1,7 @@
 // Decode the images of the game and write them as PNG files.
 import { crc32, deflateSync } from 'node:zlib';
 import type { Disc } from './disc.mts';
+import { CARD_COUNT } from './tables.mts';
 
 const MENU_FILE = 21;
 /** The first image of the menu file. It has the characters in rows, in this order. */
@@ -68,21 +69,27 @@ const CARDS_IN_COLUMN = 8;
 
 /**
  * Return one image with the pictures of all the cards, in rows. The background is transparent: the
- * game draws a gradient behind each picture, from #c0e0ff to #304080 for the cards of the player.
+ * game draws a gradient behind each picture, from #c0e0ff to #304080 for the cards of the player and
+ * from #ffc0e0 to #803040 for the cards of the opponent.
  */
-export function cardPictures(cardGame: Buffer, count: number): Buffer {
+export function cardPictures(
+  cardGame: Buffer,
+  count: number,
+  first = 0,
+): Buffer {
   const data = cardGame.subarray(CARD_PICTURES_OFFSET);
   const indexes = data.subarray(8 + data.readUInt32LE(8) + 12);
   const palette = (card: number) => data.subarray(20 + 2 * CARD_COLORS * card);
-  const width = CARD_COLUMNS * CARD_SIZE;
+  const width = Math.min(count, CARD_COLUMNS) * CARD_SIZE;
   const out = Buffer.alloc(
     width * Math.ceil(count / CARD_COLUMNS) * CARD_SIZE * 4,
   );
-  for (let card = 0; card < count; card++) {
+  for (let position = 0; position < count; position++) {
+    const card = first + position;
     const column = 2 * Math.floor(card / CARDS_IN_COLUMN) + (card % 2);
     const row = (card % CARDS_IN_COLUMN) >> 1;
-    const left = (card % CARD_COLUMNS) * CARD_SIZE;
-    const top = Math.floor(card / CARD_COLUMNS) * CARD_SIZE;
+    const left = (position % CARD_COLUMNS) * CARD_SIZE;
+    const top = Math.floor(position / CARD_COLUMNS) * CARD_SIZE;
     for (let y = 0; y < CARD_SIZE; y++) {
       const start =
         (row * CARD_SIZE + y) * CARD_PICTURES_WIDTH + column * CARD_SIZE;
@@ -95,6 +102,10 @@ export function cardPictures(cardGame: Buffer, count: number): Buffer {
   }
   return pngImage(width, out);
 }
+
+/** The picture after the last card is the back of all the cards. */
+export const cardBack = (cardGame: Buffer) =>
+  cardPictures(cardGame, 1, CARD_COUNT);
 
 /** Return the portrait of each character, by file name. */
 export function portraits(disc: Disc): Record<string, Buffer> {

@@ -8,7 +8,11 @@
     url("/pictures/cards.webp") calc((var(--column) * 64 + 1) / 642 * 100%)
     calc((var(--row) * 64 + 1) / 578 * 100%) / calc(704 / 62 * 100%) auto
     no-repeat,
-    linear-gradient(#c0e0ff, #304080);
+    linear-gradient(
+      to bottom,
+      var(--card-top, var(--player-top)),
+      var(--card-bottom, var(--player-bottom))
+    );
   container-type: inline-size;
   forced-color-adjust: none;
 }
@@ -64,18 +68,20 @@
 
 .element {
   --icon: max(14px, 17cqw);
-  --outline: max(1px, 0.7cqw);
 
   position: absolute;
   z-index: 1;
   top: 7%;
   right: 7%;
-  filter: drop-shadow(var(--outline) 0 0 #000)
-    drop-shadow(calc(-1 * var(--outline)) 0 0 #000)
-    drop-shadow(0 var(--outline) 0 #000)
-    drop-shadow(0 calc(-1 * var(--outline)) 0 #000);
+}
+
+.element svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
 }
 
 .element [data-effect] {
+  position: relative;
   background: none;
 }

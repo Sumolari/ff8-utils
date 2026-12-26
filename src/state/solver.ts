@@ -1,0 +1,259 @@
+import { batch, computed, effect, signal } from '@preact/signals';
+import {
+  BOARD_RULES,
+  type BoardRule,
+  countCards,
+  type Owner,
+  otherOwner,
+} from '@/logic/arena';
+import { playerOf, rulesOf } from '@/logic/card-players';
+import { isUnique } from '@/logic/cards';
+import {
+  certainCardOf,
+  deckOf,
+  HAND_SIZE,
+  type Match,
+  type Solution,
+  solveMatch,
+} from '@/logic/solver';
+import { createArena, type HeldCard } from './arena';
+import { createWorkers } from './solver-workers';
+
+type Hand = readonly (number | null)[];
+const EMPTY_HAND: Hand = Array.from({ length: HAND_SIZE }, () => null);
+const CELL_COUNT = 9;
+
+export const slotName = (owner: Owner, index: number) => `${owner}-${index}`;
+const slotOf = (name: string) => {
+  const [owner, index] = name.split('-');
+  return { owner: owner as Owner, index: Number(index) };
+};
+
+export const hands = signal<Record<Owner, Hand>>({
+  player: EMPTY_HAND,
+  rival: EMPTY_HAND,
+});
+export const rivalPlayer = signal<number | null>(null);
+export const starter = signal<Owner>('player');
+
+const setSlot = (owner: Owner, index: number, id: number | null) => {
+  hands.value = {
+    ...hands.value,
+    [owner]: hands.value[owner].map((entry, other) =>
+      other === index ? id : entry,
+    ),
+  };
+};
+
+/** A unique card can be only in one hand, and only one time. */
+export const canAdd = (id: number, except?: string) =>
+  !isUnique(id) ||
+  !(['player', 'rival'] as const).some((owner) =>
+    hands.value[owner].some(
+      (entry, index) => entry === id && slotName(owner, index) !== except,
+    ),
+  );
+
+const isFree = (owner: Owner, index: number) =>
+  hands.value[owner][index] !== null && !playedSlots.value[owner][index];
+
+/** The rival can play a card that the user did not know. */
+const canPlay = ({ id, owner, slot }: HeldCard) => {
+  if (owner !== turn.value) return false;
+  if (slot) return true;
+  const hand = hands.value[owner];
+  if (hand.some((entry, index) => entry === id && isFree(owner, index)))
+    return true;
+  return owner === 'rival' && hand.includes(null) && canAdd(id);
+};
+
+const onPlay = ({ id, owner, slot }: HeldCard) => {
+  if (slot) return;
+  const hand = hands.value[owner];
+  if (hand.some((entry, index) => entry === id && isFree(owner, index))) return;
+  setSlot(owner, hand.indexOf(null), id);
+};
+
+const onDrop = ({ id, slot }: HeldCard, target: string) => {
+  if (target !== 'out') return putCard(id, target, slot);
+  if (slot) removeFromHand(slot);
+};
+
+export const match = createArena({ match: { canPlay, onPlay, onDrop } });
+
+const cardsOnBoard = computed(
+  () => match.board.value.filter(({ card }) => card).length,
+);
+export const hasStarted = computed(() => cardsOnBoard.value > 0);
+/** Who plays now. Null at the end of the match. */
+export const turn = computed((): Owner | null => {
+  if (cardsOnBoard.value === CELL_COUNT) return null;
+  return cardsOnBoard.value % 2 ? otherOwner(starter.value) : starter.value;
+});
+
+/** The places of the hands whose card is on the board. */
+export const playedSlots = computed((): Record<Owner, boolean[]> => {
+  const slotsOf = (owner: Owner) => {
+    const played = match.board.value.flatMap(({ card }) =>
+      card?.playedBy === owner ? card.id : [],
+    );
+    return hands.value[owner].map((id) => {
+      const place = id === null ? -1 : played.indexOf(id);
+      if (place >= 0) played.splice(place, 1);
+      return place >= 0;
+    });
+  };
+  return { player: slotsOf('player'), rival: slotsOf('rival') };
+});
+
+export const putCard = (id: number, target: string, from?: string) =>
+  batch(() => {
+    const { owner, index } = slotOf(target);
+    if (playedSlots.value[owner][index] || !canAdd(id, from)) return;
+    const replaced = hands.value[owner][index];
+    if (from) {
+      const source = slotOf(from);
+      setSlot(source.owner, source.index, replaced);
+    }
+    setSlot(owner, index, id);
+  });
+/** The card goes to the first empty place of the hand. */
+export const addToHand = (owner: Owner, id: number) => {
+  const index = hands.value[owner].indexOf(null);
+  if (index >= 0) putCard(id, slotName(owner, index));
+};
+export const removeFromHand = (slot: string) => {
+  const { owner, index } = slotOf(slot);
+  if (!playedSlots.value[owner][index]) setSlot(owner, index, null);
+};
+
+const isBoardRule = (rule: string): rule is BoardRule =>
+  (BOARD_RULES as readonly string[]).includes(rule);
+export const selectPlayer = (number: number | null) =>
+  batch(() => {
+    const previous =
+      rivalPlayer.value && certainCardOf(playerOf(rivalPlayer.value));
+    rivalPlayer.value = number;
+    if (previous) {
+      const index = hands.value.rival.indexOf(previous);
+      if (index >= 0) removeFromHand(slotName('rival', index));
+    }
+    if (number === null) return;
+    const player = playerOf(number);
+    match.boardRules.value = new Set(rulesOf(player).filter(isBoardRule));
+    const card = certainCardOf(player);
+    if (card !== undefined) addToHand('rival', card);
+  });
+
+export const emptyHands = () =>
+  batch(() => {
+    match.clearCards();
+    hands.value = { player: EMPTY_HAND, rival: EMPTY_HAND };
+  });
+
+/** The question for the solver. Null: the hand of the user is not complete, or the match is over. */
+const question = computed((): Match | null => {
+  const { player, rival } = hands.value;
+  if (player.includes(null) || turn.value === null) return null;
+  const left = (owner: Owner) =>
+    hands.value[owner].filter(
+      (id, index): id is number =>
+        id !== null && !playedSlots.value[owner][index],
+    );
+  const rules = match.boardRules.value;
+  const taken = [...player, ...rival].filter((id) => id !== null);
+  return {
+    ...deckOf(
+      rivalPlayer.value === null ? undefined : playerOf(rivalPlayer.value),
+      taken,
+    ),
+    rules: [...rules],
+    elements: match.board.value.map(({ element }) =>
+      rules.has('elemental') ? element : undefined,
+    ),
+    hand: left('player'),
+    rivalHand: left('rival'),
+    unknown: rival.filter((id) => id === null).length,
+    board: match.board.value.flatMap(({ card }, cell) =>
+      card ? { id: card.id, isUser: card.owner === 'player', cell } : [],
+    ),
+    isUserFirst: starter.value === 'player',
+  };
+});
+/** A change that is not a change of the question does not start the solver again. */
+const questionKey = computed(() => JSON.stringify(question.value));
+
+export const solution = signal<Solution | null>(null);
+export const hasFailed = signal(false);
+
+/** The cards of the hand in the order of the solver, which does not know the played ones. */
+export const slotOfPlay = (card: number) =>
+  hands.value.player
+    .map((_, index) => index)
+    .filter((index) => !playedSlots.value.player[index])[card];
+
+/** The page calculates the solution only while the user sees it. */
+export const startSolver = () => {
+  const workers = createWorkers();
+  let current = 0;
+  const stop = effect(() => {
+    const key = questionKey.value;
+    const number = ++current;
+    workers.cancel();
+    batch(() => {
+      solution.value = null;
+      hasFailed.value = false;
+      match.hint.value = null;
+    });
+    const asked = JSON.parse(key) as Match | null;
+    if (!asked) return;
+    solveMatch(asked, workers.run, (next) => {
+      if (number !== current) return;
+      batch(() => {
+        solution.value = next;
+        match.hint.value = next.ways[0]?.move.cell ?? null;
+      });
+    }).catch(() => {
+      if (number === current) hasFailed.value = true;
+    });
+  });
+  return () => {
+    current++;
+    stop();
+    workers.close();
+    solution.value = null;
+    match.hint.value = null;
+  };
+};
+
+/** Puts the card of the best way on the board. */
+export const playWay = ({ card, cell }: { card: number; cell: number }) => {
+  const index = slotOfPlay(card);
+  const id = hands.value.player[index];
+  if (id === null) return;
+  match.holdCard({
+    id,
+    owner: 'player',
+    from: null,
+    slot: slotName('player', index),
+  });
+  match.placeCard(cell);
+};
+
+export const winner = computed(() => {
+  if (turn.value !== null) return null;
+  // The player who starts plays five cards, and the other one keeps a card in the hand.
+  const mine =
+    countCards(match.board.value, 'player') +
+    (starter.value === 'rival' ? 1 : 0);
+  if (mine === HAND_SIZE) return 'draw' as const;
+  return mine > HAND_SIZE ? ('player' as const) : ('rival' as const);
+});
+
+export const resetSolver = () =>
+  batch(() => {
+    match.restart();
+    hands.value = { player: EMPTY_HAND, rival: EMPTY_HAND };
+    rivalPlayer.value = null;
+    starter.value = 'player';
+  });

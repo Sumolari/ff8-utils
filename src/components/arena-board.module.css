@@ -1,0 +1,531 @@
+.arena {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 19px;
+}
+
+.score span {
+  padding: 2px 10px;
+  border-bottom: 3px solid var(--owner);
+}
+
+.score p {
+  color: var(--text-soft);
+  font-size: 16px;
+  text-align: center;
+}
+
+.score b {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.space {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+/* The sizes of the mat are in `card-board.mts`: the nine cells are the 996 x 996 units in its middle. */
+.table {
+  --mat: url("/pictures/card-board.svg");
+  --height: 100cqh;
+  --board: calc(var(--height) * 996 / 1140);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--height) * 1492 / 1140);
+  height: var(--height);
+}
+
+.table::before {
+  position: absolute;
+  inset: 0;
+  background: var(--mat) center / 100% 100%;
+  content: "";
+}
+
+@container (aspect-ratio < 1492 / 1140) {
+  .table {
+    --mat: url("/pictures/card-board-square.svg");
+    --height: min(100cqw, 100cqh);
+
+    width: var(--height);
+  }
+}
+
+.cells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: var(--board);
+}
+
+.cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+/* The content always has the size of the cell, also with a filter or a perspective. */
+.cell > [aria-hidden] {
+  position: absolute;
+  inset: 0;
+}
+
+.cell:focus-visible {
+  z-index: 4;
+}
+
+.cell[data-owner] {
+  cursor: grab;
+}
+
+.cells[data-placing] .cell[data-free] {
+  background: rgb(23 56 74 / 0.55);
+  box-shadow: inset 0 0 0 2px var(--selected);
+}
+
+/* The cell of an example that waits for its card. */
+.cell[data-goal]::before {
+  position: absolute;
+  inset: 8%;
+  border: 3px dashed var(--accent);
+  background: rgb(0 0 0 / 0.35);
+  content: "";
+}
+
+.cell[aria-disabled="true"] {
+  cursor: default;
+}
+
+.cell[data-lifted] > span {
+  opacity: 0.35;
+}
+
+/* The marks are above the picture of the card. */
+.cell::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border: 0 solid;
+  content: "";
+  pointer-events: none;
+}
+
+.cell[aria-pressed="true"]::after {
+  border: 4px solid var(--selected);
+  box-shadow: inset 0 0 0 2px #000;
+}
+
+/*
+ * A preview has marks and a dark board, and the held card is translucent. The board without a held
+ * card never has them, so that the two are different.
+ */
+.table[data-preview] {
+  &::before {
+    filter: brightness(0.36);
+  }
+
+  & .cell:not([data-new], [data-captured], [data-match]) > span {
+    filter: brightness(0.5) saturate(0.6);
+  }
+
+  & .cell[data-match]::after {
+    border: 4px dotted var(--accent);
+  }
+
+  & .cell[data-new]::after {
+    border: 3px dashed #fff;
+  }
+
+  & .cell[data-new] .card {
+    opacity: 0.7;
+  }
+
+  & .cell[data-captured]::after {
+    border: 4px solid var(--accent);
+  }
+
+  /* The edges of the board that count for the rule Same. */
+  & .cell[data-walls]::before {
+    position: absolute;
+    z-index: 3;
+    inset: -6px;
+    border: 0 solid var(--accent);
+    content: "";
+    pointer-events: none;
+  }
+
+  & .cell[data-walls~="top"]::before {
+    border-top-width: 6px;
+  }
+
+  & .cell[data-walls~="bottom"]::before {
+    border-bottom-width: 6px;
+  }
+
+  & .cell[data-walls~="left"]::before {
+    border-left-width: 6px;
+  }
+
+  & .cell[data-walls~="right"]::before {
+    border-right-width: 6px;
+  }
+}
+
+.table:not([data-preview]) .cause {
+  display: none;
+}
+
+.score[data-preview] b {
+  color: var(--accent);
+}
+
+.preview {
+  flex: none;
+  margin-right: 8px;
+  padding: 0 8px;
+  background: #fff;
+  color: #000;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.card {
+  display: block;
+}
+
+.back {
+  display: none;
+}
+
+/*
+ * The movements of the game, from the code of its module (offsets 0x412c, 0x6270 and 0x6464). It has
+ * 50 steps each second. The card falls (25), the cards that make the rule shine (20), and the captured
+ * cards turn (25) and stay (5). The camera is at 8 times the width of a cell from the board, in front of
+ * its middle, and a card comes up to 2 cells closer.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .table[data-moving] {
+    --fall: 500ms;
+    --shine: 0ms;
+    --turn: 500ms;
+    --step-time: 600ms;
+
+    overflow: clip;
+  }
+
+  .table[data-special] {
+    --shine: 400ms;
+  }
+
+  .table[data-moving] .cell > span {
+    display: block;
+    perspective: 800cqw;
+    perspective-origin: calc(150% - 100% * var(--x))
+      calc(150% - 100% * var(--y));
+  }
+
+  .table[data-moving] .cell[data-new] {
+    animation: above var(--fall) both;
+  }
+
+  .table[data-moving] .cell[data-new] .card {
+    animation:
+      fall var(--fall) cubic-bezier(0.39, 0.575, 0.565, 1) backwards,
+      approach var(--fall) cubic-bezier(0.47, 0, 0.745, 0.715) backwards;
+  }
+
+  .table[data-moving] .cell[data-new] .modifier {
+    animation: appear 1ms var(--fall) backwards;
+  }
+
+  .table[data-special] .cell[data-match]::after {
+    background:
+      linear-gradient(transparent, rgb(255 255 255 / 0.85), transparent) 0 -150%
+      / 100% 60% no-repeat;
+  }
+
+  .table[data-moving] .cell[data-match]::after {
+    animation: shine 400ms var(--fall) linear;
+  }
+
+  .table[data-moving] .cell[data-captured] {
+    --start: calc(var(--fall) + var(--shine) + var(--step) * var(--step-time));
+
+    animation: above var(--turn) var(--start);
+
+    & .card {
+      position: relative;
+      animation:
+        turn var(--turn) var(--start) linear,
+        rise var(--turn) var(--start),
+        from-rival var(--turn) var(--start) linear backwards;
+      transform-style: preserve-3d;
+    }
+
+    & .card > * {
+      backface-visibility: hidden;
+    }
+
+    & .back {
+      position: absolute;
+      inset: 0;
+      display: block;
+      background: #000 url("/pictures/card-back.webp") center / 100% 100%;
+      rotate: var(--axis) 180deg;
+    }
+  }
+
+  .table[data-moving] .cell[data-captured][data-owner="rival"] .card {
+    animation-name: turn, rise, from-player;
+  }
+
+  .cell[data-side="top"] {
+    --axis: x;
+    --angle: -360deg;
+  }
+
+  .cell[data-side="bottom"] {
+    --axis: x;
+    --angle: 360deg;
+  }
+
+  .cell[data-side="left"] {
+    --axis: y;
+    --angle: -360deg;
+  }
+
+  .cell[data-side="right"] {
+    --axis: y;
+    --angle: 360deg;
+  }
+}
+
+@keyframes above {
+  from,
+  to {
+    z-index: 5;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  from {
+    translate: 0 -350cqw;
+  }
+}
+
+@keyframes approach {
+  from {
+    transform: translateZ(200cqw);
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position-y: 250%;
+  }
+}
+
+@keyframes turn {
+  from {
+    rotate: var(--axis) 0deg;
+  }
+  to {
+    rotate: var(--axis) var(--angle);
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 0 0;
+    animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
+  }
+  50% {
+    translate: 0 0 200cqw;
+    animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
+  }
+  to {
+    translate: 0 0 0;
+  }
+}
+
+@keyframes from-rival {
+  from,
+  50% {
+    --card-top: var(--rival-top);
+    --card-bottom: var(--rival-bottom);
+  }
+  50.1%,
+  to {
+    --card-top: var(--player-top);
+    --card-bottom: var(--player-bottom);
+  }
+}
+
+@keyframes from-player {
+  from,
+  50% {
+    --card-top: var(--player-top);
+    --card-bottom: var(--player-bottom);
+  }
+  50.1%,
+  to {
+    --card-top: var(--rival-top);
+    --card-bottom: var(--rival-bottom);
+  }
+}
+
+.element {
+  --icon: 34cqw;
+
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.75);
+}
+
+.element [data-effect],
+.elements [data-effect] {
+  background: none;
+}
+
+.element:not(:only-child) {
+  --icon: max(16px, 20cqw);
+
+  z-index: 2;
+  inset: auto auto 5% 5%;
+  padding: 2px;
+  border-radius: 0;
+}
+
+.modifier {
+  position: absolute;
+  z-index: 2;
+  right: 5%;
+  bottom: 5%;
+  padding: 0 5px;
+  background: #000;
+  color: var(--down);
+  font-size: max(14px, 14cqw);
+  line-height: 1.25;
+}
+
+.modifier[data-sign="1"] {
+  color: var(--absorb);
+}
+
+.cause {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  padding: 1px 8px;
+  background: var(--accent);
+  color: #000;
+  font-size: max(14px, 13cqw);
+  line-height: 1.3;
+  text-shadow: none;
+  translate: -50% -50%;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  line-height: 23px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.buttons .clear:enabled {
+  border-color: var(--remove);
+  color: var(--remove);
+}
+
+.undo {
+  --image: url("./icons/undo.svg");
+}
+
+.buttons :disabled {
+  border-color: #5f5f5f;
+  color: #bcbcbc;
+  cursor: default;
+}
+
+.picker {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-soft);
+}
+
+.elements {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 44px));
+}
+
+.elements button {
+  --icon: 22px;
+
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+
+.elements [aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+@media (hover: hover) {
+  .buttons .clear:enabled:hover {
+    border-color: var(--remove-hover);
+    color: var(--remove-hover);
+  }
+
+  .elements button:hover {
+    background: #141414;
+  }
+}
+
+@media (width < 700px) {
+  .space {
+    flex: none;
+    height: var(--space-height, min(100vw - 20px, 320px));
+  }
+}

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
+import { MATS } from './card-board.mts';
 import { FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import {
   CHARACTER_FOLDER,
@@ -23,8 +24,10 @@ import {
 } from './site-places.mts';
 
 const SLOW = 20_000;
+const FILES = siteFiles();
+
 it('the files of the site are up to date', { timeout: SLOW }, () => {
-  for (const [path, content] of Object.entries(siteFiles())) {
+  for (const [path, content] of Object.entries(FILES)) {
     const file = resolve(import.meta.dirname, '../..', path);
     expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(
       JSON.parse(JSON.stringify(content)),
@@ -54,7 +57,7 @@ const sizeOf = (path: string) => {
 };
 
 it('the images of the thumbnails have a cell for each model', () => {
-  const enemies = siteFiles()['src/data/enemies.json'];
+  const enemies = FILES['src/data/enemies.json'];
   const [columns, cell] = [12, 80];
   const sizeFor = (count: number) => [
     columns * cell,
@@ -80,10 +83,18 @@ it('the images of the cards and of the weapons have all their cells', () => {
   expect(sizeOf(`${PICTURE_FOLDER}/weapons.webp`)).toEqual([7 * 96, 4 * 96]);
 });
 
+it('the mats of the match simulator are up to date', () => {
+  const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
+  for (const [path, svg] of Object.entries(MATS))
+    expect(readFileSync(`${root}/${path}`, 'utf8')).toBe(svg);
+});
+
 it('there is a picture and a small one for each scene of the zones', () => {
   const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
   const names = Object.keys(PICTURES).map((name) => `${name}.webp`);
   const others = [
+    'card-back.webp',
+    ...Object.keys(MATS),
     'card-frames.webp',
     'cards.webp',
     'weapons.webp',

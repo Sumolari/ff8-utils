@@ -1,5 +1,6 @@
 import { batch, effect } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
+import { isBoardRule, parseBoard } from '@/logic/arena';
 import { isPlayer } from '@/logic/card-players';
 import { isCard, isCardView } from '@/logic/cards';
 import { isEnemy } from '@/logic/enemies';
@@ -11,6 +12,7 @@ import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
+import { simulator } from './arena';
 import {
   cardDetail,
   countsCards,
@@ -76,6 +78,10 @@ const restore = () => {
         levels[name],
       ]),
     );
+    const arena = Object(saved.arena);
+    simulator.board.value = parseBoard(arena.board);
+    if (Array.isArray(arena.rules))
+      simulator.boardRules.value = new Set(arena.rules.filter(isBoardRule));
     if (Array.isArray(saved.fighters))
       fighters.value = ALL_CHARACTERS.filter((name) =>
         saved.fighters.includes(name),
@@ -96,6 +102,10 @@ const save = () => {
     cards: selectedView.value,
     levels: partyLevels.value,
     fighters: fighters.value,
+    arena: {
+      board: simulator.board.value,
+      rules: [...simulator.boardRules.value],
+    },
   });
   try {
     localStorage.setItem(STORAGE_KEY, state);

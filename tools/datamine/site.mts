@@ -20,9 +20,15 @@ import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import spanishNames from './output/names.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
 import { PLAYER_MODELS, playerNames, siteCards } from './site-cards.mts';
+import {
+  GF_IDS,
+  guardianForceNames,
+  siteGuardianForces,
+} from './site-guardian-forces.mts';
 import { GIVER_MODELS, itemNames, siteItems } from './site-items.mts';
 import { enemyPlaces, sitePlaces } from './site-places.mts';
 import storyNames from './story-names.json' with { type: 'json' };
+import { SUMMONS } from './summons.mts';
 import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
 
@@ -32,7 +38,6 @@ interface TwoNames {
 }
 
 const ENEMY_NAMES: Record<string, TwoNames> = englishNames.enemies;
-const GF_NAMES: Record<string, TwoNames> = englishNames.guardianForces;
 const ITEM_NAMES: Record<string, string> = englishNames.items;
 const CARD_NAMES: Record<string, string> = englishNames.cards;
 const ATTACK_NAMES: Record<string, string> = englishNames.attacks;
@@ -63,7 +68,7 @@ const slug = (name: string) =>
     .replace(/^-|-$/g, '');
 
 const drawName = (id: number) =>
-  id < FIRST_GF_DRAW ? SPELL_KEYS[id - 1] : slug(GF_NAMES[id].en);
+  id < FIRST_GF_DRAW ? SPELL_KEYS[id - 1] : GF_IDS[id - FIRST_GF_DRAW];
 
 /** The four entries of a level group can be equal: [item, smallest amount, largest amount]. */
 function itemsOf(entries: ItemEntry[]) {
@@ -182,6 +187,19 @@ export const siteCharacters = (): Record<string, string> =>
     ]),
   );
 
+export const GF_FOLDER = 'public/models/guardian-forces';
+
+/** Return the source file of the 3D model of each Guardian Force that is not also an enemy. */
+export const siteSummons = (): Record<string, string> =>
+  Object.fromEntries(
+    Object.keys(SUMMONS)
+      .sort()
+      .map((name) => [
+        `${GF_FOLDER}/${name}.glb`,
+        join(import.meta.dirname, `output/guardian-forces/${name}.glb`),
+      ]),
+  );
+
 export const PORTRAIT_FOLDER = 'public/portraits';
 
 /** Return the source file of the portrait of each character in the parties and in the scripts. */
@@ -273,12 +291,7 @@ export function siteFiles(): Record<string, object> {
         return [slug(own.en), name];
       }),
     ),
-    guardianForces: Object.fromEntries(
-      Object.values(GF_NAMES).map((own) => [
-        slug(own.en),
-        own[language] ?? own.en,
-      ]),
-    ),
+    ...guardianForceNames(language),
     items: byId(new Set(items.items.map(({ id }) => id)), (id) =>
       language === 'en' ? ITEM_NAMES[id] : spanishNames.items[id],
     ),
@@ -314,6 +327,9 @@ export function siteFiles(): Record<string, object> {
     'src/data/shops.json': shops,
     'src/data/gifts.json': gifts,
     'src/data/cards.json': cardData,
+    'src/data/guardian-forces.json': siteGuardianForces(
+      (id) => ENEMY_NAMES[id] && slug(ENEMY_NAMES[id].en),
+    ),
     'src/data/story.json': {
       points,
       timeline: timeline.map(({ story }) => story),
@@ -335,6 +351,7 @@ if (import.meta.main) {
   for (const [path, source] of Object.entries({
     ...siteModels(),
     ...siteCharacters(),
+    ...siteSummons(),
     ...sitePortraits(),
   })) {
     mkdirSync(dirname(inProject(path)), { recursive: true });

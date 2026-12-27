@@ -222,6 +222,9 @@ describe('spells list', () => {
   });
 });
 
+/** At this point only the cards give Flare. */
+const FIRE_CAVERN = 24;
+
 describe('best junctions', () => {
   it('has a list for each stat', () => {
     renderPage('best');
@@ -237,11 +240,11 @@ describe('best junctions', () => {
   });
 
   it('has only the spells that the player can get', () => {
-    saveState({ story: 0 });
+    saveState({ story: FIRE_CAVERN });
     renderPage('best');
     const strength = screen.getByRole('region', { name: 'Strength' });
     expect(within(strength).queryByText('Apocalypse')).toBeNull();
-    expect(within(strength).getByText('Ultima')).toBeInTheDocument();
+    expect(within(strength).getByText('Flare')).toBeInTheDocument();
     expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
   });
 });
@@ -254,7 +257,7 @@ describe('a spell that the player cannot get', () => {
     ['builder', PHONE],
   ] as const)('is dim in the page %s', (page, screenSize) => {
     useScreen(screenSize);
-    saveState({ story: 0 });
+    saveState({ story: FIRE_CAVERN });
     renderPage(page);
     const names = screen
       .getAllByTitle(hint)
@@ -262,28 +265,28 @@ describe('a spell that the player cannot get', () => {
     expect(names).toContain('Float');
     expect(names).not.toContain('Cure');
     // Only the cards give it.
-    expect(names).not.toContain('Ultima');
+    expect(names).not.toContain('Flare');
   });
 
   it('ignores the cards if the user does not count them', async () => {
-    saveState({ story: 0 });
+    saveState({ story: FIRE_CAVERN });
     const { user } = renderPage('spellList');
     const nameOf = (spell: string) =>
       within(screen.getByRole('rowheader', { name: spell })).getByRole(
         'button',
       );
-    const ultima = nameOf('Ultima');
+    const flare = nameOf('Flare');
     const cardIcons = () =>
       screen.getAllByRole('img', { name: 'Refine from cards' }).length;
     const before = cardIcons();
-    expect(ultima).not.toHaveAttribute('title');
+    expect(flare).not.toHaveAttribute('title');
     await user.click(button('Settings'));
     const option = screen.getByRole('checkbox', {
       name: 'Count card refinement',
     });
     expect(option).toBeChecked();
     await user.click(option);
-    expect(ultima).toHaveAttribute(
+    expect(flare).toHaveAttribute(
       'title',
       expect.stringMatching(/only from cards/),
     );
@@ -297,10 +300,10 @@ describe('a spell that the player cannot get', () => {
   });
 
   it('is not in the best junctions without the cards', () => {
-    saveState({ story: 0, countsCards: false });
+    saveState({ story: FIRE_CAVERN, countsCards: false });
     renderPage('best');
     const strength = screen.getByRole('region', { name: 'Strength' });
-    expect(within(strength).queryByText('Ultima')).toBeNull();
+    expect(within(strength).queryByText('Flare')).toBeNull();
     expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
   });
 

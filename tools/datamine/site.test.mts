@@ -5,14 +5,17 @@ import { MATS } from './card-board.mts';
 import { FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import {
   CHARACTER_FOLDER,
+  GF_FOLDER,
   MODEL_FOLDER,
   PORTRAIT_FOLDER,
   siteCharacters,
   siteFiles,
   siteModels,
   sitePortraits,
+  siteSummons,
 } from './site.mts';
 import { PLAYER_MODELS } from './site-cards.mts';
+import { GF_IDS } from './site-guardian-forces.mts';
 import { GIVER_MODELS } from './site-items.mts';
 import {
   PICTURE_FOLDER,
@@ -38,6 +41,7 @@ it('the files of the site are up to date', { timeout: SLOW }, () => {
 it.each([
   ['3D models', MODEL_FOLDER, siteModels()],
   ['3D models of characters', CHARACTER_FOLDER, siteCharacters()],
+  ['3D models of Guardian Forces', GF_FOLDER, siteSummons()],
   ['portraits', PORTRAIT_FOLDER, sitePortraits()],
 ])('the %s of the site are up to date', (_, folder, files) => {
   const root = resolve(import.meta.dirname, '../..');
@@ -71,6 +75,9 @@ it('the images of the thumbnails have a cell for each model', () => {
   );
   expect(sizeOf('public/models/players.webp')).toEqual(
     sizeFor(PLAYER_MODELS.length),
+  );
+  expect(sizeOf('public/models/guardian-forces.webp')).toEqual(
+    sizeFor(GF_IDS.length),
   );
 });
 

@@ -59,7 +59,7 @@ export type RefinedThing = { amount: number } & (
   | { type: 'spell'; id: SpellName }
 );
 export interface Refinement {
-  /** The place in the names of the abilities. */
+  /** The number of the ability. */
   ability: number;
   from: RefinedThing;
   to: RefinedThing;
@@ -208,7 +208,7 @@ export const STORY_SOURCES = ['shop', 'mug', 'drop', 'gift'] as const;
 export type StorySource = (typeof STORY_SOURCES)[number];
 
 /** The ends are always points of the story, because these have a name. */
-const periodsOfEnemy = (enemy: EnemyName): Period[] =>
+export const periodsOfEnemy = (enemy: EnemyName): Period[] =>
   storyPeriods(enemy).map(([first, last]) => {
     const until = nextPoint(last);
     return Number.isFinite(until) ? [first, until] : [first];
@@ -252,7 +252,7 @@ export const isItemLater = (item: number, story: number) => {
   );
 };
 
-/** The items that the player can buy, steal, win or receive. Refinement is not here: it needs an ability. */
+/** The items that the player can buy, steal, win or receive. `thingsAt` adds the refinements. */
 export const itemsAt = (story: number) => {
   const enemies = ALL_ENEMIES.filter((enemy) =>
     isPresent(enemy, { story, average: null }),
@@ -287,12 +287,13 @@ export const ITEM_FILTERS = [
 ] as const;
 const GF_KINDS = ['gf', 'gfAbility', 'compatibility'] as const;
 export type ItemFilter = (typeof ITEM_FILTERS)[number];
-export const filterItems = (filter: ItemFilter, story: number) => {
+export const filterItems = (
+  filter: ItemFilter,
+  available: ReadonlySet<string | number>,
+) => {
   if (filter === 'all') return ITEMS;
-  if (filter === 'available') {
-    const available = itemsAt(story);
+  if (filter === 'available')
     return ITEMS.filter(({ id }) => available.has(id));
-  }
   const kinds: readonly ItemKind[] = filter === 'gf' ? GF_KINDS : [filter];
   return ITEMS.filter(({ kind }) => kinds.includes(kind));
 };

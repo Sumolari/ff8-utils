@@ -12,7 +12,9 @@ import { decode, splitTexts } from './text.mts';
 export const ROOT_FILE = {
   placeTexts: 4,
   menuCode: 9,
+  itemCode: 11,
   menuData: 21,
+  newGame: 22,
   cardGame: 23,
   battleCode: 25,
   kernel: 128,
@@ -20,8 +22,12 @@ export const ROOT_FILE = {
 };
 const SPELL_COUNT = 57;
 const USE_TABLE_OFFSET = 37395;
-const MENU_ABILITY_COUNT = 24;
 export const WEAPON_COUNT = 28;
+const TEACHING_KIND = 17;
+const AFFINITY_KIND = 16;
+const ALL_GUARDIAN_FORCES = 255;
+/** The menu shows the affinity in units of 5. */
+export const AFFINITY_UNIT = 5;
 const WEAPON_OFFSET = 17312;
 const WEAPON_SIZE = 12;
 const WEAPON_ITEMS = 4;
@@ -107,6 +113,10 @@ export interface ItemUse {
   /** The number of the icon and of the group in the menu of the game. */
   kind: number;
   inMenu: boolean;
+  /** The ability that it teaches to a Guardian Force. */
+  teaches?: number;
+  /** The affinity that it gives with a Guardian Force, or with all of them. */
+  affinity?: { guardianForce: number | null; change: number };
 }
 export interface Weapon {
   price: number;
@@ -207,13 +217,16 @@ const REFINEMENTS: {
 const EMPTY_TEXT = 0xffff;
 
 /** Return a reader of the texts of the kernel: a data section has the position of each text in a text section. */
+export const sectionOf = (kernel: Buffer, section: number) =>
+  kernel.subarray(
+    kernel.readUInt32LE(4 + 4 * section),
+    section + 1 < kernel.readUInt32LE(0)
+      ? kernel.readUInt32LE(8 + 4 * section)
+      : kernel.length,
+  );
+
 function kernelTexts(kernel: Buffer, words: string[] = []) {
-  const count = kernel.readUInt32LE(0);
-  const section = (i: number) =>
-    kernel.subarray(
-      kernel.readUInt32LE(4 + 4 * i),
-      i + 1 < count ? kernel.readUInt32LE(8 + 4 * i) : kernel.length,
-    );
+  const section = (i: number) => sectionOf(kernel, i);
   return (
     data: number,
     texts: number,
@@ -227,9 +240,12 @@ function kernelTexts(kernel: Buffer, words: string[] = []) {
     });
 }
 
-/** Return the descriptions of the items, and the names of the weapons and of the abilities of the menu. */
+export const textsOf = (kernel: Buffer, namesFile: Buffer) =>
+  kernelTexts(kernel, nameWords(namesFile));
+
+/** Return the descriptions of the items, and the names of the weapons. */
 export function itemTexts(kernel: Buffer, namesFile: Buffer) {
-  const texts = kernelTexts(kernel, nameWords(namesFile));
+  const texts = textsOf(kernel, namesFile);
   const oneLine = (text: string) => text.replaceAll('\n', ' ');
   return {
     itemDescriptions: [
@@ -237,7 +253,6 @@ export function itemTexts(kernel: Buffer, namesFile: Buffer) {
       ...texts(8, 39, 4, OTHER_ITEM_COUNT, 2),
     ].map(oneLine),
     weapons: texts(4, 35, 12, WEAPON_COUNT),
-    menuAbilities: texts(17, 47, 8, MENU_ABILITY_COUNT),
   };
 }
 
@@ -403,8 +418,20 @@ export function shops(code: Buffer) {
 /** Return the kind of each item, and if the player can use it in the menu. */
 export const itemUses = (menu: Buffer): ItemUse[] =>
   Array.from({ length: BATTLE_ITEM_COUNT + OTHER_ITEM_COUNT }, (_, id) => {
-    const [, kind, flags] = menu.subarray(USE_TABLE_OFFSET + 4 * id);
-    return { kind, inMenu: flags !== 0 };
+    const [, kind, flags, value, amount] = menu.subarray(
+      USE_TABLE_OFFSET + 4 * id,
+    );
+    return {
+      kind,
+      inMenu: flags !== 0,
+      ...(kind === TEACHING_KIND && { teaches: value }),
+      ...(kind === AFFINITY_KIND && {
+        affinity: {
+          guardianForce: value === ALL_GUARDIAN_FORCES ? null : value,
+          change: amount / AFFINITY_UNIT,
+        },
+      }),
+    };
   });
 
 /** Return the price and the items for the improvement of each weapon. */

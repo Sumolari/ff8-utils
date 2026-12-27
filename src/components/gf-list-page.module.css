@@ -1,0 +1,29 @@
+.table [data-column="element"] {
+  --icon: 20px;
+}
+
+.table [data-column="element"] > span,
+.ways {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ways {
+  color: var(--text-soft);
+}
+
+@media (width < 700px) {
+  .table tr[data-name] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .table td:not([data-column="element"]) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

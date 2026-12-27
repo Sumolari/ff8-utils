@@ -11,10 +11,12 @@ const PAIRS =
 const FIRST_PAIR = 0xe8;
 const EXTRA: Record<number, string> = {
   181: ';',
+  187: '↓',
   188: '°',
   189: '¡',
   190: '¿',
   191: '—',
+  197: '↑',
 };
 const NEW_LINE = 2;
 const NAME_CODE = 0x0e;

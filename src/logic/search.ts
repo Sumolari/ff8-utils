@@ -1,4 +1,5 @@
 import type { EnemyName } from './enemies';
+import type { GfName } from './guardian-forces';
 
 export interface SearchEntry {
   text: string;
@@ -9,6 +10,8 @@ export interface SearchEntry {
   zone?: number;
   item?: number;
   card?: number;
+  ability?: number;
+  gf?: GfName;
 }
 
 /** The kinds of match, from the best one. */

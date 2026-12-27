@@ -4,6 +4,12 @@ import type { Messages } from '@/i18n/messages';
 import { type Language, PAGES, PATHS, sectionOf } from '@/i18n/routes';
 import { CARDS } from '@/logic/cards';
 import type { EnemyName } from '@/logic/enemies';
+import {
+  ABILITIES,
+  abilityOf,
+  type GfName,
+  GUARDIAN_FORCES,
+} from '@/logic/guardian-forces';
 import { ITEMS, itemOf } from '@/logic/items';
 import {
   highlightedPieces,
@@ -17,11 +23,13 @@ import { ZONES, zoneOf } from '@/logic/zones';
 import {
   availableEnemies,
   isCardHidden,
+  isGfHidden,
   isItemHidden,
   isShopHidden,
   isZoneHidden,
   searchOpen,
 } from '@/state/store';
+import { ABILITY_ICONS, GfThumbnail } from './ability-name';
 import { CardPicture } from './card-picture';
 import { Dialog } from './dialog';
 import { CloseButton } from './dialog-window';
@@ -38,6 +46,7 @@ const MAX_RESULTS = 30;
 interface Known {
   cards: typeof CARDS;
   enemyNames: EnemyName[];
+  gfs: GfName[];
   items: typeof ITEMS;
   shops: typeof SHOPS;
   zones: typeof ZONES;
@@ -46,7 +55,7 @@ interface Known {
 const entriesOf = (
   language: Language,
   messages: Messages,
-  { cards, enemyNames, items, shops, zones }: Known,
+  { cards, enemyNames, gfs, items, shops, zones }: Known,
 ): { pages: SearchEntry[]; all: SearchEntry[] } => {
   const { areas, enemies, pages, places, sections, spells } = messages;
   const paths = PATHS[language];
@@ -82,6 +91,18 @@ const entriesOf = (
         href: `${paths.itemList}#item-${id}`,
         item: id,
       })),
+      ...ABILITIES.map(({ id }) => ({
+        text: messages.abilities[id],
+        place: pages.abilityList,
+        href: `${paths.abilityList}#ability-${id}`,
+        ability: id,
+      })),
+      ...gfs.map((gf) => ({
+        text: messages.guardianForces[gf],
+        place: sections.guardianForces,
+        href: `${paths.gfList}#${gf}`,
+        gf,
+      })),
       ...cards.map(({ id }) => ({
         text: fill(messages.itemTexts.card, {
           name: (messages.cards as Record<string, string>)[id],
@@ -111,6 +132,9 @@ export function SearchDialog() {
         <Search
           cards={CARDS.filter(({ id }) => !isCardHidden(id))}
           enemyNames={availableEnemies.value}
+          gfs={GUARDIAN_FORCES.map(({ id }) => id).filter(
+            (id) => !isGfHidden(id),
+          )}
           items={ITEMS.filter(({ id }) => !isItemHidden(id))}
           shops={SHOPS.filter((shop) => !isShopHidden(shop))}
           zones={ZONES.filter(({ id }) => !isZoneHidden(id))}
@@ -120,7 +144,7 @@ export function SearchDialog() {
   );
 }
 
-function Search({ cards, enemyNames, items, shops, zones }: Known) {
+function Search({ cards, enemyNames, gfs, items, shops, zones }: Known) {
   const { language, messages } = usePage();
   const { ui } = messages;
   const id = useId();
@@ -131,11 +155,12 @@ function Search({ cards, enemyNames, items, shops, zones }: Known) {
       entriesOf(language, messages, {
         cards,
         enemyNames,
+        gfs,
         items,
         shops,
         zones,
       }),
-    [language, messages, cards, enemyNames, items, shops, zones],
+    [language, messages, cards, enemyNames, gfs, items, shops, zones],
   );
   const hasQuery = query.trim() !== '';
   const results: (SearchEntry | SearchResult<SearchEntry>)[] = useMemo(
@@ -198,7 +223,18 @@ function Search({ cards, enemyNames, items, shops, zones }: Known) {
       >
         {results.map(
           (
-            { card, enemy, href, item, place, text, zone, ...result },
+            {
+              ability,
+              card,
+              enemy,
+              gf,
+              href,
+              item,
+              place,
+              text,
+              zone,
+              ...result
+            },
             index,
           ) => (
             <a
@@ -213,6 +249,10 @@ function Search({ cards, enemyNames, items, shops, zones }: Known) {
               <span class={styles.name}>
                 {card !== undefined && <CardPicture id={card} />}
                 {enemy && <EnemyThumbnail enemy={enemy} />}
+                {ability !== undefined && (
+                  <ItemIcon name={ABILITY_ICONS[abilityOf(ability).kind]} />
+                )}
+                {gf && <GfThumbnail name={gf} />}
                 {item && <ItemIcon name={itemOf(item).kind} />}
                 {zone !== undefined && <ZoneThumbnail zone={zone} />}
                 <span>

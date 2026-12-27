@@ -1,10 +1,11 @@
-// Draw the 3D models with the viewer of the site: one image with the enemies, and one each with the heads of
-// the characters that give items and of the card players.
+// Draw the 3D models with the viewer of the site: one image with the enemies, one with the Guardian Forces, and one each
+// with the heads of the characters that give items and of the card players.
 // Usage: node thumbnails.mts
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { extname, join } from 'node:path';
 import { type Browser, chromium, type Page } from '@playwright/test';
+import siteGfs from '../../src/data/guardian-forces.json' with { type: 'json' };
 import { PLAYER_MODELS } from './site-cards.mts';
 import { GIVER_MODELS } from './site-items.mts';
 
@@ -171,6 +172,14 @@ try {
     Object.entries(ENEMIES).map(([name, { hasModel }]) =>
       hasModel ? { url: `/models/enemies/${name}.glb` } : null,
     ),
+  );
+  await writeSheet(
+    browser,
+    'guardian-forces.webp',
+    DRAWN,
+    siteGfs.guardianForces.map(({ models }) => ({
+      url: `/models/${models[0]}.glb`,
+    })),
   );
   for (const [name, models] of [
     ['characters.webp', GIVER_MODELS],

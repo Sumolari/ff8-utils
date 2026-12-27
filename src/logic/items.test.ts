@@ -105,7 +105,8 @@ describe('items', () => {
   });
 
   it('are available with a shop, an enemy or a gift', () => {
-    const count = (story: number) => filterItems('available', story).length;
+    const count = (story: number) =>
+      filterItems('available', itemsAt(story)).length;
     expect(count(0)).toBeLessThan(count(LAST));
     expect(itemsAt(1750).has(PHOENIX_DOWN)).toBe(true);
   });

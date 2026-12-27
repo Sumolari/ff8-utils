@@ -155,6 +155,6 @@ describe('the items', () => {
 
   it('have an ability for each refinement', () => {
     for (const { ability } of items.refinements)
-      expect(names.menuAbilities[ability]).toBeTruthy();
+      expect(names.abilities[ability]).toBeTruthy();
   });
 });

@@ -1,5 +1,11 @@
 import { batch, computed, signal } from '@preact/signals';
 import {
+  type AbilityFilter,
+  type GfFilter,
+  isAbilityAt,
+  isGfAt,
+} from '@/logic/availability';
+import {
   type CardPlayer,
   type PlayerFilter,
   playerOf,
@@ -18,12 +24,14 @@ import {
   levelsOf,
   type Situation,
 } from '@/logic/enemies';
+import type { GfName } from '@/logic/guardian-forces';
 import {
   type Gift,
   type ItemColumn,
   type ItemFilter,
   isCardLater,
   isItemLater,
+  type Refinement,
   type StorySource,
 } from '@/logic/items';
 import {
@@ -46,10 +54,11 @@ import {
 } from '@/logic/slots';
 import {
   cardsForSpell,
+  isUsefulCard,
   refinableAt,
   refinedIntoSpell,
-  SPELL_SOURCES,
   type SpellSource,
+  thingsAt,
 } from '@/logic/spell-sources';
 import { ALL_SPELLS } from '@/logic/spells';
 import {
@@ -115,6 +124,8 @@ export const enemyDetail = createDetail<EnemyName>(layout);
 export const pointDetail = createDetail<number>(layout);
 export const zoneDetail = createDetail<number>(layout);
 export const itemDetail = createDetail<number>(layout);
+export const abilityDetail = createDetail<number>(layout);
+export const gfDetail = createDetail<GfName>(layout);
 /** The number of the shop. */
 export const shopDetail = createDetail<number>(layout);
 export const cardDetail = createDetail<number>(layout);
@@ -129,6 +140,8 @@ export const mapDetail = createDetail<string>(layout);
 export const pointFilter = signal<PointFilter>('all');
 export const zoneFilter = signal<ZoneFilter>('all');
 export const itemFilter = signal<ItemFilter>('all');
+export const abilityFilter = signal<AbilityFilter>('all');
+export const gfFilter = signal<GfFilter>('all');
 export const shopFilter = signal<ShopFilter>('all');
 export const playerFilter = signal<PlayerFilter>('all');
 /** The list of cards that the user selected. Without it, the layout decides. */
@@ -144,6 +157,7 @@ export const mapLayers = signal<ReadonlySet<MapLayer>>(new Set(FIRST_LAYERS));
 export const spellSort = createSort<Stat>(BaseStat.hp);
 export const enemySort = createSort<EnemyColumn>(BaseStat.hp);
 export const itemSort = createSort<ItemColumn>('price');
+export const abilitySort = createSort<'points'>('points');
 export const settingsOpen = signal(false);
 export const storyPickerOpen = signal(false);
 /** The events with a name that the user wanted to see. */
@@ -167,6 +181,10 @@ export const sourceOpen = signal(false);
 /** The dialog with the 3D model of a card player. */
 export const modelPlayer = signal<number | null>(null);
 export const playerModelOpen = signal(false);
+
+/** The dialog with a 3D model of a Guardian Force. One of them has two models. */
+export const modelGf = signal<{ gf: GfName; model: string } | null>(null);
+export const gfModelOpen = signal(false);
 
 /** The dialog with all the cards of a player. */
 export const deckPlayer = signal<number | null>(null);
@@ -228,30 +246,34 @@ const spellsOfEnemies = computed(
 );
 const isDrawable = (spell: SpellName) =>
   spellsOfEnemies.value.has(spell) || hasDrawPoint(spell, storyPoint.value);
+const obtainableThings = computed(() =>
+  thingsAt(storyPoint.value, {
+    hasSpell: isDrawable,
+    countsCards: countsCards.value,
+  }),
+);
+export const availableItems = computed(() => obtainableThings.value.item);
 export const isRefinable = computed(() =>
-  refinableAt(storyPoint.value, isDrawable),
+  refinableAt(storyPoint.value, obtainableThings.value),
 );
 export const isSourceAvailable = (spell: SpellName, source: SpellSource) => {
   if (source === 'enemy') return spellsOfEnemies.value.has(spell);
   if (source === 'point') return hasDrawPoint(spell, storyPoint.value);
-  const list =
-    source === 'refine' ? refinedIntoSpell(spell) : cardsForSpell(spell);
-  return list.some(isRefinable.value);
+  if (source === 'refine')
+    return refinedIntoSpell(spell).some(isRefinable.value);
+  return cardsForSpell(spell).some((card) => isCardUseful(spell, card));
 };
-const obtainableSpells = computed(
-  () =>
-    new Set(
-      ALL_SPELLS.filter((spell) =>
-        SPELL_SOURCES.some(
-          (source) =>
-            (source !== 'card' || countsCards.value) &&
-            isSourceAvailable(spell, source),
-        ),
-      ),
-    ),
-);
+/** The player can also change the item of the card into the spell. */
+export const isCardUseful = (spell: SpellName, card: Refinement) =>
+  isRefinable.value(card) && isUsefulCard(spell, card, storyPoint.value);
 export const isObtainable = (spell: SpellName) =>
-  obtainableSpells.value.has(spell);
+  obtainableThings.value.spell.has(spell);
+const thingsWithCards = computed(() =>
+  thingsAt(storyPoint.value, { hasSpell: isDrawable, countsCards: true }),
+);
+/** The settings do not count the cards, and there is no other way to get the spell. */
+export const needsCards = (spell: SpellName) =>
+  !isObtainable(spell) && thingsWithCards.value.spell.has(spell);
 
 /** The enemies that come later in the story. The table shows them without names, if there are no spoilers. */
 export const futureEnemies = computed(() =>
@@ -295,11 +317,11 @@ export const revealZone = (id: number) => {
   revealedZones.value = new Set([...revealedZones.value, id]);
 };
 export type SecretKind =
-  'item' | 'shop' | 'gift' | 'character' | 'card' | 'player';
+  'item' | 'shop' | 'gift' | 'character' | 'card' | 'player' | 'gf';
 const keyOf = (kind: SecretKind, id: string | number) => `${kind}-${id}`;
 export const isSecretKey = (value: unknown): value is string =>
   typeof value === 'string' &&
-  /^(item|shop|gift|character|card|player)-/.test(value);
+  /^(item|shop|gift|character|card|player|gf)-/.test(value);
 const isSecret = (kind: SecretKind, id: string | number) =>
   !showSpoilers.value && !revealedNames.value.has(keyOf(kind, id));
 const isLater = (periods: Period[]) =>
@@ -307,6 +329,10 @@ const isLater = (periods: Period[]) =>
 
 export const isItemHidden = (id: number) =>
   isSecret('item', id) && isItemLater(id, storyPoint.value);
+export const isGfHidden = (name: GfName) =>
+  isSecret('gf', name) && !isGfAt(name, storyPoint.value);
+export const isAbilityAvailable = (id: number) =>
+  isAbilityAt(id, storyPoint.value);
 export const isCardHidden = (id: number) =>
   isSecret('card', id) && isCardLater(id, storyPoint.value);
 export const isCharacterHidden = (name: Character) =>
@@ -410,9 +436,12 @@ export const closeTemporary = () =>
     shopDetail.open.value = false;
     cardDetail.open.value = false;
     playerDetail.open.value = false;
+    abilityDetail.open.value = false;
+    gfDetail.open.value = false;
     sourceOpen.value = false;
     deckOpen.value = false;
     playerModelOpen.value = false;
+    gfModelOpen.value = false;
     viewerOpen.value = false;
     settingsOpen.value = false;
     storyPickerOpen.value = false;
@@ -449,6 +478,12 @@ export const openPlayerModel = (player: number) =>
   batch(() => {
     modelPlayer.value = player;
     playerModelOpen.value = true;
+  });
+
+export const openGfModel = (gf: GfName, model: string) =>
+  batch(() => {
+    modelGf.value = { gf, model };
+    gfModelOpen.value = true;
   });
 
 export const openViewer = (next: Viewer) =>

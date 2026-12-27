@@ -7,17 +7,16 @@ import {
   ITEM_FILTERS,
   ITEM_SOURCES,
   type Item,
-  itemsAt,
   itemValue,
   sourcesOf,
 } from '@/logic/items';
 import {
+  availableItems,
   isItemHidden,
   itemDetail,
   itemFilter,
   itemSort,
   layout,
-  storyPoint,
 } from '@/state/store';
 import { FilterTabs } from './filter-tabs';
 import { HoverTip } from './hover-tip';
@@ -40,7 +39,7 @@ export function ItemListPage() {
           filters={ITEM_FILTERS}
           selected={itemFilter}
           names={itemTexts.filters}
-          countOf={(filter) => filterItems(filter, storyPoint.value).length}
+          countOf={(filter) => filterItems(filter, availableItems.value).length}
         />
         <ItemTable />
       </Window>
@@ -59,8 +58,8 @@ function ItemTable() {
   const ref = useRevealLocked<number, HTMLTableElement>(itemDetail);
   const filter = itemFilter.value;
   const sorted = itemSort.sorted.value;
-  const items = filterItems(filter, storyPoint.value);
-  const available = itemsAt(storyPoint.value);
+  const available = availableItems.value;
+  const items = filterItems(filter, available);
   const groups = sorted
     ? [
         {

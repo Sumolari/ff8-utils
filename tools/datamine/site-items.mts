@@ -166,7 +166,7 @@ export function siteItems() {
     items: {
       items: ITEM_IDS.map(siteItem),
       refinements: refinements.map(({ ability, from, to }) => ({
-        ability: englishNames.menuAbilities.indexOf(ability),
+        ability: englishNames.abilities.indexOf(ability),
         from: { ...from, id: idOf(from) },
         to: { ...to, id: idOf(to) },
       })),
@@ -192,9 +192,6 @@ export function itemNames(language: 'en' | 'es') {
       ]),
     ),
     weapons: isEnglish ? englishNames.weapons : spanishNames.weapons,
-    menuAbilities: isEnglish
-      ? englishNames.menuAbilities
-      : spanishNames.menuAbilities,
     shops: Object.fromEntries(
       SHOPS.map(({ id, name, column, note }) => [
         id,

@@ -3,9 +3,11 @@ import type { Messages } from '@/i18n/messages';
 import type { Language, Page } from '@/i18n/routes';
 import { connectBrowser } from '@/state/browser';
 import {
+  abilityDetail,
   cancelMove,
   cardDetail,
   enemyDetail,
+  gfDetail,
   itemDetail,
   mapDetail,
   openSearch,
@@ -15,6 +17,8 @@ import {
   spellDetail,
   zoneDetail,
 } from '@/state/store';
+import { AbilityListPage } from './ability-list-page';
+import { AbilityDetails } from './ability-panel';
 import { AboutPage } from './about-page';
 import styles from './app.module.css';
 import { ArenaPage } from './arena-page';
@@ -28,6 +32,9 @@ import { EnemyListPage } from './enemy-list-page';
 import { EnemyModelDialog } from './enemy-model';
 import { EnemyDetails } from './enemy-panel';
 import { GameRulesPage } from './game-rules-page';
+import { GfListPage } from './gf-list-page';
+import { GfModelDialog } from './gf-model';
+import { GfDetails } from './gf-panel';
 import { ItemListPage } from './item-list-page';
 import { ItemDetails } from './item-panel';
 import { MapEntryDetails, MapPage } from './map-page';
@@ -61,6 +68,8 @@ const CONTENT = {
   enemyList: EnemyListPage,
   itemList: ItemListPage,
   shopMatrix: ShopMatrixPage,
+  abilityList: AbilityListPage,
+  gfList: GfListPage,
   map: MapPage,
   zoneList: ZoneListPage,
   shopList: ShopListPage,
@@ -137,6 +146,13 @@ export function App({ language, page: firstPage, messages }: Props) {
       <DetailSheet detail={playerDetail} title={messages.playerTexts.player}>
         {(player) => <PlayerDetails key={player} number={player} />}
       </DetailSheet>
+      <DetailSheet detail={abilityDetail} title={messages.gfTexts.ability}>
+        {(ability) => <AbilityDetails key={ability} id={ability} />}
+      </DetailSheet>
+      <DetailSheet detail={gfDetail} title={messages.gfTexts.gf}>
+        {(gf) => <GfDetails key={gf} name={gf} />}
+      </DetailSheet>
+      <GfModelDialog />
       <DeckDialog />
       <PlayerModelDialog />
       <SourceDialog />

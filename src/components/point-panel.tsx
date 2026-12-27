@@ -9,6 +9,7 @@ import {
   stateOfPoint,
   visibilityOf,
 } from '@/logic/draw-points';
+import { MOVE_FIND } from '@/logic/guardian-forces';
 import { MAP_TILES } from '@/logic/world-map';
 import { areaOfPoint } from '@/logic/zones';
 import {
@@ -18,6 +19,7 @@ import {
   pointDetail,
   storyPoint,
 } from '@/state/store';
+import { AbilityLink } from './ability-name';
 import detailStyles from './detail-panel.module.css';
 import { StoryPeriods } from './enemy-story';
 import { usePointName } from './marks';
@@ -26,6 +28,7 @@ import { HintIcon, PanelGroup } from './panel-group';
 import { AreaLabel, PlaceLabel, PlaceLink, ZoneThumbnail } from './place-name';
 import styles from './place-panel.module.css';
 import { EnlargeButton, HiddenPicture, PlacePicture } from './place-picture';
+import { RichText } from './rich-text';
 import { SmallMap } from './world-map';
 
 /** The details of the draw point that the user points at or touches. */
@@ -179,37 +182,47 @@ function PointPicture({ point }: { point: DrawPoint }) {
 }
 
 function Facts({ point }: { point: DrawPoint }) {
-  const { zoneTexts } = useMessages();
+  const { itemTexts, zoneTexts } = useMessages();
   const visibility = visibilityOf(point);
   const { name, hint } = zoneTexts.visibilities[visibility];
   const amountHint = point.tile
     ? zoneTexts.amountHint
     : `${zoneTexts.amountHint} ${zoneTexts.halfHint}`;
   return (
-    <dl class={styles.facts}>
-      <div>
-        <dt>{zoneTexts.visibility}</dt>
-        <dd>
-          <i class={styles.icon} data-icon={visibility} />
-          {name}
-          {visibility !== 'visible' && <HintIcon title={name} text={hint} />}
-        </dd>
-      </div>
-      <div>
-        <dt>{zoneTexts.amount}</dt>
-        <dd>
-          {amountOf(point)}
-          <HintIcon title={zoneTexts.amount} text={amountHint} />
-        </dd>
-      </div>
-      <div>
-        <dt>{zoneTexts.refill}</dt>
-        <dd>
-          {point.refills && <i class={styles.icon} data-icon="refill" />}
-          {point.refills ? zoneTexts.yes : zoneTexts.once}
-        </dd>
-      </div>
-    </dl>
+    <>
+      <dl class={styles.facts}>
+        <div>
+          <dt>{zoneTexts.visibility}</dt>
+          <dd>
+            <i class={styles.icon} data-icon={visibility} />
+            {name}
+            {visibility !== 'visible' && <HintIcon title={name} text={hint} />}
+          </dd>
+        </div>
+        <div>
+          <dt>{zoneTexts.amount}</dt>
+          <dd>
+            {amountOf(point)}
+            <HintIcon title={zoneTexts.amount} text={amountHint} />
+          </dd>
+        </div>
+        <div>
+          <dt>{zoneTexts.refill}</dt>
+          <dd>
+            {point.refills && <i class={styles.icon} data-icon="refill" />}
+            {point.refills ? zoneTexts.yes : zoneTexts.once}
+          </dd>
+        </div>
+      </dl>
+      {visibility === 'hidden' && (
+        <p>
+          <RichText
+            text={itemTexts.ability}
+            values={{ ability: <AbilityLink id={MOVE_FIND} /> }}
+          />
+        </p>
+      )}
+    </>
   );
 }
 

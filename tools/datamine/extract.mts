@@ -13,6 +13,15 @@ import { Disc, unlzs } from './disc.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
+import {
+  abilities,
+  abilityTexts,
+  doomtrainCall,
+  firstAffinity,
+  guardianForces,
+  guardianForceTexts,
+  spellAffinity,
+} from './guardian-forces.mts';
 import { cardBack, cardPictures, pngImage, portraits } from './images.mts';
 import { modelFile, readModel, textureImage } from './models.mts';
 import { randomBattleStory, usesGardenBattles } from './random-battles.mts';
@@ -34,6 +43,7 @@ import {
   type StoryRange,
 } from './story.mts';
 import storyNames from './story-names.json' with { type: 'json' };
+import { readSummon, SUMMONS } from './summons.mts';
 import {
   battleFiles,
   CARD_COUNT,
@@ -233,6 +243,8 @@ export function extract(source: string): Record<string, object> {
   const executable = disc.executable();
   const kernel = disc.rootFile(ROOT_FILE.kernel);
   const names = kernelNames(kernel);
+  const nameTexts = disc.rootFile(ROOT_FILE.names);
+  const newGame = disc.rootFile(ROOT_FILE.newGame);
   const menuCode = disc.rootFile(ROOT_FILE.menuCode);
   const { stock, price } = shops(menuCode);
   const uses = itemUses(disc.rootFile(ROOT_FILE.placeTexts));
@@ -278,12 +290,19 @@ export function extract(source: string): Record<string, object> {
   return {
     names: {
       ...names,
-      ...itemTexts(kernel, disc.rootFile(ROOT_FILE.names)),
+      ...itemTexts(kernel, nameTexts),
+      ...abilityTexts(kernel, nameTexts),
+      ...guardianForceTexts(kernel, nameTexts, newGame),
       cards: cardNames(executable),
-      places: placeNames(
-        disc.rootFile(ROOT_FILE.placeTexts),
-        disc.rootFile(ROOT_FILE.names),
-      ),
+      places: placeNames(disc.rootFile(ROOT_FILE.placeTexts), nameTexts),
+    },
+    abilities: abilities(kernel),
+    'guardian-forces': {
+      guardianForces: guardianForces(kernel, newGame),
+      spells: spellAffinity(kernel),
+      characters: firstAffinity(newGame),
+      doomtrain: doomtrainCall(disc.rootFile(ROOT_FILE.itemCode)),
+      names: events.names,
     },
     refinements,
     items: names.items.map((_, id) => ({ ...price(id), ...uses[id] })),
@@ -352,6 +371,12 @@ export function extract(source: string): Record<string, object> {
     }),
     timeline: analysis.timeline,
     ...modelFiles(monsterFiles),
+    ...Object.fromEntries(
+      Object.entries(SUMMONS).map(([name, summon]) => [
+        `guardian-forces/${name}.glb`,
+        modelFile(readSummon(disc, summon)),
+      ]),
+    ),
     ...portraits(disc),
     ...Object.fromEntries(
       [...models].map(([name, model]) => [`characters/${name}.glb`, model]),

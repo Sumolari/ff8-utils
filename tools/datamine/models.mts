@@ -12,8 +12,8 @@ const NEUTRAL_SCALE = 1024;
 const TURN = 4096;
 export const FRAMES_PER_SECOND = 15;
 
-const TEXTURE_SIZE = 128;
-const PALETTE_COLORS = 256;
+export const TEXTURE_SIZE = 128;
+export const PALETTE_COLORS = 256;
 const FIRST_PALETTE_ROW = 224;
 const SEE_THROUGH = 0xfe00;
 
@@ -43,6 +43,12 @@ export interface Triangle {
   corners: [Corner, Corner, Corner];
   texture: number;
   isSeeThrough: boolean;
+}
+
+/** A triangle with the place of its palette and of its texture in the video memory, as the game writes them. */
+export interface PlacedTriangle extends Triangle {
+  palette: number;
+  page: number;
 }
 
 interface Vertex {
@@ -217,7 +223,7 @@ export function idleAnimation(data: Buffer): number {
 
 export function readGeometry(data: Buffer) {
   const vertices: Vertex[] = [];
-  const triangles: Triangle[] = [];
+  const triangles: PlacedTriangle[] = [];
   for (const object of range(data.readUInt32LE(0), (i) => 4 + 4 * i)) {
     let at = data.readUInt32LE(object);
     const firstVertex = vertices.length;
@@ -249,6 +255,8 @@ export function readGeometry(data: Buffer) {
       triangles.push({
         corners,
         texture: (data.readUInt16LE(at + 10) >> 6) - FIRST_PALETTE_ROW,
+        palette: data.readUInt16LE(at + 10),
+        page: data.readUInt16LE(at + 14),
         isSeeThrough: (data.readUInt16LE(at + 14) & SEE_THROUGH) !== 0,
       });
     for (let i = 0; i < triangleCount; i++, at += 16) {

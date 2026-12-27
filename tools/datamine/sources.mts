@@ -36,6 +36,7 @@ const EVENTS = {
   shops: { opcode: OPEN_SHOP, operands: ['shop'] },
   items: { opcode: GIVE_ITEM, operands: ['amount', 'item'] },
   cards: { opcode: GIVE_CARD, operands: ['card'] },
+  names: { opcode: 0x129, operands: ['name'] },
   cardMoves: { opcode: 0x15e, operands: ['deck', 'card'] },
   spells: { opcode: 0x161, operands: ['character', 'spell', 'amount'] },
   drawPoints: { opcode: 0x137, operands: ['drawPoint'] },

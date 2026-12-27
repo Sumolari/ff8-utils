@@ -11,6 +11,7 @@ import {
   levelRanges,
   relativeValue,
 } from '@/logic/enemies';
+import type { GfName } from '@/logic/guardian-forces';
 import { type Effect, isSpell } from '@/logic/spells';
 import type { Element } from '@/models/element';
 import { BaseStat, ElementalStat, type Stat, StatusStat } from '@/models/stat';
@@ -22,6 +23,7 @@ import {
   isEnemyHidden,
   layout,
 } from '@/state/store';
+import { GfLink } from './ability-name';
 import { Bar } from './bar';
 import { CardPicture } from './card-picture';
 import styles from './detail-panel.module.css';
@@ -55,7 +57,7 @@ export function EnemyPanel() {
 export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
   const { language, messages } = usePage();
   const { formatNumber } = useFormats();
-  const { guardianForces, script, spells, stats, ui } = messages;
+  const { script, spells, stats, ui } = messages;
   const data = ENEMIES[enemy];
   const levels = enemyLevels(enemy);
   const allLevels = enemyLevelsForAnyParty(enemy);
@@ -71,7 +73,7 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
         {spells[name]}
       </a>
     ) : (
-      ((guardianForces as Record<string, string>)[name] ?? name)
+      <GfLink name={name as GfName} />
     );
   const nameOfItem = ([item, smallest, largest]: [number, number, number]) => {
     const amount = smallest === largest ? smallest : `${smallest}–${largest}`;

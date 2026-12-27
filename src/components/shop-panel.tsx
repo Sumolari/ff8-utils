@@ -2,6 +2,7 @@ import { useSignalEffect } from '@preact/signals';
 import { useRef } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
+import { FAMILIAR } from '@/logic/guardian-forces';
 import { itemOf, WEAPONS } from '@/logic/items';
 import { type Shop, shopOf, stateOfShop, stockOf } from '@/logic/shops';
 import type { Character } from '@/logic/story';
@@ -16,6 +17,7 @@ import {
   shopDetail,
   storyPoint,
 } from '@/state/store';
+import { AbilityLink } from './ability-name';
 import detailStyles from './detail-panel.module.css';
 import { StoryPeriods } from './enemy-story';
 import { ItemIcon } from './item-icon';
@@ -171,8 +173,8 @@ function Stock({ shop }: { shop: Shop }) {
                     <span>
                       <ItemLink id={item} />
                       {isRare && (
-                        <span class={styles.tag} title={shopTexts.withFamiliar}>
-                          {shopTexts.familiar}
+                        <span class={styles.tag}>
+                          <AbilityLink id={FAMILIAR} />
                         </span>
                       )}
                     </span>

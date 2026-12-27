@@ -1,0 +1,9 @@
+/* The use has a long text. The page can load the general styles after these. */
+.facts.facts {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 24px;
+}
+
+.facts.facts dd > :last-child {
+  margin-left: 0;
+}

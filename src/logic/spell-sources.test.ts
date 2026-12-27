@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
+import type { SpellName } from '@/models/spell';
 import { itemsAt, REFINEMENTS } from './items';
 import {
   cardsForSpell,
   refinableAt,
   refinedIntoSpell,
   sourcesOfSpell,
+  thingsAt,
 } from './spell-sources';
 import { ALL_SPELLS } from './spells';
+import { LAST_POINT } from './story';
+
+const PULSE_AMMO = 108;
+const DARK_MATTER = 141;
 
 describe('the sources of a spell', () => {
   it('include the items and the spells that change into it', () => {
@@ -37,15 +43,40 @@ describe('the sources of a spell', () => {
       expect(sourcesOfSpell(spell), spell).not.toEqual([]);
   });
 
-  it('are available only if the player can get the first thing', () => {
-    const isRefinable = refinableAt(0, () => false);
-    const items = itemsAt(0);
-    for (const entry of refinedIntoSpell('ultima'))
-      expect(isRefinable(entry)).toBe(items.has(entry.from.id as number));
-    const [fromSpell] = refinedIntoSpell('fira').filter(
-      ({ from }) => from.type === 'spell',
+  const isRefinable = (story: number, hasSpells = false, countsCards = true) =>
+    refinableAt(
+      story,
+      thingsAt(story, { hasSpell: () => hasSpells, countsCards }),
     );
-    expect(isRefinable(fromSpell)).toBe(false);
-    expect(refinableAt(0, () => true)(fromSpell)).toBe(true);
+  const from = (spell: SpellName, id: number | string) => {
+    const entry = refinedIntoSpell(spell).find((other) => other.from.id === id);
+    if (!entry) throw new Error(`${id} does not change into ${spell}`);
+    return entry;
+  };
+
+  it('need the ability and the first thing', () => {
+    for (const entry of refinedIntoSpell('ultima'))
+      expect(isRefinable(0, true)(entry)).toBe(false);
+    const [fromSpell] = refinedIntoSpell('fira').filter(
+      (entry) => entry.from.type === 'spell',
+    );
+    expect(isRefinable(LAST_POINT, true)(fromSpell)).toBe(true);
+    expect(isRefinable(0, false)(fromSpell)).toBe(false);
+  });
+
+  it('count the items that come from other refinements', () => {
+    const items = itemsAt(LAST_POINT);
+    for (const item of [PULSE_AMMO, DARK_MATTER]) {
+      expect(items.has(item)).toBe(false);
+      expect(isRefinable(LAST_POINT)(from('ultima', item))).toBe(true);
+    }
+  });
+
+  it('do not count the items that need cards, if the user does not count them', () => {
+    const items = (countsCards: boolean) =>
+      thingsAt(LAST_POINT, { hasSpell: () => false, countsCards }).item;
+    const [all, own] = [items(true), items(false)];
+    expect([...own].every((item) => all.has(item))).toBe(true);
+    expect(own.size).toBeLessThan(all.size);
   });
 });

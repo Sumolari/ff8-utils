@@ -123,3 +123,21 @@
 .icon[data-icon="card"] {
   --image: url("./icons/source-card.svg");
 }
+
+.icon[data-icon="junction"] {
+  --image: url("./icons/ability-junction.svg");
+
+  color: #a6e3ff;
+}
+
+.icon[data-icon="character"] {
+  --image: url("./icons/ability-character.svg");
+
+  color: #7ee0a0;
+}
+
+.icon[data-icon="party"] {
+  --image: url("./icons/ability-party.svg");
+
+  color: #ffd27a;
+}

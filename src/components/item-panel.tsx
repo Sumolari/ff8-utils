@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { fill, rangeText } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
+import { FAMILIAR, gfsWithItem, taughtBy } from '@/logic/guardian-forces';
 import {
   type EnemySource,
   enemiesWith,
@@ -20,6 +21,7 @@ import {
 import { type Shop, shopsOfItem, stateOfShop, stockEntry } from '@/logic/shops';
 import { type DiscNumber, discsOf } from '@/logic/story';
 import {
+  isAbilityAvailable,
   isCardHidden,
   isCharacterHidden,
   isEnemyHidden,
@@ -33,6 +35,7 @@ import {
   revealShop,
   storyPoint,
 } from '@/state/store';
+import { AbilityLink, GfLink, useChangeText } from './ability-name';
 import detailStyles from './detail-panel.module.css';
 import { EnemyLinks } from './enemy-link';
 import { StoryPeriods } from './enemy-story';
@@ -44,6 +47,7 @@ import { useFormats, useMessages, usePage } from './messages-context';
 import { PlaceLabel, PlaceLink, ZoneThumbnail } from './place-name';
 import placeStyles from './place-panel.module.css';
 import { Portrait } from './portrait';
+import { RichText } from './rich-text';
 import { Secret } from './secret';
 import { SourceTimeline } from './source-timeline';
 import { SourceTitle } from './source-title';
@@ -121,30 +125,56 @@ export function ItemDetails({ id }: { id: number }) {
 }
 
 function Facts({ id }: { id: number }) {
-  const { itemTexts } = useMessages();
+  const { gfTexts, itemTexts } = useMessages();
+  const changeText = useChangeText();
   const { formatNumber } = useFormats();
   const item = itemOf(id);
   const gil = (value: number) =>
     fill(itemTexts.gil, { amount: formatNumber(value) });
   const places = placesOfUse(item).map((place) => itemTexts.places[place]);
-  const facts = [
+  const ability = taughtBy(id);
+  const gfs = gfsWithItem(id);
+  const facts: [string, ComponentChildren][] = [
     [
       itemTexts.price,
       shopsOfItem(id).length ? gil(item.price) : itemTexts.notSold,
     ],
     [itemTexts.sellPrice, gil(item.sellPrice)],
     [itemTexts.user, itemTexts.users[item.kind]],
-    ...(places.length ? [[itemTexts.usedIn, places.join(', ')]] : []),
+    ...(places.length
+      ? [[itemTexts.usedIn, places.join(', ')] as [string, string]]
+      : []),
   ];
   return (
-    <dl class={`${placeStyles.facts} ${styles.facts}`}>
-      {facts.map(([name, value]) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <dl class={`${placeStyles.facts} ${styles.facts}`}>
+        {facts.map(([name, value]) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {ability !== undefined && (
+        <p>
+          <RichText
+            text={gfTexts.teaches}
+            values={{ ability: <AbilityLink id={ability} /> }}
+          />
+        </p>
+      )}
+      {gfs.length > 0 && (
+        <p>
+          <RichText
+            text={gfs.length > 1 ? gfTexts.givesAll : gfTexts.gives}
+            values={{
+              gf: <GfLink name={gfs[0].gf.id} />,
+              change: changeText(gfs[0].change),
+            }}
+          />
+        </p>
+      )}
+    </>
   );
 }
 
@@ -248,7 +278,12 @@ export function ShopEntry({ shop, isRare, isInZone }: ShopProps) {
               ].join(' · ')}
         </small>
         {isRare && (
-          <small title={shopTexts.withFamiliar}>{shopTexts.onlyFamiliar}</small>
+          <small>
+            <RichText
+              text={shopTexts.onlyWith}
+              values={{ ability: <AbilityLink id={FAMILIAR} /> }}
+            />
+          </small>
         )}
       </div>
     </li>
@@ -413,8 +448,15 @@ export function Refinements({
   );
 }
 
-export function RefinementList({ list }: { list: Refinement[] }) {
-  const { itemTexts, menuAbilities } = useMessages();
+export function RefinementList({
+  list,
+  hasAbility = true,
+}: {
+  list: Refinement[];
+  /** Without it, the ability of all the entries is already known. */
+  hasAbility?: boolean;
+}) {
+  const { itemTexts, zoneTexts } = useMessages();
   const inOrder = hiddenLast(
     list,
     ({ from, to }) => isThingHidden(from) || isThingHidden(to),
@@ -428,9 +470,15 @@ export function RefinementList({ list }: { list: Refinement[] }) {
             <span class="visually-hidden">{itemTexts.into}</span>
           </span>
           <Thing thing={to} />
-          <small>
-            {fill(itemTexts.ability, { ability: menuAbilities[ability] })}
-          </small>
+          {hasAbility && (
+            <small>
+              <RichText
+                text={itemTexts.ability}
+                values={{ ability: <AbilityLink id={ability} /> }}
+              />
+              {!isAbilityAvailable(ability) && ` · ${zoneTexts.states.later}`}
+            </small>
+          )}
         </li>
       ))}
     </ul>

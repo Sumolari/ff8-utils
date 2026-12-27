@@ -51,6 +51,16 @@
       "status": 308
     },
     {
+      "from": "/en/guardian-forces",
+      "to": "/en/guardian-forces/list",
+      "status": 308
+    },
+    {
+      "from": "/es/guardianes-de-la-fuerza",
+      "to": "/es/guardianes-de-la-fuerza/lista",
+      "status": 308
+    },
+    {
       "from": "/en/world",
       "to": "/en/world/map",
       "status": 308

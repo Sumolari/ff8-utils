@@ -66,6 +66,19 @@ describe('list of items', () => {
     expect(row('Ribbon')).toHaveAttribute('data-dim');
   });
 
+  it('counts the items that come only from refinements', async () => {
+    const row = () => screen.getByText('Dark Matter').closest('tr');
+    open('', { story: 0 });
+    const { unmount } = renderPage('itemList');
+    expect(row()).toHaveAttribute('data-dim');
+    unmount();
+    open('', { story: 4000 });
+    const { user } = renderPage('itemList');
+    expect(row()).not.toHaveAttribute('data-dim');
+    await user.click(button(/^Available/));
+    expect(row()).toBeInTheDocument();
+  });
+
   it('shows the details of the item in the address', () => {
     open('#item-7');
     renderPage('itemList');

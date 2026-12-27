@@ -4,6 +4,7 @@ import { isBoardRule, parseBoard } from '@/logic/arena';
 import { isPlayer } from '@/logic/card-players';
 import { isCard, isCardView } from '@/logic/cards';
 import { isEnemy } from '@/logic/enemies';
+import { isAbility, isGf } from '@/logic/guardian-forces';
 import { isItem, isPeriodEnd, isWeapon } from '@/logic/items';
 import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
@@ -14,11 +15,15 @@ import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
 import {
+  abilityDetail,
+  abilityFilter,
   cardDetail,
   countsCards,
   enemyDetail,
   enemyOfHash,
   fighters,
+  gfDetail,
+  gfFilter,
   held,
   hiddenSpells,
   isSecretKey,
@@ -192,7 +197,7 @@ const readEntry = (name: string, page: Page) => {
 
 const readNumber = (name: string, page: Page) => {
   const [, kind, digits] =
-    /^(item|shop|weapon|card|player)-(\d+)$/.exec(name) ?? [];
+    /^(item|shop|weapon|card|player|ability)-(\d+)$/.exec(name) ?? [];
   const number = Number(digits);
   if (page === 'itemList' && kind === 'item' && isItem(number)) {
     itemFilter.value = 'all';
@@ -203,6 +208,10 @@ const readNumber = (name: string, page: Page) => {
   if (page === 'playerList' && kind === 'player' && isPlayer(number)) {
     playerFilter.value = 'all';
     playerDetail.lock(number);
+  }
+  if (page === 'abilityList' && kind === 'ability' && isAbility(number)) {
+    abilityFilter.value = 'all';
+    abilityDetail.lock(number);
   }
   if (page !== 'shopList') return;
   if (kind === 'shop' && isShop(number)) {
@@ -220,7 +229,8 @@ const readNumber = (name: string, page: Page) => {
 /**
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
  * an enemy to show (enemies list), a draw point or a zone (their lists and the map), an item (items list),
- * a shop or a weapon (shops list), a card (cards list), or a card player (players list).
+ * a shop or a weapon (shops list), a card (cards list), a card player (players list), an ability or a
+ * Guardian Force (their lists).
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
@@ -233,6 +243,10 @@ export const readHash = (hash: string, page: Page) => {
   if (page === 'enemyList') {
     const enemy = enemyOfHash(name);
     if (enemy) enemyDetail.lock(enemy);
+  }
+  if (page === 'gfList' && isGf(name)) {
+    gfFilter.value = 'all';
+    gfDetail.lock(name);
   }
   readEntry(name, page);
   readNumber(name, page);

@@ -1,4 +1,5 @@
 import type { SpellName } from '@/models/spell';
+import { isAbilityAt } from './availability';
 import { cardsAt } from './cards';
 import { pointsOfSpell } from './draw-points';
 import { ALL_ENEMIES, ENEMIES } from './enemies';
@@ -54,15 +55,49 @@ const SOURCES = new Map(
 );
 export const sourcesOfSpell = (spell: SpellName) => SOURCES.get(spell) ?? [];
 
-/** Return a test: the player can get the first thing of a refinement, without other refinements. */
-export const refinableAt = (
+/** If the player has the ability that changes the item of a card into the spell. */
+export const isUsefulCard = (
+  spell: SpellName,
+  { to }: Refinement,
   story: number,
-  hasSpell: (spell: SpellName) => boolean,
-) => {
-  const items = itemsAt(story);
-  const cards = cardsAt(story);
-  return ({ from }: Refinement) => {
-    if (from.type === 'spell') return hasSpell(from.id);
-    return (from.type === 'item' ? items : cards).has(from.id);
+) =>
+  refinedIntoSpell(spell).some(
+    ({ ability, from }) =>
+      from.type === 'item' && from.id === to.id && isAbilityAt(ability, story),
+  );
+
+interface Options {
+  /** If the player can draw the spell. */
+  hasSpell: (spell: SpellName) => boolean;
+  /** If the refinement of cards counts. The player can have the cards without it. */
+  countsCards: boolean;
+}
+type Things = Record<Refinement['from']['type'], Set<string | number>>;
+
+/** All the things that the player can get, also with several refinements one after the other. */
+export const thingsAt = (
+  story: number,
+  { hasSpell, countsCards }: Options,
+): Things => {
+  const things: Things = {
+    item: new Set(itemsAt(story)),
+    card: new Set(cardsAt(story)),
+    spell: new Set(ALL_SPELLS.filter(hasSpell)),
   };
+  let left = REFINEMENTS.filter(
+    ({ ability, from }) =>
+      isAbilityAt(ability, story) && (countsCards || from.type !== 'card'),
+  );
+  while (true) {
+    const ready = left.filter(({ from }) => things[from.type].has(from.id));
+    if (!ready.length) return things;
+    for (const { to } of ready) things[to.type].add(to.id);
+    left = left.filter((entry) => !ready.includes(entry));
+  }
 };
+
+/** Return a test: the player can do a refinement. */
+export const refinableAt =
+  (story: number, things: Things) =>
+  ({ ability, from }: Refinement) =>
+    isAbilityAt(ability, story) && things[from.type].has(from.id);

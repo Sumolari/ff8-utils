@@ -11,6 +11,8 @@ export default defineConfig({
     globalSetup: ['integrations/duel-wasm.ts'],
     setupFiles: ['src/test/setup.ts'],
     restoreMocks: true,
+    // The coverage makes the match solver much slower, above all on the computers of the CI.
+    testTimeout: 30_000,
     coverage: {
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**'],

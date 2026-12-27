@@ -373,10 +373,11 @@ test('the table of all junctions has the look of the table of the builder, and t
             const { y, width, height } = cell.getBoundingClientRect();
             // The names have a different width, and the last column can have a space for the scroll bar.
             const hasSameWidth = cell.matches('td') && index < all.length - 1;
-            const box = [y, height, ...(hasSameWidth ? [width] : [])].map(
-              Math.round,
-            );
-            return [spell, color, backgroundColor, fontSize, ...box].join();
+            const box = [y, height].map(Math.round);
+            return {
+              look: [spell, color, backgroundColor, fontSize, ...box].join(),
+              width: hasSameWidth ? width : null,
+            };
           },
         );
       }),
@@ -387,7 +388,17 @@ test('the table of all junctions has the look of the table of the builder, and t
   const builder = await looks();
   await page.goto(PATHS.en.spellList);
   await page.getByRole('button', { name: 'HP', exact: true }).click();
-  expect(await looks()).toEqual(builder);
+  // The browser divides the free space of each table, so the widths have small differences.
+  const expected = builder.map((cells) =>
+    cells.map(
+      (cell) =>
+        cell && {
+          ...cell,
+          width: cell.width && expect.closeTo(cell.width, 0),
+        },
+    ),
+  );
+  expect(await looks()).toEqual(expected);
   const bars = page.locator('tbody td > :last-child:not(:first-child)');
   await expect(bars.first()).toBeHidden();
   await expect(bars.filter({ visible: true })).toHaveCount(0);

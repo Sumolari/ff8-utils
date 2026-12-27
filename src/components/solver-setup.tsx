@@ -1,27 +1,21 @@
 import { OWNERS } from '@/logic/arena';
-import { PLAYERS, playerOf } from '@/logic/card-players';
-import { byArea, zoneOf } from '@/logic/zones';
-import { hasStarted, rivalPlayer, selectPlayer, starter } from '@/state/solver';
-import { isPlayerHidden } from '@/state/store';
+import { playerOf } from '@/logic/card-players';
+import {
+  hasStarted,
+  playerPickerOpen,
+  rivalPlayer,
+  starter,
+} from '@/state/solver';
 import { RulesButton } from './arena-rules';
-import { PlayerPicture } from './giver-picture';
 import { useMessages } from './messages-context';
-import { LevelBoxes, usePlayerTexts } from './player-name';
+import { PlayerSummary } from './player-picker';
 import styles from './solver-page.module.css';
 
 export function SolverSetup() {
   const { solverTexts } = useMessages();
-  const number = rivalPlayer.value;
-  const player = number === null ? null : playerOf(number);
   return (
     <div class={styles.setup}>
       <PlayerSelect />
-      {player && (
-        <div class={styles.player}>
-          <PlayerPicture player={player} isHidden={isPlayerHidden(player)} />
-          <LevelBoxes levels={player.levels} />
-        </div>
-      )}
       {/* biome-ignore lint/a11y/useSemanticElements: the group is not a part of a form. */}
       <div role="group" aria-label={solverTexts.starter} class={styles.starter}>
         {OWNERS.map((owner) => (
@@ -43,33 +37,25 @@ export function SolverSetup() {
   );
 }
 
+/** The selected player. It opens the list of players. */
 function PlayerSelect() {
-  const { areas, playerTexts, solverTexts } = useMessages();
-  const { titleOf } = usePlayerTexts();
+  const { solverTexts } = useMessages();
+  const number = rivalPlayer.value;
   return (
-    <label class={styles.select}>
-      {solverTexts.player}
-      <select
-        value={rivalPlayer.value ?? ''}
-        onChange={({ currentTarget: { value } }) =>
-          selectPlayer(value ? Number(value) : null)
-        }
+    <div class={styles.select}>
+      <span aria-hidden="true">{solverTexts.player}</span>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => {
+          playerPickerOpen.value = true;
+        }}
       >
-        <option value="">{solverTexts.anyPlayer}</option>
-        {byArea(PLAYERS, ({ zone }) => zoneOf(zone).area).map(
-          ({ area, entries }) => (
-            <optgroup key={area} label={areas[area]}>
-              {entries.map((player) => (
-                <option key={player.number} value={player.number}>
-                  {isPlayerHidden(player)
-                    ? playerTexts.hidden
-                    : titleOf(player)}
-                </option>
-              ))}
-            </optgroup>
-          ),
-        )}
-      </select>
-    </label>
+        <span class="visually-hidden">{solverTexts.player} </span>
+        <span class={styles.selected}>
+          <PlayerSummary player={number === null ? null : playerOf(number)} />
+        </span>
+      </button>
+    </div>
   );
 }

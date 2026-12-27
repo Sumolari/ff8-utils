@@ -104,7 +104,7 @@ Each enemy has five scripts: `init` (it enters the battle), `turn`, `counter` (a
 
 The card players do not have scripts, as the enemies do. All of them use the same algorithm (minimax): it tries the possible moves, looks some moves ahead and gives a score to each result. `card-players.json` selects two profiles of `card-ai.json` for each player:
 
-- `search`: how far the player looks ahead. The low 3 bits (`search & 7`) are the profile. Each profile has nine depths, and the game selects one from the number of cards that are not played. If the bit 16 is set, the player does not guess your hidden cards.
+- `search`: how far the player looks ahead. The low 3 bits (`search & 7`) are the profile. Each profile has nine depths, and the game selects one from the number of cards that are not played. If the bit 16 is set, the player sees your cards also without the rule Open. If it is not set and the rule Open is not active, the game puts five random cards in the place of yours at the start of each turn (offset 0x5ecc of the card game module). Each random card has at most the level of the real one.
 - `strategy`: the weights of the score.
 
 | Weight       | A high value makes the player...              |
@@ -112,8 +112,10 @@ The card players do not have scripts, as the enemies do. All of them use the sam
 | `tile`       | want more tiles.                              |
 | `cardPower`  | want strong cards on the board. 0 ignores it. |
 | `randomness` | make moves that are not the best.             |
-| `ownTurn`    | prefer the results of their own moves.        |
+| `ownTurn`    | make Same or Plus with their own card.        |
 | `hand`       | keep strong cards in their hand.              |
+
+The search (0x52b0 and 0x572c) and the score (0x5154) come from the code of the module. `answer` in `src/logic/solver-engine.ts` does the same. In a comparison of 4160 random positions, the code of the disc and `answer` always selected the same play. Two facts are important: the search does not see the captures of a combo, and between equal results the first play wins (first card of the hand, then the cells from the top left). `power` in `cards.json` is the strength of a card (byte 5 of its entry), which `cardPower` multiplies.
 
 `levels` in `card-players.json` has one bit for each level of cards that the player can use. The code of the card game on the disc reads only the first 7 bits, and it never selects the card 47. The players get the unique cards (levels 8 to 10) in a different way: `rareChance` is the probability, in percent.
 

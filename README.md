@@ -18,7 +18,7 @@ This website is a reference for Final Fantasy VIII. You can use it in English an
   - **Cards list**: a table or an album of all the cards, with their numbers, element and all the ways to get them. The cards that you cannot get at the story point are dim.
   - **Players**: find the card players, with their place, difficulty, cards, unique card, rules and time in the story. A dialog shows all the cards that a player can use.
   - **Rules**: an explanation of the capture, Same, Plus, Same Wall and Combo. Each rule has an example in which you drag a card to a marked cell, see the play with its movements, and restart it. A sandbox has a free board to test the rules, with the numbers that each play compares.
-  - **Match solver**: select your five cards, the player and the cards of the rival that you know. The page finds the plays that win against all the possible hands, or else the ones with the most victories. Put the plays on the board, and the solution changes with them.
+  - **Match solver**: select your five cards, the player and the cards of the rival that you know. The page finds the plays that win against all the possible hands, or else the ones with the most victories. If you select a player, it answers as in the game: with its difficulty, its preferences and its knowledge of your cards. The page then plays a match against each possible hand, and shows the margin of each percentage while it plays. WebAssembly plays the matches, and also the graphics card if the browser has WebGPU. Put the plays on the board, and the solution changes with them.
   - **Match simulator**: drag cards to the board, select the owner of each card and the active rules (Same, Plus, Same Wall and Elemental). Before you drop a card, the board shows which cards it captures, and the rule that captures each one. After the drop, the cards move as in the game. The rules and the movements follow the code of the card game on the disc.
 - **World**
   - **Map**: move and enlarge the map of the world. When you are near, the map shows the 3D model of the game. It has layers for the zones, the draw points, the entrances to places and the enemies of each region.
@@ -61,6 +61,20 @@ Before you run the browser tests for the first time, install Chromium:
 ```bash
 pnpm exec playwright install chromium-headless-shell
 ```
+
+## 🧮 Match solver
+
+The matches against a player of the game have three versions, which give the same results:
+
+| File                         | Use                                                        |
+| ---------------------------- | ---------------------------------------------------------- |
+| `src/test/reference-game.ts` | The reference for the tests. It is easy to read, but slow. |
+| `assembly/duel.ts`           | WebAssembly (AssemblyScript), for the processor.           |
+| `src/logic/duel-shader.ts`   | WebGPU (WGSL), for the graphics card.                      |
+
+If you change the rules of a match, change the three versions. The unit tests, the development server and the build compile `assembly/` to `src/logic/duel.wasm` at the start, if it changed. Git ignores this file. The unit tests compare WebAssembly with the reference, and a browser test compares the graphics card with WebAssembly.
+
+The page also compares the first matches of the graphics card with WebAssembly. If they are different, or if the graphics card is slow or fails, only the processor continues.
 
 ## 📦 Deployment
 

@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { PLAYERS, uniqueCardOf } from './card-players';
+import { type Board, EMPTY_BOARD, type Owner, playCard } from './arena';
+import { CARD_AI, PLAYERS, uniqueCardOf } from './card-players';
+import { cardOf } from './cards';
 import {
   certainCardOf,
   deckOf,
+  duelOf,
   type Match,
+  type Progress,
   runJob,
   type Solution,
   solveMatch,
 } from './solver';
+import { createEngine } from './solver-engine';
 
 const SQUALL = 109;
 const STRONG = [109, 108, 105, 102, 100];
@@ -29,6 +34,7 @@ const solve = async (match: Partial<Match>) => {
     },
     async (job) => runJob(job),
     (solution) => solutions.push(solution),
+    { most: 60 },
   );
   return solutions;
 };
@@ -104,6 +110,88 @@ describe('solveMatch', () => {
   });
 });
 
+describe('solveMatch against a player of the game', () => {
+  const duel = (profile: [number, number], ownHand: number[]) => ({
+    profiles: [profile],
+    isOpen: true,
+    ownHand,
+  });
+
+  it('gives a sequence that wins against a player with fixed answers', async () => {
+    const hand = [5, 9, 14, 20, 23];
+    const rivalHand = [12, 18, 21, 30, 33];
+    const solutions = await solve({
+      hand,
+      rivalHand,
+      duel: duel([1, 0], hand),
+    });
+    const solution = solutions.at(-1);
+    expect(solution).toMatchObject({ kind: 'sure', isDuel: true });
+    const engine = createEngine({
+      rules: { same: false, plus: false, sameWall: false, elemental: false },
+      elements: Array(9).fill(undefined),
+      hand: hand.map(cardOf),
+      rivalHand: rivalHand.map(cardOf),
+      pool: [],
+      unknown: 0,
+      board: [],
+      isUserFirst: true,
+    });
+    let board: Board = EMPTY_BOARD;
+    const steps = solution?.ways[0].steps ?? [];
+    expect(steps).toHaveLength(5);
+    const put = (id: number, cell: number, owner: Owner) => {
+      board = playCard(board, cell, { id, owner }, new Set()).board;
+    };
+    const walk = (index: number, position = engine.start): void => {
+      const step = steps[index];
+      put(hand[step.card], step.cell, 'player');
+      engine.after(step, position, (next) => {
+        if (index === 4) return;
+        const answer = engine.answer(next, {
+          depth: CARD_AI.search[1][8 - next.ply],
+          weights: CARD_AI.strategy[0],
+          random: () => 0,
+        });
+        put(rivalHand[answer.card], answer.cell, 'rival');
+        engine.after(answer, next, (after) => walk(index + 1, after));
+      });
+    };
+    walk(0);
+    const own = board.filter(({ card }) => card?.owner === 'player');
+    expect(own.length).toBeGreaterThan(5);
+  });
+
+  it('knows that the player with fixed answers always wins', async () => {
+    const hand = WEAK.slice(3);
+    const solutions = await solve({
+      hand,
+      rivalHand: STRONG.slice(3),
+      board: [0, 2, 6, 8, 4].map((cell) => ({
+        id: SQUALL,
+        isUser: false,
+        cell,
+      })),
+      isUserFirst: false,
+      duel: duel([7, 0], [...hand, SQUALL, SQUALL, SQUALL]),
+    });
+    expect(solutions.at(-1)?.kind).toMatch(/lost|impossible/);
+  });
+
+  it('gives a plan when the preferences of the player are random', async () => {
+    const strategy = CARD_AI.strategy.findIndex((entry) => entry.randomness);
+    const hand = [14, 20, 23];
+    const solutions = await solve({
+      hand,
+      rivalHand: [11, 21, 33],
+      unknown: 0,
+      board: [0, 2, 6, 8].map((cell) => ({ id: 12, isUser: cell > 4, cell })),
+      duel: duel([3, strategy], [...hand, 12, 12]),
+    });
+    expect(solutions.at(-1)?.isFinal).toBe(true);
+  });
+});
+
 describe('deckOf', () => {
   it('does not give a card of the user to the rival', () => {
     const player = PLAYERS.find(
@@ -114,4 +202,38 @@ describe('deckOf', () => {
     expect(deckOf(player, []).unique?.id).toBe(id);
     expect(deckOf(player, [id as number]).unique).toBeUndefined();
   });
+});
+
+it('gives the margin and the number of the matches', async () => {
+  const player = PLAYERS.find(
+    ({ profiles }) => CARD_AI.strategy[profiles[0][1]].randomness,
+  ) as (typeof PLAYERS)[number];
+  const hand = [14, 20];
+  const steps: Progress[] = [];
+  const solutions: Solution[] = [];
+  await solveMatch(
+    {
+      ...deckOf(player, hand),
+      duel: duelOf(player, [...hand, 12, 12, 12]),
+      rules: [],
+      elements: Array(9).fill(undefined),
+      hand,
+      rivalHand: [],
+      unknown: 2,
+      board: [0, 2, 4, 6, 8].map((cell) => ({
+        id: 12,
+        isUser: cell > 3,
+        cell,
+      })),
+      isUserFirst: false,
+    },
+    async (job) => runJob(job),
+    (solution) => solutions.push(solution),
+    { most: 100, onProgress: (progress) => steps.push(progress) },
+  );
+  const last = steps.at(-1);
+  expect(last?.done).toBeGreaterThan(0);
+  expect(last?.total).toBeGreaterThan(100);
+  expect(solutions.at(-1)?.margin).toBeGreaterThan(0);
+  expect(solutions.at(-1)?.isRough).toBeFalsy();
 });

@@ -38,6 +38,7 @@
     "@types/node": "^22.20.8",
     "@types/three": "^0.188.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "assemblyscript": "0.28.21",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.1",

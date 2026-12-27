@@ -19,6 +19,9 @@
 /.astro
 /dist
 
+# compiled from assembly/
+/src/logic/duel.wasm
+
 # misc
 .DS_Store
 *.pem

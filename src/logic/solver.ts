@@ -1,7 +1,13 @@
 import type { Element } from '@/models/element';
 import { BOARD_RULES, type BoardRule } from './arena';
-import { type CardPlayer, uniqueCardOf } from './card-players';
+import {
+  CARD_AI,
+  type CardPlayer,
+  rulesOf,
+  uniqueCardOf,
+} from './card-players';
 import { CARDS, cardOf, isUnique, levelOfCard, RANDOM_LEVELS } from './cards';
+import { gamesOf } from './duel-games';
 import {
   createEngine,
   type Engine,
@@ -10,8 +16,25 @@ import {
   type Position,
   SearchLimit,
 } from './solver-engine';
+import { createHands, type HandGroup } from './solver-hands';
 
 export const HAND_SIZE = 5;
+const CELL_COUNT = 9;
+const CARDS_IN_LEVEL = 11;
+
+/** How the selected player thinks. */
+export interface Duel {
+  profiles: CardPlayer['profiles'];
+  /** The rule Open: the player sees the real cards of the user. */
+  isOpen: boolean;
+  /** The five cards of the user at the start. */
+  ownHand: number[];
+}
+export const duelOf = (player: CardPlayer, ownHand: number[]): Duel => ({
+  profiles: player.profiles,
+  isOpen: rulesOf(player).includes('open'),
+  ownHand,
+});
 
 /** The match as the user sees it: the cards of the rival can be unknown. */
 export interface Match {
@@ -27,6 +50,8 @@ export interface Match {
   /** The levels and the unique card from which the rival takes the unknown cards. */
   levels: number[];
   unique?: { id: number; percent: number };
+  /** Without it, the rival is not a player of the game. */
+  duel?: Duel;
 }
 
 /** The cards that a player can have. Without a player, the rival can have all the cards that are not unique. */
@@ -59,12 +84,14 @@ export const randomFrom = (seed: number) => () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 2 ** 32;
 };
-type Random = () => number;
-const pick = <T>(list: readonly T[], random: Random) =>
+/** A seed for `randomFrom`. */
+export const seedFrom = (random: Random) => random() * 2 ** 32;
+export type Random = () => number;
+export const pick = <T>(list: readonly T[], random: Random) =>
   list[Math.floor(random() * list.length)];
 
 /** The game takes a random level and then a random card of that level, without repeated cards. */
-const dealRival = (match: Match, random: Random) => {
+export const dealRival = (match: Match, random: Random) => {
   const { levels, rivalHand, unique, unknown } = match;
   const cards = deckCards({ ...match, unique: undefined });
   const byLevel = levels.map((level) =>
@@ -80,7 +107,7 @@ const dealRival = (match: Match, random: Random) => {
   return [...rivalHand, ...dealt];
 };
 
-const engineOf = (match: Match, rivalHand?: number[]): Engine => {
+export const engineOf = (match: Match, rivalHand?: number[]): Engine => {
   const input: EngineMatch = {
     rules: Object.fromEntries(
       BOARD_RULES.map((rule) => [rule, match.rules.includes(rule)]),
@@ -99,12 +126,29 @@ const engineOf = (match: Match, rivalHand?: number[]): Engine => {
       card: cardOf(id),
     })),
     isUserFirst: match.isUserFirst,
+    seen: match.duel && CARDS,
   };
   return createEngine(input);
 };
 
 export type Job = { match: Match } & (
   | { kind: 'hand'; seed: number; moves: Move[] | null }
+  | {
+      kind: 'duel';
+      seed: number;
+      moves: Move[] | null;
+      times: number;
+      isDeep: boolean;
+    }
+  | {
+      kind: 'race';
+      move: Move | null;
+      group: number;
+      from: number;
+      count: number;
+      /** The job is for the graphics card. */
+      isLarge?: boolean;
+    }
   | { kind: 'proof'; move: Move | null; limit: number }
   | { kind: 'luck'; seed: number; moves: Move[] | null; times: number }
   | { kind: 'plan'; seed: number; move: Move; isLucky: boolean }
@@ -114,12 +158,32 @@ export type Job = { match: Match } & (
 export interface PlanStep extends Move {
   share: number;
 }
+/** The results of some matches. The hands do not all have the same probability. */
+export interface Tally {
+  games: number;
+  wins: number;
+  weight: number;
+  squares: number;
+  /** How many matches the next small job must have. */
+  wanted: number;
+}
+export const EMPTY_TALLY: Tally = {
+  games: 0,
+  wins: 0,
+  weight: 0,
+  squares: 0,
+  wanted: 1,
+};
+
 export interface JobResults {
   /** For each play, does it win against one possible hand? */
   hand: boolean[];
   /** Null: the search did not end. */
   proof: boolean | null;
   luck: number[];
+  /** For each play, the share of the matches that the user wins against the selected player. */
+  duel: number[];
+  race: Tally;
   plan: PlanStep[];
   possible: boolean;
 }
@@ -147,15 +211,116 @@ const isLucky = (
   return engine.after(move, position, (next) => isLucky(engine, next, random));
 };
 
+/** The time of a job of the race in milliseconds. */
+const JOB_TIME = 120;
+const MOST_IN_JOB = 400;
+
+type Profile = Duel['profiles'][number];
+const SEES_CARDS = 16;
+/** The plays of the user that a simulated match examines in each turn. */
+const MOVES_IN_DUEL = 4;
+const seesCards = ({ isOpen }: Duel, [search]: Profile) =>
+  isOpen || (search & SEES_CARDS) > 0;
+
+/** The game never has another answer to the same position. */
+export const isPredictable = ({ duel, unknown }: Match) =>
+  duel !== undefined &&
+  unknown === 0 &&
+  duel.profiles.length === 1 &&
+  seesCards(duel, duel.profiles[0]) &&
+  CARD_AI.strategy[duel.profiles[0][1]].randomness === 0;
+
+/**
+ * If the player does not see the cards of the user, the game gives it five random cards in their
+ * place. Each one has at most the level of the real one.
+ */
+const guessOf = (hand: readonly number[], random: Random) =>
+  hand.map((id) => {
+    const levels = Math.floor(id / CARDS_IN_LEVEL) + 1;
+    const level = Math.floor(random() * levels);
+    return level * CARDS_IN_LEVEL + Math.floor(random() * CARDS_IN_LEVEL);
+  });
+
+/** Plays against a player of the game, which answers as the code of the game does. */
+export const createDuel = (
+  engine: Engine,
+  duel: Duel,
+  random: Random,
+  isExhaustive: boolean,
+) => {
+  const profile = pick(duel.profiles, random);
+  const [search, strategy] = profile;
+  const depths = CARD_AI.search[search & 7];
+  const weights = CARD_AI.strategy[strategy];
+  const isSeen = seesCards(duel, profile);
+
+  const answer = (position: Position) =>
+    engine.answer(position, {
+      depth: depths[CELL_COUNT - position.ply - 1],
+      weights,
+      guess: isSeen ? undefined : guessOf(duel.ownHand, random),
+      random,
+    });
+  /** The share of the matches that the user wins from a turn of the rival. */
+  const afterAnswer = (
+    position: Position,
+    times: number,
+    isDeep: boolean,
+  ): number => {
+    if (position.ply === CELL_COUNT) return engine.isWonBy(position) ? 1 : 0;
+    let total = 0;
+    for (let time = 0; time < times; time++)
+      total += engine.after(answer(position), position, (next) =>
+        shareAt(next, times, isDeep),
+      );
+    return total / times;
+  };
+  /** The same from a turn of the user, who then makes the best play. */
+  const shareAt = (
+    position: Position,
+    times: number,
+    isDeep: boolean,
+  ): number => {
+    if (engine.isWin(position)) return 1;
+    if (!isDeep || position.ply >= CELL_COUNT - 1) return 0;
+    let moves = engine.movesAt(position);
+    if (!isExhaustive && moves.length > MOVES_IN_DUEL)
+      moves = moves
+        .map((move) => ({
+          move,
+          share: engine.after(move, position, (next) =>
+            afterAnswer(next, 1, false),
+          ),
+        }))
+        .toSorted((a, b) => b.share - a.share)
+        .slice(0, MOVES_IN_DUEL)
+        .map(({ move }) => move);
+    let best = 0;
+    for (const move of moves) {
+      const share = engine.after(move, position, (next) =>
+        afterAnswer(next, times, isDeep),
+      );
+      best = Math.max(best, share);
+      if (best === 1) break;
+    }
+    return best;
+  };
+  return { answer, afterAnswer, shareAt };
+};
+
+const HANDS_IN_DUEL_PLAN = 6;
+const ANSWERS_IN_DUEL_PLAN = 2;
 const HANDS_IN_PLAN = 12;
 const ANSWERS_IN_PLAN = 10;
 const LINES_IN_PLAN = 72;
+const LINES_IN_DUEL_PLAN = 12;
 
-interface Line {
+export interface Line {
   engine: Engine;
+  duel?: ReturnType<typeof createDuel>;
   path: Move[];
 }
-const atEnd = <T>(
+export const atEnd = <T>(
   { engine, path }: Line,
   run: (position: Position) => T,
 ): T => {
@@ -176,12 +341,19 @@ const planFrom = (
   random: Random,
   isLuckNecessary: boolean,
 ): PlanStep[] => {
-  const count = match.unknown ? HANDS_IN_PLAN : 1;
-  let lines: Line[] = Array.from({ length: count }, () => ({
-    engine: engineOf(match, dealRival(match, random)),
-    path: [first],
-  }));
-  if (!isLuckNecessary) {
+  const isFixed = isPredictable(match);
+  const hands = match.duel ? HANDS_IN_DUEL_PLAN : HANDS_IN_PLAN;
+  const count = match.unknown || (match.duel && !isFixed) ? hands : 1;
+  let lines: Line[] = Array.from({ length: count }, () => {
+    const engine = engineOf(match, dealRival(match, random));
+    const duel = match.duel && createDuel(engine, match.duel, random, isFixed);
+    return { engine, duel, path: [first] };
+  });
+  const isOpenLine = ({ duel, engine }: Line, position: Position) =>
+    duel ? duel.shareAt(position, 1, true) > 0 : engine.isWin(position);
+  const isGoodPlay = ({ duel, engine }: Line, position: Position) =>
+    duel ? duel.afterAnswer(position, 1, true) > 0 : engine.isWin(position);
+  if (!isLuckNecessary && !match.duel) {
     const won = lines.filter((line) => atEnd(line, line.engine.isWin));
     if (won.length) lines = won;
   }
@@ -190,6 +362,15 @@ const planFrom = (
   while (steps.length < left && lines.length) {
     const answered = lines.flatMap((line) =>
       atEnd(line, (position) => {
+        const { duel } = line;
+        if (duel)
+          return Array.from(
+            { length: isFixed ? 1 : ANSWERS_IN_DUEL_PLAN },
+            (): Line => ({
+              ...line,
+              path: [...line.path, duel.answer(position)],
+            }),
+          );
         const moves = line.engine.movesAt(position);
         const answers = Math.min(
           moves.length,
@@ -204,24 +385,34 @@ const planFrom = (
           .map((move): Line => ({ ...line, path: [...line.path, move] }));
       }),
     );
-    const winning = answered.filter((line) => atEnd(line, line.engine.isWin));
+    const winning = answered.filter((line) =>
+      atEnd(line, (position) => isOpenLine(line, position)),
+    );
     const open = winning.length ? winning : answered;
-    while (open.length > LINES_IN_PLAN)
+    const most = match.duel ? LINES_IN_DUEL_PLAN : LINES_IN_PLAN;
+    while (open.length > most)
       open.splice(Math.floor(random() * open.length), 1);
     const found = new Map<string, { move: Move; lines: Line[] }>();
-    for (const line of open)
-      atEnd(line, (position) => {
-        for (const move of line.engine.movesAt(position)) {
-          const isGood =
-            !winning.length ||
-            line.engine.after(move, position, line.engine.isWin);
-          if (!isGood) continue;
-          const key = `${move.card} ${move.cell}`;
-          const entry = found.get(key) ?? { move, lines: [] };
-          entry.lines.push({ ...line, path: [...line.path, move] });
-          found.set(key, entry);
-        }
-      });
+    const find = (isAny: boolean) => {
+      for (const line of open)
+        atEnd(line, (position) => {
+          for (const move of line.engine.movesAt(position)) {
+            const isGood =
+              isAny ||
+              line.engine.after(move, position, (next) =>
+                isGoodPlay(line, next),
+              );
+            if (!isGood) continue;
+            const key = `${move.card} ${move.cell}`;
+            const entry = found.get(key) ?? { move, lines: [] };
+            entry.lines.push({ ...line, path: [...line.path, move] });
+            found.set(key, entry);
+          }
+        });
+    };
+    find(!winning.length);
+    // A player with random preferences can answer differently the second time.
+    if (!found.size) find(true);
     const best = [...found.values()].reduce((a, b) =>
       b.lines.length > a.lines.length ? b : a,
     );
@@ -231,6 +422,14 @@ const planFrom = (
   return steps;
 };
 
+const isWinnable = (match: Match, move: Move | null, hand: number[]) => {
+  const engine = engineOf(match, hand);
+  return afterMoves(engine, move && [move], engine.isWin)[0];
+};
+
+/** The numbers of the match against the hand with this index. */
+export const randomOfGame = (index: number) => randomFrom(index * 7919 + 1);
+
 const RUN: {
   [Kind in Job['kind']]: (
     job: Extract<Job, { kind: Kind }>,
@@ -239,6 +438,40 @@ const RUN: {
   hand: ({ match, moves, seed }) => {
     const engine = engineOf(match, dealRival(match, randomFrom(seed)));
     return afterMoves(engine, moves, engine.isWin);
+  },
+  duel: ({ isDeep, match, moves, seed, times }) => {
+    const random = randomFrom(seed);
+    const engine = engineOf(match, dealRival(match, random));
+    const duel = createDuel(
+      engine,
+      match.duel as Duel,
+      random,
+      isPredictable(match),
+    );
+    return afterMoves(engine, moves, (position) =>
+      duel.afterAnswer(position, times, isDeep),
+    );
+  },
+  race: ({ count, from, group, match, move }) => {
+    const start = performance.now();
+    const tally: Tally = { ...EMPTY_TALLY };
+    const handAt = createHands(match)[group].at;
+    const games = match.duel && gamesOf(match, match.duel);
+    games?.setFirst(move);
+    for (let index = from; index < from + count; index++) {
+      const random = randomOfGame(index);
+      const { hand, weight } = handAt(index, random);
+      const isWon = games
+        ? games.play(hand, seedFrom(random))
+        : isWinnable(match, move, hand);
+      tally.games++;
+      tally.weight += weight;
+      tally.squares += weight ** 2;
+      if (isWon) tally.wins += weight;
+    }
+    const speed = tally.games / (performance.now() - start);
+    tally.wanted = Math.min(MOST_IN_JOB, Math.round(JOB_TIME * speed));
+    return tally;
   },
   proof: ({ limit, match, move }) => {
     const engine = engineOf(match);
@@ -280,6 +513,8 @@ export type JobRunner = <J extends Job>(
 ) => Promise<JobResults[J['kind']]>;
 
 export interface Way {
+  /** With a confidence of 95 %, the real share is not farther than this from `share`. */
+  margin?: number;
   move: Move;
   /** The share of the matches that the user wins. */
   share: number;
@@ -290,37 +525,98 @@ export interface Solution {
    * - `sure`: the user wins against all the hands and all the answers.
    * - `chance`: the user wins against a part of the hands, also if the rival makes no mistakes.
    * - `mistake`: the user wins only if the rival makes a mistake.
+   * - `lost`: the selected player wins against all the sequences of plays.
    * - `impossible`: no sequence of plays gives the victory.
    */
-  kind: 'sure' | 'chance' | 'mistake' | 'impossible';
+  kind: 'sure' | 'chance' | 'mistake' | 'lost' | 'impossible';
   /** The best ways first. It is empty if the rival plays now. */
   ways: Way[];
   /** The share of the best way, or of the match if the rival plays now. */
   share: number;
-  /** How many possible hands of the rival the solver tried. */
+  /** How many hands of the rival the solver tried with the best play. */
   hands: number;
+  margin?: number;
   isFinal: boolean;
+  /** The rival is a player of the game, and it answers as in the game. */
+  isDuel?: boolean;
+  /** The first plays that the solver found. Their shares are too high, because the user sees the hidden cards. */
+  isRough?: boolean;
+  /** The solver looks for a play that always wins. */
+  isChecking?: boolean;
 }
 
 const ROUNDS = [
   { hands: 6, kept: 20 },
   { hands: 12, kept: 12 },
   { hands: 24, kept: 6 },
-  { hands: 60, kept: 3 },
 ];
 /** After this number of lost hands, the solver looks for the mistakes of the rival. */
 const HANDS_WITHOUT_VICTORY = 40;
+const DUEL_ROUNDS = [
+  { hands: 6, kept: 14, isDeep: false },
+  { hands: 12, kept: 3, isDeep: true },
+];
 const WAYS = 3;
+/** The jobs of the race at the same time. */
+const LANES = 24;
+/** The graphics card is quick only with many matches together. */
+const LARGE_LANES = 48;
+const LARGE_JOB = 512;
+const MOST_IN_LARGE_JOB = 4096;
+const SHOW_TIME = 400;
+const FIRST_GAMES = 12;
+const FAVORITE_GAMES = 48;
+/** The standard deviations of the 95 % margin, and the ones to stop a play. */
+const CONFIDENCE = 1.96;
+const CLEAR_DIFFERENCE = 3.5;
+const LEAST_MARGIN = 0.005;
+
+const estimate = (
+  groups: (Tally & HandGroup)[],
+  isExact: boolean,
+): { share: number; variance: number; margin: number } => {
+  let share = 0;
+  let variance = 0;
+  for (const group of groups) {
+    const { games, probability, size, squares, weight, wins } = group;
+    const own = weight ? wins / weight : 0.5;
+    const count = squares ? weight ** 2 / squares : 0;
+    // The four more matches keep a margin when all the results are the same.
+    const safe = (own * count + 2) / (count + 4);
+    const left = isExact ? Math.max(0, 1 - games / size) : 1;
+    share += probability * own;
+    variance += (probability ** 2 * safe * (1 - safe) * left) / (count + 4);
+  }
+  return { share, variance, margin: CONFIDENCE * Math.sqrt(variance) };
+};
 const LUCK_HANDS = 12;
 const LUCK_TIMES = 12;
+/** The proofs are slow, so they leave the other workers to the race. */
+const PROOF_LANES = 2;
 const PROOF_LIMITS = [300_000, 6_000_000];
 const POSSIBLE_LIMIT = 3_000_000;
+
+export interface Progress {
+  /** The matches of the plays that left the race count as done. */
+  done: number;
+  played: number;
+  /** The matches of all the first plays against all the hands. */
+  total: number;
+}
+interface Options {
+  onProgress?: (progress: Progress) => void;
+  /** The most matches of the race. Without it, the race ends after all the hands. */
+  most?: number;
+  /** A graphics card plays a part of the matches. */
+  hasLargeJobs?: () => boolean;
+}
 
 /** Finds the best plays. It gives each better solution to `onSolution`, because the last one can be slow. */
 export const solveMatch = async (
   match: Match,
   run: JobRunner,
   onSolution: (solution: Solution) => void,
+  { hasLargeJobs, most = Number.POSITIVE_INFINITY, onProgress }: Options = {},
 ) => {
   const engine = engineOf(match, dealRival(match, randomFrom(1)));
   const isUserTurn = engine.isUserTurn(engine.start);
@@ -336,9 +632,17 @@ export const solveMatch = async (
   const shareOf = ({ wins, hands }: Entry) => (hands ? wins / hands : 0);
   const movesOf = (list: Entry[]) =>
     isUserTurn ? list.map(({ move }) => move as Move) : null;
+  /** The best plays, before their next plays are ready. */
+  const firstPlays = (list: Entry[]): Way[] =>
+    list.slice(0, WAYS).flatMap((entry) => {
+      const { move } = entry;
+      const share = shareOf(entry);
+      return move && share
+        ? [{ move, share, steps: [{ ...move, share: 1 }] }]
+        : [];
+    });
   let seed = 1;
   let hands = 0;
-
   const plan = async (list: Entry[], shareIn: (entry: Entry) => number) => {
     const ways = list.filter((entry) => entry.move && shareIn(entry) > 0);
     return Promise.all(
@@ -363,6 +667,300 @@ export const solveMatch = async (
     isFinal: true,
   });
 
+  /** Only a play that never lost can win against all the hands. */
+  const prove = async () => {
+    let open = entries
+      .filter((entry) => entry.hands && entry.wins === entry.hands)
+      .toSorted((a, b) => b.hands - a.hands);
+    for (const limit of PROOF_LIMITS) {
+      const waiting = [...open];
+      const unproved: Entry[] = [];
+      let winner: Entry | null = null;
+      const lane = async () => {
+        for (;;) {
+          const entry = winner ? undefined : waiting.shift();
+          if (!entry) return;
+          const { move } = entry;
+          const isProved = await run({ kind: 'proof', match, move, limit });
+          if (isProved) winner ??= entry;
+          if (isProved === null) unproved.push(entry);
+        }
+      };
+      await Promise.all(Array.from({ length: PROOF_LANES }, lane));
+      if (winner) return winner;
+      open = unproved;
+    }
+    return null;
+  };
+
+  const showRough = (list: Entry[]) =>
+    onSolution({
+      kind: 'chance',
+      ways: firstPlays(list),
+      share: shareOf(list[0]),
+      hands,
+      isFinal: false,
+      isDuel: match.duel !== undefined,
+      isRough: true,
+    });
+
+  /**
+   * Plays matches against all the possible hands. A play leaves the race when it is clearly worse
+   * than the best one. At the same time, looks for a play that always wins.
+   */
+  const race = async (favorites: Entry[]) => {
+    const groups = createHands(match);
+    const isDuel = match.duel !== undefined;
+    const runners = [
+      ...favorites,
+      ...entries.filter((entry) => !favorites.includes(entry)),
+    ].map((entry, place) => ({
+      entry,
+      isFavorite: place < favorites.length,
+      isOut: false,
+      steps: undefined as PlanStep[] | undefined,
+      isPlanned: false,
+      groups: groups.map(() => ({ ...EMPTY_TALLY, sent: 0 })),
+    }));
+    type Runner = (typeof runners)[number];
+    const count = (runner: Runner, key: 'sent' | 'games') =>
+      runner.groups.reduce((sum, group) => sum + group[key], 0);
+    const resultOf = (runner: Runner) =>
+      estimate(
+        runner.groups.map((tally, index) => ({ ...groups[index], ...tally })),
+        !isDuel,
+      );
+    const population = groups.reduce((sum, { size }) => sum + size, 0);
+    /** A match against a player of the game has luck, so few hands need more than one match each. */
+    const targetOf = (runner: Runner) => {
+      if (!isDuel) return population;
+      const { variance } = resultOf(runner);
+      const games = count(runner, 'games');
+      const enough = (games * variance) / (LEAST_MARGIN / CONFIDENCE) ** 2;
+      return Math.max(population, Math.ceil(enough));
+    };
+    const isDone = (runner: Runner) =>
+      runner.isOut || count(runner, 'sent') >= targetOf(runner);
+    const boundsOf = (runner: Runner) => {
+      const { share, variance } = resultOf(runner);
+      const margin = CLEAR_DIFFERENCE * Math.sqrt(variance);
+      return { low: share - margin, high: share + margin };
+    };
+    const ranking = (least: number) =>
+      runners
+        .filter((runner) => count(runner, 'games') >= least)
+        .map((runner) => ({ runner, ...resultOf(runner) }))
+        .toSorted((a, b) => b.share - b.margin - (a.share - a.margin));
+
+    let games = 0;
+    let sent = 0;
+    let wanted = 1;
+    let isChecking = true;
+    let winner: Entry | null = null;
+    let shownAt = Number.NEGATIVE_INFINITY;
+
+    const show = (isFinal: boolean) => {
+      const tried = ranking(FAVORITE_GAMES);
+      const best = (
+        tried.length >= favorites.length ? tried : ranking(FIRST_GAMES)
+      ).slice(0, WAYS);
+      if (!best.length) return;
+      shownAt = performance.now();
+      for (const { runner } of best) {
+        const { move, wins } = runner.entry;
+        if (!move || runner.isPlanned) continue;
+        runner.isPlanned = true;
+        run({ kind: 'plan', match, move, seed: 1, isLucky: wins === 0 }).then(
+          (steps) => {
+            runner.steps = steps;
+          },
+          () => {},
+        );
+      }
+      onSolution({
+        kind: 'chance',
+        ways: best.flatMap(({ margin, runner, share }) => {
+          const { move } = runner.entry;
+          const steps = runner.steps ?? (move && [{ ...move, share: 1 }]);
+          return move && steps ? [{ move, share, margin, steps }] : [];
+        }),
+        share: best[0].share,
+        margin: best[0].margin,
+        hands: count(best[0].runner, 'games'),
+        isFinal,
+        isDuel,
+        isChecking,
+      });
+    };
+
+    const nextRunner = () => {
+      if (sent >= most) return undefined;
+      const open = runners.filter((runner) => !isDone(runner));
+      const isNew = (runner: Runner) =>
+        runner.isFavorite && count(runner, 'sent') < FAVORITE_GAMES;
+      const isUnknown = (runner: Runner) => count(runner, 'sent') < FIRST_GAMES;
+      const first = open.filter(open.some(isNew) ? isNew : isUnknown);
+      if (first.length)
+        return first.toSorted((a, b) => count(a, 'sent') - count(b, 'sent'))[0];
+      // The play with the highest possible share is the one that can change the result.
+      const hopeOf = (runner: Runner) => {
+        const { share, variance } = resultOf(runner);
+        const left = count(runner, 'games') / count(runner, 'sent');
+        return share + CLEAR_DIFFERENCE * Math.sqrt(variance * left);
+      };
+      return open
+        .map((runner) => ({ runner, hope: hopeOf(runner) }))
+        .toSorted((a, b) => b.hope - a.hope)[0]?.runner;
+    };
+    /** The group of hands with the fewest matches, in proportion to its probability. */
+    const nextGroup = (runner: Runner) => {
+      const list = groups.map((group, index) => ({
+        ...group,
+        index,
+        tally: runner.groups[index],
+      }));
+      const open = list.filter(({ size, tally }) => tally.sent < size);
+      return (open.length ? open : list).toSorted(
+        (a, b) => a.tally.sent / a.probability - b.tally.sent / b.probability,
+      )[0];
+    };
+    const drop = () => {
+      const tried = runners.filter(
+        (runner) => !runner.isOut && count(runner, 'games') >= FIRST_GAMES,
+      );
+      const bounds = tried.map(boundsOf);
+      const best = Math.max(...bounds.map(({ low }) => low));
+      // The play with the best lower limit always stays.
+      for (const [index, runner] of tried.entries())
+        if (
+          bounds[index].low < best &&
+          bounds[index].high < best + LEAST_MARGIN
+        )
+          runner.isOut = true;
+    };
+
+    const lane = async (isLarge: boolean) => {
+      for (;;) {
+        const runner = winner ? undefined : nextRunner();
+        if (!runner) return;
+        const { index, size, tally } = nextGroup(runner);
+        const inGroup = size - (tally.sent % size);
+        // Small jobs at first, so that all the plays get some matches quickly.
+        const limit = isLarge
+          ? Math.min(
+              MOST_IN_LARGE_JOB,
+              Math.max(LARGE_JOB, count(runner, 'sent')),
+            )
+          : Math.min(wanted, Math.max(4, count(runner, 'sent')));
+        const jobSize = Math.max(1, Math.min(inGroup, most - sent, limit));
+        const from = tally.sent;
+        tally.sent += jobSize;
+        sent += jobSize;
+        const { move } = runner.entry;
+        const result = await run({
+          kind: 'race',
+          match,
+          move,
+          group: index,
+          from,
+          count: jobSize,
+          isLarge,
+        });
+        if (winner) return;
+        for (const key of ['games', 'wins', 'weight', 'squares'] as const)
+          tally[key] += result[key];
+        games += result.games;
+        if (!isLarge) wanted = result.wanted;
+        if (performance.now() - shownAt < SHOW_TIME) continue;
+        drop();
+        show(false);
+        onProgress?.({
+          played: games,
+          done: runners.reduce(
+            (sum, other) =>
+              sum + (other.isOut ? targetOf(other) : count(other, 'games')),
+            0,
+          ),
+          total: runners.reduce((sum, other) => sum + targetOf(other), 0),
+        });
+      }
+    };
+    const check = async () => {
+      winner = isKnown ? null : await prove();
+      isChecking = false;
+      if (winner) onSolution(await sure(winner));
+    };
+    const largeLanes = isDuel && hasLargeJobs?.() ? LARGE_LANES : 0;
+    await Promise.all([
+      check(),
+      ...Array.from({ length: LANES }, () => lane(false)),
+      ...Array.from({ length: largeLanes }, () => lane(true)),
+    ]);
+    if (!winner) show(true);
+  };
+
+  /** Against a player of the game. Returns false if the user never wins. */
+  const solveDuel = async () => {
+    if (isPredictable(match)) {
+      const shares = await Promise.all(
+        entries.map(async (entry) => {
+          const [share] = await run({
+            kind: 'duel',
+            match,
+            seed: 1,
+            moves: movesOf([entry]),
+            times: 1,
+            isDeep: true,
+          });
+          return share;
+        }),
+      );
+      const winner = entries[shares.indexOf(1)];
+      onSolution(
+        winner
+          ? { ...(await sure(winner)), isDuel: true }
+          : {
+              kind: 'lost',
+              ways: [],
+              share: 0,
+              hands,
+              isFinal: true,
+              isDuel: true,
+            },
+      );
+      return true;
+    }
+    let kept = entries;
+    for (const { hands: count, isDeep, kept: most } of DUEL_ROUNDS) {
+      const results = await Promise.all(
+        Array.from({ length: count }, () =>
+          run({
+            kind: 'duel',
+            match,
+            seed: seed++,
+            moves: movesOf(kept),
+            times: 2,
+            isDeep,
+          }),
+        ),
+      );
+      for (const entry of entries) {
+        entry.hands = 0;
+        entry.wins = 0;
+      }
+      for (const shares of results)
+        for (const [place, entry] of kept.entries()) {
+          entry.hands++;
+          entry.wins += shares[place];
+        }
+      kept = kept.toSorted((a, b) => shareOf(b) - shareOf(a)).slice(0, most);
+      if (shareOf(kept[0])) showRough(kept);
+    }
+    if (!shareOf(kept[0])) return false;
+    await race(kept);
+    return true;
+  };
+
   if (isKnown) {
     // One job for each play: the first play that wins is enough.
     const winner = await new Promise<Entry | null>((resolve, reject) => {
@@ -378,7 +976,10 @@ export const solveMatch = async (
     });
     hands = 1;
     if (winner) return onSolution(await sure(winner));
-  } else {
+  }
+  if (match.duel) {
+    if (await solveDuel()) return;
+  } else if (!isKnown) {
     let kept = entries;
     for (const round of ROUNDS) {
       const results = await Promise.all(
@@ -399,44 +1000,9 @@ export const solveMatch = async (
         if (hands < HANDS_WITHOUT_VICTORY) continue;
         break;
       }
-      onSolution({
-        kind: 'chance',
-        ways: kept.slice(0, WAYS).flatMap(({ move, ...entry }) => {
-          const share = entry.wins / entry.hands;
-          return move && share
-            ? { move, share, steps: [{ ...move, share: 1 }] }
-            : [];
-        }),
-        share: shareOf(kept[0]),
-        hands,
-        isFinal: false,
-      });
+      showRough(kept);
     }
-    if (shareOf(kept[0])) {
-      const chance: Solution = {
-        kind: 'chance',
-        ways: await plan(kept.slice(0, WAYS), shareOf),
-        share: shareOf(kept[0]),
-        hands,
-        isFinal: false,
-      };
-      onSolution(chance);
-      // Only a play that never lost can win against all the hands.
-      let open = entries
-        .filter((entry) => entry.wins === entry.hands)
-        .toSorted((a, b) => b.hands - a.hands);
-      for (const limit of PROOF_LIMITS) {
-        const results = await Promise.all(
-          open.map((entry) =>
-            run({ kind: 'proof', match, move: entry.move, limit }),
-          ),
-        );
-        const winner = open[results.indexOf(true)];
-        if (winner) return onSolution(await sure(winner));
-        open = open.filter((_, index) => results[index] === null);
-      }
-      return onSolution({ ...chance, isFinal: true });
-    }
+    if (shareOf(kept[0])) return race(kept.slice(0, WAYS));
   }
 
   const count = isKnown ? 1 : LUCK_HANDS;

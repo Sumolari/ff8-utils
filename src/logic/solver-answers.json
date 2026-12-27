@@ -1,0 +1,991 @@
+[
+  {
+    "rules": ["plus"],
+    "elements": [
+      "fire",
+      null,
+      "holy",
+      "holy",
+      null,
+      null,
+      "holy",
+      "holy",
+      "water"
+    ],
+    "hand": [8, 74],
+    "rivalHand": [4, 65, 98],
+    "board": [
+      {
+        "id": 37,
+        "isUser": true,
+        "cell": 7
+      },
+      {
+        "id": 24,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 3,
+        "isUser": true,
+        "cell": 6
+      },
+      {
+        "id": 69,
+        "isUser": true,
+        "cell": 3
+      },
+      {
+        "id": 38,
+        "isUser": false,
+        "cell": 8
+      }
+    ],
+    "isUserFirst": true,
+    "search": 6,
+    "strategy": 2,
+    "guess": [31, 8, 60, 52, 1],
+    "answer": {
+      "card": 2,
+      "cell": 4
+    }
+  },
+  {
+    "rules": ["same", "sameWall", "elemental"],
+    "elements": [null, null, null, null, null, "poison", null, null, null],
+    "hand": [93, 11, 2],
+    "rivalHand": [52, 47, 18],
+    "board": [
+      {
+        "id": 9,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 61,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 23,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 10,
+        "isUser": false,
+        "cell": 3
+      }
+    ],
+    "isUserFirst": false,
+    "search": 2,
+    "strategy": 1,
+    "guess": [8, 40, 51, 42, 38],
+    "answer": {
+      "card": 0,
+      "cell": 4
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall"],
+    "elements": ["wind", null, null, "thunder", null, "fire", null, null, null],
+    "hand": [56, 22],
+    "rivalHand": [47, 31],
+    "board": [
+      {
+        "id": 40,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 51,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 14,
+        "isUser": true,
+        "cell": 4
+      },
+      {
+        "id": 73,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 53,
+        "isUser": false,
+        "cell": 8
+      },
+      {
+        "id": 4,
+        "isUser": false,
+        "cell": 3
+      }
+    ],
+    "isUserFirst": false,
+    "search": 6,
+    "strategy": 1,
+    "guess": [16, 13, 39, 98, 101],
+    "answer": {
+      "card": 0,
+      "cell": 5
+    }
+  },
+  {
+    "rules": ["same", "sameWall", "elemental"],
+    "elements": [null, null, null, "earth", null, null, null, null, null],
+    "hand": [40, 16, 33],
+    "rivalHand": [6, 45, 15, 41],
+    "board": [
+      {
+        "id": 37,
+        "isUser": true,
+        "cell": 4
+      },
+      {
+        "id": 27,
+        "isUser": true,
+        "cell": 5
+      },
+      {
+        "id": 64,
+        "isUser": false,
+        "cell": 0
+      }
+    ],
+    "isUserFirst": true,
+    "search": 6,
+    "strategy": 4,
+    "guess": [69, 10, 2, 24, 99],
+    "answer": {
+      "card": 0,
+      "cell": 1
+    }
+  },
+  {
+    "rules": ["plus", "sameWall", "elemental"],
+    "elements": [null, null, "holy", null, null, null, "thunder", null, "holy"],
+    "hand": [40, 95, 36],
+    "rivalHand": [33, 20, 41, 23],
+    "board": [
+      {
+        "id": 104,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 37,
+        "isUser": true,
+        "cell": 3
+      },
+      {
+        "id": 13,
+        "isUser": true,
+        "cell": 1
+      }
+    ],
+    "isUserFirst": true,
+    "search": 3,
+    "strategy": 2,
+    "answer": {
+      "card": 1,
+      "cell": 2
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall"],
+    "elements": [
+      "wind",
+      "earth",
+      "fire",
+      "thunder",
+      null,
+      null,
+      "ice",
+      null,
+      null
+    ],
+    "hand": [6, 16],
+    "rivalHand": [7, 40],
+    "board": [
+      {
+        "id": 75,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 47,
+        "isUser": false,
+        "cell": 5
+      },
+      {
+        "id": 12,
+        "isUser": true,
+        "cell": 4
+      },
+      {
+        "id": 59,
+        "isUser": false,
+        "cell": 0
+      },
+      {
+        "id": 4,
+        "isUser": true,
+        "cell": 8
+      },
+      {
+        "id": 13,
+        "isUser": true,
+        "cell": 3
+      }
+    ],
+    "isUserFirst": false,
+    "search": 3,
+    "strategy": 2,
+    "guess": [44, 28, 0, 20, 49],
+    "answer": {
+      "card": 1,
+      "cell": 7
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall"],
+    "elements": [
+      null,
+      null,
+      "holy",
+      "earth",
+      null,
+      "earth",
+      null,
+      null,
+      "earth"
+    ],
+    "hand": [66, 36],
+    "rivalHand": [71, 10],
+    "board": [
+      {
+        "id": 95,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 14,
+        "isUser": true,
+        "cell": 4
+      },
+      {
+        "id": 23,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 1,
+        "isUser": true,
+        "cell": 8
+      },
+      {
+        "id": 26,
+        "isUser": false,
+        "cell": 2
+      },
+      {
+        "id": 42,
+        "isUser": true,
+        "cell": 7
+      }
+    ],
+    "isUserFirst": false,
+    "search": 7,
+    "strategy": 2,
+    "guess": [27, 0, 47, 42, 11],
+    "answer": {
+      "card": 1,
+      "cell": 5
+    }
+  },
+  {
+    "rules": ["plus", "sameWall", "elemental"],
+    "elements": [null, null, null, null, null, null, "fire", null, "water"],
+    "hand": [5, 55],
+    "rivalHand": [51, 55],
+    "board": [
+      {
+        "id": 81,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 49,
+        "isUser": false,
+        "cell": 3
+      },
+      {
+        "id": 71,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 59,
+        "isUser": false,
+        "cell": 7
+      },
+      {
+        "id": 58,
+        "isUser": true,
+        "cell": 6
+      },
+      {
+        "id": 56,
+        "isUser": true,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": false,
+    "search": 5,
+    "strategy": 1,
+    "answer": {
+      "card": 0,
+      "cell": 0
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall", "elemental"],
+    "elements": [
+      null,
+      null,
+      null,
+      "holy",
+      "wind",
+      "water",
+      null,
+      "ice",
+      "earth"
+    ],
+    "hand": [38, 56, 7],
+    "rivalHand": [28, 76, 29],
+    "board": [
+      {
+        "id": 41,
+        "isUser": false,
+        "cell": 2
+      },
+      {
+        "id": 24,
+        "isUser": false,
+        "cell": 3
+      },
+      {
+        "id": 35,
+        "isUser": false,
+        "cell": 5
+      },
+      {
+        "id": 23,
+        "isUser": false,
+        "cell": 1
+      }
+    ],
+    "isUserFirst": false,
+    "search": 4,
+    "strategy": 2,
+    "guess": [5, 36, 68, 62, 64],
+    "answer": {
+      "card": 0,
+      "cell": 4
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall", "elemental"],
+    "elements": [
+      null,
+      "fire",
+      null,
+      null,
+      "fire",
+      null,
+      null,
+      "poison",
+      "earth"
+    ],
+    "hand": [8, 18],
+    "rivalHand": [73, 25],
+    "board": [
+      {
+        "id": 76,
+        "isUser": false,
+        "cell": 0
+      },
+      {
+        "id": 17,
+        "isUser": true,
+        "cell": 3
+      },
+      {
+        "id": 33,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 38,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 48,
+        "isUser": true,
+        "cell": 8
+      },
+      {
+        "id": 89,
+        "isUser": true,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": false,
+    "search": 5,
+    "strategy": 1,
+    "guess": [12, 60, 20, 34, 42],
+    "answer": {
+      "card": 0,
+      "cell": 5
+    }
+  },
+  {
+    "rules": ["sameWall", "elemental"],
+    "elements": [null, null, null, null, "ice", null, null, "holy", "earth"],
+    "hand": [21, 39, 72],
+    "rivalHand": [48, 71, 26, 49],
+    "board": [
+      {
+        "id": 22,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 20,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 38,
+        "isUser": false,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": true,
+    "search": 6,
+    "strategy": 4,
+    "guess": [104, 36, 32, 64, 52],
+    "answer": {
+      "card": 0,
+      "cell": 2
+    }
+  },
+  {
+    "rules": ["same", "sameWall", "elemental"],
+    "elements": ["water", null, null, null, "wind", null, null, null, null],
+    "hand": [4, 9],
+    "rivalHand": [70, 45],
+    "board": [
+      {
+        "id": 27,
+        "isUser": false,
+        "cell": 3
+      },
+      {
+        "id": 29,
+        "isUser": false,
+        "cell": 6
+      },
+      {
+        "id": 74,
+        "isUser": true,
+        "cell": 5
+      },
+      {
+        "id": 23,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 98,
+        "isUser": false,
+        "cell": 8
+      },
+      {
+        "id": 72,
+        "isUser": true,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": false,
+    "search": 3,
+    "strategy": 0,
+    "answer": {
+      "card": 0,
+      "cell": 7
+    }
+  },
+  {
+    "rules": ["same", "sameWall", "elemental"],
+    "elements": [null, null, null, null, null, null, "ice", "earth", null],
+    "hand": [48, 36],
+    "rivalHand": [93, 74, 79],
+    "board": [
+      {
+        "id": 66,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 32,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 45,
+        "isUser": true,
+        "cell": 4
+      },
+      {
+        "id": 50,
+        "isUser": false,
+        "cell": 7
+      },
+      {
+        "id": 35,
+        "isUser": true,
+        "cell": 8
+      }
+    ],
+    "isUserFirst": true,
+    "search": 1,
+    "strategy": 0,
+    "answer": {
+      "card": 0,
+      "cell": 5
+    }
+  },
+  {
+    "rules": ["same", "plus"],
+    "elements": [null, "fire", null, null, null, null, null, "holy", null],
+    "hand": [63, 24, 64],
+    "rivalHand": [22, 102, 7],
+    "board": [
+      {
+        "id": 48,
+        "isUser": false,
+        "cell": 0
+      },
+      {
+        "id": 21,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 102,
+        "isUser": false,
+        "cell": 5
+      },
+      {
+        "id": 38,
+        "isUser": true,
+        "cell": 2
+      }
+    ],
+    "isUserFirst": false,
+    "search": 3,
+    "strategy": 1,
+    "answer": {
+      "card": 0,
+      "cell": 4
+    }
+  },
+  {
+    "rules": ["plus", "sameWall", "elemental"],
+    "elements": ["water", "ice", null, null, "poison", null, null, null, null],
+    "hand": [46, 76],
+    "rivalHand": [50, 55, 93],
+    "board": [
+      {
+        "id": 62,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 61,
+        "isUser": false,
+        "cell": 7
+      },
+      {
+        "id": 3,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 60,
+        "isUser": false,
+        "cell": 2
+      },
+      {
+        "id": 55,
+        "isUser": false,
+        "cell": 8
+      }
+    ],
+    "isUserFirst": true,
+    "search": 3,
+    "strategy": 2,
+    "answer": {
+      "card": 0,
+      "cell": 3
+    }
+  },
+  {
+    "rules": ["same", "elemental"],
+    "elements": [
+      "earth",
+      "thunder",
+      null,
+      "fire",
+      null,
+      null,
+      "thunder",
+      null,
+      null
+    ],
+    "hand": [1, 73, 72],
+    "rivalHand": [72, 21, 8],
+    "board": [
+      {
+        "id": 2,
+        "isUser": false,
+        "cell": 0
+      },
+      {
+        "id": 40,
+        "isUser": true,
+        "cell": 4
+      },
+      {
+        "id": 63,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 14,
+        "isUser": true,
+        "cell": 2
+      }
+    ],
+    "isUserFirst": false,
+    "search": 2,
+    "strategy": 4,
+    "answer": {
+      "card": 0,
+      "cell": 3
+    }
+  },
+  {
+    "rules": ["plus", "elemental"],
+    "elements": [
+      "fire",
+      null,
+      null,
+      null,
+      "poison",
+      "poison",
+      "water",
+      null,
+      "wind"
+    ],
+    "hand": [33, 76],
+    "rivalHand": [14, 40, 56],
+    "board": [
+      {
+        "id": 70,
+        "isUser": false,
+        "cell": 0
+      },
+      {
+        "id": 32,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 8,
+        "isUser": false,
+        "cell": 2
+      },
+      {
+        "id": 63,
+        "isUser": true,
+        "cell": 3
+      },
+      {
+        "id": 39,
+        "isUser": false,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": true,
+    "search": 3,
+    "strategy": 2,
+    "guess": [37, 72, 108, 7, 54],
+    "answer": {
+      "card": 0,
+      "cell": 6
+    }
+  },
+  {
+    "rules": ["sameWall", "elemental"],
+    "elements": [null, "wind", "earth", null, null, "water", null, null, null],
+    "hand": [52, 48, 91],
+    "rivalHand": [66, 58, 64, 3],
+    "board": [
+      {
+        "id": 42,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 47,
+        "isUser": false,
+        "cell": 8
+      },
+      {
+        "id": 27,
+        "isUser": true,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": true,
+    "search": 5,
+    "strategy": 5,
+    "guess": [60, 5, 53, 60, 56],
+    "answer": {
+      "card": 0,
+      "cell": 2
+    }
+  },
+  {
+    "rules": ["same", "sameWall", "elemental"],
+    "elements": [null, "wind", "ice", null, null, null, null, "water", "earth"],
+    "hand": [9, 90, 104],
+    "rivalHand": [64, 63, 9],
+    "board": [
+      {
+        "id": 37,
+        "isUser": false,
+        "cell": 0
+      },
+      {
+        "id": 9,
+        "isUser": false,
+        "cell": 8
+      },
+      {
+        "id": 103,
+        "isUser": true,
+        "cell": 7
+      },
+      {
+        "id": 99,
+        "isUser": false,
+        "cell": 5
+      }
+    ],
+    "isUserFirst": false,
+    "search": 4,
+    "strategy": 2,
+    "guess": [36, 68, 44, 74, 24],
+    "answer": {
+      "card": 0,
+      "cell": 6
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall"],
+    "elements": [
+      null,
+      null,
+      "thunder",
+      "water",
+      "holy",
+      "ice",
+      "wind",
+      null,
+      "earth"
+    ],
+    "hand": [29, 47],
+    "rivalHand": [24, 46, 45],
+    "board": [
+      {
+        "id": 67,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 17,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 62,
+        "isUser": true,
+        "cell": 7
+      },
+      {
+        "id": 41,
+        "isUser": true,
+        "cell": 5
+      },
+      {
+        "id": 38,
+        "isUser": false,
+        "cell": 8
+      }
+    ],
+    "isUserFirst": true,
+    "search": 7,
+    "strategy": 0,
+    "answer": {
+      "card": 0,
+      "cell": 2
+    }
+  },
+  {
+    "rules": ["same", "sameWall"],
+    "elements": [null, null, "fire", null, null, "wind", null, null, "earth"],
+    "hand": [11, 0, 42],
+    "rivalHand": [68, 62, 76, 42],
+    "board": [
+      {
+        "id": 28,
+        "isUser": false,
+        "cell": 1
+      },
+      {
+        "id": 51,
+        "isUser": false,
+        "cell": 5
+      },
+      {
+        "id": 11,
+        "isUser": false,
+        "cell": 0
+      }
+    ],
+    "isUserFirst": true,
+    "search": 5,
+    "strategy": 4,
+    "answer": {
+      "card": 0,
+      "cell": 4
+    }
+  },
+  {
+    "rules": ["same", "plus", "sameWall", "elemental"],
+    "elements": [
+      "wind",
+      null,
+      null,
+      "thunder",
+      null,
+      null,
+      null,
+      "water",
+      null
+    ],
+    "hand": [69, 3],
+    "rivalHand": [42, 92, 75],
+    "board": [
+      {
+        "id": 42,
+        "isUser": true,
+        "cell": 2
+      },
+      {
+        "id": 109,
+        "isUser": true,
+        "cell": 6
+      },
+      {
+        "id": 32,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 73,
+        "isUser": true,
+        "cell": 5
+      },
+      {
+        "id": 29,
+        "isUser": true,
+        "cell": 4
+      }
+    ],
+    "isUserFirst": true,
+    "search": 1,
+    "strategy": 4,
+    "guess": [9, 9, 74, 73, 30],
+    "answer": {
+      "card": 1,
+      "cell": 7
+    }
+  },
+  {
+    "rules": ["plus", "sameWall", "elemental"],
+    "elements": [null, null, null, null, null, null, "earth", null, "water"],
+    "hand": [9, 57, 3, 71],
+    "rivalHand": [51, 85, 66, 30],
+    "board": [
+      {
+        "id": 11,
+        "isUser": true,
+        "cell": 0
+      },
+      {
+        "id": 77,
+        "isUser": false,
+        "cell": 2
+      }
+    ],
+    "isUserFirst": false,
+    "search": 3,
+    "strategy": 1,
+    "guess": [57, 28, 89, 4, 75],
+    "answer": {
+      "card": 0,
+      "cell": 1
+    }
+  },
+  {
+    "rules": ["plus"],
+    "elements": ["ice", "holy", null, null, null, null, "poison", null, null],
+    "hand": [11, 46, 41, 17],
+    "rivalHand": [31, 38, 21, 27],
+    "board": [
+      {
+        "id": 68,
+        "isUser": true,
+        "cell": 1
+      },
+      {
+        "id": 47,
+        "isUser": false,
+        "cell": 0
+      }
+    ],
+    "isUserFirst": false,
+    "search": 2,
+    "strategy": 5,
+    "answer": {
+      "card": 1,
+      "cell": 2
+    }
+  }
+]

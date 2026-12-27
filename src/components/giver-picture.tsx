@@ -34,15 +34,22 @@ interface PlayerProps {
   isHidden?: boolean;
   /** The list has many players, so the keys do not stop at their pictures. The details have the same button. */
   isInList?: boolean;
+  /** Only the picture, for example in a different button. */
+  isPlain?: boolean;
 }
 
 /** The head of a card player. It opens the 3D model, if the disc has one. */
-export function PlayerPicture({ player, isHidden, isInList }: PlayerProps) {
+export function PlayerPicture({
+  player,
+  isHidden,
+  isInList,
+  isPlain,
+}: PlayerProps) {
   const { ui } = useMessages();
   const { titleOf } = usePlayerTexts();
   const { model, number } = player;
   const button = useModelPrefetch<HTMLButtonElement>(
-    model && !isHidden ? characterModelUrl(model) : undefined,
+    model && !isHidden && !isPlain ? characterModelUrl(model) : undefined,
   );
   if (isHidden || !model)
     return (
@@ -50,6 +57,8 @@ export function PlayerPicture({ player, isHidden, isInList }: PlayerProps) {
         <ItemIcon name="play" />
       </span>
     );
+  const head = <Head index={PLAYER_MODELS.indexOf(model)} sheet="players" />;
+  if (isPlain) return head;
   return (
     <button
       ref={button}
@@ -64,7 +73,7 @@ export function PlayerPicture({ player, isHidden, isInList }: PlayerProps) {
         openPlayerModel(number);
       }}
     >
-      <Head index={PLAYER_MODELS.indexOf(model)} sheet="players" />
+      {head}
     </button>
   );
 }

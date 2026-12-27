@@ -1,299 +1,597 @@
 {
   "cards": [
-    { "values": [1, 5, 4, 1], "change": ["geezard"], "drop": ["geezard"] },
-    { "values": [5, 3, 1, 1], "change": ["funguar"], "drop": ["funguar"] },
-    { "values": [1, 5, 3, 3], "change": ["bite-bug"], "drop": ["bite-bug"] },
-    { "values": [6, 2, 1, 1], "change": ["red-bat"], "drop": ["red-bat"] },
-    { "values": [2, 5, 3, 1], "change": ["blobra"], "drop": ["blobra"] },
+    {
+      "values": [1, 5, 4, 1],
+      "power": 21,
+      "change": ["geezard"],
+      "drop": ["geezard"]
+    },
+    {
+      "values": [5, 3, 1, 1],
+      "power": 18,
+      "change": ["funguar"],
+      "drop": ["funguar"]
+    },
+    {
+      "values": [1, 5, 3, 3],
+      "power": 22,
+      "change": ["bite-bug"],
+      "drop": ["bite-bug"]
+    },
+    {
+      "values": [6, 2, 1, 1],
+      "power": 21,
+      "change": ["red-bat"],
+      "drop": ["red-bat"]
+    },
+    {
+      "values": [2, 5, 3, 1],
+      "power": 19,
+      "change": ["blobra"],
+      "drop": ["blobra"]
+    },
     {
       "values": [2, 4, 1, 4],
+      "power": 18,
       "element": "thunder",
       "change": ["gayla"],
       "drop": ["gayla"]
     },
-    { "values": [1, 1, 5, 4], "change": ["gesper"], "drop": ["gesper"] },
+    {
+      "values": [1, 1, 5, 4],
+      "power": 21,
+      "change": ["gesper"],
+      "drop": ["gesper"]
+    },
     {
       "values": [3, 1, 5, 2],
+      "power": 19,
       "element": "earth",
       "change": ["fastitocalon-f"],
       "drop": ["fastitocalon-f"]
     },
     {
       "values": [2, 1, 1, 6],
+      "power": 21,
       "change": ["blood-soul"],
       "drop": ["blood-soul"]
     },
     {
       "values": [4, 3, 2, 4],
+      "power": 22,
       "change": ["caterchipillar"],
       "drop": ["caterchipillar"]
     },
     {
       "values": [2, 6, 1, 2],
+      "power": 22,
       "element": "thunder",
       "change": ["cockatrice"],
       "drop": ["cockatrice"]
     },
-    { "values": [7, 1, 1, 3], "change": ["grat"], "drop": ["grat"] },
-    { "values": [6, 3, 2, 2], "change": ["buel"], "drop": ["buel"] },
-    { "values": [5, 4, 3, 3], "change": ["mesmerize"], "drop": ["mesmerize"] },
+    {
+      "values": [7, 1, 1, 3],
+      "power": 30,
+      "change": ["grat"],
+      "drop": ["grat"]
+    },
+    {
+      "values": [6, 3, 2, 2],
+      "power": 26,
+      "change": ["buel"],
+      "drop": ["buel"]
+    },
+    {
+      "values": [5, 4, 3, 3],
+      "power": 29,
+      "change": ["mesmerize"],
+      "drop": ["mesmerize"]
+    },
     {
       "values": [6, 3, 1, 4],
+      "power": 31,
       "element": "ice",
       "change": ["glacial-eye"],
       "drop": ["glacial-eye"]
     },
-    { "values": [3, 3, 4, 5], "change": ["belhelmel"], "drop": ["belhelmel"] },
+    {
+      "values": [3, 3, 4, 5],
+      "power": 29,
+      "change": ["belhelmel"],
+      "drop": ["belhelmel"]
+    },
     {
       "values": [5, 5, 3, 2],
+      "power": 31,
       "element": "wind",
       "change": ["thrustaevis"],
       "drop": ["thrustaevis"]
     },
     {
       "values": [5, 5, 1, 3],
+      "power": 30,
       "element": "poison",
       "change": ["anacondaur"],
       "drop": ["anacondaur"]
     },
     {
       "values": [5, 2, 2, 5],
+      "power": 29,
       "element": "thunder",
       "change": ["creeps"],
       "drop": ["creeps"]
     },
     {
       "values": [4, 2, 4, 5],
+      "power": 30,
       "element": "thunder",
       "change": ["grendel"],
       "drop": ["grendel"]
     },
-    { "values": [3, 7, 2, 1], "change": ["jelleye"], "drop": ["jelleye"] },
+    {
+      "values": [3, 7, 2, 1],
+      "power": 31,
+      "change": ["jelleye"],
+      "drop": ["jelleye"]
+    },
     {
       "values": [5, 3, 2, 5],
+      "power": 31,
       "change": ["grand-mantis"],
       "drop": ["grand-mantis"]
     },
-    { "values": [6, 2, 6, 3], "change": ["forbidden"], "drop": ["forbidden"] },
+    {
+      "values": [6, 2, 6, 3],
+      "power": 42,
+      "change": ["forbidden"],
+      "drop": ["forbidden"]
+    },
     {
       "values": [6, 6, 3, 1],
+      "power": 41,
       "element": "earth",
       "change": ["armadodo"],
       "drop": ["armadodo"]
     },
     {
       "values": [3, 5, 5, 5],
+      "power": 42,
       "element": "poison",
       "change": ["tri-face"],
       "drop": ["tri-face"]
     },
     {
       "values": [7, 3, 5, 1],
+      "power": 42,
       "element": "earth",
       "change": ["fastitocalon"],
       "drop": ["fastitocalon"]
     },
     {
       "values": [7, 3, 1, 5],
+      "power": 42,
       "element": "ice",
       "change": ["snow-lion"],
       "drop": ["snow-lion"]
     },
-    { "values": [5, 3, 6, 3], "change": ["ochu"], "drop": ["ochu"] },
+    {
+      "values": [5, 3, 6, 3],
+      "power": 39,
+      "change": ["ochu"],
+      "drop": ["ochu"]
+    },
     {
       "values": [5, 4, 6, 2],
+      "power": 40,
       "element": "fire",
       "change": ["sam08g"],
       "drop": ["sam08g"]
     },
     {
       "values": [4, 2, 4, 7],
+      "power": 42,
       "element": "fire",
       "change": ["death-claw"],
       "drop": ["death-claw"]
     },
-    { "values": [6, 3, 2, 6], "change": ["cactuar"], "drop": ["cactuar"] },
-    { "values": [3, 4, 6, 4], "change": ["tonberry"], "drop": ["tonberry"] },
+    {
+      "values": [6, 3, 2, 6],
+      "power": 42,
+      "change": ["cactuar"],
+      "drop": ["cactuar"]
+    },
+    {
+      "values": [3, 4, 6, 4],
+      "power": 38,
+      "change": ["tonberry"],
+      "drop": ["tonberry"]
+    },
     {
       "values": [7, 5, 2, 3],
+      "power": 43,
       "element": "earth",
       "change": ["abyss-worm"],
       "drop": ["abyss-worm"]
     },
-    { "values": [2, 7, 3, 6], "change": ["turtapod"], "drop": ["turtapod"] },
+    {
+      "values": [2, 7, 3, 6],
+      "power": 49,
+      "change": ["turtapod"],
+      "drop": ["turtapod"]
+    },
     {
       "values": [6, 5, 5, 4],
+      "power": 51,
       "change": [],
       "drop": ["lefty", "righty", "vysage"]
     },
-    { "values": [4, 7, 6, 2], "change": ["t-rexaur"], "drop": ["t-rexaur"] },
+    {
+      "values": [4, 7, 6, 2],
+      "power": 52,
+      "change": ["t-rexaur"],
+      "drop": ["t-rexaur"]
+    },
     {
       "values": [2, 3, 7, 6],
+      "power": 49,
       "element": "fire",
       "change": ["bomb"],
       "drop": ["bomb"]
     },
     {
       "values": [1, 7, 6, 4],
+      "power": 51,
       "element": "thunder",
       "change": ["blitz"],
       "drop": ["blitz"]
     },
-    { "values": [7, 6, 3, 1], "change": ["wendigo"], "drop": ["wendigo"] },
-    { "values": [7, 4, 4, 4], "change": ["torama"], "drop": ["torama"] },
-    { "values": [3, 6, 7, 3], "change": ["imp"], "drop": ["imp"] },
+    {
+      "values": [7, 6, 3, 1],
+      "power": 47,
+      "change": ["wendigo"],
+      "drop": ["wendigo"]
+    },
+    {
+      "values": [7, 4, 4, 4],
+      "power": 48,
+      "change": ["torama"],
+      "drop": ["torama"]
+    },
+    { "values": [3, 6, 7, 3], "power": 51, "change": ["imp"], "drop": ["imp"] },
     {
       "values": [6, 3, 2, 7],
+      "power": 49,
       "element": "poison",
       "change": ["blue-dragon"],
       "drop": ["blue-dragon"]
     },
     {
       "values": [4, 6, 5, 5],
+      "power": 51,
       "element": "earth",
       "change": ["adamantoise"],
       "drop": ["adamantoise"]
     },
     {
       "values": [7, 3, 5, 4],
+      "power": 49,
       "element": "fire",
       "change": ["hexadragon"],
       "drop": ["hexadragon"]
     },
     {
       "values": [6, 5, 5, 6],
+      "power": 61,
       "change": ["iron-giant"],
       "drop": ["iron-giant"]
     },
-    { "values": [3, 7, 6, 5], "change": ["behemoth"], "drop": ["behemoth"] },
+    {
+      "values": [3, 7, 6, 5],
+      "power": 59,
+      "change": ["behemoth"],
+      "drop": ["behemoth"]
+    },
     {
       "values": [7, 3, 6, 5],
+      "power": 59,
       "element": "water",
       "change": ["chimera"],
       "drop": ["chimera"]
     },
-    { "values": [3, 1, 10, 2], "change": [], "drop": [], "given": ["pupu"] },
-    { "values": [6, 7, 2, 6], "change": ["elastoid"], "drop": ["elastoid"] },
-    { "values": [5, 4, 5, 7], "change": ["gim47n"], "drop": ["gim47n"] },
+    {
+      "values": [3, 1, 10, 2],
+      "power": 57,
+      "change": [],
+      "drop": [],
+      "given": ["pupu"]
+    },
+    {
+      "values": [6, 7, 2, 6],
+      "power": 62,
+      "change": ["elastoid"],
+      "drop": ["elastoid"]
+    },
+    {
+      "values": [5, 4, 5, 7],
+      "power": 57,
+      "change": ["gim47n"],
+      "drop": ["gim47n"]
+    },
     {
       "values": [7, 2, 7, 4],
+      "power": 59,
       "element": "poison",
       "change": ["malboro"],
       "drop": ["malboro"]
     },
     {
       "values": [7, 4, 2, 7],
+      "power": 59,
       "element": "fire",
       "change": ["ruby-dragon"],
       "drop": ["ruby-dragon"]
     },
-    { "values": [5, 6, 3, 7], "change": ["elnoyle"], "drop": ["elnoyle"] },
+    {
+      "values": [5, 6, 3, 7],
+      "power": 59,
+      "change": ["elnoyle"],
+      "drop": ["elnoyle"]
+    },
     {
       "values": [4, 4, 6, 7],
+      "power": 58,
       "change": ["fastitocalon", "malboro"],
       "drop": []
     },
-    { "values": [6, 7, 6, 2], "change": ["snow-lion", "funguar"], "drop": [] },
-    { "values": [2, 4, 8, 8], "change": ["jelleye", "iron-giant"], "drop": [] },
+    {
+      "values": [6, 7, 6, 2],
+      "power": 62,
+      "change": ["snow-lion", "funguar"],
+      "drop": []
+    },
+    {
+      "values": [2, 4, 8, 8],
+      "power": 74,
+      "change": ["jelleye", "iron-giant"],
+      "drop": []
+    },
     {
       "values": [7, 4, 8, 3],
+      "power": 69,
       "element": "wind",
       "change": ["bite-bug", "ochu"],
       "drop": []
     },
-    { "values": [4, 3, 8, 7], "change": ["sam08g", "red-bat"], "drop": [] },
-    { "values": [7, 5, 2, 8], "change": ["blobra", "death-claw"], "drop": [] },
+    {
+      "values": [4, 3, 8, 7],
+      "power": 69,
+      "change": ["sam08g", "red-bat"],
+      "drop": []
+    },
+    {
+      "values": [7, 5, 2, 8],
+      "power": 71,
+      "change": ["blobra", "death-claw"],
+      "drop": []
+    },
     {
       "values": [1, 3, 8, 8],
+      "power": 69,
       "element": "poison",
       "change": ["gayla", "cactuar"],
       "drop": []
     },
-    { "values": [8, 2, 2, 8], "change": ["gesper", "tonberry"], "drop": [] },
+    {
+      "values": [8, 2, 2, 8],
+      "power": 68,
+      "change": ["gesper", "tonberry"],
+      "drop": []
+    },
     {
       "values": [6, 5, 8, 4],
+      "power": 70,
       "change": ["blood-soul", "abyss-worm"],
       "drop": []
     },
     {
       "values": [4, 6, 8, 5],
+      "power": 70,
       "change": ["caterchipillar", "turtapod"],
       "drop": []
     },
-    { "values": [1, 8, 8, 4], "change": ["gim47n", "cockatrice"], "drop": [] },
-    { "values": [6, 4, 5, 8], "change": ["grat", "t-rexaur"], "drop": [] },
-    { "values": [7, 1, 5, 8], "change": ["buel", "bomb"], "drop": [] },
-    { "values": [8, 8, 4, 4], "change": ["mesmerize", "blitz"], "drop": [] },
+    {
+      "values": [1, 8, 8, 4],
+      "power": 72,
+      "change": ["gim47n", "cockatrice"],
+      "drop": []
+    },
+    {
+      "values": [6, 4, 5, 8],
+      "power": 70,
+      "change": ["grat", "t-rexaur"],
+      "drop": []
+    },
+    {
+      "values": [7, 1, 5, 8],
+      "power": 69,
+      "change": ["buel", "bomb"],
+      "drop": []
+    },
+    {
+      "values": [8, 8, 4, 4],
+      "power": 80,
+      "change": ["mesmerize", "blitz"],
+      "drop": []
+    },
     {
       "values": [8, 4, 8, 4],
+      "power": 80,
       "change": ["glacial-eye", "wendigo"],
       "drop": []
     },
     {
       "values": [8, 8, 5, 2],
+      "power": 78,
       "element": "thunder",
       "change": ["belhelmel", "torama"],
       "drop": []
     },
-    { "values": [5, 8, 6, 6], "change": ["thrustaevis", "imp"], "drop": [] },
+    {
+      "values": [5, 8, 6, 6],
+      "power": 80,
+      "change": ["thrustaevis", "imp"],
+      "drop": []
+    },
     {
       "values": [8, 3, 6, 7],
+      "power": 79,
       "change": ["anacondaur", "blue-dragon"],
       "drop": []
     },
-    { "values": [8, 8, 3, 5], "change": ["creeps", "adamantoise"], "drop": [] },
-    { "values": [8, 4, 8, 5], "change": ["hexadragon", "grendel"], "drop": [] },
+    {
+      "values": [8, 8, 3, 5],
+      "power": 81,
+      "change": ["creeps", "adamantoise"],
+      "drop": []
+    },
+    {
+      "values": [8, 4, 8, 5],
+      "power": 84,
+      "change": ["hexadragon", "grendel"],
+      "drop": []
+    },
     {
       "values": [5, 5, 7, 8],
+      "power": 81,
       "change": ["grand-mantis", "behemoth"],
       "drop": []
     },
-    { "values": [6, 7, 8, 4], "change": ["forbidden", "chimera"], "drop": [] },
-    { "values": [1, 7, 8, 7], "change": ["armadodo", "elnoyle"], "drop": [] },
-    { "values": [7, 8, 7, 2], "change": ["elastoid", "tri-face"], "drop": [] },
-    { "values": [4, 9, 4, 8], "change": [], "drop": [] },
-    { "values": [9, 3, 6, 7], "change": [], "drop": [] },
-    { "values": [3, 6, 7, 9], "change": [], "drop": [] },
-    { "values": [9, 2, 3, 9], "change": [], "drop": [] },
-    { "values": [9, 4, 4, 8], "change": [], "drop": [] },
-    { "values": [2, 4, 9, 9], "element": "thunder", "change": [], "drop": [] },
-    { "values": [6, 9, 7, 4], "element": "ice", "change": [], "drop": [] },
+    {
+      "values": [6, 7, 8, 4],
+      "power": 82,
+      "change": ["forbidden", "chimera"],
+      "drop": []
+    },
+    {
+      "values": [1, 7, 8, 7],
+      "power": 81,
+      "change": ["armadodo", "elnoyle"],
+      "drop": []
+    },
+    {
+      "values": [7, 8, 7, 2],
+      "power": 83,
+      "change": ["elastoid", "tri-face"],
+      "drop": []
+    },
+    { "values": [4, 9, 4, 8], "power": 88, "change": [], "drop": [] },
+    { "values": [9, 3, 6, 7], "power": 87, "change": [], "drop": [] },
+    { "values": [3, 6, 7, 9], "power": 87, "change": [], "drop": [] },
+    { "values": [9, 2, 3, 9], "power": 87, "change": [], "drop": [] },
+    { "values": [9, 4, 4, 8], "power": 88, "change": [], "drop": [] },
+    {
+      "values": [2, 4, 9, 9],
+      "power": 91,
+      "element": "thunder",
+      "change": [],
+      "drop": []
+    },
+    {
+      "values": [6, 9, 7, 4],
+      "power": 91,
+      "element": "ice",
+      "change": [],
+      "drop": []
+    },
     {
       "values": [9, 8, 6, 2],
+      "power": 92,
       "element": "fire",
       "change": [],
       "drop": ["ifrit"]
     },
-    { "values": [8, 2, 9, 6], "change": [], "drop": [] },
+    { "values": [8, 2, 9, 6], "power": 92, "change": [], "drop": [] },
     {
       "values": [5, 9, 1, 9],
+      "power": 94,
       "element": "earth",
       "change": [],
       "drop": ["minotaur"]
     },
-    { "values": [9, 9, 5, 2], "element": "earth", "change": [], "drop": [] },
-    { "values": [8, 4, 4, 10], "change": [], "drop": [] },
-    { "values": [5, 3, 10, 8], "change": [], "drop": ["diablos"] },
-    { "values": [7, 7, 10, 1], "element": "water", "change": [], "drop": [] },
-    { "values": [8, 5, 10, 3], "change": [], "drop": ["odin"] },
-    { "values": [10, 7, 1, 7], "element": "wind", "change": [], "drop": [] },
-    { "values": [7, 10, 4, 6], "change": [], "drop": ["cerberus"] },
-    { "values": [9, 2, 10, 4], "element": "holy", "change": [], "drop": [] },
-    { "values": [7, 10, 2, 7], "element": "fire", "change": [], "drop": [] },
-    { "values": [10, 6, 8, 2], "change": [], "drop": ["bahamut"] },
-    { "values": [3, 10, 1, 10], "element": "poison", "change": [], "drop": [] },
-    { "values": [4, 10, 4, 9], "change": [], "drop": ["ultima-weapon"] },
-    { "values": [10, 8, 7, 2], "change": [], "drop": [] },
-    { "values": [6, 10, 7, 6], "change": [], "drop": [] },
-    { "values": [5, 9, 10, 3], "change": [], "drop": [] },
-    { "values": [10, 4, 8, 6], "change": [], "drop": [] },
-    { "values": [9, 2, 6, 10], "change": [], "drop": [] },
-    { "values": [2, 10, 6, 9], "change": [], "drop": [] },
-    { "values": [8, 6, 5, 10], "change": [], "drop": [] },
-    { "values": [4, 10, 10, 2], "change": [], "drop": [] },
-    { "values": [10, 3, 10, 3], "change": [], "drop": [] },
-    { "values": [6, 4, 9, 10], "change": [], "drop": [] },
-    { "values": [10, 9, 4, 6], "change": [], "drop": [] }
+    {
+      "values": [9, 9, 5, 2],
+      "power": 95,
+      "element": "earth",
+      "change": [],
+      "drop": []
+    },
+    { "values": [8, 4, 4, 10], "power": 98, "change": [], "drop": [] },
+    { "values": [5, 3, 10, 8], "power": 99, "change": [], "drop": ["diablos"] },
+    {
+      "values": [7, 7, 10, 1],
+      "power": 99,
+      "element": "water",
+      "change": [],
+      "drop": []
+    },
+    { "values": [8, 5, 10, 3], "power": 99, "change": [], "drop": ["odin"] },
+    {
+      "values": [10, 7, 1, 7],
+      "power": 99,
+      "element": "wind",
+      "change": [],
+      "drop": []
+    },
+    {
+      "values": [7, 10, 4, 6],
+      "power": 100,
+      "change": [],
+      "drop": ["cerberus"]
+    },
+    {
+      "values": [9, 2, 10, 4],
+      "power": 100,
+      "element": "holy",
+      "change": [],
+      "drop": []
+    },
+    {
+      "values": [7, 10, 2, 7],
+      "power": 101,
+      "element": "fire",
+      "change": [],
+      "drop": []
+    },
+    {
+      "values": [10, 6, 8, 2],
+      "power": 102,
+      "change": [],
+      "drop": ["bahamut"]
+    },
+    {
+      "values": [3, 10, 1, 10],
+      "power": 105,
+      "element": "poison",
+      "change": [],
+      "drop": []
+    },
+    {
+      "values": [4, 10, 4, 9],
+      "power": 106,
+      "change": [],
+      "drop": ["ultima-weapon"]
+    },
+    { "values": [10, 8, 7, 2], "power": 108, "change": [], "drop": [] },
+    { "values": [6, 10, 7, 6], "power": 110, "change": [], "drop": [] },
+    { "values": [5, 9, 10, 3], "power": 107, "change": [], "drop": [] },
+    { "values": [10, 4, 8, 6], "power": 108, "change": [], "drop": [] },
+    { "values": [9, 2, 6, 10], "power": 110, "change": [], "drop": [] },
+    { "values": [2, 10, 6, 9], "power": 110, "change": [], "drop": [] },
+    { "values": [8, 6, 5, 10], "power": 112, "change": [], "drop": [] },
+    { "values": [4, 10, 10, 2], "power": 110, "change": [], "drop": [] },
+    { "values": [10, 3, 10, 3], "power": 109, "change": [], "drop": [] },
+    { "values": [6, 4, 9, 10], "power": 116, "change": [], "drop": [] },
+    { "values": [10, 9, 4, 6], "power": 116, "change": [], "drop": [] }
   ],
   "players": [
     {
@@ -315,6 +613,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 4]],
       "chance": [100, 100],
       "periods": [[4005]]
     },
@@ -329,6 +628,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [2],
       "isCheater": true,
+      "profiles": [[18, 5]],
       "chance": [100, 100],
       "periods": [[3150, 4000]]
     },
@@ -342,6 +642,7 @@
       "region": 6,
       "levels": [1, 2, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 4]],
       "card": 94,
       "chance": [100, 100],
       "periods": [[3150, 4000]]
@@ -355,6 +656,7 @@
       "region": 0,
       "levels": [1, 3, 4, 5],
       "difficulties": [1],
+      "profiles": [[1, 4]],
       "chance": [20, 20],
       "periods": [[0, 3860]]
     },
@@ -368,6 +670,7 @@
       "region": 0,
       "levels": [1, 2, 3],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [50, 50],
       "periods": [[0, 3860]]
     },
@@ -380,6 +683,7 @@
       "region": 0,
       "levels": [2, 3, 4],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [90, 90],
       "periods": [[0, 3860]]
     },
@@ -394,6 +698,7 @@
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [2],
       "isCheater": true,
+      "profiles": [[18, 0]],
       "chance": [30, 30],
       "periods": [[0, 3860]]
     },
@@ -406,6 +711,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [50, 50],
       "periods": [[0, 195], [205, 893]]
     },
@@ -419,6 +725,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [2, 4],
+      "profiles": [[4, 0], [2, 4]],
       "card": 103,
       "chance": [10, 20],
       "periods": [[33, 3860]]
@@ -432,6 +739,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [3, 4],
+      "profiles": [[4, 0], [3, 3]],
       "chance": [10, 15],
       "periods": [[0, 3860]]
     },
@@ -445,6 +753,7 @@
       "region": 0,
       "levels": [1, 2, 3],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [15, 15],
       "periods": [[0, 3860]]
     },
@@ -458,6 +767,7 @@
       "region": 0,
       "levels": [2, 5],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "card": 103,
       "chance": [30, 30],
       "periods": [[0, 3860]]
@@ -472,6 +782,7 @@
       "region": 0,
       "levels": [1, 2, 3, 5],
       "difficulties": [0, 1],
+      "profiles": [[0, 0], [1, 0]],
       "chance": [90, 90],
       "periods": [
         [0, 135],
@@ -491,6 +802,7 @@
       "region": 0,
       "levels": [1, 4, 5],
       "difficulties": [1],
+      "profiles": [[1, 1]],
       "chance": [50, 50],
       "periods": [[575, 614], [616, 638], [640, 690], [700, 3860]]
     },
@@ -504,6 +816,7 @@
       "region": 0,
       "levels": [1, 3, 5, 6],
       "difficulties": [1],
+      "profiles": [[1, 1]],
       "chance": [50, 50],
       "periods": [[575, 3860]]
     },
@@ -516,6 +829,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [1, 2],
+      "profiles": [[2, 5], [1, 0]],
       "chance": [50, 60],
       "periods": [[0, 135], [140, 3860]]
     },
@@ -529,6 +843,7 @@
       "region": 0,
       "levels": [3, 4, 6, 7],
       "difficulties": [5],
+      "profiles": [[5, 0]],
       "chance": [50, 50],
       "periods": [[575, 3860]]
     },
@@ -541,6 +856,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [70, 70],
       "periods": [[0, 135], [140, 3860]]
     },
@@ -553,6 +869,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [80, 80],
       "periods": [[0, 135], [140, 3860]]
     },
@@ -565,6 +882,7 @@
       "region": 0,
       "levels": [1, 3, 5, 6],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [80, 80],
       "periods": [[575, 3860]]
     },
@@ -577,6 +895,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [50, 50],
       "periods": [[0, 525], [575, 3860]]
     },
@@ -589,6 +908,7 @@
       "region": 0,
       "levels": [1, 2, 4, 5, 6],
       "difficulties": [1, 2, 3],
+      "profiles": [[1, 2], [2, 1], [3, 3]],
       "chance": [50, 50],
       "periods": [[575, 3860]]
     },
@@ -601,6 +921,7 @@
       "region": 0,
       "levels": [1, 2, 3, 5],
       "difficulties": [3],
+      "profiles": [[3, 0]],
       "chance": [30, 30],
       "periods": [[0, 392], [575, 3860]]
     },
@@ -614,6 +935,7 @@
       "region": 0,
       "levels": [1, 2, 4, 6],
       "difficulties": [2],
+      "profiles": [[2, 2]],
       "chance": [70, 70],
       "periods": [[750, 3860]]
     },
@@ -627,6 +949,7 @@
       "region": 0,
       "levels": [3, 4, 6],
       "difficulties": [4],
+      "profiles": [[4, 5]],
       "chance": [50, 50],
       "periods": [[575, 3860]]
     },
@@ -639,6 +962,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [1, 2],
+      "profiles": [[1, 0], [2, 0]],
       "chance": [50, 50],
       "periods": [[0, 135], [140, 3860]]
     },
@@ -652,6 +976,7 @@
       "region": 0,
       "levels": [3, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 2]],
       "chance": [40, 40],
       "periods": [[575, 3860]]
     },
@@ -664,6 +989,7 @@
       "region": 0,
       "levels": [3, 4, 5, 7],
       "difficulties": [4],
+      "profiles": [[4, 3]],
       "chance": [60, 60],
       "periods": [[575, 3860]]
     },
@@ -676,6 +1002,7 @@
       "region": 0,
       "levels": [1, 2, 4],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [50, 50],
       "periods": [[575, 3860]]
     },
@@ -688,6 +1015,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 6],
       "difficulties": [1, 3],
+      "profiles": [[1, 0], [3, 2]],
       "card": 80,
       "chance": [10, 70],
       "periods": [[0, 3860]]
@@ -702,6 +1030,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [2, 4],
+      "profiles": [[4, 1], [2, 1]],
       "chance": [0, 80],
       "periods": [[0, 3860]]
     },
@@ -715,6 +1044,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [7],
+      "profiles": [[7, 0]],
       "card": 79,
       "chance": [50, 50],
       "periods": [[750, 3860]]
@@ -728,6 +1058,7 @@
       "region": 0,
       "levels": [1, 2, 5, 6],
       "difficulties": [2],
+      "profiles": [[2, 5]],
       "chance": [20, 20],
       "periods": [[750, 3860]]
     },
@@ -741,6 +1072,7 @@
       "region": 0,
       "levels": [1, 2, 5, 6],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [50, 50],
       "periods": [[740, 3860]]
     },
@@ -754,6 +1086,7 @@
       "region": 0,
       "levels": [3, 4, 5, 6, 7],
       "difficulties": [7],
+      "profiles": [[7, 0]],
       "card": 79,
       "chance": [50, 50],
       "periods": [[750, 3860]]
@@ -768,6 +1101,7 @@
       "region": 0,
       "levels": [3, 5, 6, 7],
       "difficulties": [6],
+      "profiles": [[6, 4]],
       "card": 88,
       "chance": [30, 30],
       "periods": [[740, 3860]]
@@ -782,6 +1116,7 @@
       "region": 0,
       "levels": [1, 3, 5, 6],
       "difficulties": [5],
+      "profiles": [[5, 0]],
       "card": 108,
       "chance": [20, 30],
       "periods": [[0, 145], [150, 195], [205, 518], [632, 893]]
@@ -797,6 +1132,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [1, 2, 3],
       "isCheater": true,
+      "profiles": [[17, 3], [18, 3], [19, 3]],
       "card": 90,
       "chance": [10, 60],
       "periods": [[498, 3860]]
@@ -810,6 +1146,7 @@
       "region": 0,
       "levels": [1, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [80, 80],
       "periods": [[0, 3860]]
     },
@@ -822,6 +1159,7 @@
       "region": 0,
       "levels": [1, 4],
       "difficulties": [1],
+      "profiles": [[1, 1]],
       "chance": [40, 40],
       "periods": [[0, 3860]]
     },
@@ -834,6 +1172,7 @@
       "region": 0,
       "levels": [1, 2, 4],
       "difficulties": [0, 1, 2],
+      "profiles": [[0, 2], [1, 3], [2, 1]],
       "chance": [50, 50],
       "periods": [[0, 3860]]
     },
@@ -847,6 +1186,7 @@
       "region": 0,
       "levels": [1, 2, 3, 5],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [30, 30],
       "periods": [[498, 525]]
     },
@@ -859,6 +1199,7 @@
       "region": 0,
       "levels": [1, 2, 3],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [50, 50],
       "periods": [[0, 3860]]
     },
@@ -873,6 +1214,7 @@
       "levels": [1, 4, 5],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 1]],
       "chance": [50, 50],
       "periods": [[1200, 3860]]
     },
@@ -885,6 +1227,7 @@
       "region": 0,
       "levels": [1, 2, 3, 6],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [50, 50],
       "periods": [[563, 3860]]
     },
@@ -898,6 +1241,7 @@
       "region": 0,
       "levels": [1, 3, 4, 5],
       "difficulties": [2],
+      "profiles": [[2, 2]],
       "chance": [50, 50],
       "periods": [[45, 3860]]
     },
@@ -911,6 +1255,7 @@
       "region": 0,
       "levels": [1, 2, 4, 5],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "card": 105,
       "chance": [10, 50],
       "periods": [[45, 3860]]
@@ -925,6 +1270,7 @@
       "region": 0,
       "levels": [1, 2],
       "difficulties": [4],
+      "profiles": [[4, 2]],
       "chance": [10, 10],
       "periods": [[45, 3860]]
     },
@@ -937,6 +1283,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4],
       "difficulties": [2, 5],
+      "profiles": [[2, 2], [5, 2]],
       "chance": [50, 50],
       "periods": [[45, 3860]]
     },
@@ -950,6 +1297,7 @@
       "region": 0,
       "levels": [1, 2],
       "difficulties": [2],
+      "profiles": [[2, 1]],
       "chance": [80, 80],
       "periods": [[45, 3860]]
     },
@@ -964,6 +1312,7 @@
       "levels": [4, 5],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 2]],
       "card": 92,
       "chance": [60, 60],
       "periods": [[760, 3860]]
@@ -977,6 +1326,7 @@
       "region": 0,
       "levels": [1, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 2]],
       "chance": [50, 50],
       "periods": [[1200, 3860]]
     },
@@ -991,6 +1341,7 @@
       "levels": [3, 4, 5],
       "difficulties": [1],
       "isCheater": true,
+      "profiles": [[17, 5]],
       "chance": [50, 50],
       "periods": [[45, 3860]]
     },
@@ -1003,6 +1354,7 @@
       "region": 0,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [0],
+      "profiles": [[0, 1], [0, 0]],
       "chance": [10, 50],
       "periods": [[45, 3860]]
     },
@@ -1015,6 +1367,7 @@
       "region": 5,
       "levels": [1, 2, 4, 5],
       "difficulties": [1],
+      "profiles": [[1, 0]],
       "chance": [60, 60],
       "periods": [[760, 3860]]
     },
@@ -1028,6 +1381,7 @@
       "region": 1,
       "levels": [1, 2, 4, 5],
       "difficulties": [4],
+      "profiles": [[4, 2]],
       "chance": [80, 80],
       "periods": [[750, 765]]
     },
@@ -1042,6 +1396,7 @@
       "levels": [1, 4, 5, 6],
       "difficulties": [3],
       "isCheater": true,
+      "profiles": [[19, 3]],
       "card": 92,
       "chance": [30, 30],
       "periods": [[750, 3860]]
@@ -1055,6 +1410,7 @@
       "region": 4,
       "levels": [1, 3],
       "difficulties": [1],
+      "profiles": [[1, 3]],
       "chance": [40, 40],
       "periods": [[65, 140], [315, 3860]]
     },
@@ -1067,6 +1423,7 @@
       "region": 4,
       "levels": [3],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [50, 50],
       "periods": [[65, 140], [315, 3860]]
     },
@@ -1080,6 +1437,7 @@
       "region": 4,
       "levels": [4],
       "difficulties": [0],
+      "profiles": [[0, 1]],
       "chance": [30, 30],
       "periods": [[65, 140], [315, 3860]]
     },
@@ -1092,6 +1450,7 @@
       "region": 4,
       "levels": [1, 2, 4],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [40, 40],
       "periods": [[65, 140], [315, 3860]]
     },
@@ -1104,6 +1463,7 @@
       "region": 4,
       "levels": [1],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [40, 40],
       "periods": [[65, 140], [315, 3860]]
     },
@@ -1116,6 +1476,7 @@
       "region": 4,
       "levels": [1, 2],
       "difficulties": [1],
+      "profiles": [[1, 4]],
       "chance": [50, 50],
       "periods": [[65, 140], [315, 3860]]
     },
@@ -1128,6 +1489,7 @@
       "region": 4,
       "levels": [1, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 0], [2, 1]],
       "chance": [20, 30],
       "periods": [[315, 3860]]
     },
@@ -1141,6 +1503,7 @@
       "region": 4,
       "levels": [1, 2, 3, 4],
       "difficulties": [4],
+      "profiles": [[4, 2]],
       "chance": [80, 80],
       "periods": [[315, 3860]]
     },
@@ -1153,6 +1516,7 @@
       "region": 4,
       "levels": [2, 3, 4],
       "difficulties": [3],
+      "profiles": [[3, 2]],
       "chance": [20, 20],
       "periods": [[315, 3860]]
     },
@@ -1165,6 +1529,7 @@
       "region": 4,
       "levels": [2],
       "difficulties": [2],
+      "profiles": [[2, 4]],
       "chance": [60, 60],
       "periods": [[315, 3860]]
     },
@@ -1177,6 +1542,7 @@
       "region": 4,
       "levels": [1, 2, 3, 4],
       "difficulties": [2, 3],
+      "profiles": [[3, 2], [2, 1]],
       "card": 85,
       "chance": [10, 50],
       "periods": [[315, 3860]]
@@ -1190,6 +1556,7 @@
       "region": 4,
       "levels": [2, 3],
       "difficulties": [0],
+      "profiles": [[0, 5]],
       "chance": [60, 60],
       "periods": [[315, 3860]]
     },
@@ -1203,6 +1570,7 @@
       "levels": [1, 2, 3, 4],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 0]],
       "chance": [50, 50],
       "periods": [[315, 3860]]
     },
@@ -1215,6 +1583,7 @@
       "region": 1,
       "levels": [1],
       "difficulties": [0],
+      "profiles": [[0, 1]],
       "chance": [50, 50],
       "periods": [[235, 285], [290, 3860]]
     },
@@ -1227,6 +1596,7 @@
       "region": 1,
       "levels": [1],
       "difficulties": [0],
+      "profiles": [[0, 3]],
       "chance": [70, 70],
       "periods": [[235, 3860]]
     },
@@ -1239,6 +1609,7 @@
       "region": 1,
       "levels": [1, 2, 3],
       "difficulties": [3],
+      "profiles": [[3, 4]],
       "chance": [40, 40],
       "periods": [[235, 3860]]
     },
@@ -1251,6 +1622,7 @@
       "region": 1,
       "levels": [1, 3],
       "difficulties": [0],
+      "profiles": [[0, 5]],
       "chance": [50, 50],
       "periods": [[235, 3860]]
     },
@@ -1263,6 +1635,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [1],
+      "profiles": [[1, 0]],
       "chance": [60, 60],
       "periods": [[235, 3860]]
     },
@@ -1276,6 +1649,7 @@
       "region": 1,
       "levels": [1, 2, 4],
       "difficulties": [2],
+      "profiles": [[2, 1]],
       "chance": [30, 30],
       "periods": [[235, 3860]]
     },
@@ -1288,6 +1662,7 @@
       "region": 1,
       "levels": [2, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 2]],
       "chance": [20, 20],
       "periods": [[235, 285], [290, 3860]]
     },
@@ -1301,6 +1676,7 @@
       "region": 1,
       "levels": [1, 3],
       "difficulties": [3],
+      "profiles": [[3, 1]],
       "chance": [40, 40],
       "periods": [[235, 3860]]
     },
@@ -1313,6 +1689,7 @@
       "region": 1,
       "levels": [1, 2, 4],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [20, 20],
       "periods": [[235, 3860]]
     },
@@ -1325,6 +1702,7 @@
       "region": 1,
       "levels": [1, 4],
       "difficulties": [0],
+      "profiles": [[0, 4]],
       "chance": [80, 80],
       "periods": [[235, 3860]]
     },
@@ -1338,6 +1716,7 @@
       "region": 1,
       "levels": [2, 3],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [30, 30],
       "periods": [[285, 3860]]
     },
@@ -1351,6 +1730,7 @@
       "region": 1,
       "levels": [1, 4],
       "difficulties": [1],
+      "profiles": [[1, 1]],
       "card": 78,
       "chance": [30, 30],
       "periods": [[245, 275]]
@@ -1364,6 +1744,7 @@
       "region": 1,
       "levels": [1, 3, 4],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [10, 10],
       "periods": [[270, 285], [290, 3860]]
     },
@@ -1376,6 +1757,7 @@
       "region": 1,
       "levels": [4],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [60, 60],
       "periods": [[270, 3860]]
     },
@@ -1388,6 +1770,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [60, 60],
       "periods": [[270, 3860]]
     },
@@ -1399,6 +1782,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [70, 70],
       "periods": [[320, 321]]
     },
@@ -1411,6 +1795,7 @@
       "region": 1,
       "levels": [1, 2, 3],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [80, 80],
       "periods": [[320, 321]]
     },
@@ -1424,6 +1809,7 @@
       "levels": [1, 2, 3, 4],
       "difficulties": [0, 5],
       "isCheater": true,
+      "profiles": [[0, 4], [21, 5]],
       "chance": [20, 100],
       "periods": [[320, 392]]
     },
@@ -1436,6 +1822,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [5],
+      "profiles": [[5, 4]],
       "chance": [50, 50],
       "periods": [[320, 392]]
     },
@@ -1448,6 +1835,7 @@
       "region": 1,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 4]],
       "chance": [10, 10],
       "periods": [[320, 392]]
     },
@@ -1460,6 +1848,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [3],
+      "profiles": [[3, 3]],
       "chance": [70, 70],
       "periods": [[320, 392]]
     },
@@ -1474,6 +1863,7 @@
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [1, 5],
       "isCheater": true,
+      "profiles": [[1, 3], [21, 0]],
       "chance": [80, 80],
       "periods": [[320, 392], [498, 900]]
     },
@@ -1488,6 +1878,7 @@
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [2, 4],
       "isCheater": true,
+      "profiles": [[2, 4], [20, 4]],
       "chance": [20, 20],
       "periods": [[320, 392], [498, 900]]
     },
@@ -1500,6 +1891,7 @@
       "region": 2,
       "levels": [1, 2, 3],
       "difficulties": [1],
+      "profiles": [[1, 0]],
       "chance": [40, 40],
       "periods": [[320, 392]]
     },
@@ -1513,6 +1905,7 @@
       "region": 1,
       "levels": [1, 2, 5, 6],
       "difficulties": [3],
+      "profiles": [[3, 3]],
       "chance": [90, 90],
       "periods": [[893, 900]]
     },
@@ -1525,6 +1918,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [50, 50],
       "periods": [[320, 392]]
     },
@@ -1538,6 +1932,7 @@
       "region": 1,
       "levels": [1, 2, 3, 4],
       "difficulties": [1, 3],
+      "profiles": [[3, 4], [1, 1]],
       "card": 106,
       "chance": [0, 60],
       "periods": [[498, 3860]]
@@ -1552,6 +1947,7 @@
       "region": 1,
       "levels": [1, 2, 4],
       "difficulties": [3],
+      "profiles": [[3, 2]],
       "chance": [70, 70],
       "periods": [[350, 3860]]
     },
@@ -1564,6 +1960,7 @@
       "region": 5,
       "levels": [1, 2, 3, 4],
       "difficulties": [3],
+      "profiles": [[3, 2]],
       "chance": [100, 100],
       "periods": [[350, 3860]]
     },
@@ -1577,6 +1974,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 4]],
       "chance": [100, 100],
       "periods": [[350, 3860]]
     },
@@ -1589,6 +1987,7 @@
       "region": 1,
       "levels": [1, 2, 3, 4],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [100, 100],
       "periods": [[350, 3860]]
     },
@@ -1602,6 +2001,7 @@
       "region": 1,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "chance": [10, 10],
       "periods": [[350, 3860]]
     },
@@ -1614,6 +2014,7 @@
       "region": 1,
       "levels": [1],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [50, 50],
       "periods": [[350, 3860]]
     },
@@ -1626,6 +2027,7 @@
       "region": 1,
       "levels": [1, 2],
       "difficulties": [1],
+      "profiles": [[1, 3]],
       "chance": [100, 100],
       "periods": [[362, 366], [392, 3860]]
     },
@@ -1639,6 +2041,7 @@
       "levels": [1, 2, 3],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 0]],
       "chance": [20, 20],
       "periods": [[362, 366], [392, 3860]]
     },
@@ -1652,6 +2055,7 @@
       "levels": [1, 2, 3],
       "difficulties": [6],
       "isCheater": true,
+      "profiles": [[22, 4]],
       "chance": [20, 20],
       "periods": [[362, 366], [392, 3860]]
     },
@@ -1664,6 +2068,7 @@
       "levels": [1, 2, 4],
       "difficulties": [4],
       "isCheater": true,
+      "profiles": [[20, 5]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -1676,6 +2081,7 @@
       "region": 3,
       "levels": [1, 3, 5],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [60, 60],
       "periods": [[750, 3860]]
     },
@@ -1689,6 +2095,7 @@
       "levels": [1, 2, 3, 5],
       "difficulties": [2],
       "isCheater": true,
+      "profiles": [[18, 2]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -1701,6 +2108,7 @@
       "region": 3,
       "levels": [1, 2, 3, 4],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [30, 30],
       "periods": [[750, 3860]]
     },
@@ -1713,6 +2121,7 @@
       "region": 3,
       "levels": [1, 3, 4],
       "difficulties": [4],
+      "profiles": [[4, 3]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -1725,6 +2134,7 @@
       "region": 3,
       "levels": [3, 4, 5],
       "difficulties": [0],
+      "profiles": [[0, 1]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -1737,6 +2147,7 @@
       "region": 3,
       "levels": [1, 4, 5],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -1751,6 +2162,7 @@
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [6],
       "isCheater": true,
+      "profiles": [[22, 4]],
       "chance": [40, 40],
       "periods": [[750, 3860]]
     },
@@ -1764,6 +2176,7 @@
       "levels": [1, 2, 4],
       "difficulties": [6],
       "isCheater": true,
+      "profiles": [[22, 2]],
       "chance": [20, 20],
       "periods": [[750, 3860]]
     },
@@ -1777,6 +2190,7 @@
       "region": 5,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "chance": [10, 10],
       "periods": [[640, 3860]]
     },
@@ -1789,6 +2203,7 @@
       "region": 5,
       "levels": [1, 2, 3],
       "difficulties": [4],
+      "profiles": [[4, 3]],
       "chance": [75, 75],
       "periods": [[640, 3860]]
     },
@@ -1802,6 +2217,7 @@
       "region": 5,
       "levels": [1, 6, 7],
       "difficulties": [4],
+      "profiles": [[4, 3]],
       "chance": [90, 90],
       "periods": [[640, 3860]]
     },
@@ -1815,6 +2231,7 @@
       "region": 5,
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [7],
+      "profiles": [[7, 4]],
       "chance": [50, 50],
       "periods": [[640, 3860]]
     },
@@ -1828,6 +2245,7 @@
       "region": 5,
       "levels": [1, 2, 5, 6],
       "difficulties": [3],
+      "profiles": [[3, 1]],
       "chance": [50, 50],
       "periods": [[640, 643], [648, 651], [655, 3860]]
     },
@@ -1842,6 +2260,7 @@
       "levels": [1, 2, 4, 5, 6],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 0]],
       "card": 82,
       "chance": [20, 20],
       "periods": [[640, 643], [648, 651], [721, 740], [748, 3860]]
@@ -1856,6 +2275,7 @@
       "region": 5,
       "levels": [1, 4, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 0]],
       "chance": [60, 60],
       "periods": [[640, 3860]]
     },
@@ -1869,6 +2289,7 @@
       "region": 5,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [3],
+      "profiles": [[3, 3]],
       "chance": [30, 30],
       "periods": [[640, 3860]]
     },
@@ -1882,6 +2303,7 @@
       "region": 5,
       "levels": [1, 2, 4, 6],
       "difficulties": [3],
+      "profiles": [[3, 4]],
       "chance": [10, 10],
       "periods": [[640, 3860]]
     },
@@ -1895,6 +2317,7 @@
       "region": 7,
       "levels": [4, 5, 6, 7],
       "difficulties": [4, 6],
+      "profiles": [[4, 3], [6, 3]],
       "chance": [50, 50],
       "periods": [[1650, 3860]]
     },
@@ -1908,6 +2331,7 @@
       "region": 7,
       "levels": [3, 4, 5, 6],
       "difficulties": [7],
+      "profiles": [[7, 0]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1920,6 +2344,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [4],
+      "profiles": [[4, 5]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1934,6 +2359,7 @@
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [6],
       "isCheater": true,
+      "profiles": [[22, 1]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1947,6 +2373,7 @@
       "levels": [2, 3, 4, 5],
       "difficulties": [3],
       "isCheater": true,
+      "profiles": [[19, 2]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1960,6 +2387,7 @@
       "region": 7,
       "levels": [4, 5, 6],
       "difficulties": [5],
+      "profiles": [[5, 2]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1973,6 +2401,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [4],
       "isCheater": true,
+      "profiles": [[20, 1], [20, 4]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1985,6 +2414,7 @@
       "region": 7,
       "levels": [3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 4]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -1998,6 +2428,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2010,6 +2441,7 @@
       "region": 7,
       "levels": [3, 4, 5, 6],
       "difficulties": [7],
+      "profiles": [[7, 0]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2023,6 +2455,7 @@
       "levels": [2, 3, 4, 5, 6, 7],
       "difficulties": [5],
       "isCheater": true,
+      "profiles": [[5, 0], [21, 0]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2036,6 +2469,7 @@
       "region": 7,
       "levels": [4, 5],
       "difficulties": [5],
+      "profiles": [[5, 0]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2049,6 +2483,7 @@
       "levels": [2, 3, 4, 5, 6],
       "difficulties": [5],
       "isCheater": true,
+      "profiles": [[21, 1]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2061,6 +2496,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [7],
+      "profiles": [[7, 4]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2073,6 +2509,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [6],
+      "profiles": [[6, 0]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2086,6 +2523,7 @@
       "region": 7,
       "levels": [3, 4, 5, 6],
       "difficulties": [6],
+      "profiles": [[6, 3]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2098,6 +2536,7 @@
       "region": 7,
       "levels": [4, 5, 6],
       "difficulties": [7],
+      "profiles": [[7, 2]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2110,6 +2549,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 1]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2123,6 +2563,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [5],
       "isCheater": true,
+      "profiles": [[21, 4]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2136,6 +2577,7 @@
       "region": 7,
       "levels": [4, 5, 6],
       "difficulties": [5],
+      "profiles": [[5, 2]],
       "chance": [50, 50],
       "periods": [[1900, 3860]]
     },
@@ -2150,6 +2592,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [5, 7],
       "isCheater": true,
+      "profiles": [[23, 0], [21, 0]],
       "chance": [50, 50],
       "periods": [[2300, 3860]]
     },
@@ -2162,6 +2605,7 @@
       "region": 7,
       "levels": [1, 2, 6, 7],
       "difficulties": [3],
+      "profiles": [[3, 0]],
       "chance": [90, 90],
       "periods": [[2300, 3860]]
     },
@@ -2176,6 +2620,7 @@
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 4]],
       "chance": [40, 40],
       "periods": [[2000, 3860]]
     },
@@ -2189,6 +2634,7 @@
       "region": 7,
       "levels": [3, 4, 5, 6],
       "difficulties": [7],
+      "profiles": [[7, 0]],
       "chance": [50, 50],
       "periods": [[2000, 3860]]
     },
@@ -2203,6 +2649,7 @@
       "levels": [3, 4, 5, 6],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 4]],
       "card": 99,
       "chance": [50, 50],
       "periods": [[2000, 3860]]
@@ -2216,6 +2663,7 @@
       "region": 7,
       "levels": [3, 4, 5],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "chance": [50, 50],
       "periods": [[2000, 3860]]
     },
@@ -2229,6 +2677,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [5],
+      "profiles": [[5, 4]],
       "card": 109,
       "chance": [50, 50],
       "periods": [[3601, 3700]]
@@ -2243,6 +2692,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [5],
+      "profiles": [[5, 2]],
       "chance": [50, 50],
       "periods": [[1900, 3860]]
     },
@@ -2257,6 +2707,7 @@
       "levels": [3, 4, 5, 6],
       "difficulties": [7],
       "isCheater": true,
+      "profiles": [[23, 4]],
       "card": 99,
       "chance": [50, 50],
       "periods": [[1900, 3600], [3602, 3860]]
@@ -2271,6 +2722,7 @@
       "region": 6,
       "levels": [1, 3, 5, 7],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [50, 50],
       "periods": [[2100, 3860]]
     },
@@ -2285,6 +2737,7 @@
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [4, 7],
       "isCheater": true,
+      "profiles": [[4, 2], [23, 4]],
       "chance": [10, 10],
       "periods": [[2100, 3860]]
     },
@@ -2298,6 +2751,7 @@
       "region": 6,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [80, 80],
       "periods": [[2100, 3860]]
     },
@@ -2311,6 +2765,7 @@
       "region": 3,
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "card": 107,
       "chance": [50, 50],
       "periods": [[1200, 3860]]
@@ -2325,6 +2780,7 @@
       "region": 3,
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "card": 108,
       "chance": [50, 50],
       "periods": [[1200, 3860]]
@@ -2340,6 +2796,7 @@
       "levels": [1, 2, 3, 5],
       "difficulties": [3],
       "isCheater": true,
+      "profiles": [[19, 3]],
       "chance": [10, 10],
       "periods": [[750, 3860]]
     },
@@ -2353,6 +2810,7 @@
       "region": 2,
       "levels": [1, 2, 3, 5],
       "difficulties": [0],
+      "profiles": [[0, 4]],
       "chance": [50, 50],
       "periods": [[765, 3860]]
     },
@@ -2366,6 +2824,7 @@
       "region": 2,
       "levels": [1, 2, 3, 4, 5],
       "difficulties": [3],
+      "profiles": [[3, 0]],
       "card": 102,
       "chance": [80, 80],
       "periods": [[800, 3860]]
@@ -2380,6 +2839,7 @@
       "region": 2,
       "levels": [1, 2, 3],
       "difficulties": [2],
+      "profiles": [[2, 2]],
       "chance": [80, 80],
       "periods": [[750, 3860]]
     },
@@ -2393,6 +2853,7 @@
       "region": 2,
       "levels": [1, 2, 4],
       "difficulties": [1],
+      "profiles": [[1, 2]],
       "chance": [60, 60],
       "periods": [[750, 3860]]
     },
@@ -2406,6 +2867,7 @@
       "region": 2,
       "levels": [2, 3, 5],
       "difficulties": [1],
+      "profiles": [[1, 0]],
       "chance": [70, 70],
       "periods": [[750, 3860]]
     },
@@ -2420,6 +2882,7 @@
       "levels": [1, 2, 4],
       "difficulties": [2],
       "isCheater": true,
+      "profiles": [[18, 0]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -2433,6 +2896,7 @@
       "region": 2,
       "levels": [3, 4, 5],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -2445,6 +2909,7 @@
       "region": 2,
       "levels": [1, 2, 4],
       "difficulties": [1],
+      "profiles": [[1, 0]],
       "chance": [30, 30],
       "periods": [[750, 3860]]
     },
@@ -2457,6 +2922,7 @@
       "region": 2,
       "levels": [1, 2, 3, 5],
       "difficulties": [3],
+      "profiles": [[3, 0]],
       "chance": [60, 60],
       "periods": [[800, 3860]]
     },
@@ -2469,6 +2935,7 @@
       "region": 2,
       "levels": [2, 4],
       "difficulties": [2],
+      "profiles": [[2, 3]],
       "chance": [50, 50],
       "periods": [[800, 3860]]
     },
@@ -2481,6 +2948,7 @@
       "region": 2,
       "levels": [1, 2, 4, 5, 6, 7],
       "difficulties": [5],
+      "profiles": [[5, 1]],
       "chance": [80, 80],
       "periods": [[750, 3860]]
     },
@@ -2493,6 +2961,7 @@
       "region": 2,
       "levels": [1, 2, 4, 6],
       "difficulties": [2],
+      "profiles": [[2, 4]],
       "chance": [10, 10],
       "periods": [[750, 3860]]
     },
@@ -2505,6 +2974,7 @@
       "region": 2,
       "levels": [1, 2, 5, 6],
       "difficulties": [2],
+      "profiles": [[2, 5]],
       "chance": [10, 10],
       "periods": [[750, 3860]]
     },
@@ -2518,6 +2988,7 @@
       "region": 5,
       "levels": [1, 2, 6, 7],
       "difficulties": [5],
+      "profiles": [[5, 3]],
       "chance": [60, 60],
       "periods": [[750, 3860]]
     },
@@ -2530,6 +3001,7 @@
       "region": 2,
       "levels": [1, 2, 5, 6],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [30, 30],
       "periods": [[750, 3860]]
     },
@@ -2543,6 +3015,7 @@
       "region": 2,
       "levels": [3, 4, 5],
       "difficulties": [2],
+      "profiles": [[2, 5]],
       "chance": [20, 20],
       "periods": [[750, 3860]]
     },
@@ -2555,6 +3028,7 @@
       "region": 2,
       "levels": [4, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 4]],
       "chance": [30, 30],
       "periods": [[750, 3860]]
     },
@@ -2568,6 +3042,7 @@
       "region": 2,
       "levels": [1, 2, 6, 7],
       "difficulties": [4],
+      "profiles": [[4, 0]],
       "chance": [40, 40],
       "periods": [[750, 3860]]
     },
@@ -2581,6 +3056,7 @@
       "region": 2,
       "levels": [2, 4, 6, 7],
       "difficulties": [7],
+      "profiles": [[7, 1]],
       "chance": [50, 50],
       "periods": [[750, 3860]]
     },
@@ -2594,6 +3070,7 @@
       "region": 2,
       "levels": [1, 2, 4, 6, 7],
       "difficulties": [6],
+      "profiles": [[6, 3]],
       "chance": [90, 90],
       "periods": [[750, 3860]]
     },
@@ -2607,6 +3084,7 @@
       "region": 2,
       "levels": [1, 2],
       "difficulties": [4],
+      "profiles": [[4, 2]],
       "chance": [10, 10],
       "periods": [[1900, 3860]]
     },
@@ -2620,6 +3098,7 @@
       "region": 1,
       "levels": [1, 4, 5],
       "difficulties": [2],
+      "profiles": [[2, 2]],
       "card": 78,
       "chance": [50, 50],
       "periods": [[1350, 3860]]
@@ -2634,6 +3113,7 @@
       "region": 7,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [5],
+      "profiles": [[5, 4]],
       "card": 109,
       "chance": [50, 50],
       "periods": [[3606]]
@@ -2648,6 +3128,7 @@
       "region": 0,
       "levels": [3, 4, 6],
       "difficulties": [4],
+      "profiles": [[4, 3]],
       "chance": [30, 30],
       "periods": [[4000]]
     },
@@ -2661,6 +3142,7 @@
       "region": 4,
       "levels": [3, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 2]],
       "chance": [40, 40],
       "periods": [[4000]]
     },
@@ -2675,6 +3157,7 @@
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [1, 2, 3],
       "isCheater": true,
+      "profiles": [[17, 4], [18, 4], [19, 4]],
       "card": 90,
       "chance": [30, 80],
       "periods": [[4000]]
@@ -2689,6 +3172,7 @@
       "region": 7,
       "levels": [3, 4, 6, 7],
       "difficulties": [5],
+      "profiles": [[5, 0]],
       "chance": [50, 50],
       "periods": [[4000]]
     },
@@ -2701,6 +3185,7 @@
       "region": 2,
       "levels": [3, 4, 5, 7],
       "difficulties": [4],
+      "profiles": [[4, 5]],
       "chance": [60, 60],
       "periods": [[4000]]
     },
@@ -2714,6 +3199,7 @@
       "region": 5,
       "levels": [3, 5, 6, 7],
       "difficulties": [6],
+      "profiles": [[6, 0]],
       "card": 88,
       "chance": [80, 80],
       "periods": [[4000]]
@@ -2727,6 +3213,7 @@
       "region": 6,
       "levels": [1, 2, 3, 4, 5, 6, 7],
       "difficulties": [7],
+      "profiles": [[7, 4]],
       "card": 79,
       "chance": [50, 50],
       "periods": [[4000]]
@@ -2741,6 +3228,7 @@
       "region": 6,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [2],
+      "profiles": [[2, 0]],
       "chance": [80, 80],
       "periods": [[2506, 2546]]
     },
@@ -2754,6 +3242,7 @@
       "region": 6,
       "levels": [1, 2, 6],
       "difficulties": [4],
+      "profiles": [[4, 4]],
       "card": 94,
       "chance": [20, 20],
       "periods": [[2506, 2550]]
@@ -2768,6 +3257,7 @@
       "region": 6,
       "levels": [1, 2, 6],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "card": 101,
       "chance": [20, 20],
       "periods": [[2504, 2552]]
@@ -2782,6 +3272,7 @@
       "region": 6,
       "levels": [1, 2, 6],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [20, 20],
       "periods": [[2504, 2554]]
     },
@@ -2795,6 +3286,7 @@
       "region": 6,
       "levels": [1, 2, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 4]],
       "card": 94,
       "chance": [40, 40],
       "periods": [[2506, 2512]]
@@ -2809,6 +3301,7 @@
       "region": 6,
       "levels": [1, 2, 6],
       "difficulties": [0],
+      "profiles": [[0, 0]],
       "chance": [20, 20],
       "periods": [[2504, 2506]]
     },
@@ -2822,6 +3315,7 @@
       "region": 6,
       "levels": [1, 2, 6],
       "difficulties": [0],
+      "profiles": [[0, 4]],
       "card": 94,
       "chance": [20, 20],
       "periods": [[2504, 2506]]
@@ -2836,6 +3330,7 @@
       "region": 6,
       "levels": [1, 2, 3, 4, 5, 6],
       "difficulties": [4],
+      "profiles": [[4, 1]],
       "card": 101,
       "chance": [20, 20],
       "periods": [[2504, 2554]]
@@ -2850,6 +3345,7 @@
       "region": 3,
       "levels": [1, 2],
       "difficulties": [0],
+      "profiles": [[0, 3]],
       "chance": [30, 30],
       "periods": [[750]]
     }
@@ -2972,6 +3468,28 @@
     },
     { "name": "esthar", "rules": ["sameWall", "elemental"] }
   ],
+  "ai": {
+    "search": [
+      [0, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 2, 2, 2, 1, 1, 1, 1],
+      [1, 1, 2, 2, 2, 2, 2, 2, 2],
+      [2, 1, 2, 3, 3, 3, 2, 2, 2],
+      [2, 1, 2, 3, 3, 3, 3, 3, 2],
+      [2, 1, 2, 3, 4, 3, 3, 3, 2],
+      [2, 1, 2, 3, 4, 4, 3, 3, 3],
+      [3, 1, 2, 3, 4, 4, 4, 4, 3]
+    ],
+    "strategy": [
+      { "tile": 1, "cardPower": 0, "randomness": 0, "ownTurn": 1, "hand": 1 },
+      { "tile": 0.5, "cardPower": 1, "randomness": 0, "ownTurn": 1, "hand": 4 },
+      { "tile": 1, "cardPower": 4, "randomness": 0, "ownTurn": 1, "hand": 0.5 },
+      { "tile": 1, "cardPower": 0, "randomness": 1, "ownTurn": 1, "hand": 1 },
+      { "tile": 1, "cardPower": 0, "randomness": 0, "ownTurn": 2, "hand": 1 },
+      { "tile": 1, "cardPower": 0, "randomness": 0, "ownTurn": 4, "hand": 1 },
+      { "tile": 1, "cardPower": 0, "randomness": 0, "ownTurn": 1, "hand": 1 },
+      { "tile": 1, "cardPower": 0, "randomness": 0, "ownTurn": 1, "hand": 1 }
+    ]
+  },
   "queen": {
     "deck": 72,
     "cards": [

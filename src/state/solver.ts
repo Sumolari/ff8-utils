@@ -6,13 +6,15 @@ import {
   type Owner,
   otherOwner,
 } from '@/logic/arena';
-import { playerOf, rulesOf } from '@/logic/card-players';
-import { isUnique } from '@/logic/cards';
+import { playerOf, rulesOf, uniqueCardOf } from '@/logic/card-players';
+import { cardsOfPlayer, isUnique } from '@/logic/cards';
 import {
   certainCardOf,
   deckOf,
+  duelOf,
   HAND_SIZE,
   type Match,
+  type Progress,
   type Solution,
   solveMatch,
 } from '@/logic/solver';
@@ -34,6 +36,7 @@ export const hands = signal<Record<Owner, Hand>>({
   rival: EMPTY_HAND,
 });
 export const rivalPlayer = signal<number | null>(null);
+export const playerPickerOpen = signal(false);
 export const starter = signal<Owner>('player');
 
 const setSlot = (owner: Owner, index: number, id: number | null) => {
@@ -145,6 +148,17 @@ export const selectPlayer = (number: number | null) =>
     if (card !== undefined) addToHand('rival', card);
   });
 
+/** The selected player does not have the card, but it can win it from the user. */
+export const isOutOfDeck = (id: number) => {
+  if (match.nextOwner.value === 'player' || rivalPlayer.value === null)
+    return false;
+  const player = playerOf(rivalPlayer.value);
+  return (
+    uniqueCardOf(player) !== id &&
+    !cardsOfPlayer(player).some((card) => card.id === id)
+  );
+};
+
 export const emptyHands = () =>
   batch(() => {
     match.clearCards();
@@ -162,11 +176,16 @@ const question = computed((): Match | null => {
     );
   const rules = match.boardRules.value;
   const taken = [...player, ...rival].filter((id) => id !== null);
+  const opponent =
+    rivalPlayer.value === null ? undefined : playerOf(rivalPlayer.value);
   return {
-    ...deckOf(
-      rivalPlayer.value === null ? undefined : playerOf(rivalPlayer.value),
-      taken,
-    ),
+    ...deckOf(opponent, taken),
+    ...(opponent && {
+      duel: duelOf(
+        opponent,
+        player.filter((id) => id !== null),
+      ),
+    }),
     rules: [...rules],
     elements: match.board.value.map(({ element }) =>
       rules.has('elemental') ? element : undefined,
@@ -186,6 +205,10 @@ const questionKey = computed(() => JSON.stringify(question.value));
 export const solution = signal<Solution | null>(null);
 export const hasFailed = signal(false);
 
+export const isPaused = signal(false);
+/** `left` is an estimate, in seconds. */
+export const progress = signal<(Progress & { left: number }) | null>(null);
+
 /** The cards of the hand in the order of the solver, which does not know the played ones. */
 export const slotOfPlay = (card: number) =>
   hands.value.player
@@ -196,30 +219,55 @@ export const slotOfPlay = (card: number) =>
 export const startSolver = () => {
   const workers = createWorkers();
   let current = 0;
+  let wasPaused = false;
   const stop = effect(() => {
     const key = questionKey.value;
     const number = ++current;
     workers.cancel();
     batch(() => {
       solution.value = null;
+      progress.value = null;
+      isPaused.value = false;
       hasFailed.value = false;
       match.hint.value = null;
     });
     const asked = JSON.parse(key) as Match | null;
     if (!asked) return;
-    solveMatch(asked, workers.run, (next) => {
+    const onSolution = (next: Solution) => {
       if (number !== current) return;
       batch(() => {
         solution.value = next;
         match.hint.value = next.ways[0]?.move.cell ?? null;
+        if (next.isFinal) progress.value = null;
       });
+    };
+    let time = 0;
+    let last = performance.now();
+    const onProgress = (next: Progress) => {
+      if (number !== current) return;
+      // The time of a pause does not count.
+      const now = performance.now();
+      if (!wasPaused) time += now - last;
+      last = now;
+      wasPaused = isPaused.peek();
+      const left = (time * (next.total - next.done)) / next.played / 1000;
+      progress.value = { ...next, left };
+    };
+    solveMatch(asked, workers.run, onSolution, {
+      onProgress,
+      hasLargeJobs: workers.hasGpu,
     }).catch(() => {
       if (number === current) hasFailed.value = true;
     });
   });
+  const stopPause = isPaused.subscribe((value) => {
+    if (value) wasPaused = true;
+    workers.pause(value);
+  });
   return () => {
     current++;
     stop();
+    stopPause();
     workers.close();
     solution.value = null;
     match.hint.value = null;
@@ -255,5 +303,6 @@ export const resetSolver = () =>
     match.restart();
     hands.value = { player: EMPTY_HAND, rival: EMPTY_HAND };
     rivalPlayer.value = null;
+    playerPickerOpen.value = false;
     starter.value = 'player';
   });

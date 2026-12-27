@@ -84,6 +84,10 @@
   cursor: grab;
 }
 
+.list [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 .none {
   padding: 20px 14px;
   color: var(--text-soft);

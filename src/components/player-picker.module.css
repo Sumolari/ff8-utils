@@ -1,0 +1,119 @@
+.dialog {
+  --dialog-width: 680px;
+  /* The dialog keeps its size while the user searches. */
+  --dialog-height: min(760px, 100dvh - 40px);
+}
+
+.field {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #8a8a8a;
+  border-radius: 0;
+  appearance: none;
+  background: #111;
+  color: var(--text);
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.field input::placeholder {
+  color: var(--text-weak);
+  opacity: 1;
+}
+
+.list {
+  --fade-start: linear-gradient(#242424, #242424);
+  --fade-end: var(--fade-start);
+
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--panel-space));
+  overflow-y: auto;
+  background: #242424;
+}
+
+.area {
+  padding: 10px 14px 4px;
+  color: var(--text-soft);
+  font-size: 16px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 14px;
+  border-bottom: 1px solid #333;
+  cursor: pointer;
+}
+
+.option[data-active] {
+  background: var(--selected-row);
+  box-shadow: inset 4px 0 0 var(--selected);
+}
+
+.option[aria-selected="true"] .name > :first-child {
+  color: var(--accent);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 21px;
+}
+
+.name small,
+.facts small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.facts {
+  flex: none;
+  text-align: right;
+}
+
+.card {
+  flex: none;
+  width: 40px;
+}
+
+.any {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #5a5a5a;
+  background: #2b2b2b;
+}
+
+.none {
+  color: var(--text-soft);
+}
+
+@media (width < 700px) {
+  .option {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .facts {
+    --level-width: 13px;
+
+    max-width: 112px;
+  }
+}

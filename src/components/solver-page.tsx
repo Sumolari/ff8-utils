@@ -1,5 +1,12 @@
 import { useEffect } from 'preact/hooks';
-import { addToHand, match, startSolver } from '@/state/solver';
+import {
+  addToHand,
+  canAdd,
+  isOutOfDeck,
+  match,
+  playerPickerOpen,
+  startSolver,
+} from '@/state/solver';
 import { BoardTable, ElementPicker } from './arena-board';
 import { ArenaCards } from './arena-cards';
 import { ArenaContext, useArena, useCardCancel } from './arena-context';
@@ -7,6 +14,7 @@ import { CardGhost } from './arena-ghost';
 import { OwnerPicker } from './arena-owner';
 import { RulesDialog } from './arena-rules';
 import { useMessages } from './messages-context';
+import { PlayerPicker } from './player-picker';
 import { SolverActions, SolverHand } from './solver-hand';
 import styles from './solver-page.module.css';
 import { SolverSetup } from './solver-setup';
@@ -21,6 +29,7 @@ export function SolverPage() {
     () => () => {
       match.isPlayMoving.value = false;
       match.rulesOpen.value = false;
+      playerPickerOpen.value = false;
     },
     [],
   );
@@ -29,7 +38,11 @@ export function SolverPage() {
       <main class={styles.page} data-arena>
         <Window title={arenaTexts.cards} class={styles.cards}>
           <OwnerPicker />
-          <ArenaCards onSelect={(id) => addToHand(match.nextOwner.value, id)} />
+          <ArenaCards
+            canTake={(id) => canAdd(id)}
+            isDim={isOutOfDeck}
+            onSelect={(id) => addToHand(match.nextOwner.value, id)}
+          />
         </Window>
         <Window title={solverTexts.match} class={styles.match}>
           <SolverSetup />
@@ -47,6 +60,7 @@ export function SolverPage() {
         <CardGhost />
       </main>
       <RulesDialog />
+      <PlayerPicker />
     </ArenaContext.Provider>
   );
 }

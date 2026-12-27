@@ -1,0 +1,12 @@
+{
+  "entries": ["assembly/duel.ts"],
+  "options": {
+    "outFile": "src/logic/duel.wasm",
+    "optimizeLevel": 3,
+    "converge": true,
+    "noAssert": true,
+    "runtime": "stub",
+    "enable": ["simd"],
+    "use": ["abort="]
+  }
+}

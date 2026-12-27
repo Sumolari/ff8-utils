@@ -162,32 +162,48 @@
   & .cell[data-captured]::after {
     border: 4px solid var(--accent);
   }
+}
 
-  /* The edges of the board that count for the rule Same. */
-  & .cell[data-walls]::before {
-    position: absolute;
-    z-index: 3;
-    inset: -6px;
-    border: 0 solid var(--accent);
-    content: "";
-    pointer-events: none;
-  }
+/* With the rule Same Wall, the edges of the board are values. */
+.cells[data-walled]::after {
+  position: absolute;
+  z-index: 2;
+  inset: -5px;
+  border: 4px solid var(--accent);
+  content: "";
+  opacity: 0.75;
+  pointer-events: none;
+}
 
-  & .cell[data-walls~="top"]::before {
-    border-top-width: 6px;
-  }
+/* The edges that count in this play. */
+:is(.table[data-preview], .table[data-moving]) .cell[data-walls]::before {
+  position: absolute;
+  z-index: 3;
+  inset: -10px;
+  border: 0 solid #fff6a8;
+  content: "";
+  filter: drop-shadow(0 0 6px var(--accent));
+  pointer-events: none;
+}
 
-  & .cell[data-walls~="bottom"]::before {
-    border-bottom-width: 6px;
-  }
+:is(.table[data-preview], .table[data-moving])
+  .cell[data-walls~="top"]::before {
+  border-top-width: 10px;
+}
 
-  & .cell[data-walls~="left"]::before {
-    border-left-width: 6px;
-  }
+:is(.table[data-preview], .table[data-moving])
+  .cell[data-walls~="bottom"]::before {
+  border-bottom-width: 10px;
+}
 
-  & .cell[data-walls~="right"]::before {
-    border-right-width: 6px;
-  }
+:is(.table[data-preview], .table[data-moving])
+  .cell[data-walls~="left"]::before {
+  border-left-width: 10px;
+}
+
+:is(.table[data-preview], .table[data-moving])
+  .cell[data-walls~="right"]::before {
+  border-right-width: 10px;
 }
 
 .table:not([data-preview]) .cause {

@@ -32,6 +32,15 @@ describe('the examples of the rules', () => {
         [7, 'plus'],
       ],
     ],
+    ['plusOwn', [[3, 'plus']]],
+    [
+      'plusPairs',
+      [
+        [3, 'plus'],
+        [7, 'plus'],
+      ],
+    ],
+    ['plusPairsOwn', [[7, 'plus']]],
     ['sameWall', [[4, 'same']]],
     [
       'combo',
@@ -42,12 +51,35 @@ describe('the examples of the rules', () => {
         [5, 'combo'],
       ],
     ],
+    [
+      'comboOnly',
+      [
+        [0, 'combo'],
+        [1, 'same'],
+        [3, 'same'],
+      ],
+    ],
   ])('%s captures the cards of its text', (name, captures) => {
     expect([...play(name).captures].sort(([a], [b]) => a - b)).toEqual(
       captures,
     );
     if (name !== 'capture') expect(play(name, true).captures.size).toBe(0);
   });
+
+  it.each([
+    [1, 2, 'same'],
+    [3, 6, 'plus'],
+  ] as const)(
+    'the card of cell %i would capture cell %i with %s in a play',
+    (from, to, cause) => {
+      const { board } = play('comboOnly');
+      const { card } = board[from];
+      if (!card) throw new Error('No card');
+      const start = board.map((cell, index) => (index === from ? {} : cell));
+      const { captures } = playCard(start, from, card, new Set([cause]));
+      expect([...captures]).toEqual([[to, cause]]);
+    },
+  );
 
   it('gives the comparisons of a play', () => {
     const lines = (name: ExampleName) =>

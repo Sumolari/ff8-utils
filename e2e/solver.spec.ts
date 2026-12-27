@@ -57,3 +57,53 @@ test('nothing is wider than the page', async ({ page }) => {
     ),
   ).toBe(true);
 });
+
+test('the user searches a player in the list', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: /Any player/ }).click();
+  const field = page.getByRole('combobox');
+  await expect(field).toBeFocused();
+  expect(await accessibilityDefects(page)).toEqual([]);
+  await field.fill('timber');
+  const option = page.getByRole('option').first();
+  await expect(option).toContainText('Timber');
+  await option.click();
+  await expect(field).toBeHidden();
+  await expect(
+    page.getByRole('button', { name: /^Opponent .*Timber/ }),
+  ).toBeVisible();
+  expect(await accessibilityDefects(page)).toEqual([]);
+});
+
+test('the solution uses the way of playing of the selected player', async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole('button', { name: /Any player/ }).click();
+  await page.getByRole('option').nth(6).click();
+  for (const id of [14, 20, 23, 30, 33])
+    await page.locator(`button[data-card="${id}"]`).click();
+  await expect(
+    page.getByText(/way in which this player thinks|this player always/i),
+  ).toBeVisible({
+    timeout: 20_000,
+  });
+});
+
+test('the solution has shadows only where it scrolls', async ({ page }, {
+  project,
+}) => {
+  await open(page);
+  await addHand(page, HAND);
+  const play = page.getByRole('button', { name: 'Make this play' }).first();
+  await expect(play).toBeVisible({ timeout: 20_000 });
+  const contents = await play.evaluate((button) => {
+    const area = button.closest('[data-scroll="y"]') as Element;
+    return ['::before', '::after'].map(
+      (part) => getComputedStyle(area, part).content,
+    );
+  });
+  // On a phone the page scrolls, and not the solution.
+  const content = project.name === 'phone' ? 'none' : '""';
+  expect(contents).toEqual([content, content]);
+});

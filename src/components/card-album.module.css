@@ -76,7 +76,8 @@
   outline-offset: 1px;
 }
 
-.group li > [data-dim]:not([data-selected], :hover) {
+.group li > [data-dim]:not([data-selected], :hover),
+.group li > [aria-disabled="true"] {
   color: #a6a6a6;
 
   & > :first-child {
@@ -85,7 +86,7 @@
 }
 
 @media (hover: hover) {
-  .group li > :is(a, button):hover .name {
+  .group li > :is(a, button):not([aria-disabled="true"]):hover .name {
     color: var(--accent);
   }
 }

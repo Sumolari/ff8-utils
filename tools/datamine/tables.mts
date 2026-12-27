@@ -320,12 +320,13 @@ export function cardNames(executable: Buffer): string[] {
 export function cardValues(cardGame: Buffer) {
   return Array.from({ length: CARD_COUNT }, (_, card) => {
     const start = CARD_VALUES_OFFSET + card * CARD_VALUES_SIZE;
-    const [top, bottom, left, right, element] = cardGame.subarray(start);
+    const [top, bottom, left, right, element, power] = cardGame.subarray(start);
     return {
       top,
       left,
       right,
       bottom,
+      power,
       ...(element && { element: ELEMENTS[Math.log2(element)] }),
     };
   });

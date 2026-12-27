@@ -3,7 +3,9 @@ import type { PlanStep, Solution, Way } from '@/logic/solver';
 import {
   hands,
   hasFailed,
+  isPaused,
   playWay,
+  progress,
   slotOfPlay,
   solution,
   turn,
@@ -12,13 +14,48 @@ import {
 import { isCardHidden } from '@/state/store';
 import { CardFace } from './card-face';
 import { useCardName } from './item-name';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages, usePage } from './messages-context';
 import styles from './solver-page.module.css';
 
 /** A share that is not complete must not look complete, and a possible one must not look impossible. */
 const percentOf = (share: number) => {
   if (share === 0 || share === 1) return share * 100;
   return Math.min(99, Math.max(1, Math.round(share * 100)));
+};
+
+/** The share and its margin, with one decimal when the margin is small. */
+const useShare = () => {
+  const { language } = usePage();
+  return (share: number, margin?: number) => {
+    if (margin === undefined) return { percent: percentOf(share), margin: '' };
+    const digits = margin < 0.01 ? 1 : 0;
+    const format = new Intl.NumberFormat(language, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+    return {
+      percent: format.format(share * 100),
+      margin: format.format(Math.max(margin * 100, digits ? 0.1 : 1)),
+    };
+  };
+};
+
+const UNITS = [
+  { unit: 'day', seconds: 86400 },
+  { unit: 'hour', seconds: 3600 },
+  { unit: 'minute', seconds: 60 },
+  { unit: 'second', seconds: 1 },
+];
+const durationIn = (language: string, time: number) => {
+  const { seconds, unit } =
+    UNITS.find((entry) => time >= entry.seconds) ?? UNITS[3];
+  const value = time / seconds;
+  return new Intl.NumberFormat(language, {
+    style: 'unit',
+    unit,
+    unitDisplay: 'long',
+    maximumFractionDigits: value < 10 && unit !== 'second' ? 1 : 0,
+  }).format(Math.max(1, value));
 };
 
 export function SolverSolution() {
@@ -28,9 +65,11 @@ export function SolverSolution() {
   return (
     <div class={styles.scroller} data-scroll="y">
       <div class={styles.result}>
-        <div aria-live="polite">
+        {/* The numbers of an estimate change many times. */}
+        <div aria-live={result && !result.isFinal ? 'off' : 'polite'}>
           <Summary />
         </div>
+        <WorkProgress />
         {result?.ways.map((way, index) => (
           <WayDetails
             key={`${way.move.card} ${way.move.cell}`}
@@ -53,33 +92,84 @@ export function SolverSolution() {
 
 function Summary() {
   const { solverTexts } = useMessages();
+  const { formatNumber } = useFormats();
+  const shareIn = useShare();
   const result = solution.value;
   if (winner.value) return <h3>{solverTexts.over[winner.value]}</h3>;
   if (hands.value.player.includes(null)) return <p>{solverTexts.needHand}</p>;
   if (hasFailed.value) return <p>{solverTexts.failed}</p>;
   if (!result) return <p>{solverTexts.working}</p>;
-  const { hands: tested, isFinal, kind, share } = result;
+  const { isChecking, isDuel, isRough, kind, share } = result;
+  if (isRough) return <p>{solverTexts.working}</p>;
   const isRivalTurn = turn.value === 'rival';
-  const percent = percentOf(share);
+  const tested = formatNumber(result.hands);
+  const values = shareIn(share, result.margin);
+  const { percent } = values;
+  const sureText = (isPlayer?: boolean) => {
+    if (isRivalTurn)
+      return isPlayer ? solverTexts.sureDuelRival : solverTexts.sureRival;
+    return isPlayer ? solverTexts.sureDuelText : solverTexts.sureText;
+  };
   const text = {
-    sure: isRivalTurn ? solverTexts.sureRival : solverTexts.sureText,
-    chance: fill(solverTexts.chanceText, { hands: tested }),
+    sure: sureText(isDuel),
+    chance: fill(isDuel ? solverTexts.duelText : solverTexts.chanceText, {
+      hands: tested,
+    }),
     mistake: isRivalTurn
       ? fill(solverTexts.mistakeRival, { hands: tested, percent })
       : fill(solverTexts.mistakeText, { hands: tested }),
+    lost: solverTexts.lostText,
     impossible: solverTexts.impossibleText,
   }[kind];
   return (
     <>
-      <h3 data-kind={kind}>{fill(solverTexts[kind], { percent })}</h3>
+      <h3 data-kind={kind}>
+        {fill(
+          kind === 'chance' && isDuel ? solverTexts.duel : solverTexts[kind],
+          values,
+        )}
+      </h3>
       <p>{text}</p>
-      {!isFinal && <p class={styles.note}>{solverTexts.checking}</p>}
-      {isRivalTurn && kind !== 'impossible' && (
+      {isChecking && <p class={styles.note}>{solverTexts.checking}</p>}
+      {isRivalTurn && kind !== 'impossible' && kind !== 'lost' && (
         <p>
           <b>{solverTexts.rivalTurn}</b>
         </p>
       )}
     </>
+  );
+}
+
+function WorkProgress() {
+  const { solverTexts } = useMessages();
+  const { formatNumber } = useFormats();
+  const { language } = usePage();
+  if (!progress.value || hasFailed.value) return null;
+  const { done, left, total } = progress.value;
+  return (
+    <div class={styles.progress}>
+      <progress aria-label={solverTexts.progress} value={done / total} />
+      <p>
+        {fill(solverTexts.evaluated, {
+          done: formatNumber(done),
+          total: formatNumber(total),
+        })}
+      </p>
+      <p>
+        {isPaused.value
+          ? solverTexts.paused
+          : fill(solverTexts.timeLeft, { time: durationIn(language, left) })}
+      </p>
+      <button
+        type="button"
+        class="button"
+        onClick={() => {
+          isPaused.value = !isPaused.value;
+        }}
+      >
+        {isPaused.value ? solverTexts.resume : solverTexts.pause}
+      </button>
+    </div>
   );
 }
 
@@ -91,16 +181,23 @@ interface WayProps {
 
 function WayDetails({ way, number, result }: WayProps) {
   const { solverTexts } = useMessages();
+  const shareIn = useShare();
   const isOnly = result.kind === 'sure';
   const title = fill(solverTexts.way, { number });
+  const labelOf = ({ isDuel, kind }: Solution) => {
+    if (kind !== 'chance') return solverTexts.wins;
+    return isDuel ? solverTexts.winsMargin : solverTexts.winnable;
+  };
   return (
     <section class={styles.way} aria-label={title}>
       {!isOnly && (
         <h4>
           {title}{' '}
-          <small>
-            {fill(solverTexts.wins, { percent: percentOf(way.share) })}
-          </small>
+          {!result.isRough && (
+            <small>
+              {fill(labelOf(result), shareIn(way.share, way.margin))}
+            </small>
+          )}
         </h4>
       )}
       <ol>

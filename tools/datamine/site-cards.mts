@@ -2,6 +2,7 @@
 
 import { LUNAR_CRY } from './availability.mts';
 import englishNames from './english-names.json' with { type: 'json' };
+import cardAi from './output/card-ai.json' with { type: 'json' };
 import cardTable from './output/card-players.json' with { type: 'json' };
 import cardValues from './output/cards.json' with { type: 'json' };
 import monsters from './output/enemies.json' with { type: 'json' };
@@ -29,6 +30,7 @@ interface PlayerEvent {
   rules: number | null;
   rareChance: number | null;
   search: number | null;
+  strategy: number | null;
   levels: number | null;
   story: Ranges | null;
 }
@@ -233,6 +235,11 @@ function sitePlayer(own: PlayerEvent[]) {
       (a, b) => a - b,
     ),
     ...(own.some(({ search }) => (search ?? 0) & 16) && { isCheater: true }),
+    profiles: [
+      ...new Set(
+        own.map(({ search, strategy }) => `${search ?? 0} ${strategy ?? 0}`),
+      ),
+    ].map((profile) => profile.split(' ').map(Number)),
     ...(isOwner && { card }),
     chance: [Math.min(...chances), Math.max(...chances)],
     periods: joined(common(joined(own.flatMap(periodsOfEvent)), open)),
@@ -271,19 +278,23 @@ const givers = (card: number) =>
 export function siteCards(nameOf: (id: string) => string | undefined) {
   const names = (ids: string[]) => ids.flatMap((id) => nameOf(id) ?? []);
   return {
-    cards: cardValues.map(({ top, left, right, bottom, element }, card) => ({
-      values: [top, left, right, bottom],
-      ...(element && { element }),
-      change: names(enemiesWith(card, ['card', 'rareCard'])),
-      drop: names(enemiesWith(card, ['drop'])),
-      ...(givers(card).length && { given: names(givers(card)) }),
-    })),
+    cards: cardValues.map(
+      ({ top, left, right, bottom, element, power }, card) => ({
+        values: [top, left, right, bottom],
+        power,
+        ...(element && { element }),
+        change: names(enemiesWith(card, ['card', 'rareCard'])),
+        drop: names(enemiesWith(card, ['drop'])),
+        ...(givers(card).length && { given: names(givers(card)) }),
+      }),
+    ),
     players: PLAYERS,
     models: PLAYER_MODELS,
     regions: REGIONS.map(([name, rules]) => ({
       name,
       rules: rulesOf(rules),
     })),
+    ai: cardAi,
     queen: { deck: QUEEN_DECK, cards: QUEEN_CARDS },
   };
 }

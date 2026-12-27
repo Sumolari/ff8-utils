@@ -9,6 +9,7 @@
     "includes": [
       "**",
       "!public",
+      "!assembly",
       "!src/data/enemy-scripts.json",
       "!tools/datamine/output"
     ]

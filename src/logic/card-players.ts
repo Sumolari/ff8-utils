@@ -26,6 +26,8 @@ export interface CardPlayer {
   difficulties: number[];
   /** The player always sees the cards of the opponent. */
   isCheater?: boolean;
+  /** How the player thinks: `search` and `strategy` of `card-ai.json`. Some players have several. */
+  profiles: [search: number, strategy: number][];
   /** The unique card that the player has. */
   card?: number;
   /** How often the player uses the unique card, in percent: the smallest and the largest value. */
@@ -39,6 +41,7 @@ export interface QueenCard {
   card: number;
   deck: number;
 }
+export const CARD_AI = data.ai;
 export const QUEEN_CARDS: QueenCard[] = data.queen.cards;
 
 type PlayerData = Omit<CardPlayer, 'number' | 'numberInZone'>;

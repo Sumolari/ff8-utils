@@ -28,6 +28,15 @@ describe('rules of Triple Triad', () => {
     }
   });
 
+  it('marks the walls of the board only with the rule Same Wall', () => {
+    renderPage('gameRules');
+    const isWalled = screen
+      .getAllByRole('group', { name: 'Interactive example' })
+      .map((group) => group.querySelector('[data-walled]') !== null);
+    expect(isWalled.filter(Boolean)).toHaveLength(1);
+    expect(isWalled[7]).toBe(true);
+  });
+
   it('holds only one card of the page', async () => {
     const { user } = renderPage('gameRules');
     const first = example(0).getByRole('button', { name: /^Grendel/ });

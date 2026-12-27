@@ -54,7 +54,10 @@ export function ArenaBoard({ children }: Props) {
 /** The mat with the nine cells. It takes the size of its container. */
 export function BoardTable() {
   const { arenaTexts } = useMessages();
-  const { board, cardPreview, heldCard, isPlayMoving, shownPlay } = useArena();
+  const { board, boardRules, cardPreview, heldCard, isPlayMoving, shownPlay } =
+    useArena();
+  const hasWalls =
+    boardRules.value.has('same') && boardRules.value.has('sameWall');
   const isPreview = cardPreview.value !== null || undefined;
   return (
     <div class={styles.space}>
@@ -68,6 +71,7 @@ export function BoardTable() {
       >
         <ul
           class={styles.cells}
+          data-walled={hasWalls || undefined}
           aria-label={arenaTexts.board}
           data-placing={heldCard.value ? true : undefined}
         >

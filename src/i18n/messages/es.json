@@ -1172,9 +1172,33 @@
         "title": "Dos sumas iguales",
         "text": [
           "El juego suma cada valor de tu carta con el que tiene enfrente. Si dos o más sumas dan el mismo resultado, capturas las cartas del rival que las forman, aunque sus valores sean mayores que los tuyos.",
-          "Tus cartas también cuentan para las sumas. Si hay dos parejas con resultados distintos, solo vale una."
+          "El borde del tablero no cuenta para las sumas."
         ],
         "result": "1 + 7 y 2 + 6 dan 8, así que capturas las dos cartas aunque sus valores sean mucho mayores que los tuyos."
+      },
+      "plusOwn": {
+        "title": "Tus cartas también suman",
+        "text": [
+          "Una de las cartas de la pareja puede ser tuya. Cuenta para la suma, pero ya es tuya: solo capturas las del rival.",
+          "Una carta del rival cuya suma es distinta no forma parte de la pareja, así que no la capturas."
+        ],
+        "result": "1 + 6 da 7 arriba, con tu carta, y a la izquierda, con la del rival. Capturas Unidad IB-8. Wedge y Biggs suma 12, así que sigue siendo del rival."
+      },
+      "plusPairs": {
+        "title": "Dos parejas: solo vale una",
+        "text": [
+          "Con cuatro cartas alrededor puede haber dos parejas con resultados distintos. El juego no suma las dos: solo vale una.",
+          "El juego mira los lados en este orden: arriba, abajo, izquierda y derecha. Vale la primera pareja que se completa."
+        ],
+        "result": "Arriba y derecha suman 9; abajo e izquierda suman 11. Al llegar a la izquierda se completa la pareja del 11, antes que la del 9. Capturas las cartas de abajo y de la izquierda, y las otras dos siguen siendo del rival."
+      },
+      "plusPairsOwn": {
+        "title": "La pareja que vale no siempre es la mejor",
+        "text": [
+          "El juego no elige la pareja que más cartas captura. Si la primera que se completa incluye una carta tuya, capturas menos.",
+          "Comprueba el orden de los lados antes de jugar."
+        ],
+        "result": "Arriba y abajo suman 11 y completan la primera pareja, pero la carta de arriba ya es tuya: solo capturas la de abajo. Izquierda y derecha suman 9 y habrían dado dos cartas, pero no cuentan."
       },
       "sameWall": {
         "title": "El borde vale como una A",
@@ -1191,6 +1215,14 @@
           "En una cadena solo gana el valor mayor: Igual y Suma no se aplican otra vez. Si la jugada no activa Igual ni Suma, no hay cadena."
         ],
         "result": "Igual captura las dos cartas que tocan la tuya. Después, una de ellas captura la de la esquina, y esta captura la de debajo: cuatro cartas con una sola jugada."
+      },
+      "comboOnly": {
+        "title": "La cadena no usa Igual ni Suma",
+        "text": [
+          "Una carta capturada por Igual o por Suma captura después a las de al lado, pero solo si su valor es mayor.",
+          "En la cadena no se comprueban Igual ni Suma, aunque los valores coincidan: esas reglas solo valen para la carta que acabas de poner."
+        ],
+        "result": "Igual captura Unipladio y Álagar, y Unipladio extiende la cadena a Mosquito (4 contra 3). Cactilio se salva: Unipladio tendría dos igualdades (3 y 3), pero en la cadena no cuentan. Cristalino también: Álagar tendría dos sumas de 8 (1 + 7 y 4 + 4), que tampoco cuentan."
       }
     },
     "sandbox": "Zona de pruebas",
@@ -1203,6 +1235,9 @@
     "solution": "Solución",
     "player": "Jugador rival",
     "anyPlayer": "Cualquier jugador",
+    "anyPlayerHint": "Puede tener todas las cartas que no son únicas.",
+    "searchPlayer": "Buscar por nombre, lugar, carta o dificultad",
+    "noPlayers": "No hay ningún jugador que coincida.",
     "starter": "Quién empieza",
     "starts": {
       "player": "Empiezas tú",
@@ -1220,13 +1255,22 @@
     "needHand": "Pon tus cinco cartas para calcular la solución. Cada carta única solo puede estar una vez.",
     "rivalHint": "Si conoces alguna carta del rival, añádela a su mano. Las que no conozcas se calculan con las cartas que puede tener.",
     "working": "Calculando…",
+    "progress": "Progreso del cálculo",
+    "evaluated": "{done} de {total} partidas evaluadas o descartadas",
+    "timeLeft": "Quedan {time} como máximo",
     "checking": "Comprobando si alguna jugada gana siempre…",
     "failed": "No se ha podido calcular la solución. Vuelve a cargar la página.",
     "sure": "Puedes ganar siempre",
     "sureText": "Con esta jugada, el rival no puede evitar tu victoria, tenga las cartas que tenga.",
     "sureRival": "Juegue lo que juegue el rival, puedes ganar.",
-    "chance": "Ganas contra el {percent} % de las manos",
-    "chanceText": "Probado con {hands} manos posibles del rival, si no comete ningún error.",
+    "chance": "Puedes ganar contra el {percent} % (± {margin}) de las manos",
+    "chanceText": "Probado con {hands} manos posibles del rival, que no comete errores. El margen tiene una confianza del 95 %. No ves sus cartas, así que en la partida real puedes ganar menos veces.",
+    "duel": "Ganas el {percent} % (± {margin}) de las partidas",
+    "duelText": "Simulado con {hands} partidas completas en las que no ves las cartas que no conoces, contra la forma de pensar de este jugador. El margen tiene una confianza del 95 %.",
+    "sureDuelText": "Este jugador siempre responde igual a la misma situación, y esta secuencia le gana. Pon las cartas de las dos manos en el mismo orden que en la pantalla del juego.",
+    "sureDuelRival": "Este jugador siempre responde igual a la misma situación, y puedes ganarle. Pon su jugada en el tablero para ver la tuya.",
+    "lost": "No puedes ganar a este jugador",
+    "lostText": "Con estas manos, las respuestas de este jugador ganan o empatan contra todas tus secuencias de jugadas.",
     "mistake": "Solo ganas si el rival se equivoca",
     "mistakeText": "Contra las manos probadas ({hands}), no puedes ganar si el rival juega sin errores. Estas jugadas son las que más victorias dan contra un rival que juega al azar.",
     "mistakeRival": "Contra las manos probadas ({hands}), no puedes ganar si el rival juega sin errores. Contra un rival que juega al azar, ganas el {percent} % de las veces.",
@@ -1242,6 +1286,11 @@
       "player": "Has ganado",
       "rival": "Ha ganado el rival",
       "draw": "Empate"
-    }
+    },
+    "winnable": "{percent} % ± {margin} de las manos",
+    "winsMargin": "{percent} % ± {margin} de victorias",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "paused": "En pausa"
   }
 }

@@ -1,5 +1,6 @@
 import preact from '@astrojs/preact';
 import { defineConfig, fontProviders } from 'astro/config';
+import { duelWasm } from './integrations/duel-wasm';
 import { hashedAssets } from './integrations/hashed-assets';
 import { modulePreload } from './integrations/module-preload';
 import { shortClassName } from './integrations/short-class-names';
@@ -9,9 +10,12 @@ export default defineConfig({
   output: 'static',
   // The file of a page is en/spells/list.html, and its path is /en/spells/list.
   build: { format: 'file' },
-  integrations: [preact(), modulePreload(), hashedAssets()],
+  integrations: [duelWasm(), preact(), modulePreload(), hashedAssets()],
   prefetch: { defaultStrategy: 'hover' },
-  vite: { css: { modules: { generateScopedName: shortClassName } } },
+  vite: {
+    assetsInclude: ['**/*.wasm'],
+    css: { modules: { generateScopedName: shortClassName } },
+  },
   // The web server does these redirects (release.json). These pages are for a server without them.
   redirects: REDIRECTS,
   fonts: [

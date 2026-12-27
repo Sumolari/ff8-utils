@@ -1172,9 +1172,33 @@
         "title": "Two equal sums",
         "text": [
           "The game adds each number of your card to the number opposite it. If two or more sums are equal, you capture the cards of the opponent that make them, also when their numbers are higher than yours.",
-          "Your own cards also count for the sums. If there are two pairs with different sums, only one pair counts."
+          "The edge of the board does not count for the sums."
         ],
         "result": "1 + 7 and 2 + 6 are 8, so you capture the two cards, although their numbers are much higher than yours."
+      },
+      "plusOwn": {
+        "title": "Your own cards also count",
+        "text": [
+          "One of the cards of the pair can be yours. It counts for the sum, but you already have it: you capture only the cards of the opponent.",
+          "A card of the opponent with a different sum is not a part of the pair, so you do not capture it."
+        ],
+        "result": "1 + 6 is 7 at the top, with your card, and at the left, with the card of the opponent. You capture Mobile Type 8. The sum of Wedge, Biggs is 12, so the opponent keeps it."
+      },
+      "plusPairs": {
+        "title": "Two pairs: only one counts",
+        "text": [
+          "With four cards around, there can be two pairs with different sums. The game does not use the two pairs: only one counts.",
+          "The game looks at the sides in this order: top, bottom, left and right. The first complete pair counts."
+        ],
+        "result": "The top and the right are 9; the bottom and the left are 11. At the left, the pair of 11 is complete, before the pair of 9. You capture the cards at the bottom and at the left, and the opponent keeps the other two."
+      },
+      "plusPairsOwn": {
+        "title": "The pair that counts is not always the best",
+        "text": [
+          "The game does not select the pair that captures more cards. If the first complete pair has a card of yours, you capture fewer cards.",
+          "Check the order of the sides before you play."
+        ],
+        "result": "The top and the bottom are 11 and make the first pair, but the card at the top is already yours: you capture only the one at the bottom. The left and the right are 9 and would give two cards, but they do not count."
       },
       "sameWall": {
         "title": "The edge counts as an A",
@@ -1191,6 +1215,14 @@
           "In a combo, only the higher number wins: Same and Plus do not apply again. If the play does not activate Same or Plus, there is no combo."
         ],
         "result": "Same captures the two cards that touch yours. Then one of them captures the card in the corner, and that card captures the one below it: four cards with only one play."
+      },
+      "comboOnly": {
+        "title": "The chain does not use Same or Plus",
+        "text": [
+          "A card captured with Same or Plus then captures the cards beside it, but only if its number is higher.",
+          "The chain does not check Same or Plus, also when the numbers agree: these rules are only for the card that you put on the board."
+        ],
+        "result": "Same captures Mesmerize and Geezard, and Mesmerize extends the chain to Bite Bug (4 against 3). Cactuar is safe: Mesmerize would have two equal pairs (3 and 3), but they do not count in the chain. Krysta is safe too: Geezard would have two sums of 8 (1 + 7 and 4 + 4), which also do not count."
       }
     },
     "sandbox": "Sandbox",
@@ -1203,6 +1235,9 @@
     "solution": "Solution",
     "player": "Opponent",
     "anyPlayer": "Any player",
+    "anyPlayerHint": "The opponent can have all the cards that are not unique.",
+    "searchPlayer": "Search by name, place, card or difficulty",
+    "noPlayers": "No player matches.",
     "starter": "Who starts",
     "starts": {
       "player": "You start",
@@ -1220,13 +1255,22 @@
     "needHand": "Add your five cards to calculate the solution. Each unique card can be there only once.",
     "rivalHint": "If you know a card of the opponent, add it to its hand. The unknown ones are calculated from the cards that it can have.",
     "working": "Calculating…",
+    "progress": "Progress of the calculation",
+    "evaluated": "{done} of {total} matches evaluated or discarded",
+    "timeLeft": "{time} left at most",
     "checking": "Checking if a play always wins…",
     "failed": "The solution could not be calculated. Load the page again.",
     "sure": "You can always win",
     "sureText": "With this play, the opponent cannot prevent your victory, whatever cards it has.",
     "sureRival": "Whatever the opponent plays, you can win.",
-    "chance": "You win against {percent}% of the hands",
-    "chanceText": "Tested with {hands} possible hands of the opponent, if it makes no mistakes.",
+    "chance": "You can win against {percent}% (± {margin}) of the hands",
+    "chanceText": "Tested with {hands} possible hands of the opponent, who makes no mistakes. The confidence of the margin is 95%. You do not see its cards, so you can win less frequently in the real match.",
+    "duel": "You win {percent}% (± {margin}) of the matches",
+    "duelText": "Simulated with {hands} complete matches in which you do not see the cards that you do not know, against the way in which this player thinks. The confidence of the margin is 95%.",
+    "sureDuelText": "This player always gives the same answer to the same position, and this sequence wins. Put the cards of the two hands in the same order as on the screen of the game.",
+    "sureDuelRival": "This player always gives the same answer to the same position, and you can win. Put its play on the board to see yours.",
+    "lost": "You cannot win against this player",
+    "lostText": "With these hands, the answers of this player win or draw against all your sequences of plays.",
     "mistake": "You win only if the opponent makes a mistake",
     "mistakeText": "Against the tested hands ({hands}), you cannot win if the opponent makes no mistakes. These plays give the most victories against a rival that plays at random.",
     "mistakeRival": "Against the tested hands ({hands}), you cannot win if the opponent makes no mistakes. Against a rival that plays at random, you win {percent}% of the time.",
@@ -1242,6 +1286,11 @@
       "player": "You won",
       "rival": "The opponent won",
       "draw": "Draw"
-    }
+    },
+    "winnable": "{percent}% ± {margin} of the hands",
+    "winsMargin": "{percent}% ± {margin} of victories",
+    "pause": "Pause",
+    "resume": "Continue",
+    "paused": "Paused"
   }
 }

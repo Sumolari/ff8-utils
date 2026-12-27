@@ -14,10 +14,14 @@ import tableStyles from './places-table.module.css';
 interface ListProps {
   /** What a click does with a card. Without it, the user holds the card. */
   onSelect?: (id: number) => void;
+  /** The user cannot take the other cards. Without it, all the cards are available. */
+  canTake?: (id: number) => boolean;
+  /** These cards are dark, but the user can take them. */
+  isDim?: (id: number) => boolean;
 }
 
 /** The user takes the cards from this list. A card of the board that goes back to it leaves the board. */
-export function ArenaCards({ onSelect }: ListProps) {
+export function ArenaCards({ canTake, isDim, onSelect }: ListProps) {
   const { nextOwner } = useArena();
   const { arenaTexts, cardTexts } = useMessages();
   const nameOf = useCardName();
@@ -60,7 +64,13 @@ export function ArenaCards({ onSelect }: ListProps) {
                 note={cardTexts.groups[kindOfLevel(level)]}
               >
                 {cards.map(({ id }) => (
-                  <CardEntry key={id} id={id} onSelect={onSelect} />
+                  <CardEntry
+                    key={id}
+                    id={id}
+                    canTake={canTake}
+                    isDim={isDim}
+                    onSelect={onSelect}
+                  />
                 ))}
               </AlbumGroup>
             ))}
@@ -90,11 +100,17 @@ export function RemovalArea() {
   );
 }
 
-export function CardEntry({ id, onSelect }: ListProps & { id: number }) {
+export function CardEntry({
+  id,
+  canTake,
+  isDim,
+  onSelect,
+}: ListProps & { id: number }) {
   const arena = useArena();
   const { heldCard, holdCard, nextOwner } = arena;
   const owner = nextOwner.value;
   const isHidden = isCardHidden(id);
+  const isTaken = !isHidden && canTake?.(id) === false;
   const held = heldCard.value;
   const isHeld = held?.id === id && held.from === null && !held.slot;
   return (
@@ -103,18 +119,20 @@ export function CardEntry({ id, onSelect }: ListProps & { id: number }) {
         type="button"
         data-card={id}
         data-selected={isHeld || undefined}
+        data-dim={isDim?.(id) || undefined}
+        aria-disabled={isTaken || undefined}
         aria-pressed={isHidden || onSelect ? undefined : isHeld}
         onPointerDown={(event) =>
           startCardDrag(
             arena,
             event,
-            isHidden ? undefined : { id, owner },
+            isHidden || isTaken ? undefined : { id, owner },
             null,
           )
         }
         onContextMenu={(event) => event.preventDefault()}
         onClick={() => {
-          if (isClickOfDrag()) return;
+          if (isClickOfDrag() || isTaken) return;
           if (isHidden) revealSecret('card', id);
           else if (onSelect) onSelect(id);
           else holdCard({ id, owner, from: null });

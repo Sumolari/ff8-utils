@@ -8,9 +8,9 @@ import { Window } from './window';
 const RULES = [
   ['capture', ['capture']],
   ['same', ['same', 'sameOwn']],
-  ['plus', ['plus']],
+  ['plus', ['plus', 'plusOwn', 'plusPairs', 'plusPairsOwn']],
   ['sameWall', ['sameWall']],
-  ['combo', ['combo']],
+  ['combo', ['combo', 'comboOnly']],
 ] as const satisfies [string, ExampleName[]][];
 
 export function GameRulesPage() {

@@ -7,8 +7,10 @@ import {
   EMPTY_BOARD,
   playCard,
 } from './arena';
+import { CARD_AI } from './card-players';
 import { CARDS, cardOf } from './cards';
 import { randomFrom } from './solver';
+import answers from './solver-answers.json' with { type: 'json' };
 import { createEngine, type EngineMatch } from './solver-engine';
 
 const randomMatch = (random: () => number, onBoard: number) => {
@@ -125,4 +127,62 @@ it('checks all the cards of the pool, also without the ones that it skips', () =
         expect(dealt.isWin(dealt.start)).toBe(true);
       }
   }
+});
+
+it('gives the answers of the code of the game', () => {
+  for (const example of answers) {
+    const { board, hand, rivalHand, search, strategy } = example;
+    const cardsOf = (ids: number[]) => ids.map((id) => cardOf(id));
+    const engine = createEngine({
+      rules: {
+        same: example.rules.includes('same'),
+        plus: example.rules.includes('plus'),
+        sameWall: example.rules.includes('sameWall'),
+        elemental: example.rules.includes('elemental'),
+      },
+      elements: example.elements.map((name) =>
+        ALL_ELEMENTS.find((element) => element === name),
+      ),
+      hand: cardsOf(hand),
+      rivalHand: cardsOf(rivalHand),
+      pool: [],
+      unknown: 0,
+      board: board.map(({ id, ...placed }) => ({
+        ...placed,
+        card: cardOf(id),
+      })),
+      isUserFirst: example.isUserFirst,
+      seen: CARDS,
+    });
+    const answer = engine.answer(engine.start, {
+      depth: CARD_AI.search[search][8 - board.length],
+      weights: CARD_AI.strategy[strategy],
+      guess: example.guess,
+      random: () => 0,
+    });
+    expect(answer).toEqual(example.answer);
+  }
+});
+
+it('knows that a weaker card can be better for the rival', () => {
+  const winsAgainst = (pool: number[], rivalHand: number[]) => {
+    const engine = createEngine({
+      rules: { same: false, plus: false, sameWall: false, elemental: false },
+      elements: Array(9).fill(undefined),
+      hand: [64, 8, 108, 46].map(cardOf),
+      rivalHand: rivalHand.map(cardOf),
+      pool: pool.map(cardOf),
+      unknown: pool.length ? 1 : 0,
+      board: [
+        { card: cardOf(89), isUser: false, cell: 8 },
+        { card: cardOf(76), isUser: false, cell: 1 },
+        { card: cardOf(39), isUser: false, cell: 0 },
+      ],
+      isUserFirst: false,
+    });
+    return engine.isWin(engine.start);
+  };
+  expect(winsAgainst([], [71, 50, 69])).toBe(true);
+  expect(winsAgainst([], [17, 50, 69])).toBe(false);
+  expect(winsAgainst([17, 71], [50, 69])).toBe(false);
 });

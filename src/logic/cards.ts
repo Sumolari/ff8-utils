@@ -16,6 +16,8 @@ export interface Card {
   /** The numbers of the four sides: top, left, right and bottom. */
   values: [top: number, left: number, right: number, bottom: number];
   element?: Element;
+  /** The strength for the players that prefer strong cards. */
+  power: number;
   /** The enemies that change into the card. */
   change: EnemyName[];
   drop: EnemyName[];

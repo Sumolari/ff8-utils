@@ -37,6 +37,21 @@ const CREEPS = 18;
 const GRENDEL = 19;
 const JELLEYE = 20;
 const ARMADODO = 23;
+const BELHELMEL = 15;
+const CACTUAR = 30;
+const WENDIGO = 38;
+const ELASTOID = 48;
+const WEDGE_BIGGS = 54;
+const FUJIN_RAIJIN = 55;
+const GARGANTUA = 69;
+const MOBILE_TYPE_8 = 70;
+const RED_GIANT = 74;
+const CATOBLEPAS = 75;
+const GEEZARD = 0;
+const BITE_BUG = 2;
+const MESMERIZE = 13;
+const TONBERRY = 31;
+const KRYSTA = 65;
 const SQUALL = 109;
 
 /** In each example, only the rule that it explains can capture the cards. */
@@ -65,6 +80,40 @@ export const RULE_EXAMPLES = {
     card: COCKATRICE,
     goal: 4,
   },
+  plusOwn: {
+    start: boardOf({
+      1: [BLOOD_SOUL, 'player'],
+      3: [MOBILE_TYPE_8, 'rival'],
+      5: [WEDGE_BIGGS, 'rival'],
+    }),
+    rules: ['plus'],
+    card: GESPER,
+    goal: 4,
+  },
+  /** Two pairs, and all the cards are of the opponent. */
+  plusPairs: {
+    start: boardOf({
+      1: [CACTUAR, 'rival'],
+      3: [FUJIN_RAIJIN, 'rival'],
+      5: [BLOBRA, 'rival'],
+      7: [RED_GIANT, 'rival'],
+    }),
+    rules: ['plus'],
+    card: BELHELMEL,
+    goal: 4,
+  },
+  /** The pair that counts has a card of the user, so the other pair would be better. */
+  plusPairsOwn: {
+    start: boardOf({
+      1: [CATOBLEPAS, 'player'],
+      3: [GARGANTUA, 'rival'],
+      5: [ELASTOID, 'rival'],
+      7: [WENDIGO, 'rival'],
+    }),
+    rules: ['plus'],
+    card: CATERCHIPILLAR,
+    goal: 4,
+  },
   sameWall: {
     start: boardOf({ 4: [BUEL, 'rival'] }),
     rules: ['same', 'sameWall'],
@@ -81,6 +130,19 @@ export const RULE_EXAMPLES = {
     rules: ['same'],
     card: CREEPS,
     goal: 0,
+  },
+  /** The captured cards would make Same (cell 2) and Plus (cell 6) in a play. */
+  comboOnly: {
+    start: boardOf({
+      0: [BITE_BUG, 'rival'],
+      1: [MESMERIZE, 'rival'],
+      2: [CACTUAR, 'rival'],
+      3: [GEEZARD, 'rival'],
+      6: [KRYSTA, 'rival'],
+    }),
+    rules: ['same', 'plus'],
+    card: TONBERRY,
+    goal: 4,
   },
 } as const satisfies Record<string, RuleExample>;
 export type ExampleName = keyof typeof RULE_EXAMPLES;

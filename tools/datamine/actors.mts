@@ -12,11 +12,12 @@ import {
   SET_POSITION,
   type Vector,
 } from './field-scenes.mts';
+import { decoderOf } from './japanese-text.mts';
 import { modelFile } from './models.mts';
 import { GIVE_CARD, GIVE_ITEM, OPEN_SHOP, PLAY_CARDS } from './sources.mts';
 import { PUSH } from './story.mts';
 import { nameWords, ROOT_FILE } from './tables.mts';
-import { decode } from './text.mts';
+import type { Decode } from './text.mts';
 
 const SET_MODEL = 0x2b;
 /** The other models are the objects. The site has portraits of the main characters, but not when they play cards. */
@@ -106,15 +107,20 @@ const SPEAKER = {
   fr: /^([^\n.!?…:]{2,40})\n/,
   de: /^([^“\n]+?)\s*\n“/,
   en: /^([^“\n]+?)\s*\n“/,
+  it: /^([^“\n]+?)\s*\n“/,
+  ja: /^([^「\n]+?)\s*\n?「/,
 };
-type Speaker = (typeof SPEAKER)[keyof typeof SPEAKER];
+interface Dialogue {
+  speaker: RegExp;
+  decode: Decode;
+}
 
 /** The messages start with the name of the person that speaks, if the game gives one. */
 function speakerOf(
   own: Script[],
   texts: Buffer,
   words: string[],
-  speaker: Speaker,
+  { speaker, decode }: Dialogue,
 ) {
   const count = texts.length ? texts.readUInt32LE(0) / 4 : 0;
   const speakers = own.flatMap(({ code }) =>
@@ -135,7 +141,7 @@ function actorsOf(
   { parts }: FieldData,
   models: { name: string }[],
   words: string[],
-  speaker: Speaker,
+  dialogue: Dialogue,
 ): Actor[] {
   const view = readView(parts);
   if (!view) return [];
@@ -169,7 +175,7 @@ function actorsOf(
       ...(items.length && { items }),
       ...(cards.length && { cards }),
       ...(decks.length && { decks }),
-      ...(decks.length && { name: speakerOf(own, parts.msd, words, speaker) }),
+      ...(decks.length && { name: speakerOf(own, parts.msd, words, dialogue) }),
       ...(region !== undefined && { region }),
     };
   });
@@ -196,8 +202,15 @@ export function loadActors(source: DiscSource) {
   const actors = new Map<number, Actor[]>();
   const models = new Map<string, Buffer>();
   const known = new Set<number>();
-  const speaker = SPEAKER[LANGUAGE_OF_REGION[source.region]];
-  const words = nameWords(new Disc(source, 1).rootFile(ROOT_FILE.names));
+  const decode = decoderOf(source);
+  const dialogue = {
+    speaker: SPEAKER[LANGUAGE_OF_REGION[source.region]],
+    decode,
+  };
+  const words = nameWords(
+    new Disc(source, 1).rootFile(ROOT_FILE.names),
+    decode,
+  );
   for (const { disc: number } of DISC_STORY) {
     const disc = new Disc(source, number);
     const mainFile = mainCharacters(disc);
@@ -206,7 +219,7 @@ export function loadActors(source: DiscSource) {
       known.add(id);
       const file = disc.read(...field.characters);
       const characters = readCharacters(file, mainFile);
-      const own = actorsOf(field, characters, words, speaker);
+      const own = actorsOf(field, characters, words, dialogue);
       if (!own.length) continue;
       actors.set(id, own);
       const givers = own.filter(({ items, cards }) => items || cards);

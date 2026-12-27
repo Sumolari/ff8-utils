@@ -10,8 +10,6 @@ const DESCRIPTOR_SECTOR = 16;
 const ROOT_DIRECTORY = 156;
 const EXECUTABLE_NAME = /^S[CL][A-Z]{2}_\d{3}\.\d{2};1$/;
 const IMAGE_NAME = /^FF8DISC\d\.IMG;1$/;
-/** The position of the table of the files in the image, in sectors. */
-const ROOT_TABLE_SECTOR = 5;
 const ROOT_FILE_COUNT = 133;
 const FIRST_FILE_SECTOR = 800;
 const SECTOR_LIMIT = 360000;
@@ -67,8 +65,25 @@ export const LANGUAGE_OF_REGION = {
   France: 'fr',
   Germany: 'de',
   USA: 'en',
+  Italy: 'it',
+  'Japan, Asia': 'ja',
 } as const;
 export type Region = keyof typeof LANGUAGE_OF_REGION;
+
+interface Layout {
+  /** The sector of the table of the files in the image. */
+  tableSector: number;
+  /** The position of a file that only the Japanese version has. */
+  extraFile?: number;
+  /** The Japanese version has a smaller file between the map of the world and its code. */
+  worldShift?: number;
+}
+const EUROPEAN_LAYOUT: Layout = { tableSector: 5 };
+const LAYOUTS: Partial<Record<Region, Layout>> = {
+  USA: { tableSector: 0 },
+  'Japan, Asia': { tableSector: 0, extraFile: 10, worldShift: 1 },
+};
+
 export interface DiscSource {
   folder: string;
   region: Region;
@@ -92,6 +107,9 @@ export class Disc {
   readonly #file: number;
   readonly #executable: FileEntry;
   readonly #root: FileEntry[];
+  /** The Japanese version has the refinements in this file. The other versions have them in the menu file. */
+  readonly extraFile?: Buffer;
+  readonly worldShift: number;
 
   constructor(source: DiscSource, number: number) {
     const { folder, region } = source;
@@ -104,10 +122,18 @@ export class Disc {
     this.#file = openSync(join(folder, names[0]), 'r');
     this.#executable = this.#find(EXECUTABLE_NAME);
     const [image] = this.#find(IMAGE_NAME);
-    const table = this.read(image + ROOT_TABLE_SECTOR, ROOT_FILE_COUNT * 8);
-    this.#root = Array.from({ length: ROOT_FILE_COUNT }, (_, i) =>
+    const {
+      tableSector,
+      extraFile,
+      worldShift = 0,
+    } = LAYOUTS[region] ?? EUROPEAN_LAYOUT;
+    this.worldShift = worldShift;
+    const table = this.read(image + tableSector, (ROOT_FILE_COUNT + 1) * 8);
+    const files = Array.from({ length: ROOT_FILE_COUNT + 1 }, (_, i) =>
       fileEntry(table, i * 8),
     );
+    this.#root = files.filter((_, i) => i !== extraFile);
+    if (extraFile) this.extraFile = this.read(...files[extraFile]);
   }
 
   #find(pattern: RegExp): FileEntry {

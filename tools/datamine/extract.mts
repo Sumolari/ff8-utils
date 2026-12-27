@@ -31,6 +31,7 @@ import {
   spellAffinity,
 } from './guardian-forces.mts';
 import { cardBack, cardPictures, pngImage, portraits } from './images.mts';
+import { decoderOf } from './japanese-text.mts';
 import { modelFile, readModel, textureImage } from './models.mts';
 import { randomBattleStory, usesGardenBattles } from './random-battles.mts';
 import {
@@ -50,7 +51,7 @@ import {
   STORY_VARIABLE,
   type StoryRange,
 } from './story.mts';
-import storyNames from './story-names.json' with { type: 'json' };
+import { storyName } from './story-names.mts';
 import { readSummon, SUMMONS } from './summons.mts';
 import {
   battleFiles,
@@ -91,13 +92,6 @@ import {
 } from './world.mts';
 import { areasOf, drawTerrain, MAP_WIDTH, mapEntrances } from './world-map.mts';
 
-interface StoryName {
-  en: string;
-  es: string;
-  uncertain?: boolean;
-}
-
-const STORY_NAMES: Record<string, StoryName> = storyNames;
 const POP_BYTE = 0x0b;
 const WORLD_PHASE_VARIABLE = 266;
 
@@ -211,14 +205,6 @@ function analyseFields(
   };
 }
 
-function storyName(story: number): StoryName {
-  const name = STORY_NAMES[story];
-  if (!name) {
-    throw new Error(`Story value ${story} has no name in story-names.json`);
-  }
-  return name;
-}
-
 /** Write one entry on each line, so that a change is easy to see. */
 function toLines(content: object): string {
   if (Array.isArray(content)) {
@@ -252,19 +238,26 @@ function gameNames(source: DiscSource) {
   const kernel = disc.rootFile(ROOT_FILE.kernel);
   const nameTexts = disc.rootFile(ROOT_FILE.names);
   const files = battleFiles(disc.rootFile(ROOT_FILE.battleCode));
+  const decode = decoderOf(source);
   return {
-    ...kernelNames(kernel),
-    ...itemTexts(kernel, nameTexts),
-    ...abilityTexts(kernel, nameTexts),
-    ...guardianForceTexts(kernel, nameTexts, disc.rootFile(ROOT_FILE.newGame)),
-    cards: cardNames(disc.executable()),
-    places: placeNames(disc.rootFile(ROOT_FILE.placeTexts), nameTexts),
+    ...kernelNames(kernel, decode),
+    ...itemTexts(kernel, nameTexts, decode),
+    ...abilityTexts(kernel, nameTexts, decode),
+    ...guardianForceTexts(
+      kernel,
+      nameTexts,
+      disc.rootFile(ROOT_FILE.newGame),
+      decode,
+    ),
+    cards: cardNames(disc.executable(), decode),
+    places: placeNames(disc.rootFile(ROOT_FILE.placeTexts), nameTexts, decode),
     enemies: Array.from(
       { length: MONSTER_COUNT },
       (_, i) =>
-        monster(disc.read(...files[FIRST_MONSTER_FILE + i]))?.name ?? '',
+        monster(disc.read(...files[FIRST_MONSTER_FILE + i]), decode)?.name ??
+        '',
     ),
-    words: nameWords(nameTexts),
+    words: nameWords(nameTexts, decode),
     cardPlayers: cardPlayerNames(loadActors(source).actors),
   };
 }
@@ -279,7 +272,9 @@ export function extract(source: DiscSource): Record<string, object> {
   const { stock, price } = shops(menuCode);
   const uses = itemUses(disc.rootFile(ROOT_FILE.placeTexts));
   const cardGame = unlzs(disc.rootFile(ROOT_FILE.cardGame));
-  const refinements = readRefinements(disc.rootFile(ROOT_FILE.menuData));
+  const refinements = readRefinements(
+    disc.extraFile ?? disc.rootFile(ROOT_FILE.menuData),
+  );
 
   const worldSections = loadWorld(disc);
   const worldBattles = worldEncounters(worldSections);
@@ -289,6 +284,7 @@ export function extract(source: DiscSource): Record<string, object> {
   const { actors, models } = loadActors(source);
   const terrain = drawTerrain(disc, worldSections);
   const { events, randomEncounters } = analysis;
+  const decode = decoderOf(source);
 
   const files = battleFiles(disc.rootFile(ROOT_FILE.battleCode));
   const monsterFiles = Array.from({ length: MONSTER_COUNT }, (_, i) =>
@@ -296,12 +292,12 @@ export function extract(source: DiscSource): Record<string, object> {
   );
   const monsters = new Map(
     monsterFiles.flatMap((file, i) => {
-      const found = monster(file);
+      const found = monster(file, decode);
       return found ? [[i, found] as const] : [];
     }),
   );
   const scripts = new Map(
-    monsterFiles.map((file, i) => [i, enemyScript(file)]),
+    monsterFiles.map((file, i) => [i, enemyScript(file, decode)]),
   );
   const encounters = readEncounters(disc.read(...files[0]), scripts);
   const onWorld = worldDrawPoints(worldSections);

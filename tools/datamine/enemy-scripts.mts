@@ -1,5 +1,5 @@
 // Decode the scripts that control the enemies in a battle, and find the enemies that a player can select.
-import { decode } from './text.mts';
+import { decode as decodeWestern } from './text.mts';
 
 const SECTIONS = ['init', 'turn', 'counter', 'death', 'beforeHit'] as const;
 /** A complete enemy has 11 sections. The last form of the last enemy has only 2. */
@@ -136,7 +136,7 @@ export function decodeInstructions(code: Buffer): EnemyInstruction[] {
   return found.slice(0, last + 1).map(({ item }) => item);
 }
 
-export function enemyScript(data: Buffer): EnemyScript {
+export function enemyScript(data: Buffer, decode = decodeWestern): EnemyScript {
   const index =
     data.readUInt32LE(0) === COMPLETE_SECTION_COUNT
       ? SCRIPT_SECTION.complete

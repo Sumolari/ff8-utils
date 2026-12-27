@@ -153,7 +153,7 @@ test('a new language keeps the state of the page', async ({ page }, {
     page.getByRole('link', { name, exact: true });
   const row = page.locator('tr[data-name="bite-bug"]');
   const heading = page
-    .getByRole('region', { name: /^(Enemy|Enemigo|Ennemi|Gegner)$/ })
+    .getByRole('region', { name: /^(Enemy|Enemigo|Ennemi|Gegner|Nemico|敵)$/ })
     .getByRole('heading', { level: 3 });
   await row.click();
   const sorted = page.locator('th[aria-sort="descending"]');
@@ -164,7 +164,7 @@ test('a new language keeps the state of the page', async ({ page }, {
   await expect(sorted).toHaveCount(1);
   await expect(heading).toHaveText('Bite Bug');
 
-  for (const language of ['fr', 'de', 'es'] as const) {
+  for (const language of ['fr', 'it', 'ja', 'de', 'es'] as const) {
     await languageLink(language).click();
     await expect(page).toHaveURL(PATHS[language].enemyList);
     await expect(page.locator('html')).toHaveAttribute('lang', language);

@@ -37,11 +37,21 @@ const MAX_SPREAD = 4;
 const SHORTEST_TYPO = 4;
 const SHORTEST_DOUBLE_TYPO = 8;
 
-/** Each character stays in its position, so that the page can highlight it. */
+const HIRAGANA = /[ぁ-ゖ]/g;
+const HIRAGANA_TO_KATAKANA = 0x60;
+const toKatakana = (text: string) =>
+  text.replace(HIRAGANA, (letter) =>
+    String.fromCharCode(letter.charCodeAt(0) + HIRAGANA_TO_KATAKANA),
+  );
+
+/**
+ * Each character stays in its position, so that the page can highlight it.
+ * The two sets of Japanese letters are equal, because the names of the game are in katakana.
+ */
 export const normalize = (text: string) =>
   [...text.normalize('NFC')]
     .map((letter) =>
-      letter.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),
+      toKatakana(letter.normalize('NFD').replace(/\p{M}/gu, '')).toLowerCase(),
     )
     .join('');
 

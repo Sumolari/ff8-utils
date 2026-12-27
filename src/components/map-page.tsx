@@ -52,7 +52,7 @@ import { EnemyThumbnail } from './enemy-thumbnail';
 import styles from './map-page.module.css';
 import { type MapPanZoom, MapStage, useMapPanZoom } from './map-stage';
 import { PointMarks } from './marks';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { MiniMap } from './mini-map';
 import { usePlaceNames } from './place-name';
 import { PointDetails } from './point-panel';
@@ -443,6 +443,7 @@ function RegionCard({
   panZoom,
 }: RegionProps & { panZoom: PanZoom }) {
   const { grounds, zoneTexts } = useMessages();
+  const { formatList } = useFormats();
   const eventName = useEventName();
   const hiddenName = useHiddenName();
   const card = useRef<HTMLDivElement>(null);
@@ -474,7 +475,7 @@ function RegionCard({
   const { now, later } = enemiesOfRegion(region, storyPoint.value);
   const namesOf = (enemies: typeof now) => Object.keys(enemies) as EnemyName[];
   const noteOf = (enemies: typeof now) => (enemy: EnemyName) =>
-    (enemies[enemy] ?? []).map((ground) => grounds[ground]).join(', ');
+    formatList((enemies[enemy] ?? []).map((ground) => grounds[ground]));
   const event = isEventHidden(NEW_ENEMIES_STORY)
     ? hiddenName(NEW_ENEMIES_STORY)
     : eventName(NEW_ENEMIES_STORY);

@@ -409,6 +409,7 @@ function Ranges<T>({
   nameOf,
 }: RangesProps<T>) {
   const messages = useMessages();
+  const { separator } = useFormats();
   if (!ranges.length) return null;
   const isForAllLevels =
     ranges.length === 1 &&
@@ -434,7 +435,7 @@ function Ranges<T>({
               <span>
                 {entries.map((entry, index) => (
                   <Fragment key={String(entry)}>
-                    {index > 0 && ', '}
+                    {index > 0 && separator}
                     {nameOf(entry)}
                   </Fragment>
                 ))}

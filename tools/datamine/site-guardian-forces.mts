@@ -1,14 +1,8 @@
 // The abilities and the Guardian Forces, in the form that the site uses.
 
 import { argumentsOf, type EnemyScript } from './enemy-scripts.mts';
-import {
-  GAME_NAMES,
-  isTranslated,
-  type NameLanguage,
-  TRANSLATIONS,
-} from './game-names.mts';
+import { GAME_NAMES, type NameLanguage, SITE_TEXTS } from './game-names.mts';
 import type { LearnedAbility } from './guardian-forces.mts';
-import type { Text } from './item-sources.mts';
 import abilityTable from './output/abilities.json' with { type: 'json' };
 import monsters from './output/enemies.json' with { type: 'json' };
 import enemyScripts from './output/enemy-scripts.json' with { type: 'json' };
@@ -66,7 +60,6 @@ interface Origin {
   zones?: number[];
   /** The item that starts the battle. */
   item?: number;
-  how?: Text;
 }
 
 const CLASSROOM = 66;
@@ -76,44 +69,24 @@ export const ORIGINS: Partial<Record<GfId, Origin>> = {
   quezacotl: {
     fields: [159, 235],
     zones: [CLASSROOM, FRONT_GATE],
-    how: {
-      en: 'Use the computer at your desk in the classroom. If you do not, Quistis gives it to you at the front gate.',
-      es: 'Usa el ordenador de tu pupitre, en el aula. Si no lo haces, Quistis te la da en el portal.',
-    },
   },
   ifrit: { fields: [130], battle: [61] },
   brothers: {
     fields: [791],
     battle: [63, 62],
-    how: {
-      en: 'Defeat the two brothers together.',
-      es: 'Derrota juntos a los dos hermanos.',
-    },
   },
   diablos: {
     battle: [66],
     item: 168,
-    how: {
-      en: 'The lamp starts the battle when you use it from the menu.',
-      es: 'La lámpara empieza el combate cuando la usas desde el menú.',
-    },
   },
   cerberus: {
     fields: [685],
     battle: [65],
-    how: {
-      en: 'Speak to it in the hall. The battle is optional.',
-      es: 'Habla con él en el vestíbulo. El combate es opcional.',
-    },
   },
   bahamut: { fields: [846], battle: [67] },
   cactuar: { battle: [84] },
   tonberry: {
     battle: [83],
-    how: {
-      en: 'It comes after you defeat many Tonberries.',
-      es: 'Aparece después de derrotar a muchos tomberis.',
-    },
   },
 };
 ORIGINS.shiva = ORIGINS.quezacotl;
@@ -210,18 +183,6 @@ export function siteGuardianForces(
   };
 }
 
-const HOW: Partial<Record<GfId, Text>> = {
-  ...Object.fromEntries(
-    Object.entries(ORIGINS).flatMap(([id, { how }]) =>
-      how ? [[id, how]] : [],
-    ),
-  ),
-  doomtrain: {
-    en: 'Use the ring from the menu when you have all the other objects.',
-    es: 'Usa el anillo desde el menú cuando tengas todos los demás objetos.',
-  },
-};
-
 export function guardianForceNames(language: NameLanguage) {
   const names = GAME_NAMES[language];
   const byGf = (texts: string[]) =>
@@ -232,10 +193,6 @@ export function guardianForceNames(language: NameLanguage) {
     guardianForces: byGf(names.guardianForces),
     guardianForceAttacks: byGf(names.guardianForceAttacks),
     guardianForceDescriptions: byGf(names.guardianForceDescriptions),
-    guardianForceHow: isTranslated(language)
-      ? TRANSLATIONS[language].guardianForceHow
-      : Object.fromEntries(
-          Object.entries(HOW).map(([id, text]) => [id, text[language]]),
-        ),
+    guardianForceHow: SITE_TEXTS[language].guardianForceHow,
   };
 }

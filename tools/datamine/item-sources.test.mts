@@ -6,7 +6,7 @@ import shops from './output/shops.json' with { type: 'json' };
 import world from './output/world.json' with { type: 'json' };
 import { ZONES, zoneOfField } from './places.mts';
 import { ACTORS, actorOf, siteItems } from './site-items.mts';
-import storyNames from './story-names.json' with { type: 'json' };
+import { NAMED_STORIES } from './story-names.mts';
 
 /** The scripts prove a value between two events, and the disc 4 starts at this value. */
 const DISC_4 = 3860;
@@ -112,8 +112,7 @@ describe('the periods of the shops and of the gifts', () => {
     const values = periods.flat().filter((story) => story !== undefined);
     expect(values).toEqual(values.toSorted((a, b) => a - b));
     for (const story of values)
-      if (story && story !== DISC_4)
-        expect(storyNames).toHaveProperty(String(story));
+      if (story && story !== DISC_4) expect(NAMED_STORIES).toContain(story);
   });
 
   it.each(all)('of $id are in the periods of the zone', (entry) => {

@@ -13,13 +13,13 @@ import {
 } from './availability.mts';
 import { allSteps, behaviorsOf } from './behavior.mts';
 import type { EnemyScript } from './enemy-scripts.mts';
-import englishNames from './english-names.json' with { type: 'json' };
 import {
+  ENEMY_IDS,
   enemyName,
-  eventName,
   GAME_NAMES,
   NAME_LANGUAGES,
   type NameLanguage,
+  SITE_TEXTS,
 } from './game-names.mts';
 import characterStats from './output/character-stats.json' with {
   type: 'json',
@@ -30,7 +30,7 @@ import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import junctions from './output/junctions.json' with { type: 'json' };
 import spanishNames from './output/names/es.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
-import { PLAYER_MODELS, playerNames, siteCards } from './site-cards.mts';
+import { PLAYER_MODELS, siteCards } from './site-cards.mts';
 import {
   GF_IDS,
   guardianForceNames,
@@ -42,8 +42,13 @@ import { SUMMONS } from './summons.mts';
 import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
 
-const ENEMY_NAMES: Record<string, { en: string }> = englishNames.enemies;
-const ATTACK_NAMES: Record<string, string> = englishNames.attacks;
+/** The last attacks with a name have only their number in it. */
+const NUMBER_NAME = /^A\d+$/;
+const NAMED_ATTACKS = new Set(
+  GAME_NAMES.en.enemyAttacks.flatMap((name, id) =>
+    name && !NUMBER_NAME.test(name) ? [id] : [],
+  ),
+);
 const SCRIPTS = scripts as unknown as Record<string, EnemyScript>;
 const MONSTERS = monsters as unknown as Record<string, Monster>;
 const APPEARANCES = appearances();
@@ -63,6 +68,10 @@ const slug = (name: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+/** The English names make the IDs of the enemies on the site. */
+const ENEMY_KEYS: Record<string, string> = Object.fromEntries(
+  ENEMY_IDS.map((id) => [id, slug(enemyName(id, 'en'))]),
+);
 
 const drawName = (id: number) =>
   id < FIRST_GF_DRAW ? SPELL_KEYS[id - 1] : GF_IDS[id - FIRST_GF_DRAW];
@@ -122,7 +131,7 @@ function abilityKey(ability: Ability | null | undefined): string | null {
   if (type === 'spell') return `spell:${SPELL_KEYS[id - 1]}`;
   if (type === 'attack' && spellOfAttack(id))
     return `spell:${spellOfAttack(id)}`;
-  if (type === 'item' || id in ATTACK_NAMES) return `${type}:${id}`;
+  if (type === 'item' || NAMED_ATTACKS.has(id)) return `${type}:${id}`;
   const { kind } = attacks[id];
   return kind === 'other' ? null : kind;
 }
@@ -135,16 +144,16 @@ function useOf(id: string, line: number): Use | null {
 
 /** The scripts of the enemies of the site. The names of the enemies replace their numbers. */
 function siteScripts(): Record<string, Behavior> {
-  const ids = Object.keys(ENEMY_NAMES).filter((id) => id in SCRIPTS);
+  const ids = ENEMY_IDS.filter((id) => id in SCRIPTS);
   const behaviors = behaviorsOf(
     ids.map((id) => [SCRIPTS[id], (line) => useOf(id, line)]),
   );
   const all = Object.fromEntries(
-    ids.map((id, i) => [slug(ENEMY_NAMES[id].en), behaviors[i]]),
+    ids.map((id, i) => [ENEMY_KEYS[id], behaviors[i]]),
   );
   return JSON.parse(JSON.stringify(all), (key, value) => {
     if (key !== 'enemy') return value;
-    return value in ENEMY_NAMES ? slug(ENEMY_NAMES[value].en) : null;
+    return value in ENEMY_KEYS ? ENEMY_KEYS[value] : null;
   });
 }
 
@@ -167,9 +176,9 @@ export const MODEL_FOLDER = 'public/models/enemies';
 /** Return the source file of each 3D model of the site. */
 export function siteModels(): Record<string, string> {
   return Object.fromEntries(
-    Object.entries(ENEMY_NAMES)
+    Object.entries(ENEMY_KEYS)
       .filter(([id]) => existsSync(modelOf(id)))
-      .map(([id, { en }]) => [`${MODEL_FOLDER}/${slug(en)}.glb`, modelOf(id)]),
+      .map(([id, key]) => [`${MODEL_FOLDER}/${key}.glb`, modelOf(id)]),
   );
 }
 
@@ -221,7 +230,7 @@ export function sitePortraits(): Record<string, string> {
 /** The story values that add an enemy, and the start of each disc. */
 function storyPoints(): Record<string, number[]> {
   const additions = [...APPEARANCES]
-    .filter(([enemy]) => enemy in ENEMY_NAMES)
+    .filter(([enemy]) => enemy in ENEMY_KEYS)
     .map(([, list]) => list[0][0]);
   return Object.fromEntries(
     DISC_STORY.map(({ disc, first, last }) => [
@@ -234,15 +243,15 @@ function storyPoints(): Record<string, number[]> {
 }
 
 export function siteFiles(): Record<string, object> {
-  const ids = Object.keys(ENEMY_NAMES);
+  const ids = ENEMY_IDS;
   const enemies = Object.fromEntries(
-    ids.map((id) => [slug(ENEMY_NAMES[id].en), siteEnemy(id)]),
+    ids.map((id) => [ENEMY_KEYS[id], siteEnemy(id)]),
   );
   const places = Object.fromEntries(
     ids.map((id) => {
       const { appearances: found, periods } = siteEnemy(id);
       return [
-        slug(ENEMY_NAMES[id].en),
+        ENEMY_KEYS[id],
         found.length ? enemyPlaces(id, periods ?? [[found[0][0]]]) : [],
       ];
     }),
@@ -252,11 +261,9 @@ export function siteFiles(): Record<string, object> {
     zones,
     points: drawPoints,
     ...map
-  } = sitePlaces((id) => slug(ENEMY_NAMES[id].en));
+  } = sitePlaces((id) => ENEMY_KEYS[id]);
   const { items, shops, gifts } = siteItems();
-  const cardData = siteCards(
-    (id) => ENEMY_NAMES[id] && slug(ENEMY_NAMES[id].en),
-  );
+  const cardData = siteCards((id) => ENEMY_KEYS[id]);
   const periods = [
     ...zones,
     ...drawPoints,
@@ -282,23 +289,22 @@ export function siteFiles(): Record<string, object> {
     .sort((a, b) => a - b);
   const names = (language: NameLanguage) => {
     const game = GAME_NAMES[language];
-    const nameIn = (texts: Record<string, string> | string[]) => (id: number) =>
-      (texts as Record<number, string>)[id];
+    const nameIn = (texts: string[]) => (id: number) => texts[id];
     return {
       enemies: Object.fromEntries(
-        ids.map((id) => [slug(ENEMY_NAMES[id].en), enemyName(id, language)]),
+        ids.map((id) => [ENEMY_KEYS[id], enemyName(id, language)]),
       ),
       ...guardianForceNames(language),
       items: byId(new Set(items.items.map(({ id }) => id)), nameIn(game.items)),
       ...itemNames(language),
       cards: byId(cards, nameIn(game.cards)),
-      playerNames: playerNames(language),
-      attacks: byId(
-        new Set(Object.keys(ATTACK_NAMES).map(Number)),
-        nameIn(game.enemyAttacks),
-      ),
+      playerNames: SITE_TEXTS[language].playerNames,
+      attacks: byId(NAMED_ATTACKS, nameIn(game.enemyAttacks)),
       places: byId(new Set(zones.map(({ id }) => id)), nameIn(game.places)),
-      events: byId(new Set(events), (story) => eventName(story, language)),
+      events: byId(
+        new Set(events),
+        (story) => SITE_TEXTS[language].events[story],
+      ),
     };
   };
   return {
@@ -312,9 +318,7 @@ export function siteFiles(): Record<string, object> {
     'src/data/shops.json': shops,
     'src/data/gifts.json': gifts,
     'src/data/cards.json': cardData,
-    'src/data/guardian-forces.json': siteGuardianForces(
-      (id) => ENEMY_NAMES[id] && slug(ENEMY_NAMES[id].en),
-    ),
+    'src/data/guardian-forces.json': siteGuardianForces((id) => ENEMY_KEYS[id]),
     'src/data/character-stats.json': {
       ...characterStats,
       evasion: Object.fromEntries(

@@ -1,13 +1,7 @@
 // The items, the shops and the gifts, in the form that the site uses.
 
 import type { Actor } from './actors.mts';
-import englishNames from './english-names.json' with { type: 'json' };
-import {
-  GAME_NAMES,
-  giftTexts,
-  type NameLanguage,
-  shopTexts,
-} from './game-names.mts';
+import { GAME_NAMES, type NameLanguage, SITE_TEXTS } from './game-names.mts';
 import {
   FIRST_WEAPON_SHOP,
   GIFTS,
@@ -171,7 +165,7 @@ export function siteItems() {
     items: {
       items: ITEM_IDS.map(siteItem),
       refinements: refinements.map(({ ability, from, to }) => ({
-        ability: englishNames.abilities.indexOf(ability),
+        ability: GAME_NAMES.en.abilities.indexOf(ability),
         from: { ...from, id: idOf(from) },
         to: { ...to, id: idOf(to) },
       })),
@@ -190,13 +184,10 @@ export function itemNames(language: NameLanguage) {
   const { itemDescriptions, weapons } = GAME_NAMES[language];
   return {
     itemDescriptions: Object.fromEntries(
-      ITEM_IDS.map((id) => [
-        id,
-        (itemDescriptions as Record<number, string>)[id],
-      ]),
+      ITEM_IDS.map((id) => [id, itemDescriptions[id]]),
     ),
     weapons,
-    shops: shopTexts(language),
-    gifts: giftTexts(language),
+    shops: SITE_TEXTS[language].shops,
+    gifts: SITE_TEXTS[language].gifts,
   };
 }

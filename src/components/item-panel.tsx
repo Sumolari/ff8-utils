@@ -127,7 +127,7 @@ export function ItemDetails({ id }: { id: number }) {
 function Facts({ id }: { id: number }) {
   const { gfTexts, itemTexts } = useMessages();
   const changeText = useChangeText();
-  const { formatNumber } = useFormats();
+  const { formatList, formatNumber } = useFormats();
   const item = itemOf(id);
   const gil = (value: number) =>
     fill(itemTexts.gil, { amount: formatNumber(value) });
@@ -142,7 +142,7 @@ function Facts({ id }: { id: number }) {
     [itemTexts.sellPrice, gil(item.sellPrice)],
     [itemTexts.user, itemTexts.users[item.kind]],
     ...(places.length
-      ? [[itemTexts.usedIn, places.join(', ')] as [string, string]]
+      ? [[itemTexts.usedIn, formatList(places)] as [string, string]]
       : []),
   ];
   return (
@@ -322,6 +322,7 @@ interface GiftProps extends GiftSource {
 
 export function GiftEntry({ item, card, gift, entry, periods }: GiftProps) {
   const { itemTexts, zoneTexts } = useMessages();
+  const { formatSentences } = useFormats();
   const textsOf = useGiftTexts();
   if (isGiftHidden(gift, periods))
     return (
@@ -380,11 +381,14 @@ export function GiftEntry({ item, card, gift, entry, periods }: GiftProps) {
           </dd>
           <dt>{itemTexts.amount}</dt>
           <dd>
-            {fill(isOnce ? itemTexts.once : itemTexts.always, {
-              amount: amount ?? 1,
-            })}
-            {chance !== undefined &&
-              `. ${fill(itemTexts.chance, { percent: percentOf(chance) })}`}
+            {formatSentences([
+              fill(isOnce ? itemTexts.once : itemTexts.always, {
+                amount: amount ?? 1,
+              }),
+              ...(chance === undefined
+                ? []
+                : [fill(itemTexts.chance, { percent: percentOf(chance) })]),
+            ])}
           </dd>
         </dl>
       </div>

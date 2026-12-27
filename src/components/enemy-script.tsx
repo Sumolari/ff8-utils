@@ -39,7 +39,7 @@ import { EnemyLabel } from './enemy-label';
 import styles from './enemy-script.module.css';
 import { EnemyThumbnail } from './enemy-thumbnail';
 import { InfoTip } from './info-tip';
-import { useMessages, usePage } from './messages-context';
+import { useFormats, useMessages, usePage } from './messages-context';
 import { Portrait } from './portrait';
 import { RichText } from './rich-text';
 
@@ -399,6 +399,7 @@ function ConditionText({
   ...subject
 }: Subject & { condition: Condition }) {
   const messages = useMessages();
+  const { formatList } = useFormats();
   const { script } = messages;
   const { type, who, comparison, value = '' } = condition;
   /** The attacks with a spell, an item or a Guardian Force have the same text. */
@@ -409,9 +410,11 @@ function ConditionText({
   );
   const name = valueName(messages, type, value);
   const levelText = () =>
-    rangesOf(condition, subject)
-      .map(({ from, to }) => shortRangeText(from, to))
-      .join(', ');
+    formatList(
+      rangesOf(condition, subject).map(({ from, to }) =>
+        shortRangeText(from, to),
+      ),
+    );
   return (
     <RichText
       text={text}
@@ -660,6 +663,7 @@ function Ability({
   levels,
 }: Subject & { use: Use; target: ScriptTarget }) {
   const { script } = useMessages();
+  const { separator } = useFormats();
   const entries = (index: number) => {
     const ability = use[index];
     return ability ? [ability] : [];
@@ -687,7 +691,7 @@ function Ability({
           values={{
             ability: ranges.map((range, index) => (
               <Fragment key={range.from}>
-                {index > 0 && ', '}
+                {index > 0 && separator}
                 <AbilityAt
                   range={range}
                   hasLevels={!isForAllLevels}

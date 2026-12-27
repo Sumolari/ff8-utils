@@ -12,7 +12,7 @@ import { SCENES } from '@/logic/zones';
 import type { SpellName } from '@/models/spell';
 import { isZoneHidden, openViewer, storyPoint } from '@/state/store';
 import detailStyles from './detail-panel.module.css';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { PlaceLink } from './place-name';
 import styles from './place-panel.module.css';
 import { EnlargeButton, smallPictureOf } from './place-picture';
@@ -80,6 +80,7 @@ interface GroupsProps {
 
 function Groups({ groups, isDim }: GroupsProps) {
   const { zoneTexts } = useMessages();
+  const { formatList } = useFormats();
   return (
     <ul class={styles.entries} data-dim={isDim || undefined}>
       {groups.map(({ points }) => {
@@ -90,7 +91,7 @@ function Groups({ groups, isDim }: GroupsProps) {
             fill(zoneTexts.pointCount, { count: points.length }),
           fill(zoneTexts.spells, { amount: amountOf(first) }),
           !first.refills && zoneTexts.onlyOnce,
-        ].filter(Boolean);
+        ].filter((part) => part !== false);
         return (
           <li key={first.id}>
             <PointThumbnail points={points} />
@@ -101,7 +102,7 @@ function Groups({ groups, isDim }: GroupsProps) {
                 <span class="visually-hidden">
                   {zoneTexts.visibilities[visibility].name}.{' '}
                 </span>
-                {text.join(', ')}
+                {formatList(text)}
               </small>
             </div>
           </li>

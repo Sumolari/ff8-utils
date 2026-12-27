@@ -1,4 +1,4 @@
-// Decode the texts of the European PlayStation versions, which have one set of letters.
+// Decode the texts of the European and American PlayStation versions, which have one set of letters.
 const GLYPHS = [
   ..." 0123456789%/:!?…+-=*&「」()·.,~”“‘#$'_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
   ...'ÀÁÂÄÇÈÉÊËÌÍÎÏÑÒÓÔÖÙÚÛÜŒßàáâäçèéêëìíîïñòóôöùúûüœ',
@@ -31,26 +31,51 @@ const NAME_CODE = 0x0e;
 const FIRST_NAME = 0x20;
 const UNKNOWN = '\ufffd';
 
-export function decode(
+export type Decode = (
+  data: Uint8Array,
+  offset?: number,
+  names?: string[],
+) => string;
+
+/** A letter of a text and its number of bytes. */
+interface Letter {
+  text: string | undefined;
+  size: number;
+}
+
+/** Read a text until its end. The function returns no letter if the byte is a control code. */
+export function readText(
   data: Uint8Array,
   offset = 0,
   names: string[] = [],
+  letterOf: (code: number, next: number) => Letter | undefined,
 ): string {
   let out = '';
   for (let i = offset; i < data.length && data[i]; i++) {
     const code = data[i];
-    if (code === NEW_LINE) {
+    const letter = letterOf(code, data[i + 1]);
+    if (letter) {
+      out += letter.text ?? UNKNOWN;
+      i += letter.size - 1;
+    } else if (code === NEW_LINE) {
       out += '\n';
-    } else if (code > NEW_LINE && code < FIRST_GLYPH) {
+    } else if (code > NEW_LINE) {
       i++;
       out += code === NAME_CODE ? (names[data[i] - FIRST_NAME] ?? '') : '';
-    } else {
-      out +=
-        PAIRS[code - FIRST_PAIR] ??
-        GLYPHS[code - FIRST_GLYPH] ??
-        EXTRA[code] ??
-        UNKNOWN;
     }
   }
   return out;
 }
+
+export const decode: Decode = (data, offset, names) =>
+  readText(data, offset, names, (code) =>
+    code < FIRST_GLYPH
+      ? undefined
+      : {
+          text:
+            PAIRS[code - FIRST_PAIR] ??
+            GLYPHS[code - FIRST_GLYPH] ??
+            EXTRA[code],
+          size: 1,
+        },
+  );

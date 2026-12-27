@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { fill } from '@/i18n/format';
+import { type Formats, fill } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
 import {
   BOARD_RULES,
@@ -20,7 +20,7 @@ import { useArena } from './arena-context';
 import { CardFace, sideText } from './card-face';
 import { EffectIcon } from './effect-icons';
 import { useCardName } from './item-name';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { PlayWords } from './play-words';
 
 interface Props {
@@ -103,6 +103,7 @@ function Score({ owner }: { owner: Owner }) {
 const useCellName = () => {
   const { boardRules, goal, shownBoard } = useArena();
   const { arenaTexts, cardTexts, effects } = useMessages();
+  const { formatSentences } = useFormats();
   const nameOf = useCardName();
   return (cell: number) => {
     const { card, element } = shownBoard.value[cell];
@@ -121,7 +122,7 @@ const useCellName = () => {
         fill(cardTexts.values, { top, left, right, bottom }),
       );
     } else parts.push(cell === goal ? arenaTexts.goal : arenaTexts.empty);
-    return parts.join('. ');
+    return formatSentences(parts);
   };
 };
 
@@ -235,6 +236,7 @@ const resultText = (
   { arenaTexts }: Messages,
   { captures, board: cells, sum }: PlayResult,
   nameOf: (id: number) => string,
+  { formatList }: Formats,
 ) => {
   if (!captures.size) return arenaTexts.noCapture;
   return CAUSES.flatMap((cause) => {
@@ -244,19 +246,20 @@ const resultText = (
     });
     if (!names.length) return [];
     const total = cause === 'plus' ? ` (${sum})` : '';
-    return `${arenaTexts.causes[cause]}${total}: ${names.join(', ')}.`;
+    return `${arenaTexts.causes[cause]}${total}: ${formatList(names)}.`;
   }).join(' ');
 };
 
 function Result() {
   const { cardPreview, heldCard, shownPlay } = useArena();
   const messages = useMessages();
+  const formats = useFormats();
   const { arenaTexts } = messages;
   const nameOf = useCardName();
   const play = shownPlay.value;
   if (heldCard.value && !cardPreview.value) return arenaTexts.selectCell;
   if (!play) return arenaTexts.help;
-  const text = resultText(messages, play, nameOf);
+  const text = resultText(messages, play, nameOf, formats);
   return cardPreview.value ? <Preview>{text}</Preview> : text;
 }
 

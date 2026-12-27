@@ -211,6 +211,7 @@ interface SourceListProps {
 function SourceList({ sources, isLater }: SourceListProps) {
   const { language, messages } = usePage();
   const { ui } = messages;
+  const { formatList } = useFormats();
   const id = useId();
   const revealed = useRef<EnemyName | null>(null);
   if (!sources.length) return null;
@@ -222,9 +223,11 @@ function SourceList({ sources, isLater }: SourceListProps) {
         const levels = (
           <span class={styles.range}>
             ({ui.levelShort}{' '}
-            {ranges
-              .map(({ from, to }) => (from === to ? from : `${from}–${to}`))
-              .join(', ')}
+            {formatList(
+              ranges.map(({ from, to }) =>
+                from === to ? from : `${from}–${to}`,
+              ),
+            )}
             )
           </span>
         );

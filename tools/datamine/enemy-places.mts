@@ -4,7 +4,7 @@ import { fieldStart, LUNAR_CRY, periodsInField } from './availability.mts';
 import world from './output/world.json' with { type: 'json' };
 import worldMap from './output/world-map.json' with { type: 'json' };
 import { FIELDS, type Field, groundOf, ZONES, type Zone } from './places.mts';
-import storyNames from './story-names.json' with { type: 'json' };
+import { NAMED_STORIES } from './story-names.mts';
 
 /** Without an end, the period goes to the end of the game. */
 export type Period = [from: number, until?: number];
@@ -23,10 +23,9 @@ const GARDEN_BATTLES: [first: number, last: number] = [490, 559];
 const TRAINING_CENTER = /^bgmon/;
 
 /** The start and the end of a period are events with a name. */
-const EVENTS = [
-  ...Object.keys(storyNames).map(Number),
-  ...DISC_STORY.map(({ first }) => first),
-].sort((a, b) => a - b);
+const EVENTS = [...NAMED_STORIES, ...DISC_STORY.map(({ first }) => first)].sort(
+  (a, b) => a - b,
+);
 const eventBefore = (story: number) =>
   EVENTS.findLast((event) => event <= story) ?? 0;
 const eventAfter = (story: number) => EVENTS.find((event) => event >= story);

@@ -67,12 +67,15 @@ export interface WorldScriptBattle {
 export const REGION_SECTION = 1;
 export const PLACE_SECTION = 18;
 
+const worldCodeSector = (disc: Disc) =>
+  disc.rootSector(WORLD_CODE_FILE) + disc.worldShift;
+
 /** The first sector of the 3D model of the world. */
 export const modelSector = (disc: Disc) =>
-  disc.rootSector(WORLD_CODE_FILE) - MODEL_DISTANCE;
+  worldCodeSector(disc) - MODEL_DISTANCE;
 
 export function loadWorld(disc: Disc): Buffer[] {
-  const sector = disc.rootSector(WORLD_CODE_FILE) - WORLD_FILE_DISTANCE;
+  const sector = worldCodeSector(disc) - WORLD_FILE_DISTANCE;
   const data = disc.read(sector, WORLD_FILE_SIZE);
   const offset = (i: number) =>
     i < WORLD_SECTION_COUNT ? data.readUInt32LE(4 * i) : data.length;

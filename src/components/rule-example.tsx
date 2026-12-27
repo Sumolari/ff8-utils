@@ -15,7 +15,7 @@ import { ArenaContext, useArena, useCardCancel } from './arena-context';
 import { CardGhost } from './arena-ghost';
 import { CardFace, sideText } from './card-face';
 import { useCardName } from './item-name';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { PlaySteps } from './play-steps';
 import styles from './rule-example.module.css';
 
@@ -67,6 +67,7 @@ export function RuleExampleBoard({ name, children }: Props) {
 
 function HandCard({ id }: { id: number }) {
   const { cardTexts, gameRuleTexts } = useMessages();
+  const { formatSentences } = useFormats();
   const nameOf = useCardName();
   const arena = useArena();
   const { board, goal, heldCard, holdCard } = arena;
@@ -90,7 +91,7 @@ function HandCard({ id }: { id: number }) {
             }}
           >
             <span class="visually-hidden">
-              {nameOf(id)}. {values}
+              {formatSentences([nameOf(id), values])}
             </span>
             <CardFace id={id} />
           </button>

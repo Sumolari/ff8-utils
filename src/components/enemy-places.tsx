@@ -6,7 +6,7 @@ import type { StoryState } from '@/logic/story';
 import { storyPoint } from '@/state/store';
 import styles from './enemy-places.module.css';
 import { StoryPeriods } from './enemy-story';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { PlaceLink, ZoneThumbnail } from './place-name';
 import placeStyles from './place-panel.module.css';
 
@@ -33,6 +33,7 @@ function PlaceGroup({
   state,
 }: EnemyPlaces & { state: StoryState }) {
   const { grounds: groundNames, ui, zoneTexts } = useMessages();
+  const { formatList } = useFormats();
   const [isOpen, setIsOpen] = useState(false);
   const isLong = zones.length > VISIBLE_ZONES;
   const visible = isOpen ? zones : zones.slice(0, VISIBLE_ZONES);
@@ -53,7 +54,7 @@ function PlaceGroup({
               <PlaceLink zone={id} />
               {grounds && (
                 <small>
-                  {grounds.map((ground) => groundNames[ground]).join(', ')}
+                  {formatList(grounds.map((ground) => groundNames[ground]))}
                 </small>
               )}
             </div>

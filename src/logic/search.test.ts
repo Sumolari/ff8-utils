@@ -36,3 +36,12 @@ it('gives the pieces that match', () => {
     { start: 9, text: 'ul', isMatch: false },
   ]);
 });
+
+it('finds the names in katakana with hiragana', () => {
+  const names = ['ファイガ', 'ブリザド'].map((text) => ({
+    text,
+    place: '',
+    href: text,
+  }));
+  expect(search(names, 'ぶりざ').map(({ text }) => text)).toEqual(['ブリザド']);
+});

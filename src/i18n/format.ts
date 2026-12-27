@@ -27,12 +27,19 @@ const createFormats = (language: Language) => {
   const options = new Intl.ListFormat(language, { type: 'disjunction' });
   const formatOptions = (values: number[]) =>
     options.format(values.map(formatNumber));
+  const separator = language === 'ja' ? '、' : ', ';
+  const formatList = (values: (string | number)[]) => values.join(separator);
+  const formatSentences = (texts: string[]) =>
+    texts.join(language === 'ja' ? '。' : '. ');
   return {
     formatNumber,
     formatPower,
     formatValue,
     formatChange,
     formatOptions,
+    formatList,
+    formatSentences,
+    separator,
   };
 };
 
@@ -42,6 +49,8 @@ export const FORMATS: Record<Language, Formats> = {
   es: createFormats('es'),
   fr: createFormats('fr'),
   de: createFormats('de'),
+  it: createFormats('it'),
+  ja: createFormats('ja'),
 };
 
 /** The levels without a word, for example "20–29" or "30+". */

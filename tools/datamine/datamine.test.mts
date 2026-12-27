@@ -7,12 +7,13 @@ import {
   type EnemySlot,
   findTargetable,
 } from './enemy-scripts.mts';
+import { decodeJapanese } from './japanese-text.mts';
 import cardAi from './output/card-ai.json';
 import cardPlayers from './output/card-players.json';
 import junctions from './output/junctions.json';
 import timeline from './output/timeline.json';
 import { ANY, atLeast, below, exactly, ranges, run } from './story.mts';
-import storyNames from './story-names.json';
+import { NAMED_STORIES, storyName } from './story-names.mts';
 import { decode } from './text.mts';
 
 const PUSH = 0x07;
@@ -87,6 +88,15 @@ describe('decode', () => {
     const data = Uint8Array.from([0x45, 0xe8, 0x0e, 0x21, 0, 0x45]);
     expect(decode(data, 0, ['Galbadia', 'Esthar'])).toBe('AinEsthar');
   });
+
+  it('decodes the Japanese letters of one and of two bytes', () => {
+    // The description of the spell Fire.
+    const data = Buffer.from(
+      '19ed1b4e19d395193219d119b79b3ea2ff361a521a4e00',
+      'hex',
+    );
+    expect(decodeJapanese(data)).toBe('敵単体に炎属性のダメージ魔法');
+  });
 });
 
 describe('magic.json', () => {
@@ -102,9 +112,10 @@ describe('magic.json', () => {
 });
 
 describe('timeline.json', () => {
-  it('has all the names of story-names.json', () => {
-    const names = timeline.map(({ story, name }) => [story, name]);
-    expect(Object.fromEntries(names)).toEqual(storyNames);
+  it('has all the names of the story values', () => {
+    const names = timeline.map(({ story }) => [story, storyName(story)]);
+    expect(timeline.map(({ story, name }) => [story, name])).toEqual(names);
+    expect(timeline.map(({ story }) => story)).toEqual(NAMED_STORIES);
   });
 
   it.each(['en', 'es'] as const)(

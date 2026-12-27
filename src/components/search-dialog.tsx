@@ -174,7 +174,7 @@ function Search({ cards, enemyNames, gfs, items, shops, zones }: Known) {
   const optionAt = (index: number) => document.getElementById(optionId(index));
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!results.length) return;
+    if (!results.length || event.isComposing) return;
     if (event.key === 'Enter') {
       event.preventDefault();
       optionAt(active)?.click();

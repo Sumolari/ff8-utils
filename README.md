@@ -1,6 +1,6 @@
 # 🎮 Final Fantasy VIII Utils
 
-This website is a reference for Final Fantasy VIII. You can use it in English, Spanish, French and German. A change of the language keeps the state of the page: the selection, the filters, the settings and the builds.
+This website is a reference for Final Fantasy VIII. You can use it in English, Spanish, French, German, Italian and Japanese. A change of the language keeps the state of the page: the selection, the filters, the settings and the builds.
 
 ## ✨ Features
 

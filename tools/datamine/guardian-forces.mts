@@ -1,6 +1,7 @@
 // Decode the abilities and the Guardian Forces, their affinity and the objects that change them.
+import { findTable } from './disc.mts';
 import { AFFINITY_UNIT, SPELL_KEYS, sectionOf, textsOf } from './tables.mts';
-import { decode } from './text.mts';
+import type { Decode } from './text.mts';
 
 export const GF_COUNT = 16;
 const GF_SECTION = 2;
@@ -109,8 +110,12 @@ export function abilities(kernel: Buffer): GameAbility[] {
   });
 }
 
-export function abilityTexts(kernel: Buffer, namesFile: Buffer) {
-  const texts = textsOf(kernel, namesFile);
+export function abilityTexts(
+  kernel: Buffer,
+  namesFile: Buffer,
+  decode: Decode,
+) {
+  const texts = textsOf(kernel, namesFile, decode);
   const all = (field: number) =>
     ABILITY_KINDS.flatMap((_, index) => {
       const section = ABILITY_SECTION + index;
@@ -132,8 +137,9 @@ export function guardianForceTexts(
   kernel: Buffer,
   namesFile: Buffer,
   newGame: Buffer,
+  decode: Decode,
 ) {
-  const texts = textsOf(kernel, namesFile);
+  const texts = textsOf(kernel, namesFile, decode);
   const attacks = (field: number) =>
     texts(GF_SECTION, GF_TEXTS, GF_SIZE, GF_COUNT, field).map((text) =>
       text.trim(),
@@ -218,15 +224,19 @@ export function firstAffinity(newGame: Buffer): Record<string, number[]> {
 }
 
 const CALL_ITEM = 167;
-const CALL_TABLE = 0x9f10;
+/** The first two items, with their amounts. */
+const CALL_START = '4206000088060000';
 const CALL_ENTRY = 4;
 const CALL_ITEMS = 3;
 
 /** The item that calls Doomtrain, and the items that the party must have. */
-export const doomtrainCall = (itemCode: Buffer) => ({
-  item: CALL_ITEM,
-  needs: Array.from({ length: CALL_ITEMS }, (_, i) => {
-    const [item, amount] = itemCode.subarray(CALL_TABLE + CALL_ENTRY * i);
-    return { item, amount };
-  }),
-});
+export function doomtrainCall(itemCode: Buffer) {
+  const table = findTable(itemCode, CALL_START);
+  return {
+    item: CALL_ITEM,
+    needs: Array.from({ length: CALL_ITEMS }, (_, i) => {
+      const [item, amount] = itemCode.subarray(table + CALL_ENTRY * i);
+      return { item, amount };
+    }),
+  };
+}

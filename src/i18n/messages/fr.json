@@ -7,7 +7,9 @@
     "en": "English",
     "es": "Español",
     "fr": "Français",
-    "de": "Deutsch"
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語"
   },
   "sections": {
     "spells": "Magies",
@@ -46,13 +48,13 @@
     "sourceCode": "Code source",
     "credits": "Crédits",
     "gameData": "Données, images et modèles 3D",
-    "gameDataSource": "Disques PlayStation originaux (SLES-02081, SLES-02082 et SLES-02084)",
+    "gameDataSource": "Disques PlayStation originaux (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 et SLPS-01880)",
+    "versions": "Versions",
+    "versionsNote": "Les versions américaine et européennes ont les mêmes données, mais Seifer a des résistances plus basses dans la version allemande. La version japonaise d'origine (SLPS-01880) a d'autres valeurs pour certains ennemis et combats. Cet outil utilise les données de la version américaine.",
     "thanks": "Merci à",
     "redditTable": "Tableau d'associations de FlickMasher sur Reddit",
     "redditComment": "Version triée de ce tableau",
     "moddingWiki": "FF8 Modding Wiki, pour les formats des fichiers",
-    "englishNames": "IfritEnhanced, pour les noms anglais",
-    "placeNames": "Hyne, pour les noms anglais des lieux",
     "viewer": "Visionneuse 3D",
     "font": "Police",
     "legal": "Licence et mentions légales",

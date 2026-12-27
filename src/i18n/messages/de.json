@@ -7,7 +7,9 @@
     "en": "English",
     "es": "Español",
     "fr": "Français",
-    "de": "Deutsch"
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語"
   },
   "sections": {
     "spells": "Zauber",
@@ -46,13 +48,13 @@
     "sourceCode": "Quellcode",
     "credits": "Danksagung",
     "gameData": "Daten, Bilder und 3D-Modelle",
-    "gameDataSource": "Originale PlayStation-Discs (SLES-02081, SLES-02082 und SLES-02084)",
+    "gameDataSource": "Originale PlayStation-Discs (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 und SLPS-01880)",
+    "versions": "Versionen",
+    "versionsNote": "Die amerikanische und die europäischen Versionen haben die gleichen Daten, aber Seifer hat in der deutschen niedrigere Resistenzen. Die japanische Originalversion (SLPS-01880) hat bei einigen Gegnern und Kämpfen andere Werte. Dieses Tool verwendet die Daten der amerikanischen Version.",
     "thanks": "Dank an",
     "redditTable": "Kopplungstabelle von FlickMasher auf Reddit",
     "redditComment": "Sortierte Version dieser Tabelle",
     "moddingWiki": "FF8 Modding Wiki, für die Dateiformate",
-    "englishNames": "IfritEnhanced, für die englischen Namen",
-    "placeNames": "Hyne, für die englischen Namen der Orte",
     "viewer": "3D-Ansicht",
     "font": "Schriftart",
     "legal": "Lizenz und Rechtliches",

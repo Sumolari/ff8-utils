@@ -1,7 +1,7 @@
 // The zones, the draw points and the map of the world, in the form that the site uses.
 
 import { type Period, placesOf } from './enemy-places.mts';
-import enemyNames from './english-names.json' with { type: 'json' };
+import { ENEMY_IDS } from './game-names.mts';
 import encounters from './output/encounters.json' with { type: 'json' };
 import fieldRewards from './output/field-rewards.json' with { type: 'json' };
 import sceneTable from './output/scenes.json' with { type: 'json' };
@@ -34,7 +34,6 @@ interface SceneData {
 }
 const SCENES = sceneTable as unknown as Record<string, SceneData>;
 const ENCOUNTERS = encounters as unknown as Record<string, Encounter>;
-const ENEMY_IDS = Object.keys(enemyNames.enemies);
 
 const FIRST_FIELD = 72;
 const MAP_TILES = 128;

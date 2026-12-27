@@ -12,12 +12,14 @@ The disc images are not part of this repository.
 
 The name of each `.bin` file must contain its region. The folder can have the discs of more than one region:
 
-| Region    | Language | Disc         | Status                                   |
-| --------- | -------- | ------------ | ---------------------------------------- |
-| `Spain`   | `es`     | `SLES-02084` | Checked. It is the source of `output`.   |
-| `France`  | `fr`     | `SLES-02081` | Checked.                                 |
-| `Germany` | `de`     | `SLES-02082` | Checked.                                 |
-| `USA`     | `en`     | not known    | Not checked: there was no disc for this. |
+| Region        | Language | Disc         | Status                                                     |
+| ------------- | -------- | ------------ | ---------------------------------------------------------- |
+| `Spain`       | `es`     | `SLES-02084` | Checked. It is the source of `output`.                     |
+| `France`      | `fr`     | `SLES-02081` | Checked.                                                   |
+| `Germany`     | `de`     | `SLES-02082` | Checked.                                                   |
+| `Italy`       | `it`     | `SLES-02083` | Checked.                                                   |
+| `USA`         | `en`     | `SLUS-00892` | Checked. The table of files is in a different sector.      |
+| `Japan, Asia` | `ja`     | `SLPS-01880` | Checked. It has different letters and different game data. |
 
 The tool writes the game data of one region, and the names of all the regions in the folder. The third argument selects the region of the game data:
 
@@ -27,12 +29,27 @@ node tools/datamine/extract.mts "<folder with the .bin files>" <output folder> F
 
 The position of many tables changes with the language. The tool finds these tables from their first bytes, and it stops with an error if it does not find them exactly one time.
 
-The game data of the three discs is the same, but not the texts, some pictures, and five values of the German disc. There, Seifer has a lower resistance: sleep 80 (1st battle), 30 (2nd battle) and 80 (3rd battle), and darkness 20 and silence 20 (2nd battle). These values are 100 on the other two discs. The site shows the values of the Spanish disc in all the languages.
+The game data of the Spanish, French, Italian and American discs is the same, but not the texts and some pictures. The German disc has five other values: Seifer has a lower resistance to sleep 80 (1st battle), 30 (2nd battle) and 80 (3rd battle), and to darkness 20 and silence 20 (2nd battle). These values are 100 on the Spanish disc, and the Japanese disc has the values of the German one. The site shows the values of the Spanish disc in all the languages.
+
+### Japanese disc
+
+The game data of the Japanese version is different:
+
+- The lists of spells to draw of 7 enemies do not have a Guardian Force: Siren (enemy 30), Carbuncle (38), Cerberus (94), Leviathan (109), Pandemona (130), Eden (132) and Alexander (133). It is not known if this version has a different way to get them, because the tool reads only the lists.
+- These enemies also have other values: 16, 30, 32, 80, 81, 84 to 87, 105 to 107, 109, 119, 120, 124, 126, 136 and 137. The scripts of some enemies are also different.
+- 4 battles have other levels: 363, 410, 462 and 813.
+- Some story values are different. For example, 3003 replaces 3002.
+- The refinements are in a file that the other discs do not have (position 10 of the table). Their values are the same.
+
+`japanese-text.mts` has the letters of the font of this disc (root file 129). Claude, an AI model, read them from the picture of the font, and used the order of their sounds and the texts of the disc to check them. No person who reads Japanese checked them. The letters after the code `0x1c` are different in each field: their pictures are at the end of the file with the picture of the field. The tool writes `\ufffd` in their place. They are only in the dialogues and in some names of the card players, and `texts/ja.json` has these names complete.
+
+### Names of the site
 
 `game-names.mts` puts together the names for the site:
 
-- Spanish, French and German names come from the discs. It corrects some wrong letters of the discs.
-- The texts that the discs do not have (story values, shops, gifts, and enemies with the same name) are in `texts/fr.json` and `texts/de.json`. The English and Spanish ones are next to the data that they describe. No native speaker read the French and German ones.
+- The names and the descriptions come from the discs, in the six languages. It corrects some wrong letters of the discs.
+- The texts that the discs do not have (story values, shops, gifts, and enemies with the same name) are in `texts`, with one file for each language and the same structure in all of them. The other files of the tool do not have texts of the site. No native speaker read the French, German, Italian and Japanese ones.
+- A file in `texts` has the name of an enemy only if the disc has no name for it, or if other enemies have the same one: for example, "(1st battle)" makes it different. The IDs of the enemies on the site come from the English names.
 
 ## Story values
 
@@ -53,9 +70,9 @@ The analysis follows the exits, the scripts and the world map entrances. It does
 
 ### Names of the story values
 
-The game has no names for the story values. The names in `story-names.json` (English and Spanish) and in `texts/` (French and German) are written by hand, in the four languages of the site, from the dialogue, the battles and the scene changes near each value. They are descriptions, not official texts. The game usually sets a value when the event starts or stops, thus some names are off by one scene.
+The game has no names for the story values. The names in `texts` are not from the disc. English and Spanish have all of them, and the other languages have only the names that the site uses. They are in the six languages of the site, and they come from the dialogue, the battles and the scene changes near each value. They are descriptions, not official texts. The game usually sets a value when the event starts or stops, thus some names are off by one scene.
 
-A name with `uncertain: true` has weak evidence: the scene has no clear dialogue, and the name comes from the place and from the values before and after it. Do a check in the game before you show it to a player.
+`UNCERTAIN` in `story-names.mts` has the story values whose name has weak evidence: the scene has no clear dialogue, and the name comes from the place and from the values before and after it. Do a check in the game before you show it to a player.
 
 If the extraction finds a value without a name, it stops with an error.
 
@@ -186,7 +203,7 @@ The first method of a player can remove the person from the field (instruction `
 
 The conditions of the card players also use other variables than the story, for example a bit that a rest in the bed sets before Quistis comes. `variables.mts` finds the instructions that change each variable and their story values, two times. A value is possible from the first of these story values until the end of the story. For this reason, `story` is an upper limit: the player can also have to do an optional task before.
 
-`site-cards.mts` makes `cards.json` from this file and from `actors.json`. It has these corrections, each with its reason: the Ragnarok on disc 4, the escape pod (`eapod1`), and the fields that change the story when the party arrives. The name of a player is the one before its messages. The English names in `players` of `english-names.json` are translations of the Spanish ones, or names of characters that are known in English. They are not checked on an English disc. The last form of the Queen of Cards, on disc 4, uses fixed rules.
+`site-cards.mts` makes `cards.json` from this file and from `actors.json`. It has these corrections, each with its reason: the Ragnarok on disc 4, the escape pod (`eapod1`), and the fields that change the story when the party arrives. The name of a player is the one before its messages. The last form of the Queen of Cards, on disc 4, uses fixed rules.
 
 The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDur/FF8ModdingWiki) of the FF8 Modding Wiki (opcode `13A`) gives their meaning, and it describes the PC version.
 
@@ -204,12 +221,10 @@ It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones
 
 `pictures.mts` makes the WebP images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, a small version of it, the world map and one image each for the thumbnails of the zones, the weapons and the cards, and the back of the cards and the board of the card game. The frames of the cards on the disc are too small for large screens, so `card-frames.mts` removes them from the pictures and draws new ones in `card-frames.webp`. `card-board.mts` draws the board of the match simulator, which is not from the disc: a green felt mat with printed lines, and a square one for narrow screens. They are SVG images, and their filters compute the fibers of the felt. `extract.mts` must run first, because Git ignores its pictures. A unit test compares the names and the sizes of the images.
 
-- `item-sources.mts` has the shops, the persons and the places that give items: the field, the periods and the texts. The scripts of the discs are the source of these data. `site-items.mts` joins them with the prices, the refinements and the weapons, and makes `items.json`, `shops.json` and `gifts.json`. `site.mts` also makes a 3D model for each of these persons and for each card player in `public/models/characters`, with `characters.mts`.
+- `item-sources.mts` has the shops, the persons and the places that give items: the field and the periods. The scripts of the discs are the source of these data. `site-items.mts` joins them with the prices, the refinements and the weapons, and makes `items.json`, `shops.json` and `gifts.json`. `site.mts` also makes a 3D model for each of these persons and for each card player in `public/models/characters`, with `characters.mts`.
 - `enemy-places.mts` finds the zones and the parts of the story in which each enemy appears in random battles. `random-battles.mts` gives the story values of each field with random battles: the scripts start them with the instruction `0x6b` and stop them with `0x6c`. A field without these instructions always has battles. In Balamb Garden, the variable 479 also starts and stops them.
 - The filter **Available** of the items uses the shops, the enemies, the gifts and the refinements whose ability and first thing the player can have. `thingsAt` in `src/logic/spell-sources.ts` calculates it, also for several refinements one after the other.
 - `site-guardian-forces.mts` has the ways to get each Guardian Force. A unit test compares them with the scripts. `src/logic/availability.ts` calculates the first story value of each item, spell, card, Guardian Force and ability, with the refinements. It assumes that the player learns an ability when the Guardian Force or the item is available.
-- The English descriptions of the items and of the abilities are translations of the Spanish texts. The English names of the weapons, of the abilities, of the Guardian Forces and of their attacks are not checked on an English disc.
-- The discs do not have the English names. The English names are in `english-names.json`. They come from [IfritEnhanced](https://github.com/HobbitDur/IfritEnhanced), and some have a note to make them different, for example "(1st battle)".
 - The site does not show the enemies that the player can never select.
 - `appearances` has the first story value of each level code of the enemy.
 - `encounter` is the type of an enemy that the player cannot always find in a random battle:
@@ -255,7 +270,6 @@ A zone is a place name of the game. A zone of the map has squares of the world m
 - A draw point is hidden if its script calls the function `0x155` with the argument 0. Then the player needs the ability Move-Find.
 - The position of a draw point and of an exit on a picture comes from the scripts, the walk mesh and the camera of the field.
 - The enemies of a region with `later` change after the story value 3150, but not on the rock.
-- The English names of the places come from [Hyne](https://github.com/myst6re/hyne), and not from a disc.
 
 The site does not include the zones 108 (`domt6_1`) and 144 (`gfcar1`), because the game does not use them. No door and no script goes to them, except the test field `test2`, which goes to the zone 108.
 

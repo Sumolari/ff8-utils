@@ -1419,6 +1419,7 @@
     "31": "Biß",
     "32": "Giftgas",
     "33": "Giftgas",
+    "34": "Giftgas",
     "35": "Säure",
     "36": "Hitzestrahl",
     "37": "Hauch",
@@ -1569,6 +1570,7 @@
     "373": "Apocalypse",
     "375": "Giga-Schwert",
     "378": "Ultima",
+    "379": "Holy",
     "380": "Beben",
     "381": "Tornado"
   },

@@ -1,13 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { SITE_TEXTS } from './game-names.mts';
 import cardTable from './output/card-players.json' with { type: 'json' };
 import { ZONES } from './places.mts';
-import {
-  PLAYERS,
-  playerNames,
-  QUEEN_CARDS,
-  QUEEN_DECK,
-  siteCards,
-} from './site-cards.mts';
+import { PLAYERS, QUEEN_CARDS, QUEEN_DECK, siteCards } from './site-cards.mts';
 
 const { cards, regions } = siteCards((id) => id);
 
@@ -25,7 +20,10 @@ describe('the card players', () => {
   });
 
   it('have a name in the two languages, if the game gives one', () => {
-    const [english, spanish] = [playerNames('en'), playerNames('es')];
+    const [english, spanish] = [
+      SITE_TEXTS.en.playerNames,
+      SITE_TEXTS.es.playerNames,
+    ];
     for (const { name } of PLAYERS)
       if (name) {
         expect(english[name], name).toBeTruthy();

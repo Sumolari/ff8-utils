@@ -88,6 +88,11 @@
   text-align: right;
 }
 
+/* A long text is easier to read from the left. */
+.row dd p {
+  text-align: left;
+}
+
 @media (hover: hover) {
   .link:hover {
     color: var(--text);

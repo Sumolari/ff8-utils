@@ -193,10 +193,10 @@ describe('team builder', () => {
       within(dialog).getByRole('button', { name });
     expect(weapon(/^Revolver/)).toHaveAttribute('aria-pressed', 'true');
     expect(weapon(/^Revolver/)).not.toHaveAttribute('data-dim');
-    expect(weapon(/^Lionheart/)).toHaveAttribute('data-dim');
-    await user.click(weapon(/^Lionheart/));
+    expect(weapon(/^Lion Heart/)).toHaveAttribute('data-dim');
+    await user.click(weapon(/^Lion Heart/));
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(button('Weapon: Lionheart')).toBeInTheDocument();
+    expect(button('Weapon: Lion Heart')).toBeInTheDocument();
   });
 
   it('dims the abilities whose item comes later in the story', async () => {

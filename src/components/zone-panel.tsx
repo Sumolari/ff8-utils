@@ -29,7 +29,7 @@ import { InfoTip } from './info-tip';
 import { ItemIcon } from './item-icon';
 import { ItemLink, useItemName } from './item-name';
 import { hiddenLast, ShopEntry } from './item-panel';
-import { useMessages, usePage } from './messages-context';
+import { useFormats, useMessages, usePage } from './messages-context';
 import { PanelGroup } from './panel-group';
 import { AreaLabel, PlaceTitle, usePlaceNames } from './place-name';
 import styles from './place-panel.module.css';
@@ -205,6 +205,7 @@ function ZonePicture({ zone }: { zone: Zone }) {
 function PointEntry({ point }: { point: DrawPoint }) {
   const { language, messages } = usePage();
   const { spells, zoneTexts } = messages;
+  const { formatList } = useFormats();
   const id = useId();
   const visibility = visibilityOf(point);
   const { name, hint } = zoneTexts.visibilities[visibility];
@@ -222,10 +223,10 @@ function PointEntry({ point }: { point: DrawPoint }) {
           {spells[point.spell]}
         </a>{' '}
         <small>
-          {[
+          {formatList([
             fill(zoneTexts.spells, { amount: amountOf(point) }),
             point.refills ? zoneTexts.refills : zoneTexts.onlyOnce,
-          ].join(', ')}
+          ])}
         </small>
       </span>
     </li>

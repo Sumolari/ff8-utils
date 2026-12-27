@@ -1,0 +1,650 @@
+{
+  "events": {
+    "20": "Arrivo alla Caverna di fuoco",
+    "22": "Squall entra nella Caverna di fuoco",
+    "24": "Quistis paragona Squall a Seifer",
+    "33": "Ritorno al Garden di Balamb dalla Caverna di fuoco",
+    "38": "La squadra di Squall parte per Balamb",
+    "45": "Arrivo al porto di Balamb",
+    "65": "Sbarco alla Spiaggia di Luptan",
+    "92": "I soldati di Galbadia attraversano la piazza centrale",
+    "100": "Si vede la torre di trasmissione",
+    "110": "Selphie si unisce ai piedi della torre",
+    "111": "La squadra entra nella torre di trasmissione",
+    "116": "Biggs ripara la torre",
+    "117": "La torre comincia a trasmettere",
+    "122": "L'ordine di ritirata da Dollet",
+    "125": "X-ATM092 comincia l'inseguimento",
+    "135": "Fuga da Dollet",
+    "140": "Seifer e Quistis discutono dopo l'esame",
+    "142": "I candidati sono chiamati per i risultati",
+    "145": "Squall diventa un SeeD",
+    "150": "Comincia il ballo dei nuovi SeeD",
+    "155": "Squall balla con Rinoa",
+    "170": "Quistis parla nel luogo segreto",
+    "177": "Zell parla a Squall della sua nuova stanza",
+    "195": "Selphie annuncia la missione a Timber",
+    "205": "Partenza per Timber",
+    "216": "Primo sogno: Laguna nel bosco di Timber",
+    "222": "Primo sogno: arrivo a Deling city",
+    "235": "Arrivo a Timber",
+    "245": "Squall sveglia Rinoa sul treno dei Gufi del bosco",
+    "255": "Comincia l'operazione contro il treno del presidente",
+    "270": "I Gufi del bosco preparano l'assalto alla stazione televisiva",
+    "275": "Rinoa discute con Squall alla stazione televisiva",
+    "285": "Edea porta via Seifer dallo studio televisivo",
+    "290": "Partenza da Timber",
+    "315": "La squadra si sveglia vicino al Garden di Galbadia",
+    "320": "Arrivo al Garden di Galbadia",
+    "321": "Ingresso nel Garden di Galbadia",
+    "345": "Irvine si unisce e si formano le squadre",
+    "348": "Treno per Deling city",
+    "350": "Arrivo a Deling city",
+    "354": "Ingresso nella residenza Caraway",
+    "357": "La squadra accetta la missione di Caraway",
+    "362": "Caraway mostra l'arco di trionfo",
+    "366": "Squall spiega il piano se lo sparo fallisce",
+    "372": "La squadra d'attacco aspetta alla residenza presidenziale",
+    "385": "Comincia la parata, con la squadra dell'arco nella fognatura",
+    "388": "Irvine si prepara a sparare",
+    "390": "I cancelli dell'arco intrappolano la strega",
+    "392": "Prima sconfitta di Edea (fine del disco 1)",
+    "421": "La squadra di Zell si sveglia in prigione",
+    "427": "Squall sviene sotto tortura",
+    "429": "Zell recupera le armi",
+    "430": "Zell torna alla cella con le armi",
+    "436": "I soldati trovano la squadra nella prigione",
+    "454": "Il gruppo si divide: Garden o Base missilistica",
+    "456": "La squadra di Selphie arriva alla Base missilistica",
+    "457": "Ingresso nella Base missilistica",
+    "470": "Il travestimento è scoperto",
+    "473": "La squadra entra nella sala comandi",
+    "479": "La squadra cerca di lasciare la Base missilistica",
+    "483": "L'autodistruzione della Base missilistica termina la partita",
+    "498": "Gli insegnanti del Garden chiedono lealtà",
+    "518": "Arrivo in presidenza",
+    "525": "L'ascensore per il livello MD",
+    "541": "Arrivo nella parte profonda del livello MD",
+    "550": "La sala più profonda del livello MD",
+    "563": "Squall vede dal ponte che il Garden vola",
+    "575": "Visita del Garden con Rinoa",
+    "600": "Squall scende al piano di Norg",
+    "610": "Comincia la battaglia contro Norg",
+    "614": "Shu cerca Cid",
+    "616": "Cid chiede di Ellione",
+    "618": "Squall trova Ellione in biblioteca",
+    "630": "Finisce il quarto sogno di Laguna",
+    "632": "Squall è da solo nella sua stanza",
+    "638": "Cid mette il futuro nelle mani di Squall",
+    "639": "Il piano di andare a Fisherman's Horizon",
+    "640": "Arrivo a Fisherman's Horizon",
+    "643": "I soldati di Galbadia entrano a Fisherman's Horizon",
+    "646": "Flo chiede a Squall di aspettare",
+    "648": "I soldati con il capostazione Dobe sono sconfitti",
+    "650": "Il secondo BGH251F2 è sconfitto",
+    "651": "La squadra di Selphie è ritrovata viva",
+    "655": "I tecnici cominciano a riparare il Garden",
+    "659": "Irvine organizza il concerto con Selphie",
+    "690": "Gli amici si riuniscono per formare una banda",
+    "700": "La banda del concerto è pronta",
+    "720": "Rinoa chiede a Squall di andare al concerto",
+    "721": "Irvine dà un consiglio a Rinoa",
+    "740": "Rinoa e Squall parlano durante il concerto",
+    "742": "Ellione parla a Squall in un sogno",
+    "748": "Squall parla a tutto il Garden",
+    "750": "Il Garden può viaggiare",
+    "760": "Balamb è libera da Galbadia",
+    "765": "Il rapporto dopo la liberazione di Balamb",
+    "800": "La squadra decide di andare alla Casa di Edea",
+    "850": "Si trova il Garden di Galbadia",
+    "858": "Primo scontro dei Garden",
+    "860": "Squall dà ordini dal ponte",
+    "868": "Rinoa è appesa al bordo del Garden",
+    "870": "Zell cerca un modo per salvare Rinoa",
+    "874": "Battaglia all'ingresso principale",
+    "880": "I paracadutisti attaccano l'aula",
+    "886": "Squall decide di speronare il Garden di Galbadia",
+    "893": "Squall salva Rinoa ed entra nel Garden di Galbadia",
+    "894": "Ricerca di Edea nel Garden di Galbadia",
+    "895": "Seifer è sconfitto nel Garden di Galbadia",
+    "900": "Seconda sconfitta di Edea (fine del disco 2)",
+    "1200": "Squall è trasportato in un sogno",
+    "1350": "Squall decide di cercare Ellione",
+    "1450": "I SeeD bianchi dicono dov'è Ellione",
+    "1570": "Squall guarda il Ponte Horizon",
+    "1650": "La squadra si riunisce alla Stazione costiera",
+    "1700": "Arrivo al Grande lago salato",
+    "1715": "La squadra attraversa il Grande lago salato",
+    "1740": "Si trova il pannello di controllo della mimetizzazione",
+    "1750": "Appare Esthar",
+    "1900": "Sesto sogno: Laguna trova Ellione nel laboratorio",
+    "2000": "Arrivo alla residenza presidenziale di Esthar",
+    "2100": "Arrivo al Lunagate",
+    "2130": "Le capsule sono lanciate nello spazio",
+    "2300": "Odine spiega la rotta di Lunatic Pandora",
+    "2502": "La squadra di Zell è espulsa da Lunatic Pandora",
+    "2504": "Arrivo alla Base Lunaside",
+    "2506": "Rinoa è trasportata nella Base Lunaside",
+    "2512": "Rinoa riposa in infermeria",
+    "2546": "Squall torna nella sala comandi",
+    "2550": "Squall vede Rinoa persa nello spazio",
+    "2552": "Ellione avverte Squall di Rinoa",
+    "2554": "Squall ed Ellione salgono sulla capsula di emergenza",
+    "3000": "Squall e Rinoa trovano la Lagunarock",
+    "3007": "I Propagetor nella Lagunarock",
+    "3150": "Rinoa è portata via per essere sigillata",
+    "3167": "La Lagunarock va a Esthar",
+    "3250": "Squall salva Rinoa",
+    "3500": "Squall e Rinoa si fanno una promessa",
+    "3600": "Esthar chiede l'aiuto dei SeeD",
+    "3601": "La squadra incontra il presidente Laguna",
+    "3602": "Laguna comincia a spiegare il piano",
+    "3606": "I SeeD accettano la missione",
+    "3700": "L'ultima riunione sulla Lagunarock",
+    "3800": "L'attacco a Lunatic Pandora",
+    "3802": "Fujin e Raijin sono sconfitti in Lunatic Pandora",
+    "3850": "Fujin e Raijin lasciano Seifer",
+    "3855": "Seifer porta Rinoa da Adele (fine del disco 3)",
+    "4000": "Comincia la compressione temporale",
+    "4005": "Arrivo nell'epoca di Artemisia",
+    "4020": "La catena verso il Castello di Artemisia",
+    "4050": "Ingresso nel Castello di Artemisia"
+  },
+  "enemies": {
+    "21": "Focaral finto",
+    "73": "Wedge (1º scontro)",
+    "74": "Biggs (1º scontro)",
+    "79": "Sold. Esthar (Terminator)",
+    "85": "Seifer (1º scontro)",
+    "86": "Seifer (2º scontro)",
+    "87": "Seifer (3º scontro)",
+    "88": "Edea (1º scontro)",
+    "89": "Propagetor (viola)",
+    "97": "Propagetor (verde)",
+    "98": "Propagetor (giallo)",
+    "100": "Edea (2º scontro)",
+    "102": "BGH251F2 (danneggiato)",
+    "111": "Propagetor (rosso)",
+    "113": "Rinoa",
+    "115": "Strega (1ª forma)",
+    "116": "Strega (2ª forma)",
+    "117": "Strega (3ª forma)",
+    "119": "Fujin (1º scontro)",
+    "120": "Raijin (1º scontro)",
+    "121": "Artemisia (1ª forma)",
+    "122": "Griever",
+    "124": "Artemisia (con Griever)",
+    "126": "Artemisia (ultima forma)",
+    "127": "Artemisia (ultima forma, parte inferiore)",
+    "128": "Seifer (4º scontro)",
+    "134": "Wedge (2º scontro)",
+    "135": "Biggs (2º scontro)",
+    "136": "Fujin (2º scontro)",
+    "137": "Raijin (2º scontro)"
+  },
+  "playerNames": {
+    "nina": "Bambina",
+    "senora-dincht": "Sig.ra Dincht",
+    "nino-travieso": "Ragazzino",
+    "alumno-del-jardin": "Allievo del Garden",
+    "propietario-del-hotel": "Albergatore",
+    "empleado-de-la-estacion": "Ferroviere",
+    "reina": "Regina",
+    "pica": "Picche",
+    "socio-num-109": "Membro n°109",
+    "profesor-yamazaki": "Sig. Yamazaki",
+    "bibliotecaria-con-trenza": "Ragazza con la treccia",
+    "alumna": "Studentessa",
+    "vendedora": "Signora della mensa",
+    "hijo-de-la-vendedora": "Figlio della signora",
+    "socio-num-01-club-de-fans-de-quistis": "Membro n°1 del TREPE FAN CLUB",
+    "amigo-del-socio-num-01": "Amico del socio n°1",
+    "trebol": "Fiori",
+    "dra-kadowaki": "Dott.ssa Kadowaki",
+    "joker": "Joker",
+    "nida": "Nida",
+    "socia-num-03-club-de-fans-de-quistis": "Membro n°3 del TREPE FAN CLUB",
+    "socia-num-02-club-de-fans-de-quistis": "Membro n°2 del TREPE FAN CLUB",
+    "quistis": "Quistis",
+    "director-kramer": "Preside Cid",
+    "empleada-de-la-tienda-ok": "Commessa del negozio",
+    "alumno": "Allievo",
+    "general-calway": "Colonnello Caraway",
+    "watts": "Watts",
+    "guardia": "Sentinella",
+    "tio-identico-a-zone": "Sosia di Zone",
+    "soldado-de-galbadia": "Soldato di Galbadia",
+    "sota": "Fante",
+    "zell": "Zell",
+    "viajero": "Viaggiatore",
+    "shu": "Shu",
+    "chocopeque": "Chocoboy",
+    "edea": "Edea",
+    "cara-conocida-3": "Faccia familiare 3",
+    "viejo-pescador": "Vecchio pescatore",
+    "hombre-del-taller": "Capomastro",
+    "dodonner": "Dodonn",
+    "nino": "Bambino",
+    "jefe-de-estacion-dobe": "Capostazione Dobe",
+    "senora-flo": "Capostazione Flo",
+    "laguna": "Laguna",
+    "alumno-de-trabia": "Studente di Trabia",
+    "alumno-del-jardin-de-trabia": "Studente di Trabia",
+    "alumna-del-jardin-de-trabia": "Studentessa di Trabia",
+    "amiga-de-selphie": "Amica di Selphie",
+    "profesor-del-jardin-de-trabia": "Professore di Trabia",
+    "barrilete": "Yutaka",
+    "subdelegada": "Allieva",
+    "el-venerable": "Anziano",
+    "ayudante": "Assistente dell'Anziano",
+    "escultor": "Scultore",
+    "artesano": "Artigiano",
+    "piet": "Piet",
+    "asistente-sanitario": "Staff medico",
+    "soldado": "Soldato",
+    "soldado-maduro": "Soldato anziano",
+    "abuelo": "Vecchio",
+    "centinela": "Sentinella di palazzo",
+    "investigador": "Ricercatore",
+    "terminator": "Terminator",
+    "asistente-presidencial": "Assistente del presidente",
+    "ayudante-del-prof-odine": "Assistente del Dott. Odine",
+    "prof-odine": "Dott. Odine",
+    "ayudante-presidencial": "Assistente del Presidente",
+    "ex-tripulante-de-la-estacion-lunaside": "Ex-assistente del Lunaside",
+    "anciano": "Vecchio",
+    "operadora": "Operatrice",
+    "eleone": "Ellione"
+  },
+  "shops": {
+    "balamb": {
+      "name": "Negozio"
+    },
+    "balamb-weapons": {
+      "name": "JunkShop"
+    },
+    "dollet": {
+      "name": "Negozio"
+    },
+    "dollet-weapons": {
+      "name": "JunkShop"
+    },
+    "timber": {
+      "name": "Negozio"
+    },
+    "timber-pets": {
+      "name": "Negozio di animali",
+      "column": "Timber, animali"
+    },
+    "timber-weapons": {
+      "name": "JunkShop"
+    },
+    "deling": {
+      "name": "Negozio"
+    },
+    "deling-weapons": {
+      "name": "JunkShop"
+    },
+    "desert-prison": {
+      "name": "Negozio in una cella",
+      "column": "Prigione e Joker"
+    },
+    "training-center": {
+      "name": "Negozio di Joker",
+      "note": "Joker non è sempre lì. Se non lo vedi, esci e torna."
+    },
+    "fishermans-horizon": {
+      "name": "Negozio"
+    },
+    "fishermans-horizon-weapons": {
+      "name": "JunkShop"
+    },
+    "winhill": {
+      "name": "Negozio"
+    },
+    "winhill-dream": {
+      "name": "Negozio nel sogno di Laguna",
+      "column": "Winhill, sogno"
+    },
+    "esthar-pets": {
+      "name": "RinRin, animali",
+      "column": "Esthar, animali"
+    },
+    "esthar-cloud": {
+      "name": "Da Cloud",
+      "column": "Esthar, Cloud"
+    },
+    "esthar-johnny": {
+      "name": "Il negozio di Johnny",
+      "column": "Esthar, Johnny"
+    },
+    "esthar-books": {
+      "name": "Il negozio di Karen, libri",
+      "column": "Esthar, libri"
+    },
+    "esthar-weapons": {
+      "name": "JunkShop"
+    },
+    "ragnarok": {
+      "name": "Negozio di Joker"
+    },
+    "ragnarok-weapons": {
+      "name": "JunkShop"
+    }
+  },
+  "gifts": {
+    "cid-gate": {
+      "who": "Preside Cid",
+      "how": "Parlagli prima di partire per Timber."
+    },
+    "cid-office": {
+      "who": "Preside Cid",
+      "how": "Parlagli in presidenza, se non te l'ha dato all'ingresso."
+    },
+    "library-magazine": {
+      "who": "Uno scaffale della biblioteca",
+      "how": "Esamina lo scaffale."
+    },
+    "library-student": {
+      "who": "Una studentessa timida",
+      "how": "Parlale durante lo scontro tra gli studenti. L'oggetto dipende dai membri della tua squadra."
+    },
+    "cafeteria-student": {
+      "who": "Una studentessa",
+      "how": "Parlale durante lo scontro tra gli studenti."
+    },
+    "hall-student": {
+      "who": "Uno studente",
+      "how": "Parlagli vicino al centro di addestramento, durante lo scontro tra gli studenti."
+    },
+    "infirmary": {
+      "who": "Dott.ssa Kadowaki",
+      "how": "Parlale durante lo scontro tra gli studenti."
+    },
+    "quad-student": {
+      "who": "Un SeeD",
+      "how": "Parlagli durante lo scontro tra gli studenti."
+    },
+    "training-student": {
+      "who": "Una SeeD",
+      "how": "Aiutala nella battaglia e poi parlale."
+    },
+    "garage-student": {
+      "who": "Un SeeD",
+      "how": "Aiutalo nella battaglia e poi parlagli."
+    },
+    "training-magazine": {
+      "who": "Una rivista",
+      "how": "Esamina il posto."
+    },
+    "dormitory-magazine": {
+      "who": "La nuova stanza di Squall",
+      "how": "Esamina il posto."
+    },
+    "junior-classman": {
+      "who": "Uno studente più giovane",
+      "how": "Parlagli durante la battaglia dei Garden."
+    },
+    "balamb-hotel": {
+      "who": "Il tavolo dell'hotel",
+      "how": "Esamina il posto."
+    },
+    "zell-room": {
+      "who": "La stanza di Zell",
+      "how": "Entra nella stanza con Zell in squadra."
+    },
+    "balamb-cars": {
+      "who": "L'impiegato dell'autonoleggio",
+      "how": "È incluso nell'auto che noleggi per 3.500 guil."
+    },
+    "dollet-cars": {
+      "who": "La commessa del negozio OK",
+      "how": "È incluso nell'auto che noleggi per 3.500 guil."
+    },
+    "deling-cars": {
+      "who": "La commessa del negozio OK",
+      "how": "È incluso nell'auto che noleggi per 3.500 guil."
+    },
+    "esthar-cars": {
+      "who": "La macchina dell'autonoleggio",
+      "how": "È incluso nell'auto che noleggi per 3.500 guil."
+    },
+    "train-magazine": {
+      "who": "Zell",
+      "how": "Parla con Zell nello scompartimento del treno."
+    },
+    "dollet-dog-square": {
+      "who": "Un cane con un osso",
+      "how": "Esamina l'osso e scegli la risposta che mostra interesse."
+    },
+    "dollet-dog-street": {
+      "who": "Un cane con un osso",
+      "how": "Esamina l'osso e scegli la risposta che mostra interesse."
+    },
+    "dollet-dog-alley": {
+      "who": "Un cane con un osso",
+      "how": "Esamina l'osso e scegli la risposta che mostra interesse."
+    },
+    "garden-first-cards": {
+      "who": "Uno studente",
+      "how": "Parlagli vicino all'ascensore. Non gli piace giocare a carte."
+    },
+    "dollet-pub-owner": {
+      "who": "Il proprietario del pub",
+      "how": "Vinci una partita a carte contro di lui e poi parlagli nella sua stanza privata. Ti dà le carte una volta sola."
+    },
+    "timber-pub-traveler": {
+      "who": "Un viaggiatore ubriaco",
+      "how": "Offrigli da bere: ti dà la Carta Liforbidden. Oppure digli che hai trovato la sua Carta Buel: ti dà la Carta Tomberry, o la Carta FungOngo se non hai più la sua carta."
+    },
+    "timber-robbery": {
+      "who": "Una rapina in strada",
+      "how": "Vedi due uomini che aggrediscono un viaggiatore. Poi ottieni la carta."
+    },
+    "tomb-minotaur": {
+      "who": "Minotaurus",
+      "how": "Vinci la battaglia contro i due fratelli nella tomba."
+    },
+    "dollet-pub": {
+      "who": "Tra le riviste",
+      "how": "Esamina le riviste della stanza sul retro. Il risultato è casuale."
+    },
+    "timber-forest-fox": {
+      "who": "Il capo delle Volpi del bosco",
+      "how": "Parlale prima di lasciare Timber."
+    },
+    "timber-nervous-boy": {
+      "who": "Un ragazzo nervoso",
+      "how": "Parlagli con una donna in squadra. Non è sempre in strada."
+    },
+    "timber-journalist": {
+      "who": "Un giovane giornalista",
+      "how": "Digli di non arrendersi quando lo visiti dopo la fuga di Edea. Poi torna più tardi."
+    },
+    "forest-owls": {
+      "who": "Lo scaffale del treno",
+      "how": "Esamina il posto."
+    },
+    "timber-maniacs": {
+      "who": "Le riviste sul pavimento",
+      "how": "Esamina il posto."
+    },
+    "galbadia-garden": {
+      "who": "L'arrivo di Irvine",
+      "how": "Le ottieni quando Irvine si unisce alla squadra."
+    },
+    "deling-sewer": {
+      "who": "Una rivista",
+      "how": "Esamina il posto."
+    },
+    "prison-mumba-cottage": {
+      "who": "Un Mumba",
+      "how": "Parlagli durante la fuga."
+    },
+    "prison-mumba-rename": {
+      "who": "Un Mumba",
+      "how": "Parlagli durante la fuga."
+    },
+    "prison-boxes": {
+      "who": "Le casse delle celle",
+      "how": "Esamina le casse. Sono nelle celle di piani diversi."
+    },
+    "prison-magazine": {
+      "who": "Il pavimento di una cella",
+      "how": "Esamina il posto."
+    },
+    "prison-player-200": {
+      "who": "Un prigioniero",
+      "how": "Vinci una partita a carte contro di lui. Ogni partita costa 200 guil e il premio è casuale."
+    },
+    "prison-player-500": {
+      "who": "Un prigioniero",
+      "how": "Vinci una partita a carte contro di lui. Ogni partita costa 500 guil e il premio è casuale."
+    },
+    "desert-car": {
+      "who": "La fuga nel deserto",
+      "how": "Lo ottieni durante la fuga dalla prigione."
+    },
+    "master-fisherman-factory": {
+      "who": "Vecchio pescatore",
+      "how": "Parlagli mentre pesca."
+    },
+    "master-fisherman-hotel": {
+      "who": "Vecchio pescatore",
+      "how": "Accetta il suo invito in fabbrica, parlagli nell'hotel e poi nella zona residenziale."
+    },
+    "workshop": {
+      "who": "Capomastro",
+      "how": "Combatti l'ufficiale di Galbadia in officina e poi parla con il capomastro. L'ufficiale arriva due volte: prima con Squall in squadra e poi con Irvine."
+    },
+    "workshop-officer": {
+      "who": "Un ufficiale di Galbadia",
+      "how": "Sconfiggilo con Irvine e poi parlagli."
+    },
+    "winhill-mansion": {
+      "who": "Il proprietario della residenza",
+      "how": "Portagli i quattro pezzi del suo vaso."
+    },
+    "winhill-chocobo-greens": {
+      "who": "La strada del villaggio",
+      "how": "Aspetta che un Kochocobo attraversi di corsa e lasci cadere l'oggetto."
+    },
+    "winhill-chocobo-pinion": {
+      "who": "La strada del villaggio",
+      "how": "Aspetta che un Kochocobo attraversi di corsa e lasci cadere l'oggetto."
+    },
+    "trabia-garden": {
+      "who": "Una rivista",
+      "how": "Esamina il posto."
+    },
+    "shumi-statue": {
+      "who": "La fine della missione della statua",
+      "how": "Completa tutti i compiti della statua di Laguna."
+    },
+    "shumi-elder": {
+      "who": "Anziano",
+      "how": "Parlagli durante la missione della statua di Laguna."
+    },
+    "edea": {
+      "who": "Edea",
+      "how": "Chiedile della nave dei SeeD bianchi. Se la perdi, te la dà di nuovo."
+    },
+    "zone": {
+      "who": "Zone",
+      "how": "Dagli la rivista “La mia vicina” e non chiedere soldi."
+    },
+    "chocobo-forest-287": {
+      "who": "I Chocobo",
+      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+    },
+    "chocobo-forest-288": {
+      "who": "I Chocobo",
+      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+    },
+    "chocobo-forest-289": {
+      "who": "I Chocobo",
+      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+    },
+    "chocobo-forest-291": {
+      "who": "I Chocobo",
+      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+    },
+    "chocobo-forest-292": {
+      "who": "I Chocobo",
+      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+    },
+    "chocobo-forest-293": {
+      "who": "I Chocobo",
+      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+    },
+    "chocoboy": {
+      "who": "Chocoboy",
+      "how": "Comprale da lui per 600 guil l'una. In alcuni boschi vende confezioni da 5 o 10."
+    },
+    "chocobo-sanctuary": {
+      "who": "Un Kochocobo",
+      "how": "Parlagli di nuovo dopo che ti ha dato la sua carta. Prende 600 guil."
+    },
+    "esthar-soldier": {
+      "who": "Un soldato pensieroso",
+      "how": "Parla prima con l'altro soldato e poi con lui."
+    },
+    "esthar-shops": {
+      "who": "Il centro commerciale",
+      "how": "Seleziona un negozio nel menu. A volte ricevi un regalo: Cloud, Johnny, Karen e Cheryl ne hanno di diversi."
+    },
+    "odine-laboratory": {
+      "who": "Una rivista",
+      "how": "Esamina il posto."
+    },
+    "presidential-palace": {
+      "who": "I libri del presidente",
+      "how": "Parla con l'assistente che fa una pausa in strada e poi con il segretario del presidente. Infine esamina i libri."
+    },
+    "tears-point": {
+      "who": "L'ingresso di Tear's Point",
+      "how": "Esamina il posto."
+    },
+    "excavation-pinion": {
+      "who": "Un punto luminoso",
+      "how": "Esamina il posto."
+    },
+    "excavation-generator": {
+      "who": "Un punto luminoso",
+      "how": "Esamina il posto."
+    },
+    "excavation-scroll": {
+      "who": "Un punto luminoso",
+      "how": "Esamina il posto."
+    },
+    "excavation-ring": {
+      "who": "Un punto luminoso",
+      "how": "Esamina il posto."
+    },
+    "excavation-magazine": {
+      "who": "Una rivista",
+      "how": "Esamina il posto."
+    },
+    "castle-moat": {
+      "who": "Un punto luminoso",
+      "how": "Esamina il posto."
+    },
+    "mordred-plains": {
+      "who": "Un tesoro nascosto",
+      "how": "Trova le quattro pietre dell'enigma del Lago Ober e poi esamina questo posto sulla mappa del mondo."
+    },
+    "minde-island": {
+      "who": "Un tesoro nascosto",
+      "how": "Segui gli indizi dell'enigma del Lago Ober ed esamina questo posto sulla mappa del mondo."
+    }
+  },
+  "guardianForceHow": {
+    "quezacotl": "Usa il computer del tuo banco in aula. Se non lo fai, Quistis te lo dà all'ingresso principale.",
+    "shiva": "Usa il computer del tuo banco in aula. Se non lo fai, Quistis te lo dà all'ingresso principale.",
+    "brothers": "Sconfiggi insieme i due fratelli.",
+    "diablos": "La lampada comincia la battaglia quando la usi dal menu.",
+    "cerberus": "Parlagli nella hall. La battaglia è facoltativa.",
+    "tonberry": "Arriva dopo che hai sconfitto molti Tomberry.",
+    "doomtrain": "Usa l'anello dal menu quando hai tutti gli altri oggetti."
+  }
+}

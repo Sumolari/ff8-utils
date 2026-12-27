@@ -12,7 +12,7 @@ import {
   findTargetable,
   type Targetable,
 } from './enemy-scripts.mts';
-import { decode } from './text.mts';
+import { type Decode, decode as decodeWestern } from './text.mts';
 
 export const ROOT_FILE = {
   placeTexts: 4,
@@ -171,15 +171,15 @@ export interface Encounter {
   }[];
 }
 
-/** Each group is the entries of one refinement ability. The sector is from the first group. */
+/** Each group is the entries of one refinement ability. The start is the first two entries, without the positions of their texts. */
 const REFINEMENTS: {
-  sector: number;
+  start: string[];
   from: Source;
   to: 'item' | 'spell';
   groups: [ability: string, entries: number][];
 }[] = [
   {
-    sector: 0,
+    start: ['140001800108', '140001920109'],
     from: 'item',
     to: 'spell',
     groups: [
@@ -194,7 +194,7 @@ const REFINEMENTS: {
     ],
   },
   {
-    sector: 1,
+    start: ['010001210406', '010001230206'],
     from: 'item',
     to: 'item',
     groups: [
@@ -208,7 +208,7 @@ const REFINEMENTS: {
     ],
   },
   {
-    sector: 2,
+    start: ['010001010502', '010001070508'],
     from: 'spell',
     to: 'spell',
     groups: [
@@ -216,8 +216,18 @@ const REFINEMENTS: {
       ['High Mag-RF', 6],
     ],
   },
-  { sector: 3, from: 'item', to: 'item', groups: [['Med LV Up', 12]] },
-  { sector: 4, from: 'card', to: 'item', groups: [['Card Mod', 110]] },
+  {
+    start: ['010001010302', '010001020303'],
+    from: 'item',
+    to: 'item',
+    groups: [['Med LV Up', 12]],
+  },
+  {
+    start: ['050001000176', '01000101016d'],
+    from: 'card',
+    to: 'item',
+    groups: [['Card Mod', 110]],
+  },
 ];
 
 const EMPTY_TEXT = 0xffff;
@@ -231,7 +241,7 @@ export const sectionOf = (kernel: Buffer, section: number) =>
       : kernel.length,
   );
 
-function kernelTexts(kernel: Buffer, words: string[] = []) {
+function kernelTexts(kernel: Buffer, decode: Decode, words: string[] = []) {
   const section = (i: number) => sectionOf(kernel, i);
   return (
     data: number,
@@ -246,12 +256,12 @@ function kernelTexts(kernel: Buffer, words: string[] = []) {
     });
 }
 
-export const textsOf = (kernel: Buffer, namesFile: Buffer) =>
-  kernelTexts(kernel, nameWords(namesFile));
+export const textsOf = (kernel: Buffer, namesFile: Buffer, decode: Decode) =>
+  kernelTexts(kernel, decode, nameWords(namesFile, decode));
 
 /** Return the descriptions of the items, and the names of the weapons. */
-export function itemTexts(kernel: Buffer, namesFile: Buffer) {
-  const texts = textsOf(kernel, namesFile);
+export function itemTexts(kernel: Buffer, namesFile: Buffer, decode: Decode) {
+  const texts = textsOf(kernel, namesFile, decode);
   const oneLine = (text: string) => text.replaceAll('\n', ' ');
   return {
     itemDescriptions: [
@@ -262,8 +272,8 @@ export function itemTexts(kernel: Buffer, namesFile: Buffer) {
   };
 }
 
-export function kernelNames(kernel: Buffer) {
-  const names = kernelTexts(kernel);
+export function kernelNames(kernel: Buffer, decode = decodeWestern) {
+  const names = kernelTexts(kernel, decode);
   return {
     spells: names(1, 32, 60, SPELL_COUNT),
     items: [
@@ -332,7 +342,10 @@ export function junctions(kernel: Buffer) {
   );
 }
 
-export function cardNames(executable: Buffer): string[] {
+export function cardNames(
+  executable: Buffer,
+  decode = decodeWestern,
+): string[] {
   const near = findTable(executable, DRAW_POINT_START) + CARD_TEXT_DISTANCE;
   return textList(executable, near, CARD_COUNT).map((text) => decode(text));
 }
@@ -390,40 +403,45 @@ export function cardAi(cardGame: Buffer) {
 }
 
 /** The names of characters and places that the texts refer to by number. */
-export const nameWords = (namesFile: Buffer) =>
+export const nameWords = (namesFile: Buffer, decode = decodeWestern) =>
   Array.from({ length: namesFile.readUInt16LE(0) }, (_, i) =>
     decode(namesFile, namesFile.readUInt16LE(2 + 2 * i)),
   );
 
 /** The texts of places contain references to the names file, for example "Balamb". */
-export function placeNames(texts: Buffer, namesFile: Buffer): string[] {
-  const names = nameWords(namesFile);
+export function placeNames(
+  texts: Buffer,
+  namesFile: Buffer,
+  decode: Decode,
+): string[] {
+  const names = nameWords(namesFile, decode);
   return textList(texts, findTable(texts, USE_START), PLACE_COUNT).map((text) =>
     decode(text, 0, names).replaceAll('\n', ' '),
   );
 }
 
-/** The first entry after the position of its text. */
-const REFINEMENT_START = Buffer.from('140001800108', 'hex');
-const SECTOR = 2048;
+const REFINEMENT_SIZE = 8;
 
-function firstRefinement(menu: Buffer): number {
-  for (let start = 0; start < menu.length; start += SECTOR)
-    if (menu.subarray(start + 2, start + 8).equals(REFINEMENT_START))
-      return start;
+function findRefinements(menu: Buffer, start: string[]): number {
+  const entries = start.map((entry) => Buffer.from(entry, 'hex'));
+  for (let at = menu.indexOf(entries[0]); at >= 0; ) {
+    const next = at + REFINEMENT_SIZE;
+    if (menu.subarray(next, next + entries[1].length).equals(entries[1]))
+      return at - 2;
+    at = menu.indexOf(entries[0], at + 1);
+  }
   throw new Error('The menu file has no refinements');
 }
 
 export function refinements(menu: Buffer): Refinement[] {
-  const first = firstRefinement(menu);
-  return REFINEMENTS.flatMap(({ sector, from, to, groups }) => {
-    let offset = first + sector * SECTOR;
+  return REFINEMENTS.flatMap(({ start, from, to, groups }) => {
+    let offset = findRefinements(menu, start);
     return groups.flatMap(([ability, entries]) =>
       Array.from({ length: entries }, (): Refinement => {
         const [received, , , ingredient, required, result] = menu.subarray(
           offset + 2,
         );
-        offset += 8;
+        offset += REFINEMENT_SIZE;
         return {
           ability,
           from: { type: from, id: ingredient, amount: required },
@@ -518,7 +536,7 @@ function abilities(info: Buffer, start: number): (Ability | null)[] {
   return list.slice(0, list.findLastIndex(Boolean) + 1);
 }
 
-export function monster(data: Buffer): Monster | null {
+export function monster(data: Buffer, decode = decodeWestern): Monster | null {
   const count = data.readUInt32LE(0);
   // A complete enemy has 11 sections. The last form of the last enemy has only 2.
   const section = count === 11 ? 6 : 0;

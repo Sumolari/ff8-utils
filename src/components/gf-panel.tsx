@@ -230,6 +230,7 @@ const usualChange = (changes: number[]) => {
 
 function Affinity({ gf: { affinity, id } }: { gf: GuardianForce }) {
   const { language, messages } = usePage();
+  const { separator } = useFormats();
   const { gfTexts, spells } = messages;
   const changeText = useChangeText();
   const { [id]: own, ...others } = affinity.calls;
@@ -273,7 +274,7 @@ function Affinity({ gf: { affinity, id } }: { gf: GuardianForce }) {
               <Change key={change} value={change}>
                 {names.map((spell, index) => (
                   <span key={spell}>
-                    {index > 0 && ', '}
+                    {index > 0 && separator}
                     <a
                       class={detailStyles.link}
                       href={`${PATHS[language].spellList}#${spell}`}

@@ -7,7 +7,9 @@
     "en": "English",
     "es": "Español",
     "fr": "Français",
-    "de": "Deutsch"
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語"
   },
   "sections": {
     "spells": "Spells",
@@ -46,13 +48,13 @@
     "sourceCode": "Source code",
     "credits": "Credits",
     "gameData": "Data, pictures and 3D models",
-    "gameDataSource": "Original PlayStation discs (SLES-02081, SLES-02082 and SLES-02084)",
+    "gameDataSource": "Original PlayStation discs (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 and SLPS-01880)",
+    "versions": "Versions",
+    "versionsNote": "The American and European versions have the same data, but Seifer has lower resistances in the German one. The original Japanese version (SLPS-01880) has different values for some enemies and battles. This tool uses the data of the American version.",
     "thanks": "Thanks to",
     "redditTable": "FlickMasher's junction table on Reddit",
     "redditComment": "Sorted version of that table",
     "moddingWiki": "FF8 Modding Wiki, for the file formats",
-    "englishNames": "IfritEnhanced, for the English names",
-    "placeNames": "Hyne, for the English names of the places",
     "viewer": "3D viewer",
     "font": "Font",
     "legal": "License and legal",

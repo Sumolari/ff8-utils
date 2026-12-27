@@ -1,12 +1,6 @@
 // The cards and the card players, in the form that the site uses.
 
 import { LUNAR_CRY } from './availability.mts';
-import englishNames from './english-names.json' with { type: 'json' };
-import {
-  isTranslated,
-  type NameLanguage,
-  TRANSLATIONS,
-} from './game-names.mts';
 import cardAi from './output/card-ai.json' with { type: 'json' };
 import cardTable from './output/card-players.json' with { type: 'json' };
 import cardValues from './output/cards.json' with { type: 'json' };
@@ -181,18 +175,6 @@ const keyOf = (name: string) =>
     .replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-
-/** The names of the players that have one in the game, by key. */
-export function playerNames(language: NameLanguage): Record<string, string> {
-  if (isTranslated(language)) return TRANSLATIONS[language].playerNames;
-  const english: Record<string, string> = englishNames.players;
-  return Object.fromEntries(
-    Object.keys(english).map((name) => [
-      keyOf(name),
-      language === 'en' ? english[name] : name,
-    ]),
-  );
-}
 
 interface Position {
   field: number;

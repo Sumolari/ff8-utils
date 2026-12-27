@@ -18,7 +18,7 @@ import { isCardHidden } from '@/state/store';
 import { useArena } from './arena-context';
 import { CardFace, sideText } from './card-face';
 import { useCardName } from './item-name';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import styles from './solver-page.module.css';
 
 /** The five cards of a player, at the side of the board. */
@@ -54,6 +54,7 @@ function HandSlot({ owner, index, id }: SlotProps) {
   const arena = useArena();
   const { cancelCard, cardTarget, heldCard, holdCard, nextOwner } = arena;
   const { cardTexts, itemTexts, solverTexts } = useMessages();
+  const { formatSentences } = useFormats();
   const nameOf = useCardName();
   const slot = slotName(owner, index);
   const isPlayed = playedSlots.value[owner][index];
@@ -67,13 +68,13 @@ function HandSlot({ owner, index, id }: SlotProps) {
     if (isHidden) return itemTexts.hidden.card;
     const [top, left, right, bottom] = cardOf(id).values.map(sideText);
     const values = fill(cardTexts.values, { top, left, right, bottom });
-    return `${nameOf(id)}. ${values}`;
+    return formatSentences([nameOf(id), values]);
   };
-  const name = [
+  const name = formatSentences([
     fill(solverTexts.slot, { number: index + 1 }),
     describe(),
     ...(isPlayed ? [solverTexts.played] : []),
-  ].join('. ');
+  ]);
   return (
     <button
       type="button"

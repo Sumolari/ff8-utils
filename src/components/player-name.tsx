@@ -4,7 +4,7 @@ import type { CardPlayer } from '@/logic/card-players';
 import { RANDOM_LEVELS } from '@/logic/cards';
 import { HoverTip } from './hover-tip';
 import { InfoTip } from './info-tip';
-import { useMessages } from './messages-context';
+import { useFormats, useMessages } from './messages-context';
 import { usePlaceNames } from './place-name';
 import styles from './player-name.module.css';
 
@@ -29,10 +29,11 @@ export const usePlayerTexts = () => {
 /** A box for each level that a player can use. */
 export function LevelBoxes({ levels }: { levels: number[] }) {
   const { playerTexts } = useMessages();
+  const { formatList } = useFormats();
   return (
     <span class={styles.levels}>
       <span class="visually-hidden">
-        {fill(playerTexts.levelList, { levels: levels.join(', ') })}
+        {fill(playerTexts.levelList, { levels: formatList(levels) })}
       </span>
       {RANDOM_LEVELS.map((level) => (
         <b

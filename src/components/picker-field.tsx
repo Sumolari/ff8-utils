@@ -25,7 +25,8 @@ export function PickerField({
   onChoose,
 }: Props) {
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!options.length) return;
+    // With a Japanese keyboard, Enter also accepts the letters.
+    if (!options.length || event.isComposing) return;
     if (event.key === 'Enter') {
       event.preventDefault();
       onChoose(active);

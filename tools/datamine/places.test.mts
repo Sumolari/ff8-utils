@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import markHeights from '../../src/data/heights.json' with { type: 'json' };
-import names from './output/names.json' with { type: 'json' };
+import names from './output/names/es.json' with { type: 'json' };
 import scenes from './output/scenes.json' with { type: 'json' };
 import {
   DRAW_POINTS,

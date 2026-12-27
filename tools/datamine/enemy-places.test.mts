@@ -70,10 +70,10 @@ it('a condition that is not about the story does not stop the battles', () => {
 
 it('two cards use the two halves of one palette', () => {
   const header = 128600;
-  const paletteSize = 12 + 2 * 256;
+  const paletteSize = 0x700c;
   const file = Buffer.alloc(header + 8 + paletteSize + 12 + 1792 * 64);
   const image = file.subarray(header);
-  image.writeUInt32LE(paletteSize, 8);
+  image.write('10000000090000000c7000000003c800', 'hex');
   const colorOf = (index: number) => 20 + 2 * index;
   image.writeUInt16LE(31, colorOf(1));
   image.writeUInt16LE(31 << 10, colorOf(128 + 1));

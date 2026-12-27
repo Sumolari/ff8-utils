@@ -1,0 +1,240 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.content {
+  --scroll-top: 14px;
+  --scroll-bottom: 12px;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 12px 12px;
+  overflow-y: auto;
+}
+
+/* The shadows reach the edges of the window. */
+.content::before,
+.content::after {
+  margin-inline: -12px;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 16px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.field > span:first-child {
+  grid-column: 1 / -1;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.field input {
+  width: 84px;
+}
+
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.group:not(:has([data-slot="hp"])) .slots {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  align-content: center;
+  min-width: 0;
+  min-height: 56px;
+  padding: 4px 8px;
+  border: 2px solid var(--line);
+  background: #262626;
+  touch-action: pan-y;
+}
+
+.slot[data-filled] {
+  color: var(--junctioned);
+}
+
+.slot[data-locked] {
+  border-style: dashed;
+  background: none;
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.slot[aria-pressed="true"] {
+  border-color: var(--selected-slot);
+}
+
+.slot[data-over] {
+  border-color: var(--selected);
+  background: var(--selected-row);
+}
+
+/* A Guardian Force over the member: the slots that it opens, and those that another one opens too. */
+.slot[data-gain="new"] {
+  border-style: solid;
+  border-color: var(--absorb);
+  background: #1d4a2e;
+  color: var(--text);
+}
+
+.slot[data-gain="shared"] {
+  border-style: dotted;
+  border-color: var(--immune);
+  background: #3a3156;
+  color: var(--text);
+}
+
+/* A spell over a slot: the slots that change. */
+.slot[data-preview] {
+  border-style: solid;
+  border-color: var(--selected);
+  color: var(--text);
+}
+
+.slot[data-direction="up"] :is(.value, .change),
+.totals li[data-direction="up"] > span:last-child {
+  color: var(--up);
+}
+
+.slot[data-direction="down"] :is(.value, .change),
+.totals li[data-direction="down"] > span:last-child {
+  color: var(--down);
+}
+
+.change {
+  grid-area: 2 / 2;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.gain {
+  font-weight: 700;
+}
+
+[data-gain="new"] .gain {
+  color: var(--absorb);
+}
+
+[data-gain="shared"] .gain {
+  color: var(--immune);
+}
+
+.label {
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.spell {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.change + .spell {
+  grid-column: 1;
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 16px;
+}
+
+.totals li {
+  --icon: 17px;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.totals li > span:last-child {
+  color: var(--junctioned);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .slot:not([data-locked]):hover {
+    border-color: var(--selected);
+  }
+}
+
+@container (width < 345px) {
+  .group:not(:has([data-slot="hp"])) .slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (345px <= width < 620px) {
+  .group:not(:has([data-slot="hp"])) .slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.window {
+  container-type: inline-size;
+}
+
+@media (width < 700px) {
+  .slot {
+    padding: 4px 6px;
+  }
+
+  .value {
+    gap: 2px;
+    font-size: 16px;
+  }
+
+  .change,
+  .label,
+  .spell {
+    font-size: 14px;
+  }
+}

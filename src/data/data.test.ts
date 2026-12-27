@@ -48,11 +48,14 @@ it.each(EFFECTS)('%s has an icon with a shape and a color', (effect) => {
 });
 
 describe('messages', () => {
-  it('have the same keys in English and Spanish', () => {
-    expect(messageKeys(MESSAGES.es).sort()).toEqual(
-      messageKeys(MESSAGES.en).sort(),
-    );
-  });
+  it.each(Object.entries(MESSAGES))(
+    'have the same keys in English and in %s',
+    (_language, messages) => {
+      expect(messageKeys(messages).sort()).toEqual(
+        messageKeys(MESSAGES.en).sort(),
+      );
+    },
+  );
 
   it.each(Object.entries(MESSAGES))(
     'translate each spell, stat, element and status in %s',

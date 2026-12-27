@@ -41,6 +41,10 @@ const ABILITY_SECTION = 11;
 const ABILITY_TEXTS = 41;
 const ABILITY_SIZE = 8;
 const ABILITY_POINTS = 4;
+/** The fields of the abilities that increase a stat, and the order of the stats. */
+const BOOSTED_STAT = 5;
+const BOOST = 6;
+const STATS = 'hp str vit mag spr spd eva hit luck'.split(' ');
 
 /** The file with the data of a new game: the Guardian Forces and then the characters. */
 const NEW_GF_SIZE = 68;
@@ -61,6 +65,8 @@ const FIRST_POSITION = 101;
 export interface GameAbility {
   kind: AbilityKind;
   points: number;
+  /** The percentage that a stat gets. */
+  boost?: { stat: string; percentage: number };
 }
 export interface LearnedAbility {
   ability: number;
@@ -86,7 +92,19 @@ export function abilities(kernel: Buffer): GameAbility[] {
     const data = sectionOf(kernel, ABILITY_SECTION + index);
     return Array.from(
       { length: Math.floor(data.length / ABILITY_SIZE) },
-      (_, i) => ({ kind, points: data[ABILITY_SIZE * i + ABILITY_POINTS] }),
+      (_, i) => {
+        const entry = data.subarray(ABILITY_SIZE * i);
+        return {
+          kind,
+          points: entry[ABILITY_POINTS],
+          ...(kind === 'stat' && {
+            boost: {
+              stat: STATS[entry[BOOSTED_STAT]],
+              percentage: entry[BOOST],
+            },
+          }),
+        };
+      },
     );
   });
 }

@@ -7,6 +7,7 @@ import {
 } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { MESSAGES } from '@/i18n/messages';
 import { PAGES } from '@/i18n/routes';
 import { REVEALED_KEY, STORAGE_KEY } from '@/state/browser';
 import { renderPage } from '@/test/render';
@@ -610,6 +611,7 @@ describe('header', () => {
       ['Spells list', '/en/spells/list'],
       ['Best junctions', '/en/spells/best-junctions'],
       ['Draw points', '/en/spells/draw-points'],
+      ['Team builder', '/en/guardian-forces/team-builder'],
     ]);
     expect(
       breadcrumb.getByRole('link', { name: 'Best junctions' }),
@@ -655,6 +657,20 @@ describe('header', () => {
       'href',
       '/es/magias/mejores',
     );
+  });
+
+  it('changes the language and keeps the selected entry and the filters', async () => {
+    useScreen(COMPUTER);
+    history.replaceState(null, '', '/en/enemies/list');
+    const { user } = renderPage('enemyList');
+    await user.click(button('Bite Bug'));
+    await user.click(screen.getByRole('link', { name: 'de' }));
+    await waitFor(() => expect(document.documentElement.lang).toBe('de'));
+    expect(location.pathname).toBe('/de/gegner/liste');
+    expect(
+      screen.getByRole('heading', { name: MESSAGES.de.enemies['bite-bug'] }),
+    ).toBeInTheDocument();
+    expect(document.title).toContain(MESSAGES.de.pages.enemyList);
   });
 
   it('has the settings in the sections with game data', () => {

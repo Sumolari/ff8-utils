@@ -37,25 +37,120 @@
     { "id": 36, "kind": "command", "points": 100 },
     { "id": 37, "kind": "command", "points": 100 },
     { "id": 38, "kind": "command", "points": 100 },
-    { "id": 39, "kind": "stat", "points": 60 },
-    { "id": 40, "kind": "stat", "points": 120 },
-    { "id": 41, "kind": "stat", "points": 240 },
-    { "id": 42, "kind": "stat", "points": 60 },
-    { "id": 43, "kind": "stat", "points": 120 },
-    { "id": 44, "kind": "stat", "points": 240 },
-    { "id": 45, "kind": "stat", "points": 60 },
-    { "id": 46, "kind": "stat", "points": 120 },
-    { "id": 47, "kind": "stat", "points": 240 },
-    { "id": 48, "kind": "stat", "points": 60 },
-    { "id": 49, "kind": "stat", "points": 120 },
-    { "id": 50, "kind": "stat", "points": 240 },
-    { "id": 51, "kind": "stat", "points": 60 },
-    { "id": 52, "kind": "stat", "points": 120 },
-    { "id": 53, "kind": "stat", "points": 240 },
-    { "id": 54, "kind": "stat", "points": 150 },
-    { "id": 55, "kind": "stat", "points": 200 },
-    { "id": 56, "kind": "stat", "points": 150 },
-    { "id": 57, "kind": "stat", "points": 200 },
+    {
+      "id": 39,
+      "kind": "stat",
+      "points": 60,
+      "boost": { "stat": "hp", "percentage": 20 }
+    },
+    {
+      "id": 40,
+      "kind": "stat",
+      "points": 120,
+      "boost": { "stat": "hp", "percentage": 40 }
+    },
+    {
+      "id": 41,
+      "kind": "stat",
+      "points": 240,
+      "boost": { "stat": "hp", "percentage": 80 }
+    },
+    {
+      "id": 42,
+      "kind": "stat",
+      "points": 60,
+      "boost": { "stat": "str", "percentage": 20 }
+    },
+    {
+      "id": 43,
+      "kind": "stat",
+      "points": 120,
+      "boost": { "stat": "str", "percentage": 40 }
+    },
+    {
+      "id": 44,
+      "kind": "stat",
+      "points": 240,
+      "boost": { "stat": "str", "percentage": 60 }
+    },
+    {
+      "id": 45,
+      "kind": "stat",
+      "points": 60,
+      "boost": { "stat": "vit", "percentage": 20 }
+    },
+    {
+      "id": 46,
+      "kind": "stat",
+      "points": 120,
+      "boost": { "stat": "vit", "percentage": 40 }
+    },
+    {
+      "id": 47,
+      "kind": "stat",
+      "points": 240,
+      "boost": { "stat": "vit", "percentage": 60 }
+    },
+    {
+      "id": 48,
+      "kind": "stat",
+      "points": 60,
+      "boost": { "stat": "mag", "percentage": 20 }
+    },
+    {
+      "id": 49,
+      "kind": "stat",
+      "points": 120,
+      "boost": { "stat": "mag", "percentage": 40 }
+    },
+    {
+      "id": 50,
+      "kind": "stat",
+      "points": 240,
+      "boost": { "stat": "mag", "percentage": 60 }
+    },
+    {
+      "id": 51,
+      "kind": "stat",
+      "points": 60,
+      "boost": { "stat": "spr", "percentage": 20 }
+    },
+    {
+      "id": 52,
+      "kind": "stat",
+      "points": 120,
+      "boost": { "stat": "spr", "percentage": 40 }
+    },
+    {
+      "id": 53,
+      "kind": "stat",
+      "points": 240,
+      "boost": { "stat": "spr", "percentage": 60 }
+    },
+    {
+      "id": 54,
+      "kind": "stat",
+      "points": 150,
+      "boost": { "stat": "spd", "percentage": 20 }
+    },
+    {
+      "id": 55,
+      "kind": "stat",
+      "points": 200,
+      "boost": { "stat": "spd", "percentage": 40 }
+    },
+    {
+      "id": 56,
+      "kind": "stat",
+      "points": 150,
+      "boost": { "stat": "eva", "percentage": 30 }
+    },
+    {
+      "id": 57,
+      "kind": "stat",
+      "points": 200,
+      "boost": { "stat": "luck", "percentage": 50 }
+    },
     { "id": 58, "kind": "character", "points": 200 },
     { "id": 59, "kind": "character", "points": 200 },
     { "id": 60, "kind": "character", "points": 200 },

@@ -3,6 +3,12 @@
 import type { Actor } from './actors.mts';
 import englishNames from './english-names.json' with { type: 'json' };
 import {
+  GAME_NAMES,
+  giftTexts,
+  type NameLanguage,
+  shopTexts,
+} from './game-names.mts';
+import {
   FIRST_WEAPON_SHOP,
   GIFTS,
   type GiftSource,
@@ -10,7 +16,6 @@ import {
 } from './item-sources.mts';
 import actorTable from './output/actors.json' with { type: 'json' };
 import itemTable from './output/items.json' with { type: 'json' };
-import spanishNames from './output/names.json' with { type: 'json' };
 import refinements from './output/refinements.json' with { type: 'json' };
 import shopTable from './output/shops.json' with { type: 'json' };
 import weaponTable from './output/weapons.json' with { type: 'json' };
@@ -181,32 +186,17 @@ export function siteItems() {
   };
 }
 
-export function itemNames(language: 'en' | 'es') {
-  const isEnglish = language === 'en';
-  const english: Record<string, string> = englishNames.itemDescriptions;
+export function itemNames(language: NameLanguage) {
+  const { itemDescriptions, weapons } = GAME_NAMES[language];
   return {
     itemDescriptions: Object.fromEntries(
       ITEM_IDS.map((id) => [
         id,
-        isEnglish ? english[id] : spanishNames.itemDescriptions[id],
+        (itemDescriptions as Record<number, string>)[id],
       ]),
     ),
-    weapons: isEnglish ? englishNames.weapons : spanishNames.weapons,
-    shops: Object.fromEntries(
-      SHOPS.map(({ id, name, column, note }) => [
-        id,
-        {
-          name: name[language],
-          ...(column && { column: column[language] }),
-          ...(note && { note: note[language] }),
-        },
-      ]),
-    ),
-    gifts: Object.fromEntries(
-      GIFTS.map(({ id, who, how }) => [
-        id,
-        { who: who[language], how: how[language] },
-      ]),
-    ),
+    weapons,
+    shops: shopTexts(language),
+    gifts: giftTexts(language),
   };
 }

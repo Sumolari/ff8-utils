@@ -1,4 +1,4 @@
-export const LANGUAGES = ['en', 'es'] as const;
+export const LANGUAGES = ['en', 'es', 'fr', 'de'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** The pages of each section. The address of a page has the name of its section. */
@@ -6,7 +6,7 @@ export const PAGES_OF = {
   spells: ['builder', 'spellList', 'best', 'pointList'],
   enemies: ['enemyList'],
   items: ['itemList', 'shopMatrix'],
-  guardianForces: ['abilityList', 'gfList'],
+  guardianForces: ['abilityList', 'gfList', 'team'],
   world: ['map', 'zoneList', 'shopList'],
   cards: ['cardList', 'playerList', 'gameRules', 'arena', 'solver'],
   about: ['about'],
@@ -25,6 +25,7 @@ export const sectionOf = (page: Page) =>
 /** The entries of each section in the navigation. A page can also be in a second section. */
 export const NAVIGATION: Record<Section, readonly Page[]> = {
   ...PAGES_OF,
+  spells: [...PAGES_OF.spells, 'team'],
   items: [...PAGES_OF.items, 'shopList'],
   world: ['map', 'zoneList', 'pointList', 'shopList'],
 };
@@ -51,6 +52,7 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     shopMatrix: '/en/items/where-to-buy',
     abilityList: '/en/guardian-forces/abilities',
     gfList: '/en/guardian-forces/list',
+    team: '/en/guardian-forces/team-builder',
     map: '/en/world/map',
     zoneList: '/en/world/zones',
     shopList: '/en/world/shops',
@@ -71,6 +73,7 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     shopMatrix: '/es/objetos/donde-comprar',
     abilityList: '/es/guardianes-de-la-fuerza/habilidades',
     gfList: '/es/guardianes-de-la-fuerza/lista',
+    team: '/es/guardianes-de-la-fuerza/equipo',
     map: '/es/mundo/mapa',
     zoneList: '/es/mundo/zonas',
     shopList: '/es/mundo/tiendas',
@@ -81,12 +84,65 @@ export const PATHS: Record<Language, Record<Page, string>> = {
     solver: '/es/triple-triad/solucionador',
     about: '/es/acerca-de',
   },
+  fr: {
+    builder: '/fr/magies/simulateur',
+    spellList: '/fr/magies/liste',
+    best: '/fr/magies/meilleures',
+    pointList: '/fr/magies/sources-de-magie',
+    enemyList: '/fr/ennemis/liste',
+    itemList: '/fr/objets/liste',
+    shopMatrix: '/fr/objets/ou-acheter',
+    abilityList: '/fr/g-forces/capacites',
+    gfList: '/fr/g-forces/liste',
+    team: '/fr/g-forces/equipe',
+    map: '/fr/monde/carte',
+    zoneList: '/fr/monde/zones',
+    shopList: '/fr/monde/boutiques',
+    cardList: '/fr/triple-triad/cartes',
+    playerList: '/fr/triple-triad/joueurs',
+    gameRules: '/fr/triple-triad/regles',
+    arena: '/fr/triple-triad/simulateur',
+    solver: '/fr/triple-triad/solveur',
+    about: '/fr/a-propos',
+  },
+  de: {
+    builder: '/de/zauber/simulator',
+    spellList: '/de/zauber/liste',
+    best: '/de/zauber/beste',
+    pointList: '/de/zauber/draw-punkte',
+    enemyList: '/de/gegner/liste',
+    itemList: '/de/items/liste',
+    shopMatrix: '/de/items/wo-kaufen',
+    abilityList: '/de/guardian-forces/abilitys',
+    gfList: '/de/guardian-forces/liste',
+    team: '/de/guardian-forces/truppe',
+    map: '/de/welt/karte',
+    zoneList: '/de/welt/zonen',
+    shopList: '/de/welt/shops',
+    cardList: '/de/triple-triad/karten',
+    playerList: '/de/triple-triad/spieler',
+    gameRules: '/de/triple-triad/regeln',
+    arena: '/de/triple-triad/simulator',
+    solver: '/de/triple-triad/loeser',
+    about: '/de/ueber',
+  },
 };
 
-export const pageAt = (language: Language, pathname: string) =>
-  PAGES.find(
-    (page) => PATHS[language][page] === pathname.replace(/\.html$/, ''),
-  );
+export interface Address {
+  language: Language;
+  page: Page;
+}
+
+/** The page of an address of the site, in any language. */
+export const addressOf = (pathname: string): Address | undefined => {
+  const path = pathname.replace(/\.html$/, '');
+  return LANGUAGES.flatMap((language) =>
+    PAGES.filter((page) => PATHS[language][page] === path).map((page) => ({
+      language,
+      page,
+    })),
+  )[0];
+};
 
 export const REDIRECTS: Record<string, string> = {
   '/en': PATHS.en.spellList,
@@ -103,6 +159,20 @@ export const REDIRECTS: Record<string, string> = {
   '/es/mundo': PATHS.es.map,
   '/en/triple-triad': PATHS.en.cardList,
   '/es/triple-triad': PATHS.es.cardList,
+  '/fr': PATHS.fr.spellList,
+  '/fr/magies': PATHS.fr.spellList,
+  '/fr/ennemis': PATHS.fr.enemyList,
+  '/fr/objets': PATHS.fr.itemList,
+  '/fr/g-forces': PATHS.fr.gfList,
+  '/fr/monde': PATHS.fr.map,
+  '/fr/triple-triad': PATHS.fr.cardList,
+  '/de': PATHS.de.spellList,
+  '/de/zauber': PATHS.de.spellList,
+  '/de/gegner': PATHS.de.enemyList,
+  '/de/items': PATHS.de.itemList,
+  '/de/guardian-forces': PATHS.de.gfList,
+  '/de/welt': PATHS.de.map,
+  '/de/triple-triad': PATHS.de.cardList,
   // The addresses of the previous versions of the site.
   '/en/spells/best-in-slot': PATHS.en.best,
   '/junctions': PATHS.en.spellList,

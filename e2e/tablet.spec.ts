@@ -68,6 +68,7 @@ for (const [width, height] of [
 
 test('the groups of stats change the columns', async ({ page }) => {
   await page.goto(PATHS.en.spellList);
+  await page.locator('astro-island[ssr]').waitFor({ state: 'detached' });
   const speed = page.getByRole('columnheader', { name: 'SPD' });
   await expect(speed).toBeVisible();
   await page.getByRole('button', { name: 'Elements' }).tap();

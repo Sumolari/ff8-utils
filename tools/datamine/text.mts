@@ -1,4 +1,4 @@
-// Decode the text of the European PlayStation version.
+// Decode the texts of the European PlayStation versions, which have one set of letters.
 const GLYPHS = [
   ..." 0123456789%/:!?…+-=*&「」()·.,~”“‘#$'_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
   ...'ÀÁÂÄÇÈÉÊËÌÍÎÏÑÒÓÔÖÙÚÛÜŒßàáâäçèéêëìíîïñòóôöùúûüœ',
@@ -10,12 +10,20 @@ const PAIRS =
   );
 const FIRST_PAIR = 0xe8;
 const EXTRA: Record<number, string> = {
+  169: '„',
+  170: '“',
+  174: '【',
+  175: '】',
   181: ';',
+  184: '×',
+  186: '’',
   187: '↓',
   188: '°',
   189: '¡',
   190: '¿',
   191: '—',
+  192: '«',
+  193: '»',
   197: '↑',
 };
 const NEW_LINE = 2;
@@ -43,18 +51,6 @@ export function decode(
         EXTRA[code] ??
         UNKNOWN;
     }
-  }
-  return out;
-}
-
-/** Split a list of texts at the zero bytes. */
-export function splitTexts(data: Buffer, amount: number): Buffer[] {
-  const out: Buffer[] = [];
-  let start = 0;
-  while (out.length < amount) {
-    const end = data.indexOf(0, start);
-    out.push(data.subarray(start, end));
-    start = end + 1;
   }
   return out;
 }

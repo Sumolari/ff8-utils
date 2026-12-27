@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { MESSAGES } from '../src/i18n/messages';
 import { LANGUAGES, PAGES, PATHS, REDIRECTS } from '../src/i18n/routes';
 
 const openFromBreadcrumb = async (
@@ -110,8 +111,6 @@ test('a page opens in the same document and keeps the state', async ({ page }, {
     document.body.dataset.document = 'first';
   });
   const sameDocument = page.locator('body[data-document="first"]');
-  const link = (name: string) =>
-    page.getByRole('link', { name, exact: true }).first();
   const strength = page.getByRole('columnheader', { name: 'STR' });
   await strength.getByRole('button').click();
 
@@ -140,15 +139,60 @@ test('a page opens in the same document and keeps the state', async ({ page }, {
     'descending',
   );
   await expect(sameDocument).toHaveCount(1);
+});
 
-  // Astro loads the page of the other language early, from its present address.
-  await openFromBreadcrumb(page, 'Spells list', 'Best junctions');
-  await link('es').hover();
-  const early = page.locator(`link[rel="prefetch"][href$="${PATHS.es.best}"]`);
-  if (project.name === 'computer') await expect(early).toHaveCount(1);
-  await link('es').click();
-  await expect(page).toHaveURL(PATHS.es.best);
-  await expect(sameDocument).toHaveCount(0);
+test('a new language keeps the state of the page', async ({ page }, {
+  project,
+}) => {
+  test.skip(project.name === 'phone', 'The phone has the languages in a menu.');
+  await page.goto(PATHS.en.enemyList);
+  await page.evaluate(() => {
+    document.body.dataset.document = 'first';
+  });
+  const languageLink = (name: string) =>
+    page.getByRole('link', { name, exact: true });
+  const row = page.locator('tr[data-name="bite-bug"]');
+  const heading = page
+    .getByRole('region', { name: /^(Enemy|Enemigo|Ennemi|Gegner)$/ })
+    .getByRole('heading', { level: 3 });
+  await row.click();
+  const sorted = page.locator('th[aria-sort="descending"]');
+  await page
+    .getByRole('columnheader', { name: 'STR' })
+    .getByRole('button')
+    .click();
+  await expect(sorted).toHaveCount(1);
+  await expect(heading).toHaveText('Bite Bug');
+
+  for (const language of ['fr', 'de', 'es'] as const) {
+    await languageLink(language).click();
+    await expect(page).toHaveURL(PATHS[language].enemyList);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(heading).toHaveText(MESSAGES[language].enemies['bite-bug']);
+    await expect(sorted).toHaveCount(1);
+    await expect(row).toBeInViewport();
+  }
+  await page.goBack();
+  await expect(page).toHaveURL(PATHS.de.enemyList);
+  await expect(heading).toHaveText(MESSAGES.de.enemies['bite-bug']);
+  await expect(page).toHaveTitle(new RegExp(MESSAGES.de.pages.enemyList));
+  await expect(page.locator('body[data-document="first"]')).toHaveCount(1);
+});
+
+test('a new language opens as a new page when its texts do not arrive', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name === 'phone', 'The phone has the languages in a menu.');
+  await page.goto(PATHS.en.best);
+  await page.locator('astro-island[ssr]').waitFor({ state: 'detached' });
+  await page.evaluate(() => {
+    document.body.dataset.document = 'first';
+  });
+  await page.route('**/_astro/**', (route) => route.abort());
+  await page.getByRole('link', { name: 'fr', exact: true }).click();
+  await expect(page).toHaveURL(PATHS.fr.best);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('body[data-document="first"]')).toHaveCount(0);
 });
 
 test('a click with Ctrl or Command opens a tab of the browser', async ({

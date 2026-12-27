@@ -3,7 +3,10 @@ import type { Disc } from './disc.mts';
 import { readWords } from './field.mts';
 import { ANY, atLeast, below, type StorySet } from './story.mts';
 
-const WORLD_FILE_SECTOR = 32175;
+/** The files of the world map are at a fixed distance before this root file, in sectors. */
+const WORLD_CODE_FILE = 2;
+const WORLD_FILE_DISTANCE = 1072;
+const MODEL_DISTANCE = 31_886;
 const WORLD_FILE_SIZE = 1017740;
 const WORLD_SECTION_COUNT = 47;
 export const ENTRANCE_FILE = 3;
@@ -64,8 +67,13 @@ export interface WorldScriptBattle {
 export const REGION_SECTION = 1;
 export const PLACE_SECTION = 18;
 
+/** The first sector of the 3D model of the world. */
+export const modelSector = (disc: Disc) =>
+  disc.rootSector(WORLD_CODE_FILE) - MODEL_DISTANCE;
+
 export function loadWorld(disc: Disc): Buffer[] {
-  const data = disc.read(WORLD_FILE_SECTOR, WORLD_FILE_SIZE);
+  const sector = disc.rootSector(WORLD_CODE_FILE) - WORLD_FILE_DISTANCE;
+  const data = disc.read(sector, WORLD_FILE_SIZE);
   const offset = (i: number) =>
     i < WORLD_SECTION_COUNT ? data.readUInt32LE(4 * i) : data.length;
   return Array.from({ length: WORLD_SECTION_COUNT }, (_, i) =>

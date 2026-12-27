@@ -16,7 +16,7 @@ import {
 } from './availability.mts';
 import drawPointTable from './output/draw-points.json' with { type: 'json' };
 import fieldTable from './output/fields.json' with { type: 'json' };
-import names from './output/names.json' with { type: 'json' };
+import names from './output/names/es.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
 import world from './output/world.json' with { type: 'json' };
 import worldMap from './output/world-map.json' with { type: 'json' };

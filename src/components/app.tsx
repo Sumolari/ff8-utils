@@ -55,6 +55,7 @@ import { SourceDialog } from './source-dialog';
 import { SpellListPage } from './spell-list-page';
 import { SpellDetails } from './spell-panel';
 import { StoryPicker } from './story-picker';
+import { TeamPage } from './team-page';
 import { useNavigation } from './use-navigation';
 import { ViewerDialog } from './viewer-dialog';
 import { ZoneListPage } from './zone-list-page';
@@ -70,6 +71,7 @@ const CONTENT = {
   shopMatrix: ShopMatrixPage,
   abilityList: AbilityListPage,
   gfList: GfListPage,
+  team: TeamPage,
   map: MapPage,
   zoneList: ZoneListPage,
   shopList: ShopListPage,
@@ -92,10 +94,10 @@ interface Props {
   messages: Messages;
 }
 
-export function App({ language, page: firstPage, messages }: Props) {
-  const { page, announcement } = useNavigation(firstPage, language, messages);
+export function App(first: Props) {
+  const { page, language, messages, announcement } = useNavigation(first);
   // biome-ignore lint/correctness/useExhaustiveDependencies: only the first page has the link.
-  useEffect(() => connectBrowser(firstPage), []);
+  useEffect(() => connectBrowser(first.page), []);
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') cancelMove();

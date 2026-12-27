@@ -2,8 +2,8 @@
 import type { Disc } from './disc.mts';
 import { readWords } from './field.mts';
 import { rgbaOf } from './images.mts';
+import { modelSector } from './world.mts';
 
-const MODEL_SECTOR = 1361;
 const SEGMENT_SIZE = 0x9000;
 const SEGMENT_SECTORS = SEGMENT_SIZE / 2048;
 export const MAP_COLUMNS = 32;
@@ -106,7 +106,7 @@ function* facesOf(segment: Buffer): Generator<Face> {
 }
 
 const readSegment = (disc: Disc, number: number) =>
-  disc.read(MODEL_SECTOR + SEGMENT_SECTORS * number, SEGMENT_SIZE);
+  disc.read(modelSector(disc) + SEGMENT_SECTORS * number, SEGMENT_SIZE);
 
 const materialOf = (texture: number, flags: number) => {
   if (flags & ROAD_FLAG) return ROAD_MATERIAL + texture;

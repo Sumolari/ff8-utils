@@ -1,7 +1,7 @@
 // Find the characters and the objects of the fields with a shop, a gift or a card player, and their position on the picture.
 import { DEBUG_FIELD, DISC_STORY } from './access.mts';
 import { mainCharacters, readCharacters } from './characters.mts';
-import { Disc } from './disc.mts';
+import { Disc, type DiscSource, LANGUAGE_OF_REGION } from './disc.mts';
 import { type FieldData, loadFields, type Script, scripts } from './field.mts';
 import {
   byEntity,
@@ -100,10 +100,22 @@ const MESSAGES = new Map([
   [0x65, 3],
   [0x6f, 7],
 ]);
-const SPEAKER = /^([^—\n]+?)\s*—/;
+/** How a message starts when a person speaks: "Name —Text", "Name (new line) Text" or "Name (new line) “Text”". */
+const SPEAKER = {
+  es: /^([^—\n]+?)\s*—/,
+  fr: /^([^\n.!?…:]{2,40})\n/,
+  de: /^([^“\n]+?)\s*\n“/,
+  en: /^([^“\n]+?)\s*\n“/,
+};
+type Speaker = (typeof SPEAKER)[keyof typeof SPEAKER];
 
 /** The messages start with the name of the person that speaks, if the game gives one. */
-function speakerOf(own: Script[], texts: Buffer, words: string[]) {
+function speakerOf(
+  own: Script[],
+  texts: Buffer,
+  words: string[],
+  speaker: Speaker,
+) {
   const count = texts.length ? texts.readUInt32LE(0) / 4 : 0;
   const speakers = own.flatMap(({ code }) =>
     code.flatMap(({ opcode }, i) => {
@@ -112,7 +124,7 @@ function speakerOf(own: Script[], texts: Buffer, words: string[]) {
       if (!MESSAGES.has(opcode) || push.opcode !== PUSH || message >= count)
         return [];
       const text = decode(texts, texts.readUInt32LE(4 * message), words);
-      return SPEAKER.exec(text.trim())?.[1] ?? [];
+      return speaker.exec(text.trim())?.[1] ?? [];
     }),
   );
   const amounts = Map.groupBy(speakers, (name) => name);
@@ -123,6 +135,7 @@ function actorsOf(
   { parts }: FieldData,
   models: { name: string }[],
   words: string[],
+  speaker: Speaker,
 ): Actor[] {
   const view = readView(parts);
   if (!view) return [];
@@ -156,7 +169,7 @@ function actorsOf(
       ...(items.length && { items }),
       ...(cards.length && { cards }),
       ...(decks.length && { decks }),
-      ...(decks.length && { name: speakerOf(own, parts.msd, words) }),
+      ...(decks.length && { name: speakerOf(own, parts.msd, words, speaker) }),
       ...(region !== undefined && { region }),
     };
   });
@@ -169,20 +182,31 @@ function actorsOf(
     : all.filter(({ decks }) => decks);
 }
 
-export function loadActors(folder: string) {
+/** The names of the card players, by the field and the entity of the script. */
+export const cardPlayerNames = (actors: Map<number, Actor[]>) =>
+  Object.fromEntries(
+    [...actors].flatMap(([field, own]) =>
+      own.flatMap(({ entity, name }) =>
+        name ? [[`${field}-${entity}`, name]] : [],
+      ),
+    ),
+  );
+
+export function loadActors(source: DiscSource) {
   const actors = new Map<number, Actor[]>();
   const models = new Map<string, Buffer>();
   const known = new Set<number>();
-  const words = nameWords(new Disc(folder, 1).rootFile(ROOT_FILE.names));
+  const speaker = SPEAKER[LANGUAGE_OF_REGION[source.region]];
+  const words = nameWords(new Disc(source, 1).rootFile(ROOT_FILE.names));
   for (const { disc: number } of DISC_STORY) {
-    const disc = new Disc(folder, number);
+    const disc = new Disc(source, number);
     const mainFile = mainCharacters(disc);
     for (const [id, field] of loadFields(disc)) {
       if (known.has(id) || DEBUG_FIELD.test(field.name)) continue;
       known.add(id);
       const file = disc.read(...field.characters);
       const characters = readCharacters(file, mainFile);
-      const own = actorsOf(field, characters, words);
+      const own = actorsOf(field, characters, words, speaker);
       if (!own.length) continue;
       actors.set(id, own);
       const givers = own.filter(({ items, cards }) => items || cards);

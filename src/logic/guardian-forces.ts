@@ -24,6 +24,8 @@ export interface Ability {
   kind: AbilityKind;
   /** The ability points that a Guardian Force needs to learn it. */
   points: number;
+  /** The percentage that a stat gets. */
+  boost?: { stat: string; percentage: number };
 }
 
 export interface LearnedAbility {

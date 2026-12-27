@@ -11,6 +11,7 @@ import { isLevel } from '@/logic/levels';
 import { isShop, shopOfGroup, WEAPON_SHOPS } from '@/logic/shops';
 import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
+import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
@@ -56,6 +57,7 @@ import {
   zoneDetail,
   zoneFilter,
 } from './store';
+import { gfAbilities, loadouts, missingGfs, offerHash } from './team';
 
 export const STORAGE_KEY = 'ff8-utils.state';
 export const REVEALED_KEY = 'ff8-utils.revealed';
@@ -83,6 +85,10 @@ const restore = () => {
         levels[name],
       ]),
     );
+    const team = Object(saved.team);
+    loadouts.value = parseLoadouts(team.members);
+    gfAbilities.value = parseGfAbilities(team.abilities);
+    missingGfs.value = new Set(parseGfs(team.missing));
     const arena = Object(saved.arena);
     simulator.board.value = parseBoard(arena.board);
     if (Array.isArray(arena.rules))
@@ -107,6 +113,11 @@ const save = () => {
     cards: selectedView.value,
     levels: partyLevels.value,
     fighters: fighters.value,
+    team: {
+      members: loadouts.value,
+      abilities: gfAbilities.value,
+      missing: [...missingGfs.value],
+    },
     arena: {
       board: simulator.board.value,
       rules: [...simulator.boardRules.value],
@@ -230,7 +241,7 @@ const readNumber = (name: string, page: Page) => {
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
  * an enemy to show (enemies list), a draw point or a zone (their lists and the map), an item (items list),
  * a shop or a weapon (shops list), a card (cards list), a card player (players list), an ability or a
- * Guardian Force (their lists).
+ * Guardian Force (their lists), or contain a full build of a team.
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
@@ -248,6 +259,7 @@ export const readHash = (hash: string, page: Page) => {
     gfFilter.value = 'all';
     gfDetail.lock(name);
   }
+  if (page === 'team') offerHash(name);
   readEntry(name, page);
   readNumber(name, page);
   history.replaceState(history.state, '', location.pathname);

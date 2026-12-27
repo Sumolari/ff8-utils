@@ -4,6 +4,13 @@ import type { Slot } from '@/logic/slots';
 import type { SpellName } from '@/models/spell';
 import type { Arena } from './arena';
 import { cancelMove, drop, lift, moveOver, park } from './store';
+import {
+  cancelTeamDrag,
+  dropTeamThing,
+  type TeamThing,
+  teamHeld,
+  teamTarget,
+} from './team';
 
 const LONG_PRESS_MS = 320;
 const FINGER_OFFSET = 44;
@@ -149,5 +156,21 @@ export const startCardDrag = (
     drop: arena.dropCard,
     park: arena.parkCard,
     cancel: arena.cancelCard,
+  });
+};
+
+export const startTeamDrag = (event: PointerEvent, thing?: TeamThing) => {
+  suppressClick = false;
+  if (!thing) return;
+  followPointer(event, {
+    lift: () => {
+      teamHeld.value = thing;
+    },
+    moveOver: (target) => {
+      teamTarget.value = target;
+    },
+    drop: dropTeamThing,
+    park: cancelTeamDrag,
+    cancel: cancelTeamDrag,
   });
 };

@@ -1,0 +1,46 @@
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #9a9a9a;
+}
+
+[aria-selected="true"] > .check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+[aria-selected="true"] > .check::before {
+  width: 12px;
+  height: 10px;
+  background: #333;
+  content: "";
+  mask: url("./icons/check.svg") center / contain no-repeat;
+}
+
+.source {
+  flex: none;
+  width: 210px;
+  line-height: 21px;
+}
+
+.source small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (width < 700px) {
+  .source {
+    width: 118px;
+  }
+}

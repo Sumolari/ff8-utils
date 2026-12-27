@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIRST_WEAPON_SHOP, GIFTS, NOT_USED, SHOPS } from './item-sources.mts';
 import fieldRewards from './output/field-rewards.json' with { type: 'json' };
-import names from './output/names.json' with { type: 'json' };
+import names from './output/names/es.json' with { type: 'json' };
 import shops from './output/shops.json' with { type: 'json' };
 import world from './output/world.json' with { type: 'json' };
 import { ZONES, zoneOfField } from './places.mts';

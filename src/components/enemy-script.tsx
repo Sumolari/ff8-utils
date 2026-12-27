@@ -1,6 +1,6 @@
 import { type ComponentChildren, Fragment } from 'preact';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
-import { fill, rangeText, shortRangeText } from '@/i18n/format';
+import { fill, inSentence, rangeText, shortRangeText } from '@/i18n/format';
 import type { Messages } from '@/i18n/messages';
 import { PATHS } from '@/i18n/routes';
 import { useStoryName } from '@/i18n/story-name';
@@ -723,7 +723,7 @@ function AbilityAt({
   hasLevels,
   isDim,
 }: AbilityAtProps) {
-  const messages = useMessages();
+  const { language, messages } = usePage();
   const dim = useDim(isDim);
   const name = abilityName(messages, ability);
   return (
@@ -737,7 +737,9 @@ function AbilityAt({
             <b class={ability === 'physical' ? styles.physical : ''}>{name}</b>
           ),
           levels: (
-            <Numbers text={rangeText(messages, from, to).toLowerCase()} />
+            <Numbers
+              text={inSentence(language, rangeText(messages, from, to))}
+            />
           ),
         }}
       />

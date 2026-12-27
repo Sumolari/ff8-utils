@@ -1,5 +1,5 @@
 // Find the story values for which the player can be in each field.
-import { Disc } from './disc.mts';
+import { Disc, type DiscSource } from './disc.mts';
 import {
   FIRST_FIELD_ID,
   type FieldData,
@@ -153,10 +153,10 @@ export class Field {
   }
 }
 
-export function loadAllFields(folder: string): Map<number, Field> {
+export function loadAllFields(source: DiscSource): Map<number, Field> {
   const fields = new Map<number, Field>();
   for (const { disc } of DISC_STORY) {
-    for (const [id, data] of loadFields(new Disc(folder, disc))) {
+    for (const [id, data] of loadFields(new Disc(source, disc))) {
       if (DEBUG_FIELD.test(data.name)) {
         continue;
       }

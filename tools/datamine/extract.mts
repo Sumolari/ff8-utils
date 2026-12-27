@@ -1,5 +1,5 @@
-// Extract the data of Final Fantasy VIII (PlayStation, Spain) to JSON, glTF and PNG files.
-// Usage: node extract.mts <folder with the four .bin files> <output folder>
+// Extract the data of Final Fantasy VIII (PlayStation) to JSON, glTF and PNG files.
+// Usage: node extract.mts <folder with the .bin files> <output folder> [region of the data]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import {
@@ -8,8 +8,16 @@ import {
   loadAllFields,
   type Result,
 } from './access.mts';
-import { loadActors } from './actors.mts';
-import { Disc, unlzs } from './disc.mts';
+import { cardPlayerNames, loadActors } from './actors.mts';
+import { characterStats, weaponStats } from './character-stats.mts';
+import {
+  Disc,
+  type DiscSource,
+  LANGUAGE_OF_REGION,
+  type Region,
+  regionsIn,
+  unlzs,
+} from './disc.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
@@ -59,6 +67,7 @@ import {
   kernelNames,
   MONSTER_COUNT,
   monster,
+  nameWords,
   placeNames,
   ROOT_FILE,
   encounters as readEncounters,
@@ -109,7 +118,7 @@ function* assignments(results: Result[], pop: number, variable: number) {
 }
 
 function analyseFields(
-  source: string,
+  source: DiscSource,
   entrances: ReturnType<typeof worldEntrances>,
 ) {
   const fields = loadAllFields(source);
@@ -237,13 +246,34 @@ function modelFiles(monsterFiles: Buffer[]): Record<string, Buffer> {
   );
 }
 
+/** The texts of the discs of one region. The position of a text is its ID. */
+function gameNames(source: DiscSource) {
+  const disc = new Disc(source, 1);
+  const kernel = disc.rootFile(ROOT_FILE.kernel);
+  const nameTexts = disc.rootFile(ROOT_FILE.names);
+  const files = battleFiles(disc.rootFile(ROOT_FILE.battleCode));
+  return {
+    ...kernelNames(kernel),
+    ...itemTexts(kernel, nameTexts),
+    ...abilityTexts(kernel, nameTexts),
+    ...guardianForceTexts(kernel, nameTexts, disc.rootFile(ROOT_FILE.newGame)),
+    cards: cardNames(disc.executable()),
+    places: placeNames(disc.rootFile(ROOT_FILE.placeTexts), nameTexts),
+    enemies: Array.from(
+      { length: MONSTER_COUNT },
+      (_, i) =>
+        monster(disc.read(...files[FIRST_MONSTER_FILE + i]))?.name ?? '',
+    ),
+    words: nameWords(nameTexts),
+    cardPlayers: cardPlayerNames(loadActors(source).actors),
+  };
+}
+
 /** Return the content of each file: data for a JSON file, or the bytes of a different type. */
-export function extract(source: string): Record<string, object> {
+export function extract(source: DiscSource): Record<string, object> {
   const disc = new Disc(source, 1);
   const executable = disc.executable();
   const kernel = disc.rootFile(ROOT_FILE.kernel);
-  const names = kernelNames(kernel);
-  const nameTexts = disc.rootFile(ROOT_FILE.names);
   const newGame = disc.rootFile(ROOT_FILE.newGame);
   const menuCode = disc.rootFile(ROOT_FILE.menuCode);
   const { stock, price } = shops(menuCode);
@@ -288,15 +318,11 @@ export function extract(source: string): Record<string, object> {
     ]),
   );
   return {
-    names: {
-      ...names,
-      ...itemTexts(kernel, nameTexts),
-      ...abilityTexts(kernel, nameTexts),
-      ...guardianForceTexts(kernel, nameTexts, newGame),
-      cards: cardNames(executable),
-      places: placeNames(disc.rootFile(ROOT_FILE.placeTexts), nameTexts),
-    },
     abilities: abilities(kernel),
+    'character-stats': {
+      characters: characterStats(kernel),
+      weapons: weaponStats(kernel),
+    },
     'guardian-forces': {
       guardianForces: guardianForces(kernel, newGame),
       spells: spellAffinity(kernel),
@@ -305,7 +331,10 @@ export function extract(source: string): Record<string, object> {
       names: events.names,
     },
     refinements,
-    items: names.items.map((_, id) => ({ ...price(id), ...uses[id] })),
+    items: kernelNames(kernel).items.map((_, id) => ({
+      ...price(id),
+      ...uses[id],
+    })),
     shops: { stock, fields: events.shops },
     weapons: weapons(menuCode),
     actors,
@@ -394,13 +423,21 @@ export function extract(source: string): Record<string, object> {
   };
 }
 
-const [source, target] = process.argv.slice(2);
-if (!source || !target) {
+const [folder, target, region = 'Spain'] = process.argv.slice(2);
+if (!folder || !target || !(region in LANGUAGE_OF_REGION)) {
   throw new Error(
-    'Usage: node extract.mts <folder with the .bin files> <output folder>',
+    `Usage: node extract.mts <folder with the .bin files> <output folder> [${Object.keys(LANGUAGE_OF_REGION).join('|')}]`,
   );
 }
-for (const [name, content] of Object.entries(extract(source))) {
+const names = regionsIn(folder).map((other) => [
+  `names/${LANGUAGE_OF_REGION[other]}`,
+  gameNames({ folder, region: other }),
+]);
+const files: Record<string, object> = {
+  ...extract({ folder, region: region as Region }),
+  ...Object.fromEntries(names),
+};
+for (const [name, content] of Object.entries(files)) {
   const isBinary = Buffer.isBuffer(content);
   const path = join(target, isBinary ? name : `${name}.json`);
   mkdirSync(dirname(path), { recursive: true });

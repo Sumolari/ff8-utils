@@ -1,0 +1,56 @@
+.page {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px 18px;
+  padding-top: 4px;
+}
+
+.page > :first-child,
+.page > :last-child {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .page {
+    flex: 1;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: 270px minmax(0, 1fr) clamp(340px, 27vw, 440px);
+    min-height: 0;
+  }
+
+  .page > :last-child {
+    grid-column: auto;
+  }
+}
+
+@media (width < 700px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 12px 8px 16px;
+  }
+}
+
+/* The fields of the page and of its dialogs. */
+.page :is(input[type="number"], input[type="search"], select),
+.fields :is(input:not([type="checkbox"]), select) {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid #8a8a8a;
+  border-radius: 0;
+  background-color: #111;
+  color: var(--text);
+  font: inherit;
+}
+
+.page :is(input, select):disabled {
+  border-color: #5a5a5a;
+  color: var(--text-dim);
+}
+
+@media (pointer: coarse) {
+  .page :is(input[type="number"], input[type="search"], select),
+  .fields :is(input:not([type="checkbox"]), select) {
+    min-height: 44px;
+  }
+}

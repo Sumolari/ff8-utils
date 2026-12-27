@@ -31,7 +31,7 @@ export function markedPlaces(): Point[] {
 }
 
 if (import.meta.main) {
-  const disc = new Disc(process.argv[2], 1);
+  const disc = new Disc({ folder: process.argv[2], region: 'Spain' }, 1);
   const { chunks, indexes, palettes, heights, heightAt } = terrain(
     disc,
     loadWorld(disc),

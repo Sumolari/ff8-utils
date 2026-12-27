@@ -6,11 +6,13 @@ import { playerPickerOpen, rivalPlayer, selectPlayer } from '@/state/solver';
 import { isCardHidden, isPlayerHidden, isZoneHidden } from '@/state/store';
 import { CardPicture } from './card-picture';
 import { useCloseDialog } from './dialog';
-import { CloseButton, DialogWindow } from './dialog-window';
+import { DialogWindow } from './dialog-window';
 import { PlayerPicture } from './giver-picture';
 import { ItemIcon } from './item-icon';
 import { useCardName } from './item-name';
 import { useMessages } from './messages-context';
+import pickerStyles from './picker.module.css';
+import { PickerField } from './picker-field';
 import { AreaLabel, PlaceLabel, usePlaceNames } from './place-name';
 import { LevelBoxes, usePlayerTexts } from './player-name';
 import styles from './player-picker.module.css';
@@ -23,7 +25,7 @@ export function PlayerPicker() {
     <DialogWindow
       open={playerPickerOpen}
       title={solverTexts.player}
-      class={styles.dialog}
+      class={pickerStyles.dialog}
     >
       <PlayerSearch />
     </DialogWindow>
@@ -78,30 +80,18 @@ function PlayerSearch() {
     Math.max(0, entries.indexOf(rivalPlayer.value)),
   );
   const optionId = (number: number | null) => `${id}-${number ?? 'any'}`;
-  const show = (index: number, block: ScrollLogicalPosition) =>
-    document
-      .getElementById(optionId(entries[index]))
-      ?.scrollIntoView({ block });
   // biome-ignore lint/correctness/useExhaustiveDependencies: only when the dialog opens.
-  useEffect(() => show(active, 'center'), []);
+  useEffect(
+    () =>
+      document
+        .getElementById(optionId(entries[active]))
+        ?.scrollIntoView({ block: 'center' }),
+    [],
+  );
 
   const choose = (number: number | null) => {
     if (number !== rivalPlayer.value) selectPlayer(number);
     close();
-  };
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (!entries.length) return;
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      choose(entries[active]);
-      return;
-    }
-    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const next = (active + step + entries.length) % entries.length;
-    setActive(next);
-    show(next, 'nearest');
   };
   const optionOf = (player: CardPlayer | null) => {
     const number = player?.number ?? null;
@@ -112,7 +102,7 @@ function PlayerSearch() {
         id={optionId(number)}
         role="option"
         tabIndex={-1}
-        class={styles.option}
+        class={pickerStyles.option}
         data-player={number ?? 'any'}
         data-active={entries[active] === number || undefined}
         aria-selected={rivalPlayer.value === number}
@@ -126,44 +116,28 @@ function PlayerSearch() {
 
   return (
     <>
-      <div class={styles.field}>
-        <input
-          type="search"
-          // biome-ignore lint/a11y/noRedundantRoles: without a "list" element, the role is only "searchbox".
-          role="combobox"
-          list={undefined}
-          aria-label={solverTexts.searchPlayer}
-          aria-expanded={entries.length > 0}
-          aria-controls={id}
-          aria-autocomplete="list"
-          aria-activedescendant={
-            entries.length ? optionId(entries[active]) : undefined
-          }
-          placeholder={solverTexts.searchPlayer}
-          autocomplete="off"
-          autocapitalize="none"
-          spellcheck={false}
-          value={query}
-          onInput={({ currentTarget }) => {
-            setQuery(currentTarget.value);
-            setActive(0);
-          }}
-          onKeyDown={onKeyDown}
-        />
-        <CloseButton />
-      </div>
+      <PickerField
+        label={solverTexts.searchPlayer}
+        listId={id}
+        options={entries.map(optionId)}
+        active={active}
+        query={query}
+        onQuery={setQuery}
+        onActive={setActive}
+        onChoose={(index) => choose(entries[index])}
+      />
       <div
         id={id}
         role="listbox"
         aria-label={ui.searchResults}
-        class={styles.list}
+        class={pickerStyles.list}
         data-scroll="y"
       >
         {!words.length && optionOf(null)}
         {groups.map(({ area, entries: list }) => (
           // biome-ignore lint/a11y/useSemanticElements: the group is a part of a list box.
           <div key={area} role="group" aria-labelledby={`${id}-${area}`}>
-            <p id={`${id}-${area}`} class={styles.area}>
+            <p id={`${id}-${area}`} class={pickerStyles.area}>
               <AreaLabel area={area} />
             </p>
             {list.map(optionOf)}
@@ -171,7 +145,7 @@ function PlayerSearch() {
         ))}
       </div>
       {!entries.length && (
-        <p role="status" class={styles.none}>
+        <p role="status" class={pickerStyles.none}>
           {solverTexts.noPlayers}
         </p>
       )}
@@ -197,7 +171,7 @@ export function PlayerSummary({ player, hasDetails }: SummaryProps) {
         <span aria-hidden="true" class={styles.any}>
           <ItemIcon name="play" />
         </span>
-        <span class={styles.name}>
+        <span class={pickerStyles.name}>
           {solverTexts.anyPlayer}
           <small>{solverTexts.anyPlayerHint}</small>
         </span>
@@ -213,7 +187,7 @@ export function PlayerSummary({ player, hasDetails }: SummaryProps) {
   return (
     <>
       <PlayerPicture player={player} isHidden={isHidden} isPlain />
-      <span class={styles.name}>
+      <span class={pickerStyles.name}>
         <span>
           {isHidden ? (
             <HiddenName label={playerTexts.hidden} />

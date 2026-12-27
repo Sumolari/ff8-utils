@@ -1,0 +1,171 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  min-height: 0;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 16px 12px 8px;
+  scroll-margin-top: 12px;
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+}
+
+.head button {
+  flex: none;
+}
+
+.hint {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.list {
+  --scroll-bottom: 12px;
+
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px 12px;
+  overflow-y: auto;
+}
+
+/* The shadows reach the edges of the window. */
+.list::before,
+.list::after {
+  margin-inline: -12px;
+}
+
+.list h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 4px;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.list h3 small {
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.list > .hint {
+  padding-bottom: 8px;
+}
+
+.stock {
+  min-height: 90px;
+  margin: 0 -12px 8px;
+  padding: 0 12px 8px;
+  background: #2a2a2a;
+}
+
+.stock[data-over] {
+  background: var(--selected-row);
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0 18px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-bottom: 1px solid #5a5a5a;
+}
+
+.spell {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  touch-action: pan-y;
+}
+
+.spell:disabled {
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.row[data-gone] .name {
+  color: #bcbcbc;
+}
+
+.row[data-junctioned] .name {
+  color: var(--junctioned);
+}
+
+.spell[aria-pressed="true"] {
+  background: var(--junctioned-row);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result > span:first-child {
+  font-size: 13px;
+}
+
+.result[data-direction="up"] {
+  color: var(--up);
+}
+
+.result[data-direction="down"] {
+  color: var(--down);
+}
+
+.copies {
+  width: 62px;
+  flex: none;
+  text-align: right;
+}
+
+@media (hover: hover) {
+  .spell:not(:disabled, [aria-pressed="true"]):hover {
+    background: var(--selected-row);
+  }
+}
+
+@media (width >= 1240px) and (pointer: fine) {
+  .window {
+    height: auto;
+  }
+
+  .row,
+  .spell {
+    min-height: 38px;
+  }
+}
+
+@media (width < 700px) {
+  .window {
+    height: 85dvh;
+  }
+}

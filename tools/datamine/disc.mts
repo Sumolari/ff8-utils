@@ -5,9 +5,13 @@ import { join } from 'node:path';
 const RAW_SECTOR = 2352;
 const SECTOR = 2048;
 const SECTOR_HEADER = 24;
-const EXECUTABLE_SECTOR = 24;
-const EXECUTABLE_SIZE = 1642496;
-const ROOT_TABLE_SECTOR = 831;
+/** The directory of the disc (ISO 9660). */
+const DESCRIPTOR_SECTOR = 16;
+const ROOT_DIRECTORY = 156;
+const EXECUTABLE_NAME = /^S[CL][A-Z]{2}_\d{3}\.\d{2};1$/;
+const IMAGE_NAME = /^FF8DISC\d\.IMG;1$/;
+/** The position of the table of the files in the image, in sectors. */
+const ROOT_TABLE_SECTOR = 5;
 const ROOT_FILE_COUNT = 133;
 const FIRST_FILE_SECTOR = 800;
 const SECTOR_LIMIT = 360000;
@@ -57,24 +61,67 @@ export function unlzs(data: Buffer): Buffer {
   return out.subarray(0, size);
 }
 
+/** The language of the discs of each region. The names of the files have the region. */
+export const LANGUAGE_OF_REGION = {
+  Spain: 'es',
+  France: 'fr',
+  Germany: 'de',
+  USA: 'en',
+} as const;
+export type Region = keyof typeof LANGUAGE_OF_REGION;
+export interface DiscSource {
+  folder: string;
+  region: Region;
+}
+
+const discFiles = ({ folder, region }: DiscSource, number: number) =>
+  readdirSync(folder).filter(
+    (name) =>
+      name.includes(`(${region})`) &&
+      name.includes(`Disc ${number}`) &&
+      name.endsWith('.bin'),
+  );
+
+/** The regions with a first disc in the folder. */
+export const regionsIn = (folder: string) =>
+  (Object.keys(LANGUAGE_OF_REGION) as Region[]).filter(
+    (region) => discFiles({ folder, region }, 1).length,
+  );
+
 export class Disc {
   readonly #file: number;
+  readonly #executable: FileEntry;
   readonly #root: FileEntry[];
 
-  constructor(folder: string, number: number) {
-    const names = readdirSync(folder).filter(
-      (name) => name.includes(`Disc ${number}`) && name.endsWith('.bin'),
-    );
+  constructor(source: DiscSource, number: number) {
+    const { folder, region } = source;
+    const names = discFiles(source, number);
     if (names.length !== 1) {
       throw new Error(
-        `Expected one .bin file for disc ${number} in ${folder}, found ${names.length}`,
+        `Expected one .bin file for disc ${number} (${region}) in ${folder}, found ${names.length}`,
       );
     }
     this.#file = openSync(join(folder, names[0]), 'r');
-    const table = this.read(ROOT_TABLE_SECTOR, ROOT_FILE_COUNT * 8);
+    this.#executable = this.#find(EXECUTABLE_NAME);
+    const [image] = this.#find(IMAGE_NAME);
+    const table = this.read(image + ROOT_TABLE_SECTOR, ROOT_FILE_COUNT * 8);
     this.#root = Array.from({ length: ROOT_FILE_COUNT }, (_, i) =>
       fileEntry(table, i * 8),
     );
+  }
+
+  #find(pattern: RegExp): FileEntry {
+    const descriptor = this.read(DESCRIPTOR_SECTOR, SECTOR);
+    const directory = this.read(...entryAt(descriptor, ROOT_DIRECTORY));
+    for (let i = 0; directory[i]; i += directory[i]) {
+      const name = directory.toString(
+        'latin1',
+        i + 33,
+        i + 33 + directory[i + 32],
+      );
+      if (pattern.test(name)) return entryAt(directory, i);
+    }
+    throw new Error(`The disc has no file ${pattern}`);
   }
 
   read(sector: number, size: number): Buffer {
@@ -93,13 +140,33 @@ export class Disc {
     return this.read(...this.#root[index]);
   }
 
+  rootSector(index: number): number {
+    return this.#root[index][0];
+  }
+
   executable(): Buffer {
-    return this.read(EXECUTABLE_SECTOR, EXECUTABLE_SIZE);
+    return this.read(...this.#executable);
   }
 }
 
 export function fileEntry(data: Buffer, offset: number): FileEntry {
   return [data.readUInt32LE(offset), data.readUInt32LE(offset + 4)];
+}
+
+/** An entry of the directory has the first sector and the size of a file. */
+const entryAt = (directory: Buffer, offset: number): FileEntry => [
+  directory.readUInt32LE(offset + 2),
+  directory.readUInt32LE(offset + 10),
+];
+
+/** Return the position of a table from its first bytes. The position changes with the language. */
+export function findTable(data: Buffer, start: string): number {
+  const bytes = Buffer.from(start, 'hex');
+  const position = data.indexOf(bytes);
+  if (position < 0 || data.includes(bytes, position + 1)) {
+    throw new Error(`The table ${start} is not in the file exactly one time`);
+  }
+  return position;
 }
 
 /** Find (sector, size) tables: each entry starts at the sector where the previous one stops. */

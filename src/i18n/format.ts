@@ -40,6 +40,8 @@ export type Formats = ReturnType<typeof createFormats>;
 export const FORMATS: Record<Language, Formats> = {
   en: createFormats('en'),
   es: createFormats('es'),
+  fr: createFormats('fr'),
+  de: createFormats('de'),
 };
 
 /** The levels without a word, for example "20–29" or "30+". */
@@ -54,6 +56,10 @@ export const rangeText = ({ ui }: Messages, from: number, to: number) => {
     ? fill(ui.fromLevel, { from })
     : fill(ui.levels, { from, to });
 };
+
+/** A noun of German has a capital letter also inside a sentence. */
+export const inSentence = (language: Language, text: string) =>
+  language === 'de' ? text : text.toLowerCase();
 
 /** The value of an element or status. A defense above its limit has a name in the game. */
 export const effectText = ({ ui }: Messages, stat: Stat, power: number) => {

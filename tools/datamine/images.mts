@@ -1,11 +1,11 @@
 // Decode the images of the game and write them as PNG files.
 import { crc32, deflateSync } from 'node:zlib';
-import type { Disc } from './disc.mts';
+import { type Disc, findTable } from './disc.mts';
 import { CARD_COUNT } from './tables.mts';
 
 const MENU_FILE = 21;
-/** The first image of the menu file. It has the characters in rows, in this order. */
-const PORTRAITS_OFFSET = 0x13800;
+/** The first bytes of the image with the characters, in rows and in this order. */
+const PORTRAITS_START = '10000000090000000c0200000002d8000001010000000200';
 const PORTRAITS =
   'squall zell irvine quistis rinoa selphie seifer edea laguna kiros ward'.split(
     ' ',
@@ -59,7 +59,7 @@ export function pngImage(width: number, pixels: Buffer): Buffer {
   ]);
 }
 
-const CARD_PICTURES_OFFSET = 128600;
+const CARD_PICTURES_START = '10000000090000000c7000000003c800';
 const CARD_PICTURES_WIDTH = 1792;
 /** Two cards, one next to the other, have one palette of 256 colors. Each card uses one half. */
 const CARD_COLORS = 128;
@@ -77,7 +77,7 @@ export function cardPictures(
   count: number,
   first = 0,
 ): Buffer {
-  const data = cardGame.subarray(CARD_PICTURES_OFFSET);
+  const data = cardGame.subarray(findTable(cardGame, CARD_PICTURES_START));
   const indexes = data.subarray(8 + data.readUInt32LE(8) + 12);
   const palette = (card: number) => data.subarray(20 + 2 * CARD_COLORS * card);
   const width = Math.min(count, CARD_COLUMNS) * CARD_SIZE;
@@ -109,7 +109,8 @@ export const cardBack = (cardGame: Buffer) =>
 
 /** Return the portrait of each character, by file name. */
 export function portraits(disc: Disc): Record<string, Buffer> {
-  const data = disc.rootFile(MENU_FILE).subarray(PORTRAITS_OFFSET);
+  const menu = disc.rootFile(MENU_FILE);
+  const data = menu.subarray(findTable(menu, PORTRAITS_START));
   const image = 8 + data.readUInt32LE(8);
   const width = data.readUInt16LE(image + 8) * 2;
   const indexes = data.subarray(image + 12);

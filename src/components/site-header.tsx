@@ -1,4 +1,11 @@
-import { LANGUAGES, PATHS, type Page, sectionOf } from '@/i18n/routes';
+import { loadMessages } from '@/i18n/load-messages';
+import {
+  LANGUAGES,
+  type Language,
+  PATHS,
+  type Page,
+  sectionOf,
+} from '@/i18n/routes';
 import { menuOpen, openSearch, settingsOpen } from '@/state/store';
 import { Breadcrumb } from './breadcrumb';
 import { DialogActions, DialogWindow } from './dialog-window';
@@ -50,6 +57,11 @@ export function SiteHeader({ page }: { page: Page }) {
   );
 }
 
+/** Gets the texts early. After a failure, the click tries again. */
+const prepare = (language: Language) => {
+  loadMessages(language).catch(() => {});
+};
+
 function LanguageLinks({ page, short }: { page: Page; short?: boolean }) {
   const { language, messages } = usePage();
   return (
@@ -60,7 +72,8 @@ function LanguageLinks({ page, short }: { page: Page; short?: boolean }) {
           href={PATHS[other][page]}
           lang={other}
           hreflang={other}
-          data-astro-prefetch="hover"
+          onPointerEnter={() => prepare(other)}
+          onFocus={() => prepare(other)}
           title={messages.languages[other]}
           aria-current={other === language ? 'true' : undefined}
         >

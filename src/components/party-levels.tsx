@@ -84,7 +84,7 @@ function Member({ name }: { name: Character }) {
 }
 
 /** The same story point can have several parties, and the levels need only one. */
-function PartyPicker() {
+export function PartyPicker() {
   const { characters, ui } = useMessages();
   const storyName = useStoryName();
   const isHidden = (event: number) =>

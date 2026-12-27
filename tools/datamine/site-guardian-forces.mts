@@ -1,7 +1,12 @@
 // The abilities and the Guardian Forces, in the form that the site uses.
 
 import { argumentsOf, type EnemyScript } from './enemy-scripts.mts';
-import englishNames from './english-names.json' with { type: 'json' };
+import {
+  GAME_NAMES,
+  isTranslated,
+  type NameLanguage,
+  TRANSLATIONS,
+} from './game-names.mts';
 import type { LearnedAbility } from './guardian-forces.mts';
 import type { Text } from './item-sources.mts';
 import abilityTable from './output/abilities.json' with { type: 'json' };
@@ -9,7 +14,7 @@ import monsters from './output/enemies.json' with { type: 'json' };
 import enemyScripts from './output/enemy-scripts.json' with { type: 'json' };
 import data from './output/guardian-forces.json' with { type: 'json' };
 import itemTable from './output/items.json' with { type: 'json' };
-import spanishNames from './output/names.json' with { type: 'json' };
+import spanishNames from './output/names/es.json' with { type: 'json' };
 import { LEVELS, type Monster } from './tables.mts';
 
 export const GF_IDS = [
@@ -148,9 +153,9 @@ export function siteGuardianForces(
 ) {
   const enemiesOf = (ids: number[]) => ids.flatMap((id) => enemyName(id) ?? []);
   return {
-    abilities: abilityTable.flatMap(({ kind, points }, id) =>
+    abilities: abilityTable.flatMap(({ kind, ...entry }, id) =>
       isUsed(id)
-        ? [{ id, kind: id >= FIRST_REFINEMENT ? 'refine' : kind, points }]
+        ? [{ id, kind: id >= FIRST_REFINEMENT ? 'refine' : kind, ...entry }]
         : [],
     ),
     teachers: itemTable.flatMap((entry, item) =>
@@ -217,8 +222,8 @@ const HOW: Partial<Record<GfId, Text>> = {
   },
 };
 
-export function guardianForceNames(language: 'en' | 'es') {
-  const names = language === 'en' ? englishNames : spanishNames;
+export function guardianForceNames(language: NameLanguage) {
+  const names = GAME_NAMES[language];
   const byGf = (texts: string[]) =>
     Object.fromEntries(GF_IDS.map((id, index) => [id, texts[index]]));
   return {
@@ -227,8 +232,10 @@ export function guardianForceNames(language: 'en' | 'es') {
     guardianForces: byGf(names.guardianForces),
     guardianForceAttacks: byGf(names.guardianForceAttacks),
     guardianForceDescriptions: byGf(names.guardianForceDescriptions),
-    guardianForceHow: Object.fromEntries(
-      Object.entries(HOW).map(([id, text]) => [id, text[language]]),
-    ),
+    guardianForceHow: isTranslated(language)
+      ? TRANSLATIONS[language].guardianForceHow
+      : Object.fromEntries(
+          Object.entries(HOW).map(([id, text]) => [id, text[language]]),
+        ),
   };
 }

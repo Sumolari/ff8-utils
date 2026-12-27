@@ -1,0 +1,10 @@
+.link {
+  width: 100%;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.message {
+  min-height: 23px;
+  color: var(--accent);
+}

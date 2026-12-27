@@ -1,12 +1,38 @@
 # Data mining tool
 
-This tool reads the four disc images of Final Fantasy VIII (PlayStation, Spain, `SLES-02084`) and writes the game data to JSON files, the 3D models to glTF files and the textures to PNG files. Node runs it directly, without a build step or external packages.
+This tool reads the four disc images of Final Fantasy VIII (PlayStation) and writes the game data to JSON files, the 3D models to glTF files and the textures to PNG files. Node runs it directly, without a build step or external packages.
 
 ```bash
 node tools/datamine/extract.mts "<folder with the .bin files>" tools/datamine/output
 ```
 
-The offsets are correct only for the Spanish version. The disc images are not part of this repository.
+The disc images are not part of this repository.
+
+## Languages of the discs
+
+The name of each `.bin` file must contain its region. The folder can have the discs of more than one region:
+
+| Region    | Language | Disc         | Status                                   |
+| --------- | -------- | ------------ | ---------------------------------------- |
+| `Spain`   | `es`     | `SLES-02084` | Checked. It is the source of `output`.   |
+| `France`  | `fr`     | `SLES-02081` | Checked.                                 |
+| `Germany` | `de`     | `SLES-02082` | Checked.                                 |
+| `USA`     | `en`     | not known    | Not checked: there was no disc for this. |
+
+The tool writes the game data of one region, and the names of all the regions in the folder. The third argument selects the region of the game data:
+
+```bash
+node tools/datamine/extract.mts "<folder with the .bin files>" <output folder> France
+```
+
+The position of many tables changes with the language. The tool finds these tables from their first bytes, and it stops with an error if it does not find them exactly one time.
+
+The game data of the three discs is the same, but not the texts, some pictures, and five values of the German disc. There, Seifer has a lower resistance: sleep 80 (1st battle), 30 (2nd battle) and 80 (3rd battle), and darkness 20 and silence 20 (2nd battle). These values are 100 on the other two discs. The site shows the values of the Spanish disc in all the languages.
+
+`game-names.mts` puts together the names for the site:
+
+- Spanish, French and German names come from the discs. It corrects some wrong letters of the discs.
+- The texts that the discs do not have (story values, shops, gifts, and enemies with the same name) are in `texts/fr.json` and `texts/de.json`. The English and Spanish ones are next to the data that they describe. No native speaker read the French and German ones.
 
 ## Story values
 
@@ -27,7 +53,7 @@ The analysis follows the exits, the scripts and the world map entrances. It does
 
 ### Names of the story values
 
-The game has no names for the story values. The names in `story-names.json` are written by hand, in English and Spanish, from the dialogue, the battles and the scene changes near each value. They are descriptions, not official texts. The game usually sets a value when the event starts or stops, thus some names are off by one scene.
+The game has no names for the story values. The names in `story-names.json` (English and Spanish) and in `texts/` (French and German) are written by hand, in the four languages of the site, from the dialogue, the battles and the scene changes near each value. They are descriptions, not official texts. The game usually sets a value when the event starts or stops, thus some names are off by one scene.
 
 A name with `uncertain: true` has weak evidence: the scene has no clear dialogue, and the name comes from the place and from the values before and after it. Do a check in the game before you show it to a player.
 
@@ -35,35 +61,36 @@ If the extraction finds a value without a name, it stops with an error.
 
 ## Output
 
-| File                    | Contents                                                                               |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| `sources.json`          | All the sources of each spell, item and card, and the locations of each enemy.         |
-| `names.json`            | Spanish names of spells, items, cards and places. The position is the ID.              |
-| `junctions.json`        | Junction values. HP is divided by 100. EVA is not the value that the menu shows.       |
-| `draw-points.json`      | Spell, refill and yield of each draw point, with its fields or world map tile.         |
-| `enemies.json`          | Statistics, abilities, draw, mug, drop and cards of each enemy for each level group.   |
-| `encounters.json`       | Enemies of each battle, and when the player can select them (`targetable`).            |
-| `enemy-scripts.json`    | The scripts that control each enemy, and their texts.                                  |
-| `enemy-attacks.json`    | The kind and the power of each attack of the enemies.                                  |
-| `refinements.json`      | All the refinements, with the ability that they use.                                   |
-| `items.json`            | Price and sell rate of each item.                                                      |
-| `shops.json`            | Stock of each shop and the fields that open it.                                        |
-| `fields.json`           | Discs, places, story values and random battles of each field.                          |
-| `field-rewards.json`    | Items, cards, spells and battles that the scripts give.                                |
-| `cards.json`            | The four numbers and the element of each card.                                         |
-| `card-players.json`     | Card players, their levels and the first owner of each rare card.                      |
-| `card-ai.json`          | Search and strategy profiles of the card players.                                      |
-| `abilities.json`        | Kind and points of each ability. The position is the ID.                               |
-| `guardian-forces.json`  | Abilities, affinity and element of each Guardian Force, and the fields that give them. |
-| `world.json`            | World map battles (by region and ground) and entrances.                                |
-| `scenes.json`           | Size, draw points and exits of the picture of each field.                              |
-| `world-map.json`        | The squares of each place and region of the world map, and the entrances to places.    |
-| `timeline.json`         | Each story value, its name and the fields that set it.                                 |
-| `guardian-forces/*.glb` | The 3D models of the Guardian Forces that are not also enemies.                        |
-| `models/*.glb`          | The 3D model of each enemy, with its textures and one animation.                       |
-| `portraits/*.png`       | The portrait of each character that the player controls, from the menu file.           |
-| `pictures/*.png`        | The picture of each field and of the world map. Git ignores them (68 MB).              |
-| `textures/*.png`        | The textures of each model, one below the other.                                       |
+| File                    | Contents                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `sources.json`          | All the sources of each spell, item and card, and the locations of each enemy.          |
+| `names/<language>.json` | Names of spells, items, cards and places on each disc. The position is the ID.          |
+| `junctions.json`        | Junction values. HP is divided by 100. EVA is not the value that the menu shows.        |
+| `draw-points.json`      | Spell, refill and yield of each draw point, with its fields or world map tile.          |
+| `enemies.json`          | Statistics, abilities, draw, mug, drop and cards of each enemy for each level group.    |
+| `encounters.json`       | Enemies of each battle, and when the player can select them (`targetable`).             |
+| `enemy-scripts.json`    | The scripts that control each enemy, and their texts.                                   |
+| `enemy-attacks.json`    | The kind and the power of each attack of the enemies.                                   |
+| `refinements.json`      | All the refinements, with the ability that they use.                                    |
+| `items.json`            | Price and sell rate of each item.                                                       |
+| `shops.json`            | Stock of each shop and the fields that open it.                                         |
+| `fields.json`           | Discs, places, story values and random battles of each field.                           |
+| `field-rewards.json`    | Items, cards, spells and battles that the scripts give.                                 |
+| `cards.json`            | The four numbers and the element of each card.                                          |
+| `card-players.json`     | Card players, their levels and the first owner of each rare card.                       |
+| `card-ai.json`          | Search and strategy profiles of the card players.                                       |
+| `abilities.json`        | Kind and points of each ability. The position is the ID.                                |
+| `character-stats.json`  | Numbers of the stat formulas of each character, the weapons, and the evasion of spells. |
+| `guardian-forces.json`  | Abilities, affinity and element of each Guardian Force, and the fields that give them.  |
+| `world.json`            | World map battles (by region and ground) and entrances.                                 |
+| `scenes.json`           | Size, draw points and exits of the picture of each field.                               |
+| `world-map.json`        | The squares of each place and region of the world map, and the entrances to places.     |
+| `timeline.json`         | Each story value, its name and the fields that set it.                                  |
+| `guardian-forces/*.glb` | The 3D models of the Guardian Forces that are not also enemies.                         |
+| `models/*.glb`          | The 3D model of each enemy, with its textures and one animation.                        |
+| `portraits/*.png`       | The portrait of each character that the player controls, from the menu file.            |
+| `pictures/*.png`        | The picture of each field and of the world map. Git ignores them (68 MB).               |
+| `textures/*.png`        | The textures of each model, one below the other.                                        |
 
 A draw entry with an ID of 64 or more is a Guardian Force.
 
@@ -90,6 +117,27 @@ The name of each file is the ID of the enemy. The files are glTF 2.0, and most 3
 - No shop, enemy, person or refinement gives the items that teach the abilities 38 and 77, so the site tells that there is no way to learn them.
 - The site does not show the start level or the power of the attack, because the code that uses them was not read.
 
+## Stats of the characters
+
+`character-stats.mts` reads the kernel file: section 6 has the characters, section 4 has the weapons, and section 13 has the abilities that increase a stat. `src/logic/team.ts` has the formulas. These are the functions of the executable:
+
+| Address      | Function                                                              |
+| ------------ | --------------------------------------------------------------------- |
+| `0x80021f14` | HP                                                                    |
+| `0x800220c0` | Strength, vitality, magic, spirit, speed, luck                        |
+| `0x800224d8` | Hit                                                                   |
+| `0x80022594` | Evasion                                                               |
+| `0x800226d8` | Elemental defense                                                     |
+| `0x8002292c` | Status defense                                                        |
+| `0x80021e90` | Percentages of the four ability slots                                 |
+| `0x800232b8` | Battle commands: "Attack" and three slots, for the abilities 20 to 38 |
+| `0x80023690` | Limits: 9999 HP, and 255 for the other stats                          |
+
+- `src/test/disc-stats.json` has 80 random characters with the results of this code, which an interpreter calculated. A unit test compares them with the formulas of the site.
+- The menu shows the evasion as x · 100 / 255. The game adds the values before this change, so `character-stats.json` has them.
+- The stats of the site do not include the bonuses that some abilities give at a level up.
+- The number of abilities that a character can equip (2, or 3 and 4 with an ability) was not read in the code.
+
 ## Enemies that the player can select
 
 Some enemies in the battle data are not real enemies. For example, the gunblade of Seifer (82 and 142) is a part of his model. The game does not let the player select it, but it has spells and items. `sources.json` does not include the spells, items and cards of these enemies. In `encounters.json`, `targetable` has one of these values:
@@ -104,7 +152,7 @@ The battle record and the scripts give the values. There is one inference: an en
 
 Each enemy has five scripts: `init` (it enters the battle), `turn`, `counter` (after an attack), `death` and `beforeHit` (during an attack). `goTo` is the index of the next instruction after a `jump`, or after an `if` that is false. The arguments of an `if` are the subject, its parameter, the comparison and the value. The page `Battle/ai_info.md` of the [FF8 Modding Wiki](https://github.com/HobbitDur/FF8ModdingWiki) explains the numbers.
 
-- `use` and `useRandom` refer to positions in `abilities` of `enemies.json`. The names of the attacks are in `names.json`, and many attacks have no name.
+- `use` and `useRandom` refer to positions in `abilities` of `enemies.json`. The names of the attacks are in `names/es.json`, and many attacks have no name.
 - `enter`, `enable` and `leave` refer to `slot` in `encounters.json`.
 - `giveItem` and `giveCard` are in `sources.json` with the key `enemyScripts`.
 
@@ -150,7 +198,7 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/data/guardian-forces.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb`, `public/models/guardian-forces/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/data/guardian-forces.json`, `src/data/character-stats.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb`, `public/models/guardian-forces/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
 
 `thumbnails.mts` draws `public/models/thumbnails.webp`, `public/models/guardian-forces.webp`, `public/models/characters.webp` and `public/models/players.webp` (the card players) from the 3D models, with the viewer of the site in the browser of Playwright. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
 
@@ -161,7 +209,7 @@ It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones
 - The filter **Available** of the items uses the shops, the enemies, the gifts and the refinements whose ability and first thing the player can have. `thingsAt` in `src/logic/spell-sources.ts` calculates it, also for several refinements one after the other.
 - `site-guardian-forces.mts` has the ways to get each Guardian Force. A unit test compares them with the scripts. `src/logic/availability.ts` calculates the first story value of each item, spell, card, Guardian Force and ability, with the refinements. It assumes that the player learns an ability when the Guardian Force or the item is available.
 - The English descriptions of the items and of the abilities are translations of the Spanish texts. The English names of the weapons, of the abilities, of the Guardian Forces and of their attacks are not checked on an English disc.
-- The disc has only the Spanish names. The English names are in `english-names.json`. They come from [IfritEnhanced](https://github.com/HobbitDur/IfritEnhanced), and some have a note to make them different, for example "(1st battle)".
+- The discs do not have the English names. The English names are in `english-names.json`. They come from [IfritEnhanced](https://github.com/HobbitDur/IfritEnhanced), and some have a note to make them different, for example "(1st battle)".
 - The site does not show the enemies that the player can never select.
 - `appearances` has the first story value of each level code of the enemy.
 - `encounter` is the type of an enemy that the player cannot always find in a random battle:

@@ -159,6 +159,13 @@
   visibility: visible;
 }
 
+/* The slot under the pointer shows its new value. */
+@media (pointer: fine) {
+  .ghost[data-below] {
+    margin-top: 58px;
+  }
+}
+
 @media (hover: hover) {
   .builder .release:hover {
     border-color: var(--remove-hover);

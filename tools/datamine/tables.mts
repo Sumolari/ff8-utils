@@ -1,13 +1,18 @@
 // Decode the tables of names, refinements, shops, draw points, enemies and encounters.
 import type { SpellName } from '../../src/models/spell.ts';
-import { type FileEntry, fileEntry, findFileTables } from './disc.mts';
+import {
+  type FileEntry,
+  fileEntry,
+  findFileTables,
+  findTable,
+} from './disc.mts';
 import {
   type EnemyScript,
   enteredSlots,
   findTargetable,
   type Targetable,
 } from './enemy-scripts.mts';
-import { decode, splitTexts } from './text.mts';
+import { decode } from './text.mts';
 
 export const ROOT_FILE = {
   placeTexts: 4,
@@ -21,7 +26,11 @@ export const ROOT_FILE = {
   names: 131,
 };
 const SPELL_COUNT = 57;
-const USE_TABLE_OFFSET = 37395;
+/** The first bytes of some tables. The texts before them have a different size in each language. */
+const USE_START = '000a0000000003040000030800000314';
+const CARD_VALUES_START = '01010504001500000501030100120000';
+const CARD_SEARCH_START = '00010101010101010101010202020101';
+const DRAW_POINT_START = '5544999b0dccc7d5c1e9e6725506e3d8';
 export const WEAPON_COUNT = 28;
 const TEACHING_KIND = 17;
 const AFFINITY_KIND = 16;
@@ -33,15 +42,13 @@ const WEAPON_SIZE = 12;
 const WEAPON_ITEMS = 4;
 const BATTLE_ITEM_COUNT = 33;
 const OTHER_ITEM_COUNT = 166;
+const ITEM_COUNT = BATTLE_ITEM_COUNT + OTHER_ITEM_COUNT;
 const ENEMY_ATTACK_COUNT = 384;
 const ENEMY_ATTACK_SECTION = 3;
 const ENEMY_ATTACK_SIZE = 20;
 const ENEMY_ATTACK_TYPE_OFFSET = 6;
 export const CARD_COUNT = 110;
-const CARD_VALUES_OFFSET = 960576;
 const CARD_VALUES_SIZE = 8;
-const CARD_SEARCH_OFFSET = 961983;
-const CARD_STRATEGY_OFFSET = 962056;
 const CARD_PROFILE_COUNT = 8;
 const CARD_SEARCH_DEPTHS = 9;
 /** The game stores a weight of 1 as this number. */
@@ -53,10 +60,9 @@ const CARD_WEIGHTS = [
   'ownTurn',
   'hand',
 ] as const;
-const DRAW_POINT_OFFSET = 291189;
 const DRAW_POINT_COUNT = 256;
-const CARD_TEXT_OFFSET = 326214;
-const PLACE_TEXT_OFFSET = 38697;
+/** The distance from the draw points to the names of the cards is not exactly the same in each language. */
+const CARD_TEXT_DISTANCE = 34_700;
 const PLACE_COUNT = 251;
 const SHOP_COUNT = 20;
 const SHOP_SLOTS = 16;
@@ -165,7 +171,7 @@ export interface Encounter {
   }[];
 }
 
-/** Each group is the entries of one refinement ability. */
+/** Each group is the entries of one refinement ability. The sector is from the first group. */
 const REFINEMENTS: {
   sector: number;
   from: Source;
@@ -173,7 +179,7 @@ const REFINEMENTS: {
   groups: [ability: string, entries: number][];
 }[] = [
   {
-    sector: 1105,
+    sector: 0,
     from: 'item',
     to: 'spell',
     groups: [
@@ -188,7 +194,7 @@ const REFINEMENTS: {
     ],
   },
   {
-    sector: 1106,
+    sector: 1,
     from: 'item',
     to: 'item',
     groups: [
@@ -202,7 +208,7 @@ const REFINEMENTS: {
     ],
   },
   {
-    sector: 1107,
+    sector: 2,
     from: 'spell',
     to: 'spell',
     groups: [
@@ -210,8 +216,8 @@ const REFINEMENTS: {
       ['High Mag-RF', 6],
     ],
   },
-  { sector: 1108, from: 'item', to: 'item', groups: [['Med LV Up', 12]] },
-  { sector: 1109, from: 'card', to: 'item', groups: [['Card Mod', 110]] },
+  { sector: 3, from: 'item', to: 'item', groups: [['Med LV Up', 12]] },
+  { sector: 4, from: 'card', to: 'item', groups: [['Card Mod', 110]] },
 ];
 
 const EMPTY_TEXT = 0xffff;
@@ -327,14 +333,29 @@ export function junctions(kernel: Buffer) {
 }
 
 export function cardNames(executable: Buffer): string[] {
-  const texts = executable.subarray(CARD_TEXT_OFFSET);
-  return splitTexts(texts, CARD_COUNT).map((text) => decode(text));
+  const near = findTable(executable, DRAW_POINT_START) + CARD_TEXT_DISTANCE;
+  return textList(executable, near, CARD_COUNT).map((text) => decode(text));
+}
+
+/** A list of texts starts with their number and the position of each one. Find the first list after a position. */
+function textList(data: Buffer, after: number, count: number): Buffer[] {
+  const first = 2 + 2 * count;
+  for (let start = after; start < data.length - first; start++) {
+    if (data.readUInt16LE(start) !== count) continue;
+    const text = data.readUInt16LE(start + 2);
+    if (text < first || text > first + 4) continue;
+    return Array.from({ length: count }, (_, i) =>
+      data.subarray(start + data.readUInt16LE(start + 2 + 2 * i)),
+    );
+  }
+  throw new Error(`There is no list of ${count} texts after ${after}`);
 }
 
 /** Return the numbers of the four sides of each card, and its element. */
 export function cardValues(cardGame: Buffer) {
+  const first = findTable(cardGame, CARD_VALUES_START);
   return Array.from({ length: CARD_COUNT }, (_, card) => {
-    const start = CARD_VALUES_OFFSET + card * CARD_VALUES_SIZE;
+    const start = first + card * CARD_VALUES_SIZE;
     const [top, bottom, left, right, element, power] = cardGame.subarray(start);
     return {
       top,
@@ -349,12 +370,15 @@ export function cardValues(cardGame: Buffer) {
 
 /** Return the profiles that the computer uses to play cards. */
 export function cardAi(cardGame: Buffer) {
+  const searchStart = findTable(cardGame, CARD_SEARCH_START);
+  const strategyStart =
+    searchStart + CARD_PROFILE_COUNT * CARD_SEARCH_DEPTHS + 1;
   const search = Array.from({ length: CARD_PROFILE_COUNT }, (_, profile) => {
-    const offset = CARD_SEARCH_OFFSET + profile * CARD_SEARCH_DEPTHS;
+    const offset = searchStart + profile * CARD_SEARCH_DEPTHS;
     return [...cardGame.subarray(offset, offset + CARD_SEARCH_DEPTHS)];
   });
   const strategy = Array.from({ length: CARD_PROFILE_COUNT }, (_, profile) => {
-    const row = CARD_STRATEGY_OFFSET + profile * CARD_WEIGHTS.length * 4;
+    const row = strategyStart + profile * CARD_WEIGHTS.length * 4;
     return Object.fromEntries(
       CARD_WEIGHTS.map((weight, i) => [
         weight,
@@ -374,14 +398,26 @@ export const nameWords = (namesFile: Buffer) =>
 /** The texts of places contain references to the names file, for example "Balamb". */
 export function placeNames(texts: Buffer, namesFile: Buffer): string[] {
   const names = nameWords(namesFile);
-  return splitTexts(texts.subarray(PLACE_TEXT_OFFSET), PLACE_COUNT).map(
-    (text) => decode(text, 0, names).replaceAll('\n', ' '),
+  return textList(texts, findTable(texts, USE_START), PLACE_COUNT).map((text) =>
+    decode(text, 0, names).replaceAll('\n', ' '),
   );
 }
 
+/** The first entry after the position of its text. */
+const REFINEMENT_START = Buffer.from('140001800108', 'hex');
+const SECTOR = 2048;
+
+function firstRefinement(menu: Buffer): number {
+  for (let start = 0; start < menu.length; start += SECTOR)
+    if (menu.subarray(start + 2, start + 8).equals(REFINEMENT_START))
+      return start;
+  throw new Error('The menu file has no refinements');
+}
+
 export function refinements(menu: Buffer): Refinement[] {
+  const first = firstRefinement(menu);
   return REFINEMENTS.flatMap(({ sector, from, to, groups }) => {
-    let offset = sector * 2048;
+    let offset = first + sector * SECTOR;
     return groups.flatMap(([ability, entries]) =>
       Array.from({ length: entries }, (): Refinement => {
         const [received, , , ingredient, required, result] = menu.subarray(
@@ -416,11 +452,10 @@ export function shops(code: Buffer) {
 }
 
 /** Return the kind of each item, and if the player can use it in the menu. */
-export const itemUses = (menu: Buffer): ItemUse[] =>
-  Array.from({ length: BATTLE_ITEM_COUNT + OTHER_ITEM_COUNT }, (_, id) => {
-    const [, kind, flags, value, amount] = menu.subarray(
-      USE_TABLE_OFFSET + 4 * id,
-    );
+export function itemUses(menu: Buffer): ItemUse[] {
+  const start = findTable(menu, USE_START);
+  return Array.from({ length: ITEM_COUNT }, (_, id) => {
+    const [, kind, flags, value, amount] = menu.subarray(start + 4 * id);
     return {
       kind,
       inMenu: flags !== 0,
@@ -433,6 +468,7 @@ export const itemUses = (menu: Buffer): ItemUse[] =>
       }),
     };
   });
+}
 
 /** Return the price and the items for the improvement of each weapon. */
 export const weapons = (code: Buffer): Weapon[] =>
@@ -448,10 +484,8 @@ export const weapons = (code: Buffer): Weapon[] =>
   });
 
 export function drawPoints(executable: Buffer): Map<number, DrawPoint> {
-  const table = executable.subarray(
-    DRAW_POINT_OFFSET,
-    DRAW_POINT_OFFSET + DRAW_POINT_COUNT,
-  );
+  const start = findTable(executable, DRAW_POINT_START);
+  const table = executable.subarray(start, start + DRAW_POINT_COUNT);
   return new Map(
     Array.from(table, (byte, i) => [
       i + 1,

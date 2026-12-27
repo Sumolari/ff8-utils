@@ -17,6 +17,11 @@
   min-height: 900px;
 }
 
+.app[data-page="team"] {
+  height: auto;
+  min-height: 100dvh;
+}
+
 /* Only for screen readers: without a new document, they do not say the name of the page. */
 .announcement {
   position: absolute;
@@ -44,6 +49,11 @@
   }
 
   .app[data-page="builder"] {
+    min-height: 860px;
+  }
+
+  .app[data-page="team"] {
+    height: 100dvh;
     min-height: 860px;
   }
 }

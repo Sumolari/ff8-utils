@@ -1,0 +1,98 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 10px 10px;
+}
+
+.hint {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin-inline: -10px;
+  padding-inline: 10px;
+  overflow-y: auto;
+}
+
+/* The shadows reach the edges of the window. */
+.list::before,
+.list::after {
+  margin-inline: -10px;
+}
+
+.row {
+  display: flex;
+  border-bottom: 1px solid #5a5a5a;
+}
+
+.row[data-dim] {
+  color: var(--text-dim);
+}
+
+.gf {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 4px;
+  touch-action: pan-y;
+}
+
+.gf[aria-pressed="true"] {
+  background: var(--junctioned-row);
+  color: var(--junctioned);
+}
+
+.gf:disabled {
+  cursor: default;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.name small {
+  display: block;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.owner {
+  width: 24px;
+  height: 36px;
+}
+
+.abilities {
+  flex: none;
+  min-width: 54px;
+  border-left: 1px solid #5a5a5a;
+  color: var(--text-soft);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .gf:not(:disabled, [aria-pressed="true"]):hover,
+  .abilities:hover {
+    background: var(--selected-row);
+    color: var(--text);
+  }
+}
+
+@media (width < 700px) {
+  .list {
+    max-height: 60dvh;
+  }
+}

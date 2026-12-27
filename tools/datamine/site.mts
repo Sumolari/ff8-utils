@@ -14,10 +14,21 @@ import {
 import { allSteps, behaviorsOf } from './behavior.mts';
 import type { EnemyScript } from './enemy-scripts.mts';
 import englishNames from './english-names.json' with { type: 'json' };
+import {
+  enemyName,
+  eventName,
+  GAME_NAMES,
+  NAME_LANGUAGES,
+  type NameLanguage,
+} from './game-names.mts';
+import characterStats from './output/character-stats.json' with {
+  type: 'json',
+};
 import monsters from './output/enemies.json' with { type: 'json' };
 import attacks from './output/enemy-attacks.json' with { type: 'json' };
 import scripts from './output/enemy-scripts.json' with { type: 'json' };
-import spanishNames from './output/names.json' with { type: 'json' };
+import junctions from './output/junctions.json' with { type: 'json' };
+import spanishNames from './output/names/es.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
 import { PLAYER_MODELS, playerNames, siteCards } from './site-cards.mts';
 import {
@@ -27,29 +38,15 @@ import {
 } from './site-guardian-forces.mts';
 import { GIVER_MODELS, itemNames, siteItems } from './site-items.mts';
 import { enemyPlaces, sitePlaces } from './site-places.mts';
-import storyNames from './story-names.json' with { type: 'json' };
 import { SUMMONS } from './summons.mts';
 import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
 
-interface TwoNames {
-  en: string;
-  es?: string;
-}
-
-const ENEMY_NAMES: Record<string, TwoNames> = englishNames.enemies;
-const ITEM_NAMES: Record<string, string> = englishNames.items;
-const CARD_NAMES: Record<string, string> = englishNames.cards;
+const ENEMY_NAMES: Record<string, { en: string }> = englishNames.enemies;
 const ATTACK_NAMES: Record<string, string> = englishNames.attacks;
-const PLACE_NAMES: Record<string, string> = englishNames.places;
 const SCRIPTS = scripts as unknown as Record<string, EnemyScript>;
 const MONSTERS = monsters as unknown as Record<string, Monster>;
-const STORY_NAMES: Record<string, TwoNames> = storyNames;
 const APPEARANCES = appearances();
-
-/** The Spanish disc has some letters with a wrong accent. */
-const spanishPlace = (id: number) =>
-  spanishNames.places[id].trim().replace('mâs', 'más');
 
 const FIRST_GF_DRAW = 64;
 /** The site has icons and names only for the statuses that junctions can give. */
@@ -283,39 +280,27 @@ export function siteFiles(): Record<string, object> {
   ]
     .filter((story) => !discStarts.includes(story))
     .sort((a, b) => a - b);
-  const names = (language: 'en' | 'es') => ({
-    enemies: Object.fromEntries(
-      ids.map((id) => {
-        const own = ENEMY_NAMES[id];
-        const name = language === 'en' ? own.en : (own.es ?? MONSTERS[id].name);
-        return [slug(own.en), name];
-      }),
-    ),
-    ...guardianForceNames(language),
-    items: byId(new Set(items.items.map(({ id }) => id)), (id) =>
-      language === 'en' ? ITEM_NAMES[id] : spanishNames.items[id],
-    ),
-    ...itemNames(language),
-    cards: byId(cards, (id) =>
-      language === 'en' ? CARD_NAMES[id] : spanishNames.cards[id],
-    ),
-    playerNames: playerNames(language),
-    attacks: Object.fromEntries(
-      Object.entries(ATTACK_NAMES).map(([id, name]) => [
-        id,
-        language === 'en' ? name : spanishNames.enemyAttacks[Number(id)].trim(),
-      ]),
-    ),
-    places: Object.fromEntries(
-      zones.map(({ id }) => [
-        id,
-        language === 'en' ? PLACE_NAMES[id] : spanishPlace(id),
-      ]),
-    ),
-    events: Object.fromEntries(
-      events.map((story) => [story, STORY_NAMES[story][language]]),
-    ),
-  });
+  const names = (language: NameLanguage) => {
+    const game = GAME_NAMES[language];
+    const nameIn = (texts: Record<string, string> | string[]) => (id: number) =>
+      (texts as Record<number, string>)[id];
+    return {
+      enemies: Object.fromEntries(
+        ids.map((id) => [slug(ENEMY_NAMES[id].en), enemyName(id, language)]),
+      ),
+      ...guardianForceNames(language),
+      items: byId(new Set(items.items.map(({ id }) => id)), nameIn(game.items)),
+      ...itemNames(language),
+      cards: byId(cards, nameIn(game.cards)),
+      playerNames: playerNames(language),
+      attacks: byId(
+        new Set(Object.keys(ATTACK_NAMES).map(Number)),
+        nameIn(game.enemyAttacks),
+      ),
+      places: byId(new Set(zones.map(({ id }) => id)), nameIn(game.places)),
+      events: byId(new Set(events), (story) => eventName(story, language)),
+    };
+  };
   return {
     'src/data/enemies.json': enemies,
     'src/data/enemy-places.json': places,
@@ -330,6 +315,12 @@ export function siteFiles(): Record<string, object> {
     'src/data/guardian-forces.json': siteGuardianForces(
       (id) => ENEMY_NAMES[id] && slug(ENEMY_NAMES[id].en),
     ),
+    'src/data/character-stats.json': {
+      ...characterStats,
+      evasion: Object.fromEntries(
+        Object.entries(junctions).map(([spell, { eva }]) => [spell, eva]),
+      ),
+    },
     'src/data/story.json': {
       points,
       timeline: timeline.map(({ story }) => story),
@@ -339,8 +330,12 @@ export function siteFiles(): Record<string, object> {
       })),
       battles: scriptBattles(Object.values(behaviors)),
     },
-    'src/i18n/names/en.json': names('en'),
-    'src/i18n/names/es.json': names('es'),
+    ...Object.fromEntries(
+      NAME_LANGUAGES.map((language) => [
+        `src/i18n/names/${language}.json`,
+        names(language),
+      ]),
+    ),
   };
 }
 

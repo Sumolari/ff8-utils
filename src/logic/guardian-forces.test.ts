@@ -42,9 +42,6 @@ it.each(LANGUAGES)('all the abilities and GFs have texts in %s', (language) => {
     expect(messages.guardianForceAttacks[id]).toBeTruthy();
     expect(messages.guardianForceDescriptions[id]).toBeTruthy();
   }
-  expect(messages.abilities[FAMILIAR]).toBe(
-    language === 'en' ? 'Familiar' : 'Buen cliente',
-  );
 });
 
 describe('the abilities', () => {

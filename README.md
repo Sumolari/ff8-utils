@@ -1,6 +1,6 @@
 # 🎮 Final Fantasy VIII Utils
 
-This website is a reference for Final Fantasy VIII. You can use it in English and in Spanish.
+This website is a reference for Final Fantasy VIII. You can use it in English, Spanish, French and German. A change of the language keeps the state of the page: the selection, the filters, the settings and the builds.
 
 ## ✨ Features
 
@@ -17,6 +17,7 @@ This website is a reference for Final Fantasy VIII. You can use it in English an
 - **Guardian Forces**
   - **Abilities**: a table of all the abilities, in groups: junctions, battle commands, stats, character, party, GF, shops and refinement. The details show what the ability does, its points, the first story point at which you can have it, the GFs that learn it and what each one needs first, the items that teach it, and its refinements.
   - **Guardian Forces list**: see the element, the attack, the 3D model and the abilities of each GF, how and when to get it, and its affinity: the value of each character at the start, and the GFs, spells and items that change it.
+  - **Team builder**: see the members of the party at the story point, and give them GFs and spells: select them, or drag them. Select the abilities that each GF learned, find those that an item teaches in a list with their effects, the number of copies of each spell, the weapon, and the level. Equip the battle commands and the passive abilities from a list with their effects. The lists of the weapons and of the abilities dim the entries that the player cannot get at the story point. While you drag a GF over a member, the page highlights the slots that it opens, and in a different color those that another GF already opens. While you drag a spell over a slot, the page shows the values that change with it, and the same for an ability. Select a full slot to empty it. The page then calculates the stats, and the elemental and status junctions, with the formulas of the game. A button suggests the distribution of the GFs that opens the most junction slots for the main team, and in the last battle also for all the members. The browser keeps the build. You can share it with a link, download it as a file, open a file, and clear it.
 - **Triple Triad**
   - **Cards list**: a table or an album of all the cards, with their numbers, element and all the ways to get them. The cards that you cannot get at the story point are dim.
   - **Players**: find the card players, with their place, difficulty, cards, unique card, rules and time in the story. A dialog shows all the cards that a player can use.

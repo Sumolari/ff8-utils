@@ -1,50 +1,90 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { pageTitle } from '@/i18n/format';
+import { loadMessages } from '@/i18n/load-messages';
 import type { Messages } from '@/i18n/messages';
-import { type Language, type Page, pageAt } from '@/i18n/routes';
+import { type Address, addressOf } from '@/i18n/routes';
 import { readHash } from '@/state/browser';
-import { closeTemporary } from '@/state/store';
+import { closeTemporary, menuOpen } from '@/state/store';
 
 const isPlainClick = (event: MouseEvent) =>
   event.button === 0 &&
   !event.defaultPrevented &&
   !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
+interface Shown extends Address {
+  messages: Messages;
+}
+
 /**
- * Changes the page without a new document, so the state stays and nothing loads.
- * The texts of the other language are not here: the browser loads its pages as usual.
+ * Changes the page and the language without a new document, so the state stays. The document has the texts of
+ * its first language, and the browser gets the other ones when the user selects them.
  */
-export const useNavigation = (
-  firstPage: Page,
-  language: Language,
-  messages: Messages,
-) => {
-  const [page, setPage] = useState(firstPage);
+export const useNavigation = (first: Shown) => {
+  const [shown, setShown] = useState(first);
   const [announcement, setAnnouncement] = useState('');
+  const current = useRef(first);
 
   useEffect(() => {
-    const show = (next: Page, hash: string) => {
-      closeTemporary();
-      readHash(hash, next);
-      setPage(next);
-      document.title = pageTitle(messages, next);
-      setAnnouncement(messages.pages[next]);
+    const show = (next: Shown, hash: string) => {
+      const { page, messages, language } = next;
+      const before = current.current;
+      const isOnlyLanguage =
+        language !== before.language && page === before.page && !hash;
+      if (isOnlyLanguage) menuOpen.value = false;
+      else closeTemporary();
+      setAnnouncement(
+        isOnlyLanguage ? messages.languages[language] : messages.pages[page],
+      );
+      readHash(hash, page);
+      current.current = next;
+      setShown(next);
+      document.documentElement.lang = language;
+      document.title = pageTitle(messages, page);
     };
+
+    /** The user can select a different page before the texts arrive. */
+    let request = 0;
+    const open = async (
+      address: Address,
+      { hash, href }: HTMLAnchorElement | Location,
+      onShow: () => void,
+    ) => {
+      request += 1;
+      const own = request;
+      const { language, messages } = current.current;
+      if (address.language === language) {
+        onShow();
+        show({ ...address, messages }, hash);
+        return;
+      }
+      try {
+        const loaded = await loadMessages(address.language);
+        if (own !== request) return;
+        onShow();
+        show({ ...address, messages: loaded }, hash);
+      } catch {
+        if (own === request) location.assign(href);
+      }
+    };
+
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element && event.target.closest('a');
       if (!link || link.target || !isPlainClick(event)) return;
       if (link.origin !== location.origin) return;
-      const next = pageAt(language, link.pathname);
+      const next = addressOf(link.pathname);
       if (!next) return;
       event.preventDefault();
-      if (link.pathname !== location.pathname)
-        history.pushState(null, '', link.pathname);
-      show(next, link.hash);
-      document.documentElement.scrollTop = 0;
+      const isLanguage = Boolean(link.hreflang);
+      if (isLanguage && next.language === current.current.language) return;
+      open(next, link, () => {
+        if (link.pathname !== location.pathname)
+          history.pushState(null, '', link.pathname);
+        if (!isLanguage) document.documentElement.scrollTop = 0;
+      });
     };
     const onPopState = () => {
-      const next = pageAt(language, location.pathname);
-      if (next) show(next, location.hash);
+      const next = addressOf(location.pathname);
+      if (next) open(next, location, () => {});
     };
     document.addEventListener('click', onClick);
     addEventListener('popstate', onPopState);
@@ -52,7 +92,7 @@ export const useNavigation = (
       document.removeEventListener('click', onClick);
       removeEventListener('popstate', onPopState);
     };
-  }, [language, messages]);
+  }, []);
 
-  return { page, announcement };
+  return { ...shown, announcement };
 };

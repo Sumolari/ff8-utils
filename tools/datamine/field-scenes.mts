@@ -1,7 +1,7 @@
 // Draw the picture of each field, and find the draw points and the exits on it.
 import { createHash } from 'node:crypto';
 import { DEBUG_FIELD, DISC_STORY } from './access.mts';
-import { Disc, unlzs } from './disc.mts';
+import { Disc, type DiscSource, unlzs } from './disc.mts';
 import {
   type FieldData,
   type FieldSections,
@@ -271,12 +271,12 @@ const addOnce = <T,>(list: T[], values: T[]) => {
 };
 
 /** Return the pictures of the fields of all the discs. A field can use the picture of a different one. */
-export function loadScenes(folder: string): Map<string, NamedScene> {
+export function loadScenes(source: DiscSource): Map<string, NamedScene> {
   const names = new Map<string, string>();
   const scenes = new Map<string, NamedScene>();
   const known = new Set<number>();
   for (const { disc: number } of DISC_STORY) {
-    const disc = new Disc(folder, number);
+    const disc = new Disc(source, number);
     for (const [id, field] of loadFields(disc)) {
       if (known.has(id) || DEBUG_FIELD.test(field.name)) continue;
       known.add(id);

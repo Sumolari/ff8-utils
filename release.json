@@ -81,6 +81,86 @@
       "status": 308
     },
     {
+      "from": "/fr",
+      "to": "/fr/magies/liste",
+      "status": 308
+    },
+    {
+      "from": "/fr/",
+      "to": "/fr/magies/liste",
+      "status": 308
+    },
+    {
+      "from": "/fr/magies",
+      "to": "/fr/magies/liste",
+      "status": 308
+    },
+    {
+      "from": "/fr/ennemis",
+      "to": "/fr/ennemis/liste",
+      "status": 308
+    },
+    {
+      "from": "/fr/objets",
+      "to": "/fr/objets/liste",
+      "status": 308
+    },
+    {
+      "from": "/fr/g-forces",
+      "to": "/fr/g-forces/liste",
+      "status": 308
+    },
+    {
+      "from": "/fr/monde",
+      "to": "/fr/monde/carte",
+      "status": 308
+    },
+    {
+      "from": "/fr/triple-triad",
+      "to": "/fr/triple-triad/cartes",
+      "status": 308
+    },
+    {
+      "from": "/de",
+      "to": "/de/zauber/liste",
+      "status": 308
+    },
+    {
+      "from": "/de/",
+      "to": "/de/zauber/liste",
+      "status": 308
+    },
+    {
+      "from": "/de/zauber",
+      "to": "/de/zauber/liste",
+      "status": 308
+    },
+    {
+      "from": "/de/gegner",
+      "to": "/de/gegner/liste",
+      "status": 308
+    },
+    {
+      "from": "/de/items",
+      "to": "/de/items/liste",
+      "status": 308
+    },
+    {
+      "from": "/de/guardian-forces",
+      "to": "/de/guardian-forces/liste",
+      "status": 308
+    },
+    {
+      "from": "/de/welt",
+      "to": "/de/welt/karte",
+      "status": 308
+    },
+    {
+      "from": "/de/triple-triad",
+      "to": "/de/triple-triad/karten",
+      "status": 308
+    },
+    {
       "from": "/en/spells/best-in-slot",
       "to": "/en/spells/best-junctions",
       "status": 308
@@ -191,10 +271,20 @@
       "path": "/en*",
       "name": "Cache-Control",
       "value": "no-cache"
+    },
+    {
+      "path": "/fr*",
+      "name": "Cache-Control",
+      "value": "no-cache"
+    },
+    {
+      "path": "/de*",
+      "name": "Cache-Control",
+      "value": "no-cache"
     }
   ],
   "languageRedirect": {
-    "languages": ["en", "es"],
+    "languages": ["en", "es", "fr", "de"],
     "defaultLanguage": "es",
     "excludePrefixes": [
       "/_astro",

@@ -21,8 +21,9 @@ import {
   ITEMS,
   periodsOfEnemy,
   REFINEMENTS,
+  WEAPONS,
 } from './items';
-import { shopsOfItem, stockEntry } from './shops';
+import { shopsOfItem, stockEntry, WEAPON_SHOPS } from './shops';
 import { ALL_SPELLS } from './spells';
 import { joinedPeriods, nextPoint, type Period } from './story';
 
@@ -119,8 +120,26 @@ export const firstStoryOfGf = (gf: GfName) => firstOf('gf', gf);
 export const firstStoryOfAbility = (ability: number) =>
   firstOf('ability', ability);
 
+/** A character starts with the first weapon. A shop makes the others, with items. */
+export const firstStoryOfWeapon = (index: number) => {
+  const { character, items } = WEAPONS[index];
+  const isFirst = !WEAPONS.slice(0, index).some(
+    (other) => other.character === character,
+  );
+  return isFirst
+    ? 0
+    : Math.max(
+        Math.min(...WEAPON_SHOPS.map(({ periods }) => startOf(periods))),
+        ...items.map(({ item }) => firstOf('item', item)),
+      );
+};
+
 /** An ability stays, so the player can have it at all the points after the first one. */
 const isAt = (from: number, story: number) => from < nextPoint(story);
+export const isItemAt = (item: number, story: number) =>
+  isAt(firstStoryOfItem(item), story);
+export const isWeaponAt = (index: number, story: number) =>
+  isAt(firstStoryOfWeapon(index), story);
 export const isGfAt = (gf: GfName, story: number) =>
   isAt(firstStoryOfGf(gf), story);
 export const isAbilityAt = (ability: number, story: number) =>

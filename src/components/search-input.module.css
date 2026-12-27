@@ -1,0 +1,35 @@
+.search {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.search.search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding-right: 44px;
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  color: var(--text-soft);
+}
+
+.clear::before {
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  content: "";
+  mask: url("./icons/remove.svg") center / 14px no-repeat;
+}
+
+.clear:hover {
+  color: var(--text);
+}

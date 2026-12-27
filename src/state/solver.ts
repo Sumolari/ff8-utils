@@ -148,6 +148,31 @@ export const selectPlayer = (number: number | null) =>
     if (card !== undefined) addToHand('rival', card);
   });
 
+export const canEmptyRivalHand = computed(() =>
+  hands.value.rival.some((_, index) => isFree('rival', index)),
+);
+/** The cards on the board stay in the match. */
+export const emptyRivalHand = () =>
+  batch(() => {
+    match.cancelCard();
+    hands.value = {
+      ...hands.value,
+      rival: hands.value.rival.map((id, index) =>
+        isFree('rival', index) ? null : id,
+      ),
+    };
+  });
+
+/** A new match against a player. The user keeps the hand, and the match against the same player continues. */
+export const startMatchAgainst = (number: number) => {
+  if (number === rivalPlayer.value) return;
+  batch(() => {
+    match.clearCards();
+    emptyRivalHand();
+    selectPlayer(number);
+  });
+};
+
 /** The selected player does not have the card, but it can win it from the user. */
 export const isOutOfDeck = (id: number) => {
   if (match.nextOwner.value === 'player' || rivalPlayer.value === null)

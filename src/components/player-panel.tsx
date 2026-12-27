@@ -161,11 +161,14 @@ export function PlayerDetails({ number }: { number: number }) {
         </div>
       </section>
       {!isHidden && (
-        <div class={detailStyles.actions}>
+        <div class={`${detailStyles.actions} ${styles.actions}`}>
           <a
             class="button button-main"
-            href={`${PATHS[language].zoneList}#zone-${zone}`}
+            href={`${PATHS[language].solver}#player-${number}`}
           >
+            {playerTexts.solveMatch}
+          </a>
+          <a class="button" href={`${PATHS[language].zoneList}#zone-${zone}`}>
             {zoneTexts.showZone}
           </a>
         </div>

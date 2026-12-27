@@ -209,6 +209,16 @@ export const createArena = ({
       selectedCell.value = null;
     });
 
+  const hasElements = computed(() =>
+    board.value.some(({ element }) => element !== undefined),
+  );
+  /** The cards stay on the board. */
+  const clearElements = () =>
+    batch(() => {
+      change(board.value.map(({ element: _, ...entry }) => entry));
+      selectedCell.value = null;
+    });
+
   /** Go back to the first board, with the first rules. */
   const restart = () =>
     batch(() => {
@@ -254,6 +264,8 @@ export const createArena = ({
     undo,
     clearBoard,
     clearCards,
+    hasElements,
+    clearElements,
     restart,
   };
 };

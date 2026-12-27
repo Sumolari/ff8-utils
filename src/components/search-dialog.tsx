@@ -38,6 +38,7 @@ import { ItemIcon } from './item-icon';
 import { useMessages, usePage } from './messages-context';
 import { ZoneThumbnail } from './place-name';
 import styles from './search-dialog.module.css';
+import { SearchInput } from './search-input';
 import { Window } from './window';
 
 const MAX_RESULTS = 30;
@@ -191,24 +192,20 @@ function Search({ cards, enemyNames, gfs, items, shops, zones }: Known) {
   return (
     <>
       <div class={styles.field}>
-        <input
-          type="search"
-          // biome-ignore lint/a11y/noRedundantRoles: without a "list" element, the role is only "searchbox".
+        <SearchInput
+          label={ui.searchHint}
           role="combobox"
-          list={undefined}
-          aria-label={ui.searchHint}
           aria-expanded={results.length > 0}
           aria-controls={id}
           aria-autocomplete="list"
           aria-activedescendant={results.length ? optionId(active) : undefined}
-          placeholder={ui.searchHint}
           autocomplete="off"
           autocapitalize="none"
           spellcheck={false}
           enterkeyhint="go"
           value={query}
-          onInput={({ currentTarget }) => {
-            setQuery(currentTarget.value);
+          onQuery={(next) => {
+            setQuery(next);
             setActive(0);
           }}
           onKeyDown={onKeyDown}

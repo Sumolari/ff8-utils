@@ -31,6 +31,16 @@
   border: 1px solid #8a8a8a;
 }
 
+.actions.actions {
+  flex-wrap: wrap;
+
+  & a {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
 .unique {
   display: flex;
   align-items: center;

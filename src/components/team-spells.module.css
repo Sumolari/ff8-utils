@@ -13,12 +13,7 @@
   scroll-margin-top: 12px;
 }
 
-.search {
-  flex: 1;
-  min-width: 0;
-}
-
-.head button {
+.head > button {
   flex: none;
 }
 

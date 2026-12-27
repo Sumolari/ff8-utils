@@ -15,6 +15,7 @@ import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
+import { startMatchAgainst } from './solver';
 import {
   abilityDetail,
   abilityFilter,
@@ -220,6 +221,8 @@ const readNumber = (name: string, page: Page) => {
     playerFilter.value = 'all';
     playerDetail.lock(number);
   }
+  if (page === 'solver' && kind === 'player' && isPlayer(number))
+    startMatchAgainst(number);
   if (page === 'abilityList' && kind === 'ability' && isAbility(number)) {
     abilityFilter.value = 'all';
     abilityDetail.lock(number);
@@ -240,8 +243,8 @@ const readNumber = (name: string, page: Page) => {
 /**
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
  * an enemy to show (enemies list), a draw point or a zone (their lists and the map), an item (items list),
- * a shop or a weapon (shops list), a card (cards list), a card player (players list), an ability or a
- * Guardian Force (their lists), or contain a full build of a team.
+ * a shop or a weapon (shops list), a card (cards list), a card player (players list and match solver), an
+ * ability or a Guardian Force (their lists), or contain a full build of a team.
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);

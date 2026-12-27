@@ -168,8 +168,17 @@
 }
 
 .element {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   min-height: 48px;
   color: var(--text-soft);
+}
+
+.element > :first-child {
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 .actions {
@@ -308,6 +317,15 @@
       clamp(270px, 24vw, 380px);
     gap: 18px;
     min-height: 0;
+  }
+
+  .table {
+    container-type: size;
+  }
+
+  .hand {
+    /* The name of the owner and the gaps between the cards have 54 pixels. */
+    --slot: clamp(56px, min(7vw, (100cqh - 54px) / 5), 104px);
   }
 
   .scroller {

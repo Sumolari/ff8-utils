@@ -3,6 +3,7 @@ import { fill } from '@/i18n/format';
 import { normalize } from '@/logic/search';
 import { listShown, showList, shownMember } from '@/state/team';
 import { useMessages } from './messages-context';
+import { SearchInput } from './search-input';
 import { TeamAbilities } from './team-abilities';
 import { LIST_ID } from './team-parts';
 import { TeamSpells } from './team-spells';
@@ -25,14 +26,11 @@ export function TeamList() {
       class={styles.window}
     >
       <div id={LIST_ID} class={styles.head}>
-        <input
-          type="search"
-          class={styles.search}
-          aria-label={search}
-          placeholder={search}
+        <SearchInput
+          label={search}
           value={query.value}
-          onInput={({ currentTarget }) => {
-            query.value = currentTarget.value;
+          onQuery={(next) => {
+            query.value = next;
           }}
         />
         <button

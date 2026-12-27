@@ -1,5 +1,6 @@
 import { CloseButton } from './dialog-window';
 import styles from './picker.module.css';
+import { SearchInput } from './search-input';
 
 interface Props {
   label: string;
@@ -43,23 +44,19 @@ export function PickerField({
   };
   return (
     <div class={styles.field}>
-      <input
-        type="search"
-        // biome-ignore lint/a11y/noRedundantRoles: without a "list" element, the role is only "searchbox".
+      <SearchInput
+        label={label}
         role="combobox"
-        list={undefined}
-        aria-label={label}
         aria-expanded={options.length > 0}
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={options[active]}
-        placeholder={label}
         autocomplete="off"
         autocapitalize="none"
         spellcheck={false}
         value={query}
-        onInput={({ currentTarget }) => {
-          onQuery(currentTarget.value);
+        onQuery={(next) => {
+          onQuery(next);
           onActive(0);
         }}
         onKeyDown={onKeyDown}

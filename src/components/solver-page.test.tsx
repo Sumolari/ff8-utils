@@ -8,6 +8,7 @@ import {
 import { beforeEach, expect, it, vi } from 'vitest';
 import { PLAYERS, uniqueCardOf } from '@/logic/card-players';
 import { certainCardOf, type Job, runJob } from '@/logic/solver';
+import { Element } from '@/models/element';
 import {
   hands,
   match,
@@ -93,6 +94,51 @@ it('puts the certain card of a player in the hand of the rival', () => {
   expect(hands.value.rival[0]).toBeNull();
 });
 
+it('empties only the hand of the rival, and keeps the cards on the board', () => {
+  renderPage('solver');
+  act(() => {
+    hands.value = {
+      player: [20, 23, 30, 33, 14],
+      rival: [0, 1, 2, null, null],
+    };
+    for (const [owner, id, cell] of [
+      ['player', 20, 0],
+      ['rival', 1, 8],
+    ] as const) {
+      const slot = slotName(owner, hands.value[owner].indexOf(id));
+      match.holdCard({ id, owner, from: null, slot });
+      match.placeCard(cell);
+    }
+  });
+  const button = screen.getByRole('button', {
+    name: "Empty the opponent's hand",
+  });
+  fireEvent.click(button);
+  expect(hands.value.player).toEqual([20, 23, 30, 33, 14]);
+  expect(hands.value.rival).toEqual([null, 1, null, null, null]);
+  expect(match.board.value[8].card?.id).toBe(1);
+  expect(button).toBeDisabled();
+});
+
+it('clears the elements, and keeps the cards on the board', () => {
+  renderPage('solver');
+  const name = 'Clear the elements';
+  expect(screen.queryByRole('button', { name })).toBeNull();
+  act(() => {
+    match.setBoardRule('elemental', true);
+    match.setElement(4, Element.fire);
+    match.holdCard({ id: 20, owner: 'player', from: null });
+    hands.value = { ...hands.value, player: [20, null, null, null, null] };
+    match.placeCard(0);
+  });
+  fireEvent.click(screen.getByRole('button', { name }));
+  expect(match.board.value.some(({ element }) => element)).toBe(false);
+  expect(match.board.value[0].card?.id).toBe(20);
+  expect(screen.getByRole('button', { name })).toBeDisabled();
+  act(() => match.undo());
+  expect(match.board.value[4].element).toBe(Element.fire);
+});
+
 it('finds a player by its unique card', async () => {
   const { user } = renderPage('solver');
   await user.click(screen.getByRole('button', { name: /Any player/ }));
@@ -105,6 +151,10 @@ it('finds a player by its unique card', async () => {
   await user.click(screen.getByRole('button', { name: /^Opponent ?[A-Z]/ }));
   await user.type(screen.getByRole('combobox'), 'xxxx');
   expect(screen.getByText('No player matches.')).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Clear the search' }));
+  expect(screen.getByRole('combobox')).toHaveValue('');
+  expect(screen.getByRole('combobox')).toHaveFocus();
+  expect(screen.queryByRole('button', { name: 'Clear the search' })).toBeNull();
 });
 
 it('makes the cards that the selected player does not have dark', () => {

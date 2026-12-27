@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { PATHS } from '../src/i18n/routes';
+import { LANGUAGES, PATHS } from '../src/i18n/routes';
 import { PLAYER_MODELS, PLAYERS } from '../src/logic/card-players';
 import { accessibilityDefects } from './accessibility';
 
@@ -61,6 +61,22 @@ test('a card in the dialog of a player opens the card', async ({ page }) => {
   await expect(page).toHaveURL(cardList);
   await expect(page.getByRole('heading', { name: 'Siren' })).toBeVisible();
 });
+
+for (const language of LANGUAGES)
+  test(`the player panel opens the solver (${language})`, async ({ page }) => {
+    const { playerList: list, solver } = PATHS[language];
+    await open(page, `${list}#player-${owner}`);
+    const link = page.locator(`a[href="${solver}#player-${owner}"]`);
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeInViewport({ ratio: 1 });
+    const overflow = await link.evaluate(({ parentElement: area }) =>
+      area ? area.scrollWidth - area.clientWidth : undefined,
+    );
+    expect(overflow).toBe(0);
+    await link.click();
+    await expect(page).toHaveURL(solver);
+    await expect(page.locator('[data-target="player-0"]')).toBeVisible();
+  });
 
 for (const path of [playerList, PATHS.es.playerList])
   test(`${path} fits in the window`, async ({ page }) => {

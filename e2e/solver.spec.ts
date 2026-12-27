@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
-import { PATHS } from '../src/i18n/routes';
+import { MESSAGES } from '../src/i18n/messages';
+import { LANGUAGES, PATHS } from '../src/i18n/routes';
 import { accessibilityDefects } from './accessibility';
 
 const HAND = [109, 108, 105, 102, 100];
@@ -58,13 +59,38 @@ test('nothing is wider than the page', async ({ page }) => {
   ).toBe(true);
 });
 
+for (const language of LANGUAGES)
+  test(`the actions of the match fit (${language})`, async ({ page }) => {
+    await page.goto(`${PATHS[language].solver}#player-1`);
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    const { solverTexts } = MESSAGES[language];
+    const button = page.getByRole('button', {
+      name: solverTexts.emptyRivalHand,
+    });
+    await button.scrollIntoViewIfNeeded();
+    const area = button.locator('..');
+    const actions = await area.boundingBox();
+    const slot = await page.locator('[data-target="rival-4"]').boundingBox();
+    expect((slot?.y ?? 0) + (slot?.height ?? 0)).toBeLessThanOrEqual(
+      actions?.y ?? 0,
+    );
+    expect(
+      await area.evaluate((box) => box.scrollWidth - box.clientWidth),
+    ).toBe(0);
+  });
+
 test('the user searches a player in the list', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: /Any player/ }).click();
   const field = page.getByRole('combobox');
   await expect(field).toBeFocused();
   expect(await accessibilityDefects(page)).toEqual([]);
+  await field.fill('xxxx');
+  await page.getByRole('button', { name: 'Clear the search' }).click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('');
   await field.fill('timber');
+  expect(await accessibilityDefects(page)).toEqual([]);
   const option = page.getByRole('option').first();
   await expect(option).toContainText('Timber');
   await option.click();

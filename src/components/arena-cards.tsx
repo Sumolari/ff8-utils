@@ -10,6 +10,7 @@ import { Album, AlbumGroup, CardTile } from './card-album';
 import { useCardName } from './item-name';
 import { useMessages } from './messages-context';
 import tableStyles from './places-table.module.css';
+import { SearchInput } from './search-input';
 
 interface ListProps {
   /** What a click does with a card. Without it, the user holds the card. */
@@ -40,14 +41,12 @@ export function ArenaCards({ canTake, isDim, onSelect }: ListProps) {
   ).filter(([, cards]) => cards.length);
   return (
     <>
-      <input
-        type="search"
+      <SearchInput
+        label={arenaTexts.search}
         class={styles.search}
-        aria-label={arenaTexts.search}
-        placeholder={arenaTexts.search}
         value={query.value}
-        onInput={({ currentTarget }) => {
-          query.value = currentTarget.value;
+        onQuery={(next) => {
+          query.value = next;
         }}
       />
       <div class={styles.list}>

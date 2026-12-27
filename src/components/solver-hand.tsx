@@ -3,7 +3,9 @@ import type { Owner } from '@/logic/arena';
 import { cardOf } from '@/logic/cards';
 import { isClickOfDrag, startCardDrag } from '@/state/drag';
 import {
+  canEmptyRivalHand,
   emptyHands,
+  emptyRivalHand,
   hands,
   hasStarted,
   playedSlots,
@@ -143,6 +145,14 @@ export function SolverActions() {
         onClick={clearCards}
       >
         {solverTexts.newMatch}
+      </button>
+      <button
+        type="button"
+        class="button"
+        disabled={!canEmptyRivalHand.value}
+        onClick={emptyRivalHand}
+      >
+        {solverTexts.emptyRivalHand}
       </button>
       <button
         type="button"

@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/preact';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PLAYERS } from '@/logic/card-players';
 import { STORAGE_KEY } from '@/state/browser';
+import { hands, match, rivalPlayer, slotName } from '@/state/solver';
 import { renderPage } from '@/test/render';
 
 const open = (hash: string, state: object = { story: 1750 }) => {
@@ -107,6 +108,39 @@ describe('list of card players', () => {
     expect(within(dialog).getAllByRole('link').length).toBeGreaterThan(11);
     await user.click(within(dialog).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('opens the solver with the player as the opponent, and keeps the hand of the user', async () => {
+    vi.stubGlobal(
+      'Worker',
+      class {
+        postMessage() {}
+        terminate() {}
+      },
+    );
+    const [first] = PLAYERS;
+    hands.value = {
+      player: [20, 23, 30, 33, 14],
+      rival: [0, 1, null, null, null],
+    };
+    rivalPlayer.value = first.number;
+    match.holdCard({
+      id: 20,
+      owner: 'player',
+      from: null,
+      slot: slotName('player', 0),
+    });
+    match.placeCard(0);
+    open(`#player-${siren?.number}`);
+    const { user } = renderPage('playerList');
+    await user.click(
+      screen.getByRole('link', { name: 'Solve a match against them' }),
+    );
+    expect(window.location.pathname).toBe('/en/triple-triad/solver');
+    expect(rivalPlayer.value).toBe(siren?.number);
+    expect(hands.value.player).toEqual([20, 23, 30, 33, 14]);
+    expect(hands.value.rival).not.toContain(0);
+    expect(match.board.value.some(({ card }) => card)).toBe(false);
   });
 
   it('hides the players that come later', () => {

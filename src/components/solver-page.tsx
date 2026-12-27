@@ -66,8 +66,8 @@ export function SolverPage() {
 }
 
 function CellElement() {
-  const { arenaTexts } = useMessages();
-  const { boardRules, selectedCell } = useArena();
+  const { arenaTexts, solverTexts } = useMessages();
+  const { boardRules, clearElements, hasElements, selectedCell } = useArena();
   const cell = selectedCell.value;
   if (!boardRules.value.has('elemental')) return null;
   return (
@@ -77,6 +77,14 @@ function CellElement() {
       ) : (
         <ElementPicker cell={cell} />
       )}
+      <button
+        type="button"
+        class="button"
+        disabled={!hasElements.value}
+        onClick={clearElements}
+      >
+        {solverTexts.clearElements}
+      </button>
     </div>
   );
 }

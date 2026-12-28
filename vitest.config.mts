@@ -7,7 +7,11 @@ export default defineConfig({
   define: { __ASSET_HASHES__: {} },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}', 'tools/**/*.test.mts'],
+    include: [
+      'src/**/*.test.{ts,tsx}',
+      'integrations/**/*.test.ts',
+      'tools/**/*.test.mts',
+    ],
     globalSetup: ['integrations/duel-wasm.ts'],
     setupFiles: ['src/test/setup.ts'],
     restoreMocks: true,

@@ -148,3 +148,6 @@ export const isEvent = (value: unknown): value is number =>
 
 /** The player can find all the content of the site before the last battle. */
 export const LAST_POINT = Math.max(...STORY_POINTS[4]);
+
+export const startOf = (periods: Period[] = []) =>
+  Math.min(...periods.map(([from]) => from));

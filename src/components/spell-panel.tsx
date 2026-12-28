@@ -10,14 +10,9 @@ import {
   laterEnemies,
 } from '@/logic/enemies';
 import { slotOfSpell, statOfSpell } from '@/logic/junctions';
-import {
-  barWidths,
-  effectNames,
-  hasEffect,
-  isPercentage,
-  powerOf,
-  RANKING,
-} from '@/logic/spells';
+import { barWidths } from '@/logic/spell-bars';
+import { effectNames, hasEffect, isPercentage, powerOf } from '@/logic/spells';
+import { RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
 import {
   ALL_BASE_STATS,

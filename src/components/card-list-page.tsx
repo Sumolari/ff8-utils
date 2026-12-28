@@ -8,9 +8,9 @@ import {
   cardsAt,
   isUnique,
   kindOfLevel,
-  sourcesOfCard,
   totalOf,
 } from '@/logic/cards';
+import { SOURCES_OF_CARDS } from '@/logic/cards.build';
 import { ElementalStat } from '@/models/stat';
 import {
   cardDetail,
@@ -169,7 +169,7 @@ function CardRow({ card, isAvailable }: { card: Card; isAvailable: boolean }) {
   const { element, id, values } = card;
   const { isLocked, isSelected } = useSelection(id);
   const isHidden = isCardHidden(id);
-  const sources = sourcesOfCard(id);
+  const sources = SOURCES_OF_CARDS[id];
   const [top, left, right, bottom] = values.map(sideText);
   return (
     <tr

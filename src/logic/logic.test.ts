@@ -17,14 +17,9 @@ import {
   statOfSlot,
   tabOfSlot,
 } from './slots';
-import {
-  ALL_SPELLS,
-  barWidths,
-  hasEffect,
-  iconColumns,
-  powerOf,
-  RANKING,
-} from './spells';
+import { barWidths } from './spell-bars';
+import { ALL_SPELLS, hasEffect, iconColumns, powerOf } from './spells';
+import { RANKING } from './spells.build';
 
 describe('slots', () => {
   it('are 19: 9 stats, 2 attacks and 8 defenses', () => {

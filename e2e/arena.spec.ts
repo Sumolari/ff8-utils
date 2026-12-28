@@ -28,7 +28,8 @@ const open = async (page: Page) => {
     { arena },
   );
   await page.goto(PATHS.en.arena);
-  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  // The page restores the saved match a moment after its start.
+  await expect(cell(page, 1)).toHaveAttribute('data-owner');
 };
 const cell = (page: Page, index: number) =>
   page.locator(`button[data-target="${index}"]`);

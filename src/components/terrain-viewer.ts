@@ -20,7 +20,8 @@ import {
 import { assetUrl } from '@/logic/asset-url';
 import type { Position } from '@/logic/draw-points';
 import type { Lens, View } from '@/logic/view';
-import { MAP_SIZE, REGION_TINTS } from '@/logic/world-map';
+import { MAP_SIZE } from '@/logic/world-map';
+import { REGION_TINTS } from '@/logic/world-map.build';
 import { REGIONS, ZONES } from '@/logic/zones';
 
 const FOLDER = '/terrain';
@@ -186,7 +187,7 @@ const areaTexture = () => {
   for (const { id, cells } of REGIONS)
     for (const cell of cells) {
       data[4 * cell + 1] = id + 1;
-      data[4 * cell + 2] = REGION_TINTS.get(id) ?? 0;
+      data[4 * cell + 2] = REGION_TINTS[id] ?? 0;
     }
   return ready(new DataTexture(data, COLUMNS, ROWS));
 };

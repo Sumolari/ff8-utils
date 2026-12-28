@@ -18,11 +18,11 @@ import {
   MAP_SIZE,
   pathsOf,
   positionOfEntry,
-  REGION_TINTS,
   regionAt,
   squaresOf,
   zoneAt,
 } from '@/logic/world-map';
+import { REGION_TINTS } from '@/logic/world-map.build';
 import {
   CHOCOBO_FOREST,
   ENTRANCES,
@@ -382,7 +382,7 @@ function RegionAreas(props: RegionProps) {
         <g
           key={id}
           class={styles.region}
-          data-tint={REGION_TINTS.get(id)}
+          data-tint={REGION_TINTS[id]}
           data-pointed={id === shown ? '' : undefined}
         >
           <CellArea cells={cells} />

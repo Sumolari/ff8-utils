@@ -163,24 +163,6 @@ export const columnValue = (
     ? level
     : statAt(column, ENEMIES[enemy].stats[column], level);
 
-const HIGHEST = new Map<EnemyColumn, number>();
-const highestOf = (column: EnemyColumn) => {
-  let highest = HIGHEST.get(column);
-  if (highest === undefined) {
-    highest = Math.max(
-      ...ALL_ENEMIES.map((enemy) =>
-        columnValue(enemy, column, levelsOf(enemy, WHOLE_GAME).at(-1) ?? 1),
-      ),
-    );
-    HIGHEST.set(column, highest);
-  }
-  return highest;
-};
-
-/** The value from 0 to 1, in relation to the highest one of all the enemies. */
-export const relativeValue = (column: EnemyColumn, value: number) =>
-  value / highestOf(column);
-
 export interface LevelRange<T> {
   from: number;
   to: number;

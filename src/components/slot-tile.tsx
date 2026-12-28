@@ -1,6 +1,7 @@
 import { fill, slotLabel, slotName } from '@/i18n/format';
 import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
-import { barWidths, hasEffect, powerOf, relativePower } from '@/logic/spells';
+import { barWidths, relativePower } from '@/logic/spell-bars';
+import { hasEffect, powerOf } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import { isClickOfDrag, startDrag } from '@/state/drag';
 import {

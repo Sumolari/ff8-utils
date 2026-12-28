@@ -74,17 +74,6 @@ export const giftsOfCard = (id: number) =>
 /** The order of the icons in the list. */
 export const CARD_SOURCES = ['change', 'drop', 'play', 'gift'] as const;
 export type CardSource = (typeof CARD_SOURCES)[number];
-const hasSource: Record<CardSource, (card: Card) => boolean> = {
-  change: ({ change }) => change.length > 0,
-  drop: ({ drop }) => drop.length > 0,
-  play: ({ id }) => ownersOf(id).length + usersOf(id).length > 0,
-  gift: ({ given, id }) => Boolean(given) || giftsOfCard(id).length > 0,
-};
-const SOURCES = CARDS.map((card) =>
-  CARD_SOURCES.filter((source) => hasSource[source](card)),
-);
-export const sourcesOfCard = (id: number) => SOURCES[id];
-
 /** The cards that the player can get. */
 export const cardsAt = (story: number) => {
   const isHere = (enemy: EnemyName) =>

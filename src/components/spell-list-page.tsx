@@ -2,16 +2,10 @@ import { useComputed } from '@preact/signals';
 import { fill, slotShortName } from '@/i18n/format';
 import { slotOfSpell, statOfSpell } from '@/logic/junctions';
 import { groupOfStat, statOfSlot } from '@/logic/slots';
+import { barWidths, relativePower } from '@/logic/spell-bars';
 import { SPELL_SOURCES, sourcesOfSpell } from '@/logic/spell-sources';
-import {
-  barWidths,
-  hasEffect,
-  isPercentage,
-  MAX_ICON_COLUMNS,
-  powerOf,
-  RANKING,
-  relativePower,
-} from '@/logic/spells';
+import { hasEffect, isPercentage, powerOf } from '@/logic/spells';
+import { MAX_ICON_COLUMNS, RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS } from '@/models/stat';
 import {

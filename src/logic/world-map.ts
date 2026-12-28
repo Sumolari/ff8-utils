@@ -13,7 +13,7 @@ export const MAP_SIZE: Position = [2048, 1536];
 export const MAP_TILES: Position = [128, 96];
 const TILE = 16;
 const CELL = 64;
-const COLUMNS = 32;
+export const COLUMNS = 32;
 
 /** The middle of the square with a draw point. */
 export const positionOfTile = ([x, y]: Position): Position => [
@@ -33,7 +33,8 @@ const ownersOf = <T extends { cells?: number[] }>(entries: T[]) =>
     ),
   );
 const zones = ownersOf<Zone>(ZONES);
-const regions = ownersOf<Region>(REGIONS);
+/** The region of each square. */
+export const regions = ownersOf<Region>(REGIONS);
 export const zoneAt = (position: Position) => zones.get(cellAt(position));
 export const regionAt = (position: Position) => regions.get(cellAt(position));
 
@@ -92,28 +93,3 @@ export const positionOfEntry = (name: string): Position | undefined => {
   const { tile, zone } = drawPoint(entry.id);
   return tile ? positionOfTile(tile) : zoneOf(zone).center;
 };
-
-const TINTS = 6;
-/** Regions that touch have different tints. */
-export const REGION_TINTS = (() => {
-  const tints = new Map<number, number>();
-  for (const { id, cells } of REGIONS) {
-    const near = new Set(
-      cells.flatMap((cell) =>
-        [-1, 0, 1].flatMap((row) =>
-          [-1, 0, 1].map((column) =>
-            tints.get(regions.get(cell + row * COLUMNS + column)?.id ?? -1),
-          ),
-        ),
-      ),
-    );
-    const used = [...tints.values()];
-    const uses = (tint: number) =>
-      used.filter((other) => other === tint).length;
-    const free = Array.from({ length: TINTS }, (_, tint) => tint)
-      .filter((tint) => !near.has(tint))
-      .sort((a, b) => uses(a) - uses(b));
-    tints.set(id, free[0] ?? 0);
-  }
-  return tints;
-})();

@@ -9,8 +9,8 @@ import {
   type EnemyName,
   type LevelRange,
   levelRanges,
-  relativeValue,
 } from '@/logic/enemies';
+import { relativeValue } from '@/logic/enemy-bars';
 import type { GfName } from '@/logic/guardian-forces';
 import { type Effect, isSpell } from '@/logic/spells';
 import type { Element } from '@/models/element';

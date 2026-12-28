@@ -11,13 +11,8 @@ import {
   visibilityOf,
 } from './draw-points';
 import { stateAt } from './story';
-import {
-  positionOfEntry,
-  REGION_TINTS,
-  regionAt,
-  squaresOf,
-  zoneAt,
-} from './world-map';
+import { positionOfEntry, regionAt, squaresOf, zoneAt } from './world-map';
+import { REGION_TINTS } from './world-map.build';
 import {
   enemiesOfRegion,
   filterZones,
@@ -194,7 +189,7 @@ describe('the map of the world', () => {
     for (const [cell, id] of owner)
       for (const other of [owner.get(cell + 32), owner.get(cell + 1)])
         if (other !== undefined && other !== id)
-          expect(REGION_TINTS.get(other)).not.toBe(REGION_TINTS.get(id));
+          expect(REGION_TINTS[other]).not.toBe(REGION_TINTS[id]);
   });
 
   it('changes the enemies of Esthar after an event', () => {

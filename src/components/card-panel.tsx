@@ -9,10 +9,10 @@ import {
   levelOfCard,
   ownersOf,
   queenCard,
-  sourcesOfCard,
   totalOf,
   usersOf,
 } from '@/logic/cards';
+import { SOURCES_OF_CARDS } from '@/logic/cards.build';
 import type { EnemyName } from '@/logic/enemies';
 import { refinedFromCard } from '@/logic/items';
 import { ElementalStat } from '@/models/stat';
@@ -104,7 +104,7 @@ export function CardDetails({ id }: { id: number }) {
             <Enemies icon="drop" title={cardTexts.dropFrom} enemies={drop} />
             <Enemies icon="gift" title={cardTexts.given} enemies={given} />
             <Gifts id={id} />
-            {!sourcesOfCard(id).length && <p>{cardTexts.noSource}</p>}
+            {!SOURCES_OF_CARDS[id].length && <p>{cardTexts.noSource}</p>}
             <Refinements
               title={itemTexts.refineInto}
               list={refinedFromCard(id)}

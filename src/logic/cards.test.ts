@@ -14,9 +14,9 @@ import {
   kindOfLevel,
   levelOfCard,
   ownersOf,
-  sourcesOfCard,
   usersOf,
 } from './cards';
+import { SOURCES_OF_CARDS } from './cards.build';
 
 const LAST_STORY = 4200;
 const [IFRIT, MINIMOG, PUPU] = [84, 80, 47];
@@ -36,7 +36,7 @@ describe('cards', () => {
   });
 
   it('all have a source', () => {
-    expect(CARDS.filter(({ id }) => !sourcesOfCard(id).length)).toEqual([]);
+    expect(CARDS.filter(({ id }) => !SOURCES_OF_CARDS[id].length)).toEqual([]);
   });
 
   it('have players that use them, or only owners if they are unique', () => {

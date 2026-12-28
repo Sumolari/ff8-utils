@@ -1,7 +1,9 @@
 import { useComputed } from '@preact/signals';
 import { slotOfSpell, type Target } from '@/logic/junctions';
 import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
-import { effectNames, hasEffect, RANKING, relativePower } from '@/logic/spells';
+import { relativePower } from '@/logic/spell-bars';
+import { effectNames, hasEffect } from '@/logic/spells';
+import { RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { startDrag } from '@/state/drag';

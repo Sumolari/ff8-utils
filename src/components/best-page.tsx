@@ -1,7 +1,9 @@
 import { useComputed } from '@preact/signals';
 import { PATHS } from '@/i18n/routes';
 import { statOfSpell } from '@/logic/junctions';
-import { barWidths, hasEffect, isPercentage, RANKING } from '@/logic/spells';
+import { barWidths } from '@/logic/spell-bars';
+import { hasEffect, isPercentage } from '@/logic/spells';
+import { RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import {

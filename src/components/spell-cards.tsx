@@ -1,13 +1,9 @@
 import { fill, slotShortName } from '@/i18n/format';
 import { slotOfSpell } from '@/logic/junctions';
 import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
-import {
-  barWidths,
-  effectNames,
-  hasEffect,
-  isPercentage,
-  RANKING,
-} from '@/logic/spells';
+import { barWidths } from '@/logic/spell-bars';
+import { effectNames, hasEffect, isPercentage } from '@/logic/spells';
+import { RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
 import { isClickOfDrag, startDrag } from '@/state/drag';
 import {

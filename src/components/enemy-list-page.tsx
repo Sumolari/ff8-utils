@@ -5,8 +5,8 @@ import {
   type EnemyColumn,
   type EnemyName,
   isPresent,
-  relativeValue,
 } from '@/logic/enemies';
+import { relativeValue } from '@/logic/enemy-bars';
 import { BaseStat } from '@/models/stat';
 import {
   availableEnemies,

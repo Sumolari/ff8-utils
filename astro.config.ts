@@ -1,5 +1,6 @@
 import preact from '@astrojs/preact';
 import { defineConfig, fontProviders } from 'astro/config';
+import { buildTime } from './integrations/build-time';
 import { duelWasm } from './integrations/duel-wasm';
 import { hashedAssets } from './integrations/hashed-assets';
 import { modulePreload } from './integrations/module-preload';
@@ -13,6 +14,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     duelWasm(),
+    buildTime(),
     preact(),
     startDirective(),
     modulePreload(),

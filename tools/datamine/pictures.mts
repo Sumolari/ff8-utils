@@ -7,8 +7,9 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
+import { versionsOf } from '../../src/logic/image-versions.ts';
 import { MATS } from './card-board.mts';
 import { drawCards, FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import { SYMBOLS_IMAGE } from './card-symbols.mts';
@@ -16,7 +17,6 @@ import { CARD_COLUMNS, CARD_SIZE } from './images.mts';
 import {
   PICTURE_FOLDER,
   PICTURES,
-  THUMBNAIL_HEIGHT,
   ZONE_COLUMNS,
   ZONE_THUMBNAIL,
   zoneThumbnails,
@@ -45,15 +45,15 @@ interface Drawing {
 }
 
 const WORLD = 'world-map';
+const WORLD_SIZE: [number, number] = [2048, 1536];
 
 function scaled(
   path: string,
   source: string,
   [width, height]: number[],
-  scale: number,
+  size: number[],
   quality: number,
 ): Drawing {
-  const size = [Math.round(width * scale), Math.round(height * scale)];
   return {
     path,
     width: size[0],
@@ -71,28 +71,47 @@ const WEAPONS = [
 ];
 const [cellWidth, cellHeight] = ZONE_THUMBNAIL;
 const cells = zoneThumbnails();
+/** The styles show a zone with a width of 48 pixels: these are the versions for each density. */
+const ZONE_SHEETS = [
+  { path: 'zones-1x.webp', scale: 0.5, quality: 0.8 },
+  { path: 'zones-2x.webp', scale: 1, quality: 0.8 },
+  // The pixels of these screens are too small to see the lower quality.
+  { path: 'zones.webp', scale: 1.5, quality: 0.6 },
+];
+const allVersions = (name: string, size: [number, number], quality: number) =>
+  versionsOf(name, size).map(({ path, width, height }) =>
+    scaled(path, name, size, [width, height], quality),
+  );
 const DRAWINGS: Drawing[] = [
-  scaled(`${WORLD}.webp`, WORLD, [2048, 1536], 1, 0.8),
-  scaled(`${WORLD}-small.webp`, WORLD, [2048, 1536], 0.5, 0.8),
-  scaled('weapons.webp', 'weapons', WEAPONS, 1, 0.85),
-  scaled('card-back.webp', 'card-back', [CARD_SIZE, CARD_SIZE], 4, 0.9),
+  ...allVersions(WORLD, WORLD_SIZE, 0.8),
+  scaled('weapons.webp', 'weapons', WEAPONS, WEAPONS, 0.85),
+  scaled(
+    'weapons-1x.webp',
+    'weapons',
+    WEAPONS,
+    WEAPONS.map((side) => side / 2),
+    0.85,
+  ),
+  ...Object.entries({ 'card-back.webp': 4, 'card-back-1x.webp': 2 }).map(
+    ([path, scale]) =>
+      scaled(
+        path,
+        'card-back',
+        [CARD_SIZE, CARD_SIZE],
+        [CARD_SIZE * scale, CARD_SIZE * scale],
+        0.9,
+      ),
+  ),
   // With the quality 1, the image has the exact pixels of the disc.
-  scaled('card-symbols.webp', 'card-symbols', SYMBOLS_IMAGE, 1, 1),
-  ...Object.entries(PICTURES).flatMap(([name, { width, height }]) => [
-    scaled(`${name}.webp`, name, [width, height], 1, 0.75),
-    scaled(
-      `small/${name}.webp`,
-      name,
-      [width, height],
-      Math.min(1, THUMBNAIL_HEIGHT / height),
-      0.7,
-    ),
-  ]),
-  {
-    path: 'zones.webp',
-    width: cellWidth * ZONE_COLUMNS,
-    height: cellHeight * Math.ceil(cells.length / ZONE_COLUMNS),
-    quality: 0.8,
+  scaled('card-symbols.webp', 'card-symbols', SYMBOLS_IMAGE, SYMBOLS_IMAGE, 1),
+  ...Object.entries(PICTURES).flatMap(([name, { width, height }]) =>
+    allVersions(name, [width, height], 0.75),
+  ),
+  ...ZONE_SHEETS.map(({ path, scale, quality }) => ({
+    path,
+    width: cellWidth * ZONE_COLUMNS * scale,
+    height: cellHeight * Math.ceil(cells.length / ZONE_COLUMNS) * scale,
+    quality,
     parts: cells.map(({ source, from }, index) => ({
       source,
       from,
@@ -101,9 +120,9 @@ const DRAWINGS: Drawing[] = [
         Math.floor(index / ZONE_COLUMNS) * cellHeight,
         cellWidth,
         cellHeight,
-      ],
+      ].map((side) => side * scale),
     })),
-  },
+  })),
 ];
 
 const draw = ({ width, height, quality, parts }: Drawing, page: Page) =>
@@ -133,11 +152,14 @@ const draw = ({ width, height, quality, parts }: Drawing, page: Page) =>
 
 const CARDS = 'cards.webp';
 const FRAMES = 'card-frames.webp';
-const save = (path: string, image: string) =>
+const SMALL_FRAMES = 'card-frames-1x.webp';
+const save = (path: string, image: string) => {
+  mkdirSync(dirname(join(OUTPUT, path)), { recursive: true });
   writeFileSync(join(OUTPUT, path), Buffer.from(image.split(',')[1], 'base64'));
+};
 
 async function drawAllCards(page: Page) {
-  const { cards, frames } = await page.evaluate(drawCards, {
+  const { cards, frames, smallFrames } = await page.evaluate(drawCards, {
     source: '/cards.png',
     groups: FRAME_GROUPS,
     count: CARD_COUNT,
@@ -147,11 +169,11 @@ async function drawAllCards(page: Page) {
   });
   save(CARDS, cards);
   save(FRAMES, frames);
+  save(SMALL_FRAMES, smallFrames);
 }
 
 const browser = await chromium.launch();
 try {
-  mkdirSync(join(OUTPUT, 'small'), { recursive: true });
   for (const [path, svg] of Object.entries(MATS))
     writeFileSync(join(OUTPUT, path), svg);
   const waiting = [...DRAWINGS];
@@ -176,11 +198,14 @@ try {
       }
     }),
   );
-  const paths = new Set([CARDS, FRAMES, ...DRAWINGS.map(({ path }) => path)]);
-  for (const folder of ['', 'small/'])
-    for (const file of readdirSync(join(OUTPUT, folder)))
-      if (file.endsWith('.webp') && !paths.has(folder + file))
-        rmSync(join(OUTPUT, folder, file));
+  const paths = new Set([
+    CARDS,
+    FRAMES,
+    SMALL_FRAMES,
+    ...DRAWINGS.map(({ path }) => path),
+  ]);
+  for (const file of readdirSync(OUTPUT, { recursive: true, encoding: 'utf8' }))
+    if (file.endsWith('.webp') && !paths.has(file)) rmSync(join(OUTPUT, file));
 } finally {
   await browser.close();
 }

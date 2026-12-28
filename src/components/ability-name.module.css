@@ -15,7 +15,11 @@
   height: var(--size);
   border: 1px solid #8a8a8a;
   background:
-    url("/models/guardian-forces.webp")
+    image-set(
+      url("/models/guardian-forces-1x.webp") 1x,
+      url("/models/guardian-forces-2x.webp") 2x,
+      url("/models/guardian-forces.webp") 3x
+    )
     calc(mod(var(--index), 12) * -1 * var(--size))
     calc(round(down, var(--index) / 12, 1) * -1 * var(--size)) /
     calc(12 * var(--size)) auto no-repeat border-box #333;

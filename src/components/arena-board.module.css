@@ -305,7 +305,13 @@
       position: absolute;
       inset: 0;
       display: block;
-      background: #000 url("/pictures/card-back.webp") center / 100% 100%;
+      background:
+        #000
+        image-set(
+          url("/pictures/card-back-1x.webp") 1x,
+          url("/pictures/card-back.webp") 2x
+        )
+        center / 100% 100%;
       rotate: var(--axis) 180deg;
     }
   }

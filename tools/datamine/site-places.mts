@@ -63,7 +63,6 @@ const zoneOfScene = ({ fields }: SceneData) =>
 
 export const PICTURE_FOLDER = 'public/pictures';
 /** Two times the largest size in the site. */
-export const THUMBNAIL_HEIGHT = 144;
 export const ZONE_THUMBNAIL = [96, 60];
 export const ZONE_COLUMNS = 16;
 

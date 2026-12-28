@@ -1,8 +1,13 @@
-import { useComputed } from '@preact/signals';
-import type { ComponentChildren, HTMLAttributes } from 'preact';
-import { useId } from 'preact/hooks';
+import { type ReadonlySignal, useComputed } from '@preact/signals';
+import {
+  type ComponentChildren,
+  createContext,
+  type HTMLAttributes,
+} from 'preact';
+import { useContext, useId, useRef } from 'preact/hooks';
 import heights from '@/data/heights.json';
 import type { Position } from '@/logic/draw-points';
+import { imageSources } from '@/logic/image-sources';
 import { useMessages } from './messages-context';
 import styles from './stage.module.css';
 import { isLargest, isSmallest, type PanZoom, ZOOM_STEP } from './use-pan-zoom';
@@ -17,11 +22,23 @@ export const onMap = (position: Position, moved = position) => ({
   '--height': HEIGHTS[position.join()] ?? 0,
 });
 
+/** The width of the image on the screen, with which the browser selects a version. */
+interface ImageWidth {
+  sizes: string | ReadonlySignal<string>;
+  loading?: 'lazy';
+}
+const ImageWidthContext = createContext<ImageWidth>({ sizes: '100vw' });
+
+/** The widest panel. */
+const PANEL_WIDTH = 520;
+
 interface StillProps {
   image: Position;
   center?: Position;
   /** The width and the height of the part of the image that the frame shows. */
   part?: Position;
+  /** The largest width of the frame, for the browsers that cannot measure it. */
+  width?: number;
   class?: string;
   children: ComponentChildren;
 }
@@ -31,6 +48,7 @@ export function Still({
   image,
   center = [image[0] / 2, image[1] / 2],
   part = image,
+  width = PANEL_WIDTH,
   class: className = '',
   children,
 }: StillProps) {
@@ -52,13 +70,22 @@ export function Still({
         aspectRatio: `${part[0]} / ${part[1]}`,
       }}
     >
-      {children}
+      <ImageWidthContext.Provider
+        value={{
+          sizes: `auto, calc(min(100vw, ${width}px) * ${image[0] / part[0]})`,
+          loading: 'lazy',
+        }}
+      >
+        {children}
+      </ImageWidthContext.Provider>
     </div>
   );
 }
 
 interface StageProps {
   image: Position;
+  /** The width of the image in the first view, as the attribute `sizes`. Without it, the image has its best version. */
+  firstSizes?: string;
   panZoom: PanZoom;
   label: string;
   class?: string;
@@ -74,8 +101,21 @@ interface StageProps {
 }
 
 /** A picture that the user can move and enlarge. */
+/** The first view can use a smaller version of the image. The best one loads when the user goes nearer. */
+const useSizes = ({ view }: PanZoom, best: string, first = best) => {
+  const firstScale = useRef<number | undefined>(undefined);
+  const isNear = useRef(false);
+  return useComputed(() => {
+    const scale = view.value?.scale;
+    firstScale.current ??= scale;
+    isNear.current ||= (scale ?? 0) > (firstScale.current ?? 0);
+    return isNear.current ? best : first;
+  });
+};
+
 export function Stage({
   image,
+  firstSizes,
   panZoom,
   label,
   class: className = '',
@@ -86,6 +126,7 @@ export function Stage({
 }: StageProps) {
   const { zoneTexts, ui } = useMessages();
   const id = useId();
+  const sizes = useSizes(panZoom, `${image[0]}px`, firstSizes);
   const isAtStart = useComputed(() => isSmallest(panZoom)).value;
   const isAtEnd = useComputed(() => isLargest(panZoom)).value;
   return (
@@ -107,7 +148,9 @@ export function Stage({
           '--unit': `var(--first-unit, min(100cqw / ${image[0]}, 100cqh / ${image[1]}))`,
         }}
       >
-        {children}
+        <ImageWidthContext.Provider value={{ sizes }}>
+          {children}
+        </ImageWidthContext.Provider>
       </div>
       <p id={id} class="visually-hidden">
         {zoneTexts.stageHint}
@@ -150,16 +193,21 @@ export function Stage({
 }
 
 interface ImageProps {
-  source: string;
+  /** The name in public/pictures. */
+  name: string;
   size: Position;
   /** Without it, the picture is only decoration. */
   label?: string;
 }
 
-export function StageImage({ source, size, label = '' }: ImageProps) {
+export function StageImage({ name, size, label = '' }: ImageProps) {
+  const { sizes, loading } = useContext(ImageWidthContext);
   return (
     <img
-      src={source}
+      // The browser reads these two before it starts to load the image.
+      loading={loading}
+      sizes={sizes}
+      {...imageSources(name, size)}
       width={size[0]}
       height={size[1]}
       alt={label}

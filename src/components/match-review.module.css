@@ -60,7 +60,12 @@
 }
 
 .back {
-  background: url("/pictures/card-back.webp") center / 100% 100%;
+  background:
+    image-set(
+      url("/pictures/card-back-1x.webp") 1x,
+      url("/pictures/card-back.webp") 2x
+    )
+    center / 100% 100%;
 }
 
 .mark {

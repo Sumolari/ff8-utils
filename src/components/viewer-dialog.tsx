@@ -1,4 +1,3 @@
-import { assetUrl } from '@/logic/asset-url';
 import type { Position } from '@/logic/draw-points';
 import { type Limits, type View, viewOf } from '@/logic/view';
 import { boundsOf, MAP_SIZE, squaresOf } from '@/logic/world-map';
@@ -9,16 +8,11 @@ import { MapStage, useMapPanZoom } from './map-stage';
 import { PointMarks } from './marks';
 import { MiniMap } from './mini-map';
 import { usePlaceNames } from './place-name';
-import {
-  pointsAt,
-  SceneContent,
-  SceneStrip,
-  smallPictureOf,
-} from './place-picture';
+import { pointsAt, SceneContent, SceneStrip } from './place-picture';
 import { Stage } from './stage';
 import { usePanZoom } from './use-pan-zoom';
 import styles from './viewer-dialog.module.css';
-import { CellArea, ZoneNames } from './world-map';
+import { CellArea, MAP_IMAGE, ZoneNames } from './world-map';
 
 type PictureViewer = Extract<Viewer, { type: 'picture' }>;
 type MapViewer = Extract<Viewer, { type: 'map' }>;
@@ -94,13 +88,7 @@ function LargePicture({
       onClose={close}
       label={nameOf(zone)}
       class={styles.picture}
-      controls={
-        <MiniMap
-          source={smallPictureOf(scene)}
-          image={size}
-          panZoom={panZoom}
-        />
-      }
+      controls={<MiniMap name={scene} image={size} panZoom={panZoom} />}
     >
       <SceneContent
         scene={scene}
@@ -145,7 +133,7 @@ function LargeMap({ title, points, zone }: MapViewer) {
       class={styles.map}
       controls={
         <MiniMap
-          source={assetUrl('/pictures/world-map-small.webp')}
+          name={MAP_IMAGE}
           image={MAP_SIZE}
           panZoom={panZoom}
           points={points}

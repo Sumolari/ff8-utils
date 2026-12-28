@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'preact/hooks';
 import { fill } from '@/i18n/format';
-import { assetUrl } from '@/logic/asset-url';
 import { type DrawPoint, drawPoint, type Position } from '@/logic/draw-points';
+import { imageSources } from '@/logic/image-sources';
 import { MAP_SIZE } from '@/logic/world-map';
 import {
   type Exit,
@@ -26,10 +26,6 @@ import { PlaceLabel, usePlaceNames } from './place-name';
 import styles from './place-picture.module.css';
 import { StageImage, Still } from './stage';
 import { WorldImage } from './world-map';
-
-export const pictureOf = (scene: string) => assetUrl(`/pictures/${scene}.webp`);
-export const smallPictureOf = (scene: string) =>
-  assetUrl(`/pictures/small/${scene}.webp`);
 
 /** The points of a picture, together if they are at the same place. */
 export const pointsAt = (scene: string, ids: number[]) =>
@@ -74,7 +70,7 @@ export function SceneContent({
   return (
     <>
       <StageImage
-        source={pictureOf(scene)}
+        name={scene}
         size={size}
         label={fill(zoneTexts.picture, { place: nameOf(zone) })}
       />
@@ -252,11 +248,25 @@ export function SceneStrip({ scene, zone, onSelect }: StripProps) {
   );
 }
 
-const SceneImage = ({ scene }: { scene: string }) => (
-  <span class={styles.cell}>
-    <img src={smallPictureOf(scene)} alt="" loading="lazy" decoding="async" />
-  </span>
-);
+/** The largest cell of the strip. */
+const CELL: Position = [112, 72];
+
+function SceneImage({ scene }: { scene: string }) {
+  const { size } = SCENES[scene];
+  // The picture fills the height of the cell, so a wide picture is wider than it.
+  const width = Math.floor((CELL[1] * size[0]) / size[1]);
+  return (
+    <span class={styles.cell}>
+      <img
+        loading="lazy"
+        decoding="async"
+        sizes={`${width}px`}
+        {...imageSources(scene, size)}
+        alt=""
+      />
+    </span>
+  );
+}
 
 interface ExitCellProps {
   exit: Exit;
@@ -321,8 +331,8 @@ function MapCell({ zone }: { zone: number }) {
   return (
     <a href={mapPathOf(language, zone)}>
       <span class={styles.cell}>
-        <Still image={MAP_SIZE} center={center} part={MAP_PART}>
-          <WorldImage isSmall />
+        <Still image={MAP_SIZE} center={center} part={MAP_PART} width={CELL[0]}>
+          <WorldImage />
         </Still>
       </span>
       <small>{messages.zoneTexts.mapCell}</small>

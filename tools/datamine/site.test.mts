@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
+import { versionsOf } from '../../src/logic/image-versions.ts';
 import { MATS } from './card-board.mts';
 import { FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import {
@@ -20,7 +21,6 @@ import { GIVER_MODELS } from './site-items.mts';
 import {
   PICTURE_FOLDER,
   PICTURES,
-  THUMBNAIL_HEIGHT,
   ZONE_COLUMNS,
   ZONE_THUMBNAIL,
   zoneThumbnails,
@@ -62,32 +62,40 @@ const sizeOf = (path: string) => {
 
 it('the images of the thumbnails have a cell for each model', () => {
   const enemies = FILES['src/data/enemies.json'];
-  const [columns, cell] = [12, 80];
-  const sizeFor = (count: number) => [
-    columns * cell,
-    Math.ceil(count / columns) * cell,
-  ];
-  expect(sizeOf('public/models/thumbnails.webp')).toEqual(
-    sizeFor(Object.keys(enemies).length),
-  );
-  expect(sizeOf('public/models/characters.webp')).toEqual(
-    sizeFor(GIVER_MODELS.length),
-  );
-  expect(sizeOf('public/models/players.webp')).toEqual(
-    sizeFor(PLAYER_MODELS.length),
-  );
-  expect(sizeOf('public/models/guardian-forces.webp')).toEqual(
-    sizeFor(GF_IDS.length),
-  );
+  const columns = 12;
+  const counts = {
+    thumbnails: Object.keys(enemies).length,
+    characters: GIVER_MODELS.length,
+    players: PLAYER_MODELS.length,
+    'guardian-forces': GF_IDS.length,
+  };
+  for (const [name, count] of Object.entries(counts))
+    for (const [suffix, cell] of [
+      ['-1x', 40],
+      ['-2x', 80],
+      ['', 120],
+    ] as const)
+      expect(sizeOf(`public/models/${name}${suffix}.webp`)).toEqual([
+        columns * cell,
+        Math.ceil(count / columns) * cell,
+      ]);
 });
 
 it('the images of the cards and of the weapons have all their cells', () => {
   expect(sizeOf(`${PICTURE_FOLDER}/cards.webp`)).toEqual([11 * 64, 10 * 64]);
-  expect(sizeOf(`${PICTURE_FOLDER}/card-frames.webp`)).toEqual([
-    FRAME_GROUPS.length * FRAME_SIZE,
-    FRAME_SIZE,
-  ]);
-  expect(sizeOf(`${PICTURE_FOLDER}/weapons.webp`)).toEqual([7 * 96, 4 * 96]);
+  for (const [suffix, scale] of [
+    ['-1x', 0.5],
+    ['', 1],
+  ] as const) {
+    expect(sizeOf(`${PICTURE_FOLDER}/card-frames${suffix}.webp`)).toEqual([
+      FRAME_GROUPS.length * FRAME_SIZE * scale,
+      FRAME_SIZE * scale,
+    ]);
+    expect(sizeOf(`${PICTURE_FOLDER}/weapons${suffix}.webp`)).toEqual([
+      7 * 96 * scale,
+      4 * 96 * scale,
+    ]);
+  }
 });
 
 it('the mats of the match simulator are up to date', () => {
@@ -96,36 +104,46 @@ it('the mats of the match simulator are up to date', () => {
     expect(readFileSync(`${root}/${path}`, 'utf8')).toBe(svg);
 });
 
-it('there is a picture and a small one for each scene of the zones', () => {
+it('there are all the versions of the map and of each scene of the zones', () => {
   const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
-  const names = Object.keys(PICTURES).map((name) => `${name}.webp`);
+  const versions = [
+    ...Object.entries(PICTURES).map(
+      ([name, { width, height }]) => [name, [width, height]] as const,
+    ),
+    ['world-map', [2048, 1536]] as const,
+  ].flatMap(([name, size]) => versionsOf(name, size));
   const others = [
+    'card-back-1x.webp',
     'card-back.webp',
     ...Object.keys(MATS),
+    'card-frames-1x.webp',
     'card-frames.webp',
     'card-symbols.webp',
     'cards.webp',
+    'weapons-1x.webp',
     'weapons.webp',
-    'small',
-    'world-map.webp',
-    'world-map-small.webp',
+    'zones-1x.webp',
+    'zones-2x.webp',
     'zones.webp',
   ];
-  expect(readdirSync(root).sort()).toEqual([...names, ...others].sort());
-  expect(readdirSync(`${root}/small`).sort()).toEqual(names.toSorted());
-  for (const [name, { width, height }] of Object.entries(PICTURES)) {
-    expect(sizeOf(`${PICTURE_FOLDER}/${name}.webp`)).toEqual([width, height]);
-    expect(sizeOf(`${PICTURE_FOLDER}/small/${name}.webp`)[1]).toBe(
-      Math.min(height, THUMBNAIL_HEIGHT),
-    );
-  }
+  const files = readdirSync(root, { recursive: true, encoding: 'utf8' });
+  expect(files.filter((file) => file.includes('.')).sort()).toEqual(
+    [...versions.map(({ path }) => path), ...others].sort(),
+  );
+  for (const { path, width, height } of versions)
+    expect(sizeOf(`${PICTURE_FOLDER}/${path}`), path).toEqual([width, height]);
 });
 
 it('the image of the zones has a cell for each zone', () => {
   const [width, height] = ZONE_THUMBNAIL;
   const rows = Math.ceil(zoneThumbnails().length / ZONE_COLUMNS);
-  expect(sizeOf(`${PICTURE_FOLDER}/zones.webp`)).toEqual([
-    width * ZONE_COLUMNS,
-    height * rows,
-  ]);
+  for (const [suffix, scale] of [
+    ['-1x', 0.5],
+    ['-2x', 1],
+    ['', 1.5],
+  ] as const)
+    expect(sizeOf(`${PICTURE_FOLDER}/zones${suffix}.webp`)).toEqual([
+      width * ZONE_COLUMNS * scale,
+      height * rows * scale,
+    ]);
 });

@@ -5,7 +5,12 @@
   width: var(--width);
   aspect-ratio: 8 / 5;
   background:
-    url("/pictures/zones.webp") calc(var(--column) * -1 * var(--width))
+    image-set(
+      url("/pictures/zones-1x.webp") 1x,
+      url("/pictures/zones-2x.webp") 2x,
+      url("/pictures/zones.webp") 3x
+    )
+    calc(var(--column) * -1 * var(--width))
     calc(var(--row) * -0.625 * var(--width)) /
     calc(var(--columns) * var(--width)) auto no-repeat #0c0c0c;
   box-shadow: 0 0 0 1px #6e6e6e;

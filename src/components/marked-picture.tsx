@@ -4,7 +4,7 @@ import { SCENES } from '@/logic/zones';
 import styles from './marked-picture.module.css';
 import { useMessages } from './messages-context';
 import { usePlaceNames } from './place-name';
-import { pictureOf, SMALLEST_RATIO } from './place-picture';
+import { SMALLEST_RATIO } from './place-picture';
 import { at, StageImage, Still } from './stage';
 
 interface Props {
@@ -24,7 +24,7 @@ export function MarkedPicture({ scene, zone, mark, name }: Props) {
     <div class={styles.frame}>
       <Still image={size} part={[width, size[1]]}>
         <StageImage
-          source={pictureOf(scene)}
+          name={scene}
           size={size}
           label={fill(zoneTexts.picture, { place: nameOf(zone) })}
         />

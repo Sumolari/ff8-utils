@@ -5,6 +5,10 @@
   width: var(--size);
   height: var(--size);
   background:
-    url("/pictures/weapons.webp") calc(var(--column) * -1 * var(--size))
-    calc(var(--row) * -1 * var(--size)) / calc(7 * var(--size)) auto no-repeat;
+    image-set(
+      url("/pictures/weapons-1x.webp") 1x,
+      url("/pictures/weapons.webp") 2x
+    )
+    calc(var(--column) * -1 * var(--size)) calc(var(--row) * -1 * var(--size)) /
+    calc(7 * var(--size)) auto no-repeat;
 }

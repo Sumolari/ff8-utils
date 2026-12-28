@@ -1,5 +1,11 @@
 /* The pictures have an extra pixel at each edge, so the visible part of a card has 62 of its 64 pixels. */
+/* The disc has only 64 pixels for a card, so there are no other versions of the pictures. */
 .face {
+  --frames: image-set(
+    url("/pictures/card-frames-1x.webp") 1x,
+    url("/pictures/card-frames.webp") 2x
+  );
+
   position: relative;
   display: block;
   width: 100%;
@@ -20,9 +26,7 @@
 .face::after {
   position: absolute;
   inset: 0;
-  background:
-    url("/pictures/card-frames.webp") calc(var(--frame) / 3 * 100%) 0 / 400%
-    100%;
+  background: var(--frames) calc(var(--frame) / 3 * 100%) 0 / 400% 100%;
   content: "";
 }
 
@@ -84,4 +88,14 @@
 .element [data-effect] {
   position: relative;
   background: none;
+}
+
+/* The cards of a phone are small: the first version is sufficient for two pixels in each one. */
+@media (width < 700px) {
+  .face {
+    --frames: image-set(
+      url("/pictures/card-frames-1x.webp") 2x,
+      url("/pictures/card-frames.webp") 3x
+    );
+  }
 }

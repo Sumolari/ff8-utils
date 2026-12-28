@@ -1,13 +1,15 @@
 import { useComputed } from '@preact/signals';
 import { useRef } from 'preact/hooks';
 import type { Position } from '@/logic/draw-points';
+import { imageSources } from '@/logic/image-sources';
 import { fitScale, pointAt } from '@/logic/view';
 import { squaresOf } from '@/logic/world-map';
 import styles from './mini-map.module.css';
 import type { PanZoom } from './use-pan-zoom';
 
 interface Props {
-  source: string;
+  /** The name in public/pictures. */
+  name: string;
   image: Position;
   panZoom: PanZoom;
   /** Points of the map of the world. */
@@ -15,7 +17,7 @@ interface Props {
 }
 
 /** All the image, with the part that the large one shows. The keys move the large one. */
-export function MiniMap({ source, image, panZoom, points = [] }: Props) {
+export function MiniMap({ name, image, panZoom, points = [] }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const part = useComputed(() => {
     const { value: view } = panZoom.view;
@@ -66,7 +68,13 @@ export function MiniMap({ source, image, panZoom, points = [] }: Props) {
         if (event.currentTarget.hasPointerCapture(event.pointerId)) move(event);
       }}
     >
-      <img src={source} alt="" draggable={false} />
+      <img
+        // The widths of the box in the styles.
+        sizes="(width < 700px) 123px, 205px"
+        {...imageSources(name, image)}
+        alt=""
+        draggable={false}
+      />
       {squaresOf(points).map(({ position: [x, y] }) => (
         <i
           key={`${x} ${y}`}

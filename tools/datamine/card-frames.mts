@@ -429,8 +429,12 @@ export async function drawCards({
     cards.putImageData(picture, x, y);
   }
 
+  const small = contextOf(frames.canvas.width / 2, size / 2);
+  small.imageSmoothingQuality = 'high';
+  small.drawImage(frames.canvas, 0, 0, small.canvas.width, size / 2);
   return {
     cards: cards.canvas.toDataURL('image/webp', 0.9),
     frames: frames.canvas.toDataURL('image/webp', 0.92),
+    smallFrames: small.canvas.toDataURL('image/webp', 0.92),
   };
 }

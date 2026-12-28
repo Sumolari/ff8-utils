@@ -3,7 +3,11 @@
   width: var(--size);
   height: var(--size);
   background:
-    url("/models/thumbnails.webp") calc(var(--column) * -1 * var(--size))
-    calc(var(--row) * -1 * var(--size)) / calc(var(--columns) * var(--size))
-    auto no-repeat;
+    image-set(
+      url("/models/thumbnails-1x.webp") 1x,
+      url("/models/thumbnails-2x.webp") 2x,
+      url("/models/thumbnails.webp") 3x
+    )
+    calc(var(--column) * -1 * var(--size)) calc(var(--row) * -1 * var(--size)) /
+    calc(var(--columns) * var(--size)) auto no-repeat;
 }

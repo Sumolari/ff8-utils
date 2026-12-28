@@ -15,7 +15,7 @@ import detailStyles from './detail-panel.module.css';
 import { useFormats, useMessages } from './messages-context';
 import { PlaceLink } from './place-name';
 import styles from './place-panel.module.css';
-import { EnlargeButton, smallPictureOf } from './place-picture';
+import { EnlargeButton } from './place-picture';
 import { SourceTitle } from './source-title';
 import { at, StageImage, Still } from './stage';
 import { SmallMap, WorldImage } from './world-map';
@@ -113,6 +113,8 @@ function Groups({ groups, isDim }: GroupsProps) {
 }
 
 const RATIO = 56 / 44;
+/** As in the styles. */
+const THUMBNAIL_WIDTH = 56;
 const PICTURE_HEIGHT = 230;
 const MAP_HEIGHT = 150;
 const MARGIN = 40;
@@ -159,12 +161,8 @@ function PointThumbnail({ points }: { points: PointGroup['points'] }) {
   );
   return (
     <div aria-hidden="true" class={styles.thumbnail}>
-      <Still image={image} {...around}>
-        {scene ? (
-          <StageImage source={smallPictureOf(scene)} size={image} />
-        ) : (
-          <WorldImage isSmall />
-        )}
+      <Still image={image} {...around} width={THUMBNAIL_WIDTH}>
+        {scene ? <StageImage name={scene} size={image} /> : <WorldImage />}
         {marks.map((mark) => (
           <i key={String(mark)} class={styles.dot} style={at(mark)} />
         ))}

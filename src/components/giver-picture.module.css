@@ -1,6 +1,10 @@
 .head {
   --size: 40px;
-  --sheet: url("/models/characters.webp");
+  --sheet: image-set(
+    url("/models/characters-1x.webp") 1x,
+    url("/models/characters-2x.webp") 2x,
+    url("/models/characters.webp") 3x
+  );
 
   flex: none;
   width: var(--size);
@@ -13,7 +17,11 @@
 }
 
 .head[data-sheet="players"] {
-  --sheet: url("/models/players.webp");
+  --sheet: image-set(
+    url("/models/players-1x.webp") 1x,
+    url("/models/players-2x.webp") 2x,
+    url("/models/players.webp") 3x
+  );
 }
 
 .button {

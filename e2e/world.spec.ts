@@ -537,6 +537,19 @@ for (const zooms of [0, 6])
     ).toBeVisible();
   });
 
+test('the map loads its best version when the user goes nearer', async ({
+  page,
+}) => {
+  onlyOn('computer');
+  await open(page, map);
+  const image = page.getByRole('img', { name: 'Map of the world' });
+  const version = () =>
+    image.evaluate((element: HTMLImageElement) => element.currentSrc);
+  await expect.poll(version).toMatch(/pictures\/\d+\/world-map/);
+  await button(page, 'Zoom in').click();
+  await expect.poll(version).toMatch(/pictures\/world-map/);
+});
+
 test('the image fills the small map', async ({ page }) => {
   await open(page, map);
   await button(page, 'Zoom in').click();

@@ -12,12 +12,18 @@ import { GIVER_MODELS } from './site-items.mts';
 const ROOT = join(import.meta.dirname, '../..');
 const OUTPUT = join(ROOT, 'public/models');
 const COLUMNS = 12;
-/** Two times the largest size in the site, for the screens with a high density. */
-const CELL = 80;
+/**
+ * The largest size in the site, for each density of the screen. The pixels of a screen with the
+ * density 3 are too small to see the lower quality.
+ */
+const VERSIONS = [
+  { suffix: '-1x', cell: 40, quality: 0.85 },
+  { suffix: '-2x', cell: 80, quality: 0.85 },
+  { suffix: '', cell: 120, quality: 0.65 },
+];
 const DRAWN = 320;
 /** The head is only a small part of a model. */
 const DRAWN_WITH_HEAD = 960;
-const QUALITY = 0.85;
 /** The small pictures need more light than the 3D models. */
 const BRIGHTNESS = 1.4;
 
@@ -63,14 +69,17 @@ interface Thumbnail {
 
 const drawSheet = (page: Page, thumbnails: (Thumbnail | null)[]) =>
   page.evaluate(
-    async ({ thumbnails, columns, cell, quality, brightness }) => {
+    async ({ thumbnails, columns, versions, brightness }) => {
       const canvas = document.querySelector('canvas') as HTMLCanvasElement;
-      const sheet = document.createElement('canvas');
-      sheet.width = columns * cell;
-      sheet.height = Math.ceil(thumbnails.length / columns) * cell;
-      const context = sheet.getContext('2d') as CanvasRenderingContext2D;
-      context.imageSmoothingQuality = 'high';
-      context.filter = `brightness(${brightness})`;
+      const sheets = versions.map(({ cell, quality }) => {
+        const sheet = document.createElement('canvas');
+        sheet.width = columns * cell;
+        sheet.height = Math.ceil(thumbnails.length / columns) * cell;
+        const context = sheet.getContext('2d') as CanvasRenderingContext2D;
+        context.imageSmoothingQuality = 'high';
+        context.filter = `brightness(${brightness})`;
+        return { sheet, context, cell, quality };
+      });
       const copy = document.createElement('canvas');
       const { createModelViewer } = await import('/viewer.js' as string);
       const viewer = createModelViewer(canvas, false);
@@ -110,33 +119,33 @@ const drawSheet = (page: Page, thumbnails: (Thumbnail | null)[]) =>
         // The viewer draws first in this frame, and the browser clears its canvas after the frame.
         await new Promise<void>((resolve) => {
           requestAnimationFrame(() => {
-            const left = (index % columns) * cell;
-            const top = Math.floor(index / columns) * cell;
             const [x, y, width, height] = thumbnail.head
               ? headOf(thumbnail.head)
               : [0, 0, canvas.width, canvas.height];
-            context.drawImage(
-              canvas,
-              x,
-              y,
-              width,
-              height,
-              left,
-              top,
-              cell,
-              cell,
-            );
+            for (const { context, cell } of sheets)
+              context.drawImage(
+                canvas,
+                x,
+                y,
+                width,
+                height,
+                (index % columns) * cell,
+                Math.floor(index / columns) * cell,
+                cell,
+                cell,
+              );
             resolve();
           });
         });
       }
-      return sheet.toDataURL('image/webp', quality);
+      return sheets.map(({ sheet, quality }) =>
+        sheet.toDataURL('image/webp', quality),
+      );
     },
     {
       thumbnails,
       columns: COLUMNS,
-      cell: CELL,
-      quality: QUALITY,
+      versions: VERSIONS,
       brightness: BRIGHTNESS,
     },
   );
@@ -152,8 +161,12 @@ async function writeSheet(
     route.fulfill(answer(new URL(route.request().url()).pathname, size)),
   );
   await page.goto('http://thumbnails.localhost/');
-  const image = await drawSheet(page, thumbnails);
-  writeFileSync(join(OUTPUT, name), Buffer.from(image.split(',')[1], 'base64'));
+  const images = await drawSheet(page, thumbnails);
+  for (const [index, { suffix }] of VERSIONS.entries())
+    writeFileSync(
+      join(OUTPUT, `${name}${suffix}.webp`),
+      Buffer.from(images[index].split(',')[1], 'base64'),
+    );
   await page.close();
 }
 
@@ -167,7 +180,7 @@ const browser = await chromium.launch();
 try {
   await writeSheet(
     browser,
-    'thumbnails.webp',
+    'thumbnails',
     DRAWN,
     Object.entries(ENEMIES).map(([name, { hasModel }]) =>
       hasModel ? { url: `/models/enemies/${name}.glb` } : null,
@@ -175,15 +188,15 @@ try {
   );
   await writeSheet(
     browser,
-    'guardian-forces.webp',
+    'guardian-forces',
     DRAWN,
     siteGfs.guardianForces.map(({ models }) => ({
       url: `/models/${models[0]}.glb`,
     })),
   );
   for (const [name, models] of [
-    ['characters.webp', GIVER_MODELS],
-    ['players.webp', PLAYER_MODELS],
+    ['characters', GIVER_MODELS],
+    ['players', PLAYER_MODELS],
   ] as const)
     await writeSheet(browser, name, DRAWN_WITH_HEAD, headsOf(models));
 } finally {

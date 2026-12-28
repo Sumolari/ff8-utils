@@ -1,6 +1,5 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
-import { assetUrl } from '@/logic/asset-url';
 import type { Position } from '@/logic/draw-points';
 import { boundsOf, MAP_SIZE, pathsOf, squaresOf } from '@/logic/world-map';
 import { ZONES, zoneOf } from '@/logic/zones';
@@ -11,14 +10,11 @@ import { usePlaceNames } from './place-name';
 import { onMap, StageImage, Still } from './stage';
 import styles from './world-map.module.css';
 
-export function WorldImage({ isSmall }: { isSmall?: boolean }) {
+export const MAP_IMAGE = 'world-map';
+export function WorldImage() {
   const { zoneTexts } = useMessages();
   return (
-    <StageImage
-      source={assetUrl(`/pictures/world-map${isSmall ? '-small' : ''}.webp`)}
-      size={MAP_SIZE}
-      label={zoneTexts.worldMap}
-    />
+    <StageImage name={MAP_IMAGE} size={MAP_SIZE} label={zoneTexts.worldMap} />
   );
 }
 
@@ -136,7 +132,7 @@ export function SmallMap({ points, selected, zone, hasLinks }: SmallMapProps) {
   return (
     <div data-far={isClose ? undefined : ''}>
       <Still image={MAP_SIZE} center={center} part={part} class={styles.small}>
-        <WorldImage isSmall={!isClose} />
+        <WorldImage />
         {cells && (
           <MapDrawing>
             <g data-selected="">

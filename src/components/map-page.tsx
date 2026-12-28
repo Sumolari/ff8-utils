@@ -8,7 +8,6 @@ import {
 import { useLayoutEffect, useMemo, useRef } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { useEventName, useHiddenName } from '@/i18n/story-name';
-import { assetUrl } from '@/logic/asset-url';
 import { DRAW_POINTS, type Position, stateOfPoint } from '@/logic/draw-points';
 import type { EnemyName } from '@/logic/enemies';
 import { stateAt } from '@/logic/story';
@@ -60,7 +59,7 @@ import { onMap } from './stage';
 import pageStyles from './table-page.module.css';
 import type { PanZoom } from './use-pan-zoom';
 import { Window } from './window';
-import { CellArea, cellsWithName, ZoneNames } from './world-map';
+import { CellArea, cellsWithName, MAP_IMAGE, ZoneNames } from './world-map';
 import { ZoneDetails } from './zone-panel';
 
 export function MapPage() {
@@ -107,6 +106,8 @@ const NEAR_SCALE = 1.15;
 const PHONE_WIDTH = 700;
 const PHONE_VIEW: View = { x: 760, y: 600, scale: 0.9 };
 const EDGE = 40;
+/** The width of the image in these first views. */
+const FIRST_SIZES = `(width < ${PHONE_WIDTH}px) ${MAP_SIZE[0] * PHONE_VIEW.scale}px, min(100vw, ${(100 * MAP_SIZE[0]) / MAP_SIZE[1]}vh)`;
 
 const firstView = ({ frame }: Limits): View =>
   frame[0] < PHONE_WIDTH
@@ -194,6 +195,7 @@ function WorldMap() {
   return (
     <MapStage
       panZoom={panZoom}
+      firstSizes={FIRST_SIZES}
       label={zoneTexts.worldMap}
       class={styles.map}
       events={{
@@ -221,11 +223,7 @@ function WorldMap() {
       controls={
         <>
           <Layers />
-          <MiniMap
-            source={assetUrl('/pictures/world-map-small.webp')}
-            image={MAP_SIZE}
-            panZoom={panZoom}
-          />
+          <MiniMap name={MAP_IMAGE} image={MAP_SIZE} panZoom={panZoom} />
           {layers.has('enemies') && (
             <RegionCard
               pointed={pointedRegion}

@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { App } from '@/components/app';
+import { Island } from '@/components/island';
 import { pageTitle } from '@/i18n/format';
 import { MESSAGES } from '@/i18n/messages';
 import { LANGUAGES, PAGES, PATHS } from '@/i18n/routes';
@@ -20,5 +20,5 @@ const messages = MESSAGES[lang];
 ---
 
 <Base language={lang} title={pageTitle(messages, page)} description={messages.site.description}>
-  <App client:load language={lang} page={page} messages={messages} />
+  <Island client:start language={lang} page={page} messages={JSON.stringify(messages)} />
 </Base>

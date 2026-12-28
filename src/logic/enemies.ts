@@ -3,7 +3,7 @@ import type { Element } from '@/models/element';
 import type { SpellName } from '@/models/spell';
 import { BaseStat } from '@/models/stat';
 import type { Status } from '@/models/status';
-import { ANY_AVERAGE, possibleLevels } from './levels';
+import { allLevelsOf, possibleLevels } from './levels';
 import { ALL_POINTS, nextPoint } from './story';
 
 export type EnemyName = keyof typeof data;
@@ -147,9 +147,8 @@ export const levelsOf = (
 ): number[] => {
   const { appearances } = ENEMIES[enemy];
   const known = appearances.filter(([from]) => from <= story);
-  const averages = average === null ? ANY_AVERAGE : [average];
   const levels = (known.length ? known : appearances).flatMap(([, code]) =>
-    averages.flatMap((value) => possibleLevels(code, value)),
+    average === null ? allLevelsOf(code) : possibleLevels(code, average),
   );
   return [...new Set(levels)].sort((a, b) => a - b);
 };
@@ -164,20 +163,23 @@ export const columnValue = (
     ? level
     : statAt(column, ENEMIES[enemy].stats[column], level);
 
-const HIGHEST = Object.fromEntries(
-  ENEMY_COLUMNS.map((column) => [
-    column,
-    Math.max(
+const HIGHEST = new Map<EnemyColumn, number>();
+const highestOf = (column: EnemyColumn) => {
+  let highest = HIGHEST.get(column);
+  if (highest === undefined) {
+    highest = Math.max(
       ...ALL_ENEMIES.map((enemy) =>
         columnValue(enemy, column, levelsOf(enemy, WHOLE_GAME).at(-1) ?? 1),
       ),
-    ),
-  ]),
-) as Record<EnemyColumn, number>;
+    );
+    HIGHEST.set(column, highest);
+  }
+  return highest;
+};
 
 /** The value from 0 to 1, in relation to the highest one of all the enemies. */
 export const relativeValue = (column: EnemyColumn, value: number) =>
-  value / HIGHEST[column];
+  value / highestOf(column);
 
 export interface LevelRange<T> {
   from: number;

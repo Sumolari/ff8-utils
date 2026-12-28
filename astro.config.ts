@@ -4,13 +4,20 @@ import { duelWasm } from './integrations/duel-wasm';
 import { hashedAssets } from './integrations/hashed-assets';
 import { modulePreload } from './integrations/module-preload';
 import { shortClassName } from './integrations/short-class-names';
+import { startDirective } from './integrations/start-directive';
 import { REDIRECTS } from './src/i18n/routes';
 
 export default defineConfig({
   output: 'static',
   // The file of a page is en/spells/list.html, and its path is /en/spells/list.
   build: { format: 'file' },
-  integrations: [duelWasm(), preact(), modulePreload(), hashedAssets()],
+  integrations: [
+    duelWasm(),
+    preact(),
+    startDirective(),
+    modulePreload(),
+    hashedAssets(),
+  ],
   prefetch: { defaultStrategy: 'hover' },
   vite: {
     assetsInclude: ['**/*.wasm'],

@@ -93,6 +93,8 @@ export const DEFAULT_HIDDEN: readonly SpellName[] = ['apocalypse'];
 
 // The static pages contain these first values: a change here changes the pages too.
 export const layout = signal<Layout>('computer');
+/** The page does not know its layout yet, so it contains the parts of all of them, and the styles select one. */
+export const isStatic = signal(true);
 export const junctions = signal<Junctions>({});
 export const hiddenSpells = signal<ReadonlySet<SpellName>>(
   new Set(DEFAULT_HIDDEN),

@@ -44,14 +44,20 @@ const createFormats = (language: Language) => {
 };
 
 export type Formats = ReturnType<typeof createFormats>;
-export const FORMATS: Record<Language, Formats> = {
-  en: createFormats('en'),
-  es: createFormats('es'),
-  fr: createFormats('fr'),
-  de: createFormats('de'),
-  it: createFormats('it'),
-  ja: createFormats('ja'),
+/** The browser needs some time to create these objects, so each language waits for its first use. */
+const oncePerLanguage = <T>(create: (language: Language) => T) => {
+  const created = new Map<Language, T>();
+  return (language: Language) => {
+    const found = created.get(language) ?? create(language);
+    created.set(language, found);
+    return found;
+  };
 };
+export const formatsOf = oncePerLanguage(createFormats);
+/** The order of the names in a language. */
+export const collatorOf = oncePerLanguage(
+  (language) => new Intl.Collator(language),
+);
 
 /** The levels without a word, for example "20–29" or "30+". */
 export const shortRangeText = (from: number, to: number) => {

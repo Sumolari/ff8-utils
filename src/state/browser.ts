@@ -29,6 +29,7 @@ import {
   held,
   hiddenSpells,
   isSecretKey,
+  isStatic,
   itemDetail,
   itemFilter,
   junctions,
@@ -176,6 +177,7 @@ const watchLayout = () => {
         ? 'computer'
         : 'tablet';
     layout.value = next;
+    isStatic.value = false;
   };
   update();
   computer.addEventListener('change', update);

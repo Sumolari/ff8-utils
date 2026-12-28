@@ -1,5 +1,5 @@
 import { useId } from 'preact/hooks';
-import { fill } from '@/i18n/format';
+import { collatorOf, fill } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
 import { playersOfZone } from '@/logic/card-players';
 import {
@@ -69,7 +69,7 @@ export function ZoneDetails({ id, isOnMap }: Props) {
   const isHidden = isZoneHidden(id);
   const isLocked = isOnMap || zoneDetail.locked.value === id;
   const items = zone.items.toSorted((a, b) =>
-    nameOf(a).localeCompare(nameOf(b), language),
+    collatorOf(language).compare(nameOf(a), nameOf(b)),
   );
   const shops = shopsOfZone(id);
   return (

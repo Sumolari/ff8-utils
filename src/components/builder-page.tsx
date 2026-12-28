@@ -14,6 +14,7 @@ import {
   dropTarget,
   held,
   heldFrom,
+  isStatic,
   junctions,
   layout,
   releaseAll,
@@ -127,13 +128,15 @@ function SpellArea() {
         {/* A touch stops when its element leaves the page, so the cards stay during a drag. */}
         {(tab.value === 'spells' || shown === 'spells') && (
           <div class={styles.content} hidden={shown !== 'spells'}>
+            {(isStatic.value || !isComputer) && (
+              <div class={styles.touchHelp}>
+                <BuilderHelp />
+              </div>
+            )}
             {isComputer ? (
               <SpellMatrix slot={slot} />
             ) : (
-              <>
-                <BuilderHelp />
-                <SpellCards slot={slot} />
-              </>
+              <SpellCards slot={slot} />
             )}
           </div>
         )}

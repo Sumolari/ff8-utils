@@ -10,18 +10,25 @@ import {
   dropTarget,
   held,
   junctions,
-  layout,
   nextJunctions,
 } from '@/state/store';
 import styles from './builder-help.module.css';
 import { EffectIcons } from './effect-icons';
 import { useFormats, useMessages } from './messages-context';
 
-const HELP = {
-  computer: 'helpComputer',
-  tablet: 'helpTablet',
-  phone: 'helpPhone',
-} as const;
+const HELP = [
+  ['computer', 'helpComputer'],
+  ['tablet', 'helpTablet'],
+  ['phone', 'helpPhone'],
+] as const;
+
+/** The styles show only the text of the present layout, also before the code of the page runs. */
+const firstHelp = ({ ui }: Messages) =>
+  HELP.map(([layout, text]) => (
+    <span key={layout} class={styles.first} data-layout={layout}>
+      {ui[text]}
+    </span>
+  ));
 
 const describeChanges = (
   messages: Messages,
@@ -43,7 +50,7 @@ const describeChanges = (
 const helpText = (messages: Messages, formats: Formats) => {
   const { spells, stats, ui } = messages;
   const spell = activeSpell.value;
-  if (!spell) return ui[HELP[layout.value]];
+  if (!spell) return firstHelp(messages);
 
   const name = `${spells[spell]}.`;
   if (comparedSpell.value) {

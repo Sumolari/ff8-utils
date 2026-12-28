@@ -54,3 +54,26 @@
     display: none;
   }
 }
+
+.first {
+  display: none;
+}
+
+/* The same limits as the layouts in browser.ts. */
+@media (width >= 1240px) and (pointer: fine) {
+  .first[data-layout="computer"] {
+    display: inline;
+  }
+}
+
+@media (700px <= width < 1240px), (width >= 1240px) and (not (pointer: fine)) {
+  .first[data-layout="tablet"] {
+    display: inline;
+  }
+}
+
+@media (width < 700px) {
+  .first[data-layout="phone"] {
+    display: inline;
+  }
+}

@@ -101,9 +101,10 @@ export function Stage({
         tabIndex={0}
         class={`${styles.frame} ${styles.moving}`}
         style={{
-          '--cx': image[0] / 2,
-          '--cy': image[1] / 2,
-          '--unit': `min(100cqw / ${image[0]}, 100cqh / ${image[1]})`,
+          // A stage can have a different first view, so that the image does not move when the code starts.
+          '--cx': `var(--first-cx, ${image[0] / 2})`,
+          '--cy': `var(--first-cy, ${image[1] / 2})`,
+          '--unit': `var(--first-unit, min(100cqw / ${image[0]}, 100cqh / ${image[1]}))`,
         }}
       >
         {children}

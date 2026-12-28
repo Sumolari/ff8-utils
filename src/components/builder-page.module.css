@@ -257,6 +257,10 @@
     flex: 1 1 0;
   }
 
+  .touchHelp {
+    display: none;
+  }
+
   .content > :has(> table) {
     display: block;
   }

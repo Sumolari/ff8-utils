@@ -298,6 +298,13 @@
 }
 
 @media (width < 700px) {
+  /* The first view of a phone: PHONE_VIEW in map-page.tsx. */
+  .map {
+    --first-cx: 760;
+    --first-cy: 600;
+    --first-unit: 0.9px;
+  }
+
   .layers .layersButton {
     display: flex;
     background: #2c2c2c;

@@ -42,3 +42,18 @@ export const possibleLevels = (code: number, average: number): number[] => {
   if (code === 254) return [average];
   return aroundParty(average);
 };
+
+const LEVELS_OF_CODES = new Map<number, number[]>();
+/** The levels that a level code gives with all the averages. */
+export const allLevelsOf = (code: number) => {
+  let levels = LEVELS_OF_CODES.get(code);
+  if (!levels) {
+    levels = [
+      ...new Set(
+        ANY_AVERAGE.flatMap((average) => possibleLevels(code, average)),
+      ),
+    ];
+    LEVELS_OF_CODES.set(code, levels);
+  }
+  return levels;
+};

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Element } from '@/models/element';
 import {
   cellAt,
   handAt,
@@ -120,6 +121,92 @@ describe('a picture of a match', () => {
     );
     const owners = match.cells.flatMap(({ card }) => card?.owner ?? []);
     expect(owners).toEqual(['player', 'rival', 'rival']);
+  });
+
+  /** A photo of a television in a room with light, where the colors of the table change from the top to the bottom. */
+  const televisionPhoto = () => {
+    const screen = paintedScreen([...CARDS]);
+    const { width, height, data } = screen;
+    const table = data.slice(0, 3).join();
+    const paint = (x: number, y: number, color: number[]) =>
+      data.set(color, 4 * (y * width + x));
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const start = 4 * (y * width + x);
+        const part = y / height;
+        if (data.slice(start, start + 3).join() === table)
+          paint(x, y, [150 + 20 * part, 130 - 90 * part, 40 - 16 * part]);
+      }
+    for (let y = 0; y < 17; y++)
+      for (let x = Math.ceil(y / 2); x < 16 - y / 2; x++)
+        paint(324 + x, 10 + y, [102, 231, 0]);
+    const [left, top] = cellAt(5);
+    for (const [x, y] of [
+      [33, 27],
+      [34, 32],
+    ])
+      for (let i = 0; i < 9; i++)
+        paint(left + x + (i % 3), top + y + Math.floor(i / 3), [60, 20, 130]);
+    const photo = photographed(
+      screen,
+      [
+        [310, 330],
+        [980, 330],
+        [955, 830],
+        [325, 795],
+      ],
+      1280,
+      960,
+    );
+    const outside = photo.data.slice(0, 3).join();
+    for (let start = 0; start < photo.data.length; start += 4)
+      if (photo.data.slice(start, start + 3).join() === outside)
+        photo.data.set([150, 155, 165], start);
+    return photo;
+  };
+
+  it('gives the match of a television with a table that is red at the bottom', () => {
+    const match = read(televisionPhoto());
+    expect(match?.cells.flatMap(({ card }) => card?.id ?? [])).toEqual([
+      59, 63, 18,
+    ]);
+    expect(match?.hands.player.map((card) => card?.id)).toEqual([99, 39]);
+    expect(match?.hands.rival.map((card) => card?.id)).toEqual([43, 80]);
+    expect(match?.turn).toBe('player');
+    expect(match?.cells.map(({ element }) => element)).toEqual(
+      Array.from({ length: 9 }, (_, cell) =>
+        cell === 5 ? Element.poison : undefined,
+      ),
+    );
+  });
+
+  it.each<[Element, number[], (x: number, y: number) => boolean]>([
+    [Element.water, [20, 80, 210], (x, y) => Math.hypot(x, y) < 5],
+    [
+      Element.ice,
+      [20, 60, 200],
+      (x, y) =>
+        Math.hypot(x, y) < 3.5 ||
+        (Math.hypot(x, y) < 8 && Math.min(Math.abs(x), Math.abs(y)) < 1),
+    ],
+    [Element.wind, [90, 180, 190], (x, y) => Math.hypot(x, y) < 6],
+  ])('gives %s from the color of its symbol', (element, color, isIn) => {
+    const screen = paintedScreen([...CARDS]);
+    const [left, top] = cellAt(5);
+    for (let y = -8; y < 8; y++)
+      for (let x = -8; x < 8; x++)
+        if (isIn(x + 0.5, y + 0.5))
+          screen.data.set(
+            color,
+            4 * ((top + 30 + y) * screen.width + left + 32 + x),
+          );
+    const match = readMatch(
+      screen,
+      rectangle(0, 0, screen.width, screen.height),
+      SYMBOLS,
+    );
+    expect(match.cells[5].element).toBe(element);
+    expect(match.cells[7].element).toBeUndefined();
   });
 
   it('gives nothing without cards', () => {

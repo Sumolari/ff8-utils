@@ -1411,6 +1411,7 @@
       "player": "Non sélectionnée",
       "rival": "Inconnue"
     },
+    "playNumber": "Coup {number}",
     "played": "Déjà jouée",
     "remove": "Retirer de la main",
     "newMatch": "Recommencer",

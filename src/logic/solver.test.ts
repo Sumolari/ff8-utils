@@ -126,7 +126,11 @@ describe('solveMatch against a player of the game', () => {
       duel: duel([1, 0], hand),
     });
     const solution = solutions.at(-1);
-    expect(solution).toMatchObject({ kind: 'sure', isDuel: true });
+    expect(solution).toMatchObject({
+      kind: 'sure',
+      isDuel: true,
+      isExact: true,
+    });
     const engine = createEngine({
       rules: { same: false, plus: false, sameWall: false, elemental: false },
       elements: Array(9).fill(undefined),

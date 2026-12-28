@@ -59,6 +59,8 @@ export const createArena = ({
   const cardTarget = signal<number | string | null>(null);
   /** The cell of the play that the match solver recommends. */
   const hint = signal<number | null>(null);
+  /** The number of each next play of the user, by its cell, when the match solver knows all of them. */
+  const playNumbers = signal<ReadonlyMap<number, number>>(new Map());
   const selectedCell = signal<number | null>(null);
   /** The last play stays in the text below the board until the board changes. */
   const lastPlay = signal<PlayResult | null>(null);
@@ -246,6 +248,7 @@ export const createArena = ({
     goal,
     isMatch: match !== undefined,
     hint,
+    playNumbers,
     board,
     boardRules,
     rulesOpen,

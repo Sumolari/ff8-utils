@@ -1411,6 +1411,7 @@
       "player": "Not selected",
       "rival": "Unknown"
     },
+    "playNumber": "Play {number}",
     "played": "Already played",
     "remove": "Remove from the hand",
     "newMatch": "Start again",

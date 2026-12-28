@@ -1411,6 +1411,7 @@
       "player": "Nicht ausgewählt",
       "rival": "Unbekannt"
     },
+    "playNumber": "Zug {number}",
     "played": "Schon gespielt",
     "remove": "Aus der Hand entfernen",
     "newMatch": "Neu beginnen",

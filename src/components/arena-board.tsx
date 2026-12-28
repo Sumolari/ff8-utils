@@ -21,6 +21,7 @@ import { CardFace, sideText } from './card-face';
 import { EffectIcon } from './effect-icons';
 import { useCardName } from './item-name';
 import { useFormats, useMessages } from './messages-context';
+import { PlayNumber } from './play-number';
 import { PlayWords } from './play-words';
 
 interface Props {
@@ -101,8 +102,8 @@ function Score({ owner }: { owner: Owner }) {
 }
 
 const useCellName = () => {
-  const { boardRules, goal, shownBoard } = useArena();
-  const { arenaTexts, cardTexts, effects } = useMessages();
+  const { boardRules, goal, playNumbers, shownBoard } = useArena();
+  const { arenaTexts, cardTexts, effects, solverTexts } = useMessages();
   const { formatSentences } = useFormats();
   const nameOf = useCardName();
   return (cell: number) => {
@@ -121,7 +122,11 @@ const useCellName = () => {
         arenaTexts.owners[card.owner],
         fill(cardTexts.values, { top, left, right, bottom }),
       );
-    } else parts.push(cell === goal ? arenaTexts.goal : arenaTexts.empty);
+    } else {
+      parts.push(cell === goal ? arenaTexts.goal : arenaTexts.empty);
+      const number = playNumbers.value.get(cell);
+      if (number) parts.push(fill(solverTexts.playNumber, { number }));
+    }
     return formatSentences(parts);
   };
 };
@@ -140,6 +145,7 @@ function BoardCell({ cell }: { cell: number }) {
     isDraggingCard,
     isMatch,
     placeCard,
+    playNumbers,
     selectedCell,
     shownBoard,
     shownPlay,
@@ -157,6 +163,7 @@ function BoardCell({ cell }: { cell: number }) {
   const cause = play?.captures.get(cell);
   const turn = play?.turns.get(cell);
   const isNew = play?.cell === cell;
+  const playNumber = card ? undefined : playNumbers.value.get(cell);
   const setTarget = (target: number | null) => {
     if (heldCard.value && !isDraggingCard.value) cardTarget.value = target;
   };
@@ -217,6 +224,7 @@ function BoardCell({ cell }: { cell: number }) {
             {cause && <span class={styles.back} />}
           </span>
         )}
+        {playNumber && <PlayNumber number={playNumber} />}
         {modifier !== 0 && (
           <b class={styles.modifier} data-sign={modifier}>
             {modifier > 0 ? '+1' : '−1'}

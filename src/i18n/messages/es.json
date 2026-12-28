@@ -1411,6 +1411,7 @@
       "player": "Sin elegir",
       "rival": "Desconocida"
     },
+    "playNumber": "Jugada {number}",
     "played": "Ya jugada",
     "remove": "Quitar de la mano",
     "newMatch": "Empezar de nuevo",

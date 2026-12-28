@@ -1406,6 +1406,7 @@
       "player": "未選択",
       "rival": "不明"
     },
+    "playNumber": "{number}手目",
     "played": "使用済み",
     "remove": "手札から外す",
     "newMatch": "最初から",

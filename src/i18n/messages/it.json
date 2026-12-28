@@ -1411,6 +1411,7 @@
       "player": "Non selezionata",
       "rival": "Sconosciuta"
     },
+    "playNumber": "Mossa {number}",
     "played": "Già giocata",
     "remove": "Togli dalla mano",
     "newMatch": "Ricomincia",

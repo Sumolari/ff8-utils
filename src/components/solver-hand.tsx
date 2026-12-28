@@ -9,6 +9,7 @@ import {
   hands,
   hasStarted,
   playedSlots,
+  playNumberOf,
   putCard,
   removeFromHand,
   slotName,
@@ -21,6 +22,7 @@ import { useArena } from './arena-context';
 import { CardFace, sideText } from './card-face';
 import { useCardName } from './item-name';
 import { useFormats, useMessages } from './messages-context';
+import { PlayNumber } from './play-number';
 import styles from './solver-page.module.css';
 
 /** The five cards of a player, at the side of the board. */
@@ -63,6 +65,7 @@ function HandSlot({ owner, index, id }: SlotProps) {
   const isHeld = heldCard.value?.slot === slot;
   const best = solution.value?.ways[0]?.move;
   const isBest = owner === 'player' && best && slotOfPlay(best.card) === index;
+  const playNumber = owner === 'player' ? playNumberOf(index) : undefined;
   const isHidden = id !== null && isCardHidden(id);
   const card = id === null || isPlayed ? undefined : { id, owner };
   const describe = () => {
@@ -76,6 +79,9 @@ function HandSlot({ owner, index, id }: SlotProps) {
     fill(solverTexts.slot, { number: index + 1 }),
     describe(),
     ...(isPlayed ? [solverTexts.played] : []),
+    ...(playNumber
+      ? [fill(solverTexts.playNumber, { number: playNumber })]
+      : []),
   ]);
   return (
     <button
@@ -108,6 +114,7 @@ function HandSlot({ owner, index, id }: SlotProps) {
       ) : (
         <CardFace id={id} isHidden={isHidden} />
       )}
+      {playNumber && <PlayNumber number={playNumber} />}
     </button>
   );
 }

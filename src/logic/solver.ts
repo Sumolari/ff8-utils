@@ -539,6 +539,8 @@ export interface Solution {
   isFinal: boolean;
   /** The rival is a player of the game, and it answers as in the game. */
   isDuel?: boolean;
+  /** The rival always answers in the same way, so the steps of the way are all the next plays. */
+  isExact?: boolean;
   /** The first plays that the solver found. Their shares are too high, because the user sees the hidden cards. */
   isRough?: boolean;
   /** The solver looks for a play that always wins. */
@@ -665,6 +667,7 @@ export const solveMatch = async (
     share: 1,
     hands,
     isFinal: true,
+    isExact: isPredictable(match),
   });
 
   /** Only a play that never lost can win against all the hands. */

@@ -78,7 +78,7 @@ export function SolverSolution() {
             result={result}
           />
         ))}
-        {result && result.ways.length > 0 && (
+        {result && !result.isExact && result.ways.length > 0 && (
           <p class={styles.note}>{solverTexts.adapt}</p>
         )}
         {(!isReady || (result && result.kind !== 'sure')) &&
@@ -99,7 +99,7 @@ function Summary() {
   if (hands.value.player.includes(null)) return <p>{solverTexts.needHand}</p>;
   if (hasFailed.value) return <p>{solverTexts.failed}</p>;
   if (!result) return <p>{solverTexts.working}</p>;
-  const { isChecking, isDuel, isRough, kind, share } = result;
+  const { isChecking, isDuel, isExact, isRough, kind, share } = result;
   if (isRough) return <p>{solverTexts.working}</p>;
   const isRivalTurn = turn.value === 'rival';
   const tested = formatNumber(result.hands);
@@ -111,7 +111,7 @@ function Summary() {
     return isPlayer ? solverTexts.sureDuelText : solverTexts.sureText;
   };
   const text = {
-    sure: sureText(isDuel),
+    sure: sureText(isDuel || isExact),
     chance: fill(isDuel ? solverTexts.duelText : solverTexts.chanceText, {
       hands: tested,
     }),
@@ -202,7 +202,11 @@ function WayDetails({ way, number, result }: WayProps) {
       )}
       <ol>
         {way.steps.map((step, index) => (
-          <Step key={step.card} step={step} isFirst={index === 0} />
+          <Step
+            key={step.card}
+            step={step}
+            isCertain={index === 0 || result.isExact}
+          />
         ))}
       </ol>
       {number === 1 && (
@@ -214,7 +218,7 @@ function WayDetails({ way, number, result }: WayProps) {
   );
 }
 
-function Step({ step, isFirst }: { step: PlanStep; isFirst: boolean }) {
+function Step({ step, isCertain }: { step: PlanStep; isCertain?: boolean }) {
   const { arenaTexts, itemTexts, solverTexts } = useMessages();
   const nameOf = useCardName();
   const id = hands.value.player[slotOfPlay(step.card)];
@@ -232,7 +236,7 @@ function Step({ step, isFirst }: { step: PlanStep; isFirst: boolean }) {
       <span class={styles.text}>
         <b>{isHidden ? itemTexts.hidden.card : nameOf(id)}</b>
         <span>{place}</span>
-        {!isFirst && (
+        {!isCertain && (
           <small>
             {fill(solverTexts.holds, { percent: percentOf(step.share) })}
           </small>

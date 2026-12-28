@@ -87,6 +87,42 @@ it('solves a match and follows it on the board', async () => {
   ).toBeDisabled();
 });
 
+it('numbers the next plays only against a player with certain answers', async () => {
+  renderPage('solver');
+  const DOBE = 121;
+  act(() => {
+    selectPlayer(DOBE);
+    hands.value = {
+      player: [109, 108, 105, 102, 100],
+      rival: [0, 1, 2, 3, 4],
+    };
+    for (const [index, cell] of [0, 8, 2, 6].entries()) {
+      const owner = index % 2 ? 'rival' : 'player';
+      const slot = Math.floor(index / 2);
+      const id = hands.value[owner][slot] as number;
+      match.holdCard({ id, owner, from: null, slot: slotName(owner, slot) });
+      match.placeCard(cell);
+    }
+  });
+  const numbered = () =>
+    screen
+      .queryAllByRole('button', { name: /Play \d/ })
+      .map((button) => button.textContent?.match(/Play (\d)/)?.[1])
+      .sort();
+  // Each number is on a card and on a cell.
+  await waitFor(
+    () => expect(numbered()).toEqual(['1', '1', '2', '2', '3', '3']),
+    {
+      timeout: 5000,
+    },
+  );
+  act(() => selectPlayer(null));
+  await waitFor(() => screen.getByText('You can always win'), {
+    timeout: 5000,
+  });
+  expect(numbered()).toEqual([]);
+});
+
 it('puts the certain card of a player in the hand of the rival', () => {
   renderPage('solver');
   const player = PLAYERS.find((entry) => certainCardOf(entry) !== undefined);

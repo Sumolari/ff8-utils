@@ -264,6 +264,18 @@ export const slotOfPlay = (card: number) =>
     .map((_, index) => index)
     .filter((index) => !playedSlots.value.player[index])[card];
 
+/** The next plays of the user, if the solver knows all the answers of the rival. */
+const exactSteps = computed(() =>
+  solution.value?.isExact ? (solution.value.ways[0]?.steps ?? []) : [],
+);
+/** The place of a card of the user in the sequence of plays, from 1. */
+export const playNumberOf = (index: number) => {
+  const step = exactSteps.value.findIndex(
+    ({ card }) => slotOfPlay(card) === index,
+  );
+  return step < 0 ? undefined : step + 1;
+};
+
 /** The page calculates the solution only while the user sees it. */
 export const startSolver = () => {
   const workers = createWorkers();
@@ -309,6 +321,11 @@ export const startSolver = () => {
       if (number === current) hasFailed.value = true;
     });
   });
+  const stopNumbers = effect(() => {
+    match.playNumbers.value = new Map(
+      exactSteps.value.map(({ cell }, index) => [cell, index + 1]),
+    );
+  });
   const stopPause = isPaused.subscribe((value) => {
     if (value) wasPaused = true;
     workers.pause(value);
@@ -319,6 +336,7 @@ export const startSolver = () => {
     stopPause();
     workers.close();
     solution.value = null;
+    stopNumbers();
     match.hint.value = null;
   };
 };

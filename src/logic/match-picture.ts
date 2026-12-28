@@ -2,7 +2,7 @@
  * Reads a match from a picture of the card game. The positions are the pixels of the game, whose screen has
  * 384 x 224, and the picture can show this screen in perspective.
  */
-import type { Element } from '@/models/element';
+import { Element } from '@/models/element';
 import type { Owner } from './arena';
 import { CARDS } from './cards';
 
@@ -81,6 +81,8 @@ const MARK: Point = [20, 23];
 
 const SURE = 0.6;
 const POSSIBLE = 0.5;
+/** When the position of the screen is known, an empty place has 0.4 or less, also in a photo. */
+const READABLE = 0.44;
 const BACK = 0.5;
 const MARKED = 0.45;
 
@@ -509,18 +511,71 @@ const readElement = (
   return { ...best, plain: compare(null) };
 };
 
-/** A yellow arrow is above the hand of the player whose turn it is. */
+/** The length of the edge of a shape for its size: 3.5 for a circle, and more for a shape with points. */
+const edgeOf = (points: Set<number>, width: number) => {
+  let edge = 0;
+  for (const point of points)
+    for (const next of [point - 1, point + 1, point - width, point + width])
+      if (!points.has(next)) edge++;
+  return edge / Math.sqrt(points.size);
+};
+
+const COLOR_SCALE = 2;
+const FEWEST_VIOLET = 20;
+const FEWEST_BLUE = 120;
+const FEWEST_TEAL = 90;
+const CRYSTAL_EDGE = 6.5;
+/**
+ * The Remastered version has other drawings of the elements, which `elements` does not have. The table
+ * never has these colors, but the box with the name of a card does, below the symbols.
+ */
+const elementByColor = (
+  picture: Picture,
+  projection: Projection,
+  [x, y]: Point,
+): Element | undefined => {
+  const start = (CARD - CELL_CENTER) / 2;
+  const width = CELL_CENTER * COLOR_SCALE;
+  const blue = new Set<number>();
+  let violet = 0;
+  let teal = 0;
+  for (let row = 3 * COLOR_SCALE; row < 18 * COLOR_SCALE; row++)
+    for (let column = 2 * COLOR_SCALE; column < width - 4; column++) {
+      const { hue, saturation, light } = hueOf(
+        colorAt(
+          picture,
+          projection,
+          x + start + (column + 0.5) / COLOR_SCALE,
+          y + start + (row + 0.5) / COLOR_SCALE,
+          0.25,
+        ),
+      );
+      if (light < 0.12 || saturation < 0.4) continue;
+      if (hue > 245 && hue < 295 && saturation > 0.65) violet++;
+      else if (hue > 205 && hue <= 245) blue.add(row * width + column);
+      else if (hue > 165 && hue <= 205) teal++;
+    }
+  if (blue.size > FEWEST_BLUE && blue.size > teal)
+    return edgeOf(blue, width) > CRYSTAL_EDGE ? Element.ice : Element.water;
+  if (violet > FEWEST_VIOLET) return Element.poison;
+  return teal > FEWEST_TEAL ? Element.wind : undefined;
+};
+
+/** A yellow arrow is above the hand of the player whose turn it is. In some photos it is green, and the table is yellow. */
 const turnOf = (picture: Picture, projection: Projection) => {
   const count = (left: number) => {
-    let yellow = 0;
+    const points = [];
     for (let y = 4; y < 34; y++)
-      for (let x = left; x < left + 36; x++) {
-        const { hue, saturation, light } = hueOf(
-          colorAt(picture, projection, x, y, 0.25),
-        );
-        if (hue > 48 && hue < 72 && saturation > 0.65 && light > 0.35) yellow++;
-      }
-    return yellow;
+      for (let x = left; x < left + 36; x++)
+        points.push(hueOf(colorAt(picture, projection, x, y, 0.25)));
+    // The arrow covers less than half of the area, so the middle value is the light of the table.
+    const lights = points.map(({ light }) => light).sort((a, b) => a - b);
+    const table = lights[Math.floor(lights.length / 2)];
+    const least = Math.max(0.35, 1.3 * table);
+    return points.filter(
+      ({ hue, saturation, light }) =>
+        hue > 48 && hue < 110 && saturation > 0.65 && light > least,
+    ).length;
   };
   const rival = count(34);
   const player = count(314);
@@ -720,21 +775,45 @@ const areaCorners = (
 };
 
 const isLight = (color: number[]) => Math.max(...color) > 24;
-/** The table is brown. Its cards do not touch the edge of the screen, so the corners do not need them. */
+/**
+ * The table is brown, and a part of it can be red in a photo. Its cards do not touch the edge of the
+ * screen, so the corners do not need them.
+ */
 const isTable = (least: number) => (color: number[]) => {
   const { hue, light, saturation } = hueOf(color);
-  return light > 0.12 && saturation > least && hue > 15 && hue < 60;
+  return light > 0.12 && saturation > least && (hue < 60 || hue > 345);
+};
+
+const LARGEST_SKEW = 0.03;
+/** A dark corner of the table is not in its area. Each result has one corner calculated from the other three. */
+const repairedCorners = (corners: Corners): Corners[] => {
+  const [a, b, c, d] = corners;
+  const skew = [0, 1].map((axis) => a[axis] - b[axis] + c[axis] - d[axis]);
+  const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (Math.hypot(...skew) < LARGEST_SKEW * width) return [];
+  return corners.map(
+    (_, repaired) =>
+      corners.map(([x, y], index) => {
+        if (index !== repaired) return [x, y];
+        const sign = index % 2 ? 1 : -1;
+        return [x + sign * skew[0], y + sign * skew[1]];
+      }) as Corners,
+  );
 };
 
 const candidatesOf = (picture: Picture): Corners[] => {
   const { width, height } = picture;
   const screen = Math.min(width, (height * 4) / 3);
+  const tables = [0.45, 0.25].flatMap((least): Corners[] => {
+    const corners = areaCorners(picture, isTable(least));
+    return corners ? [corners] : [];
+  });
   return [
     areaCorners(picture, isLight),
-    areaCorners(picture, isTable(0.45)),
-    areaCorners(picture, isTable(0.25)),
+    ...tables,
     cornersOf((width - screen) / 2, 0, screen, height),
     cornersOf(0, 0, width, height),
+    ...tables.flatMap(repairedCorners),
   ].filter((corners) => corners !== null);
 };
 
@@ -780,7 +859,7 @@ export const readMatch = (
   const projection = projectionOf(SCREEN, corners);
   const cardAt = (at: Point) => {
     const { id, score } = readNumbers(picture, projection, at, symbols, 2, 2);
-    return score < POSSIBLE ? undefined : { id, score, at };
+    return score < READABLE ? undefined : { id, score, at };
   };
   const hues: Record<Owner, Hues[]> = { player: [], rival: [] };
   const handOf = (owner: Owner) => {
@@ -837,9 +916,9 @@ export const readMatch = (
       symbols.cells[index],
       symbols,
     );
-    return score > ELEMENT_SCORE && score - plain > ELEMENT_GAIN
-      ? { element }
-      : {};
+    if (score > ELEMENT_SCORE && score - plain > ELEMENT_GAIN)
+      return { element };
+    return { element: elementByColor(picture, projection, at) };
   });
   return {
     corners,

@@ -21,6 +21,7 @@ import {
   type NameLanguage,
   SITE_TEXTS,
 } from './game-names.mts';
+import cardShapes from './output/card-shapes.json' with { type: 'json' };
 import characterStats from './output/character-stats.json' with {
   type: 'json',
 };
@@ -30,6 +31,7 @@ import scripts from './output/enemy-scripts.json' with { type: 'json' };
 import junctions from './output/junctions.json' with { type: 'json' };
 import spanishNames from './output/names/es.json' with { type: 'json' };
 import timeline from './output/timeline.json' with { type: 'json' };
+import remasteredShapes from './remastered-shapes.json' with { type: 'json' };
 import { PLAYER_MODELS, siteCards } from './site-cards.mts';
 import {
   GF_IDS,
@@ -318,6 +320,10 @@ export function siteFiles(): Record<string, object> {
     'src/data/shops.json': shops,
     'src/data/gifts.json': gifts,
     'src/data/cards.json': cardData,
+    'src/data/card-shapes.json': {
+      original: cardShapes,
+      remastered: remasteredShapes,
+    },
     'src/data/guardian-forces.json': siteGuardianForces((id) => ENEMY_KEYS[id]),
     'src/data/character-stats.json': {
       ...characterStats,

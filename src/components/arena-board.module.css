@@ -498,12 +498,6 @@
   --image: url("./icons/undo.svg");
 }
 
-.buttons :disabled {
-  border-color: #5f5f5f;
-  color: #bcbcbc;
-  cursor: default;
-}
-
 .picker {
   display: grid;
   align-items: center;

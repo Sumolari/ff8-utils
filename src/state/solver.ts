@@ -8,6 +8,7 @@ import {
 } from '@/logic/arena';
 import { playerOf, rulesOf, uniqueCardOf } from '@/logic/card-players';
 import { cardsOfPlayer, isUnique } from '@/logic/cards';
+import { matchFrom, type SeenMatch, seenCards } from '@/logic/match-import';
 import {
   certainCardOf,
   deckOf,
@@ -20,6 +21,7 @@ import {
 } from '@/logic/solver';
 import { createArena, type HeldCard } from './arena';
 import { createWorkers } from './solver-workers';
+import { isCardHidden, revealSecret } from './store';
 
 type Hand = readonly (number | null)[];
 const EMPTY_HAND: Hand = Array.from({ length: HAND_SIZE }, () => null);
@@ -37,6 +39,7 @@ export const hands = signal<Record<Owner, Hand>>({
 });
 export const rivalPlayer = signal<number | null>(null);
 export const playerPickerOpen = signal(false);
+export const importOpen = signal(false);
 export const starter = signal<Owner>('player');
 
 const setSlot = (owner: Owner, index: number, id: number | null) => {
@@ -170,6 +173,27 @@ export const startMatchAgainst = (number: number) => {
     match.clearCards();
     emptyRivalHand();
     selectPlayer(number);
+  });
+};
+
+/** Replaces the match. The picture does not show the rules or the player, so they stay. */
+export const importMatch = (seen: SeenMatch) => {
+  const player = rivalPlayer.value;
+  const imported = matchFrom(
+    seen,
+    player === null ? undefined : certainCardOf(playerOf(player)),
+  );
+  if (!imported) return;
+  batch(() => {
+    emptyHands();
+    match.loadBoard(imported.board);
+    if (imported.board.some(({ element }) => element))
+      match.setBoardRule('elemental', true);
+    hands.value = imported.hands;
+    starter.value = imported.starter;
+    // The user already saw these cards in the game.
+    for (const id of seenCards(seen))
+      if (isCardHidden(id)) revealSecret('card', id);
   });
 };
 
@@ -329,5 +353,6 @@ export const resetSolver = () =>
     hands.value = { player: EMPTY_HAND, rival: EMPTY_HAND };
     rivalPlayer.value = null;
     playerPickerOpen.value = false;
+    importOpen.value = false;
     starter.value = 'player';
   });

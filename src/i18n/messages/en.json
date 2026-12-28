@@ -1347,6 +1347,44 @@
     "otherCards": "Change the cards",
     "allCards": "To play with all the cards and with the elements:"
   },
+  "importTexts": {
+    "button": "Import a picture",
+    "title": "Import a match",
+    "intro": "Take a picture of the screen of the game, or select a screenshot that shows the complete table. The picture stays on your device.",
+    "choose": "Select a picture",
+    "camera": "Take a picture",
+    "paste": "You can also paste a screenshot here.",
+    "picture": "Picture of the match",
+    "reading": "Reading the picture…",
+    "stages": {
+      "opening": "Opening the picture…",
+      "searching": "Looking for the board…",
+      "aligning": "Adjusting the position of the cards…",
+      "hands": "Reading the hands…",
+      "board": "Reading the cards and the elements of the board…"
+    },
+    "badFile": "This picture cannot be opened. Try a different one.",
+    "notFound": "The cards were not found. Move the four marks to the corners of the 3 × 3 board, and read the picture again.",
+    "adjustHint": "Move the four marks to the corners of the 3 × 3 board.",
+    "corners": [
+      "Top left corner",
+      "Top right corner",
+      "Bottom right corner",
+      "Bottom left corner"
+    ],
+    "read": "Read the picture",
+    "adjust": "Adjust the corners",
+    "review": "Check the cards. Select one to correct it.",
+    "cell": "Cell {number}",
+    "unsure": "Not sure",
+    "card": "Card",
+    "noCard": "No card",
+    "faceDown": "Face down",
+    "turn": "Turn of",
+    "impossible": "This number of cards is not possible: the two hands and the board must have 10 in total. Correct the missing or extra ones.",
+    "replaces": "This replaces the match of the solver. The picture does not show the rules or who the opponent is: check them after the import.",
+    "submit": "Import"
+  },
   "solverTexts": {
     "match": "Match",
     "solution": "Solution",

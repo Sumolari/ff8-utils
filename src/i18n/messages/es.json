@@ -1347,6 +1347,44 @@
     "otherCards": "Cambiar cartas",
     "allCards": "Para jugar con todas las cartas y con los elementos:"
   },
+  "importTexts": {
+    "button": "Importar imagen",
+    "title": "Importar una partida",
+    "intro": "Haz una foto de la pantalla del juego, o elige una captura en la que se vea toda la mesa. La imagen no sale de tu dispositivo.",
+    "choose": "Elegir imagen",
+    "camera": "Hacer una foto",
+    "paste": "También puedes pegar una captura aquí.",
+    "picture": "Imagen de la partida",
+    "reading": "Leyendo la imagen…",
+    "stages": {
+      "opening": "Abriendo la imagen…",
+      "searching": "Buscando el tablero…",
+      "aligning": "Ajustando la posición de las cartas…",
+      "hands": "Leyendo las manos…",
+      "board": "Leyendo las cartas y los elementos del tablero…"
+    },
+    "badFile": "No se puede abrir esta imagen. Prueba con otra.",
+    "notFound": "No se han encontrado las cartas. Mueve las cuatro marcas a las esquinas del tablero de 3 × 3 y vuelve a leer la imagen.",
+    "adjustHint": "Mueve las cuatro marcas a las esquinas del tablero de 3 × 3.",
+    "corners": [
+      "Esquina superior izquierda",
+      "Esquina superior derecha",
+      "Esquina inferior derecha",
+      "Esquina inferior izquierda"
+    ],
+    "read": "Leer la imagen",
+    "adjust": "Ajustar las esquinas",
+    "review": "Comprueba las cartas. Selecciona una para corregirla.",
+    "cell": "Casilla {number}",
+    "unsure": "Dudosa",
+    "card": "Carta",
+    "noCard": "Sin carta",
+    "faceDown": "Boca abajo",
+    "turn": "Le toca a",
+    "impossible": "El número de cartas no es posible: entre las dos manos y el tablero tiene que haber 10. Corrige las que falten o sobren.",
+    "replaces": "La partida del solucionador se sustituye. La imagen no muestra las reglas ni quién es el rival: compruébalos después.",
+    "submit": "Importar"
+  },
   "solverTexts": {
     "match": "Partida",
     "solution": "Solución",

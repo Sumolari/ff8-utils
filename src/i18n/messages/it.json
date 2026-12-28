@@ -1347,6 +1347,44 @@
     "otherCards": "Cambia le carte",
     "allCards": "Per giocare con tutte le carte e con gli elementi:"
   },
+  "importTexts": {
+    "button": "Importa un'immagine",
+    "title": "Importa una partita",
+    "intro": "Scatta una foto dello schermo del gioco o scegli una schermata che mostri tutto il tavolo. L'immagine resta sul tuo dispositivo.",
+    "choose": "Scegli un'immagine",
+    "camera": "Scatta una foto",
+    "paste": "Puoi anche incollare qui una schermata.",
+    "picture": "Immagine della partita",
+    "reading": "Lettura dell'immagine…",
+    "stages": {
+      "opening": "Apertura dell'immagine…",
+      "searching": "Ricerca del tavolo…",
+      "aligning": "Regolazione della posizione delle carte…",
+      "hands": "Lettura delle mani…",
+      "board": "Lettura delle carte e degli elementi del tavolo…"
+    },
+    "badFile": "Impossibile aprire questa immagine. Provane un'altra.",
+    "notFound": "Le carte non sono state trovate. Sposta i quattro segni sugli angoli del tavolo 3 × 3 e leggi di nuovo l'immagine.",
+    "adjustHint": "Sposta i quattro segni sugli angoli del tavolo 3 × 3.",
+    "corners": [
+      "Angolo in alto a sinistra",
+      "Angolo in alto a destra",
+      "Angolo in basso a destra",
+      "Angolo in basso a sinistra"
+    ],
+    "read": "Leggi l'immagine",
+    "adjust": "Regola gli angoli",
+    "review": "Controlla le carte. Selezionane una per correggerla.",
+    "cell": "Casella {number}",
+    "unsure": "Incerta",
+    "card": "Carta",
+    "noCard": "Nessuna carta",
+    "faceDown": "Coperta",
+    "turn": "Tocca a",
+    "impossible": "Questo numero di carte non è possibile: tra le due mani e il tavolo devono essercene 10. Correggi quelle che mancano o che sono di troppo.",
+    "replaces": "La partita del risolutore viene sostituita. L'immagine non mostra le regole né l'avversario: controllali dopo.",
+    "submit": "Importa"
+  },
   "solverTexts": {
     "match": "Partita",
     "solution": "Soluzione",

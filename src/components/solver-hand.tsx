@@ -114,7 +114,18 @@ function HandSlot({ owner, index, id }: SlotProps) {
 
 export function SolverActions() {
   const { arenaTexts, solverTexts } = useMessages();
-  const { cancelCard, canUndo, clearCards, heldCard, undo } = useArena();
+  const {
+    boardRules,
+    cancelCard,
+    canUndo,
+    clearCards,
+    clearElements,
+    hasElements,
+    heldCard,
+    undo,
+  } = useArena();
+  // Without the rule, the board does not show its elements.
+  const showsElements = boardRules.value.has('elemental') && hasElements.value;
   const slot = heldCard.value?.slot;
   return (
     <div class={styles.actions}>
@@ -145,6 +156,14 @@ export function SolverActions() {
         onClick={clearCards}
       >
         {solverTexts.newMatch}
+      </button>
+      <button
+        type="button"
+        class="button"
+        disabled={!showsElements}
+        onClick={clearElements}
+      >
+        {solverTexts.clearElements}
       </button>
       <button
         type="button"

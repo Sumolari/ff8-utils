@@ -103,6 +103,7 @@ it('there is a picture and a small one for each scene of the zones', () => {
     'card-back.webp',
     ...Object.keys(MATS),
     'card-frames.webp',
+    'card-symbols.webp',
     'cards.webp',
     'weapons.webp',
     'small',

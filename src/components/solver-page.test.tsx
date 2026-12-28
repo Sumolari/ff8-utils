@@ -24,10 +24,13 @@ beforeEach(() => {
     'Worker',
     class {
       onmessage?: (event: { data: unknown }) => void;
+      timer?: ReturnType<typeof setTimeout>;
       postMessage(job: Job) {
-        setTimeout(() => this.onmessage?.({ data: runJob(job) }));
+        this.timer = setTimeout(() => this.onmessage?.({ data: runJob(job) }));
       }
-      terminate() {}
+      terminate() {
+        clearTimeout(this.timer);
+      }
     },
   );
 });
@@ -123,7 +126,7 @@ it('empties only the hand of the rival, and keeps the cards on the board', () =>
 it('clears the elements, and keeps the cards on the board', () => {
   renderPage('solver');
   const name = 'Clear the elements';
-  expect(screen.queryByRole('button', { name })).toBeNull();
+  expect(screen.getByRole('button', { name })).toBeDisabled();
   act(() => {
     match.setBoardRule('elemental', true);
     match.setElement(4, Element.fire);
@@ -139,6 +142,33 @@ it('clears the elements, and keeps the cards on the board', () => {
   expect(match.board.value[4].element).toBe(Element.fire);
 });
 
+it('disables the actions that would change nothing', () => {
+  renderPage('solver');
+  const names = ['Undo', "Empty the opponent's hand", 'Empty the hands'];
+  const enabled = () =>
+    names.filter(
+      (name) =>
+        !screen.getByRole<HTMLButtonElement>('button', { name }).disabled,
+    );
+  expect(enabled()).toEqual([]);
+  fireEvent.click(cardButton(20));
+  expect(enabled()).toEqual(['Empty the hands']);
+  act(() => {
+    match.holdCard({
+      id: 20,
+      owner: 'player',
+      from: null,
+      slot: slotName('player', 0),
+    });
+    match.placeCard(0);
+  });
+  expect(enabled()).toEqual(['Undo', 'Empty the hands']);
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(enabled()).toEqual(['Empty the hands']);
+  fireEvent.click(screen.getByRole('button', { name: 'Empty the hands' }));
+  expect(enabled()).toEqual([]);
+});
+
 it('finds a player by its unique card', async () => {
   const { user } = renderPage('solver');
   await user.click(screen.getByRole('button', { name: /Any player/ }));
@@ -149,12 +179,14 @@ it('finds a player by its unique card', async () => {
   await user.keyboard('{Enter}');
   expect(rivalPlayer.value).not.toBeNull();
   await user.click(screen.getByRole('button', { name: /^Opponent ?[A-Z]/ }));
-  await user.type(screen.getByRole('combobox'), 'xxxx');
+  const field = screen.getByRole('combobox');
+  await user.type(field, 'xxxx');
   expect(screen.getByText('No player matches.')).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Clear the search' }));
-  expect(screen.getByRole('combobox')).toHaveValue('');
-  expect(screen.getByRole('combobox')).toHaveFocus();
-  expect(screen.queryByRole('button', { name: 'Clear the search' })).toBeNull();
+  const clear = screen.getByRole('button', { name: 'Clear the search' });
+  await user.click(clear);
+  expect(field).toHaveValue('');
+  expect(field).toHaveFocus();
+  expect(clear).not.toBeInTheDocument();
 });
 
 it('makes the cards that the selected player does not have dark', () => {

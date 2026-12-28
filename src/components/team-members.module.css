@@ -17,12 +17,6 @@
   margin-left: auto;
 }
 
-.toolbar button:disabled {
-  border-color: #6e6e6e;
-  color: var(--text-dim);
-  cursor: default;
-}
-
 .clear:not(:disabled) {
   border-color: var(--remove);
   color: var(--remove);

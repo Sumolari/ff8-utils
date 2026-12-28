@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks';
 import {
   addToHand,
   canAdd,
+  importOpen,
   isOutOfDeck,
   match,
   playerPickerOpen,
@@ -13,6 +14,7 @@ import { ArenaContext, useArena, useCardCancel } from './arena-context';
 import { CardGhost } from './arena-ghost';
 import { OwnerPicker } from './arena-owner';
 import { RulesDialog } from './arena-rules';
+import { ImportDialog } from './match-import';
 import { useMessages } from './messages-context';
 import { PlayerPicker } from './player-picker';
 import { SolverActions, SolverHand } from './solver-hand';
@@ -30,6 +32,7 @@ export function SolverPage() {
       match.isPlayMoving.value = false;
       match.rulesOpen.value = false;
       playerPickerOpen.value = false;
+      importOpen.value = false;
     },
     [],
   );
@@ -61,13 +64,14 @@ export function SolverPage() {
       </main>
       <RulesDialog />
       <PlayerPicker />
+      <ImportDialog />
     </ArenaContext.Provider>
   );
 }
 
 function CellElement() {
-  const { arenaTexts, solverTexts } = useMessages();
-  const { boardRules, clearElements, hasElements, selectedCell } = useArena();
+  const { arenaTexts } = useMessages();
+  const { boardRules, selectedCell } = useArena();
   const cell = selectedCell.value;
   if (!boardRules.value.has('elemental')) return null;
   return (
@@ -77,14 +81,6 @@ function CellElement() {
       ) : (
         <ElementPicker cell={cell} />
       )}
-      <button
-        type="button"
-        class="button"
-        disabled={!hasElements.value}
-        onClick={clearElements}
-      >
-        {solverTexts.clearElements}
-      </button>
     </div>
   );
 }

@@ -1347,6 +1347,44 @@
     "otherCards": "Changer les cartes",
     "allCards": "Pour jouer avec toutes les cartes et avec les éléments :"
   },
+  "importTexts": {
+    "button": "Importer une image",
+    "title": "Importer une partie",
+    "intro": "Prenez une photo de l'écran du jeu, ou choisissez une capture qui montre toute la table. L'image reste sur votre appareil.",
+    "choose": "Choisir une image",
+    "camera": "Prendre une photo",
+    "paste": "Vous pouvez aussi coller une capture ici.",
+    "picture": "Image de la partie",
+    "reading": "Lecture de l'image…",
+    "stages": {
+      "opening": "Ouverture de l'image…",
+      "searching": "Recherche du plateau…",
+      "aligning": "Ajustement de la position des cartes…",
+      "hands": "Lecture des mains…",
+      "board": "Lecture des cartes et des éléments du plateau…"
+    },
+    "badFile": "Impossible d'ouvrir cette image. Essayez-en une autre.",
+    "notFound": "Les cartes n'ont pas été trouvées. Déplacez les quatre repères sur les coins du plateau de 3 × 3, puis relisez l'image.",
+    "adjustHint": "Déplacez les quatre repères sur les coins du plateau de 3 × 3.",
+    "corners": [
+      "Coin supérieur gauche",
+      "Coin supérieur droit",
+      "Coin inférieur droit",
+      "Coin inférieur gauche"
+    ],
+    "read": "Lire l'image",
+    "adjust": "Ajuster les coins",
+    "review": "Vérifiez les cartes. Sélectionnez-en une pour la corriger.",
+    "cell": "Case {number}",
+    "unsure": "Incertaine",
+    "card": "Carte",
+    "noCard": "Aucune carte",
+    "faceDown": "Face cachée",
+    "turn": "Au tour de",
+    "impossible": "Ce nombre de cartes n'est pas possible : il doit y en avoir 10 en tout, entre les deux mains et le plateau. Corrigez celles qui manquent ou qui sont en trop.",
+    "replaces": "La partie du solveur est remplacée. L'image ne montre ni les règles ni l'adversaire : vérifiez-les ensuite.",
+    "submit": "Importer"
+  },
   "solverTexts": {
     "match": "Partie",
     "solution": "Solution",

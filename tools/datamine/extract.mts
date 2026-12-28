@@ -1,5 +1,6 @@
 // Extract the data of Final Fantasy VIII (PlayStation) to JSON, glTF and PNG files.
 // Usage: node extract.mts <folder with the .bin files> <output folder> [region of the data]
+
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import {
@@ -9,6 +10,7 @@ import {
   type Result,
 } from './access.mts';
 import { cardPlayerNames, loadActors } from './actors.mts';
+import { cardShapes, cardSymbols } from './card-symbols.mts';
 import { characterStats, weaponStats } from './character-stats.mts';
 import {
   Disc,
@@ -382,6 +384,7 @@ export function extract(source: DiscSource): Record<string, object> {
       ),
     },
     'card-ai': cardAi(cardGame),
+    'card-shapes': cardShapes(cardGame),
     junctions: junctions(kernel),
     sources: buildSources({
       points,
@@ -408,6 +411,7 @@ export function extract(source: DiscSource): Record<string, object> {
     ),
     'pictures/cards.png': cardPictures(cardGame, CARD_COUNT),
     'pictures/card-back.png': cardBack(cardGame),
+    'pictures/card-symbols.png': cardSymbols(cardGame),
     'pictures/weapons.png': weaponPictures((file) => disc.read(...files[file])),
     'pictures/world-map.png': pngImage(MAP_WIDTH, terrain.pixels),
     ...Object.fromEntries(

@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
 import { MATS } from './card-board.mts';
 import { drawCards, FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
+import { SYMBOLS_IMAGE } from './card-symbols.mts';
 import { CARD_COLUMNS, CARD_SIZE } from './images.mts';
 import {
   PICTURE_FOLDER,
@@ -75,6 +76,8 @@ const DRAWINGS: Drawing[] = [
   scaled(`${WORLD}-small.webp`, WORLD, [2048, 1536], 0.5, 0.8),
   scaled('weapons.webp', 'weapons', WEAPONS, 1, 0.85),
   scaled('card-back.webp', 'card-back', [CARD_SIZE, CARD_SIZE], 4, 0.9),
+  // With the quality 1, the image has the exact pixels of the disc.
+  scaled('card-symbols.webp', 'card-symbols', SYMBOLS_IMAGE, 1, 1),
   ...Object.entries(PICTURES).flatMap(([name, { width, height }]) => [
     scaled(`${name}.webp`, name, [width, height], 1, 0.75),
     scaled(

@@ -7,6 +7,7 @@ import {
   starter,
 } from '@/state/solver';
 import { RulesButton } from './arena-rules';
+import { ImportButton } from './match-import';
 import { useMessages } from './messages-context';
 import { PlayerSummary } from './player-picker';
 import styles from './solver-page.module.css';
@@ -33,6 +34,7 @@ export function SolverSetup() {
         ))}
       </div>
       <RulesButton />
+      <ImportButton />
     </div>
   );
 }

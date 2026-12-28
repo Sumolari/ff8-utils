@@ -209,6 +209,15 @@ export const createArena = ({
       selectedCell.value = null;
     });
 
+  /** A new board, without the plays before it. */
+  const loadBoard = (next: Board) =>
+    batch(() => {
+      cancelCard();
+      change(next);
+      history.value = [];
+      selectedCell.value = null;
+    });
+
   const hasElements = computed(() =>
     board.value.some(({ element }) => element !== undefined),
   );
@@ -264,6 +273,7 @@ export const createArena = ({
     undo,
     clearBoard,
     clearCards,
+    loadBoard,
     hasElements,
     clearElements,
     restart,

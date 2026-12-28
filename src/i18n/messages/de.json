@@ -1347,6 +1347,44 @@
     "otherCards": "Karten wechseln",
     "allCards": "Um mit allen Karten und mit den Elementen zu spielen:"
   },
+  "importTexts": {
+    "button": "Bild importieren",
+    "title": "Partie importieren",
+    "intro": "Mach ein Foto vom Bildschirm des Spiels oder wähle einen Screenshot, der den ganzen Tisch zeigt. Das Bild bleibt auf deinem Gerät.",
+    "choose": "Bild auswählen",
+    "camera": "Foto machen",
+    "paste": "Du kannst hier auch einen Screenshot einfügen.",
+    "picture": "Bild der Partie",
+    "reading": "Das Bild wird gelesen…",
+    "stages": {
+      "opening": "Das Bild wird geöffnet…",
+      "searching": "Das Brett wird gesucht…",
+      "aligning": "Die Position der Karten wird angepasst…",
+      "hands": "Die Hände werden gelesen…",
+      "board": "Karten und Elemente des Bretts werden gelesen…"
+    },
+    "badFile": "Dieses Bild kann nicht geöffnet werden. Versuche ein anderes.",
+    "notFound": "Die Karten wurden nicht gefunden. Ziehe die vier Marken auf die Ecken des 3 × 3-Bretts und lies das Bild erneut.",
+    "adjustHint": "Ziehe die vier Marken auf die Ecken des 3 × 3-Bretts.",
+    "corners": [
+      "Ecke oben links",
+      "Ecke oben rechts",
+      "Ecke unten rechts",
+      "Ecke unten links"
+    ],
+    "read": "Bild lesen",
+    "adjust": "Ecken anpassen",
+    "review": "Prüfe die Karten. Wähle eine aus, um sie zu korrigieren.",
+    "cell": "Feld {number}",
+    "unsure": "Unsicher",
+    "card": "Karte",
+    "noCard": "Keine Karte",
+    "faceDown": "Verdeckt",
+    "turn": "Am Zug",
+    "impossible": "Diese Anzahl an Karten ist nicht möglich: Beide Hände und das Brett müssen zusammen 10 haben. Korrigiere die fehlenden oder überzähligen Karten.",
+    "replaces": "Die Partie im Löser wird ersetzt. Das Bild zeigt weder die Regeln noch den Gegner: Prüfe sie danach.",
+    "submit": "Importieren"
+  },
   "solverTexts": {
     "match": "Partie",
     "solution": "Lösung",

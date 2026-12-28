@@ -1285,6 +1285,14 @@
         ],
         "result": "El 2 coincide con el de tu propia carta y el 4, con el de la carta del rival. Ya son dos igualdades, y capturas la del rival."
       },
+      "sameElemental": {
+        "title": "Los elementos no cambian Igual",
+        "text": [
+          "Con la regla Elemental, una casilla con elemento suma o resta 1 a los valores de su carta. Igual no tiene en cuenta ese cambio: siempre compara los valores impresos en las cartas.",
+          "Suma tampoco lo tiene en cuenta. El cambio solo vale en las capturas normales y en las cadenas."
+        ],
+        "result": "El 4 es igual al 4 de arriba. A la izquierda, el −1 parece convertir el 4 en un 3, igual que el tuyo, pero Igual compara tu 3 con el 4 impreso. Solo hay una igualdad, así que no capturas nada."
+      },
       "plus": {
         "title": "Dos sumas iguales",
         "text": [

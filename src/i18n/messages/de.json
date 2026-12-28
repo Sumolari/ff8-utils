@@ -1285,6 +1285,14 @@
         ],
         "result": "Die 2 ist gleich der Zahl deiner eigenen Karte, und die 4 ist gleich der Zahl der Karte des Gegners. Das sind zwei Paare, also eroberst du die Karte des Gegners."
       },
+      "sameElemental": {
+        "title": "Elemente ändern Same nicht",
+        "text": [
+          "Bei der Regel Element erhöht oder senkt ein Feld mit einem Element die Zahlen seiner Karte um 1. Same ignoriert diese Änderung: Es vergleicht immer die aufgedruckten Zahlen.",
+          "Plus ignoriert sie auch. Die Änderung zählt nur bei normalen Eroberungen und in Combos."
+        ],
+        "result": "Die 4 ist gleich der 4 darüber. Links scheint die −1 aus der 4 eine 3 zu machen, gleich deiner, aber Same vergleicht deine 3 mit der aufgedruckten 4. Es gibt nur ein gleiches Paar, also eroberst du nichts."
+      },
       "plus": {
         "title": "Zwei gleiche Summen",
         "text": [

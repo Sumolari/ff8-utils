@@ -1285,6 +1285,14 @@
         ],
         "result": "Le 2 est égal au chiffre de votre propre carte, et le 4 est égal au chiffre de la carte de l'adversaire. Cela fait deux paires, donc vous capturez la carte de l'adversaire."
       },
+      "sameElemental": {
+        "title": "Les éléments ne changent pas Identique",
+        "text": [
+          "Avec la règle Élémentaire, une case avec un élément ajoute ou retire 1 aux chiffres de sa carte. Identique ignore ce changement : elle compare toujours les chiffres imprimés.",
+          "Plus l'ignore aussi. Le changement ne compte que dans les captures normales et dans les combos."
+        ],
+        "result": "Le 4 est égal au 4 du dessus. À gauche, le −1 semble changer le 4 en 3, égal au vôtre, mais Identique compare votre 3 avec le 4 imprimé. Il n'y a qu'une seule paire égale, donc vous ne capturez rien."
+      },
       "plus": {
         "title": "Deux sommes égales",
         "text": [

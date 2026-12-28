@@ -34,7 +34,7 @@ describe('rules of Triple Triad', () => {
       .getAllByRole('group', { name: 'Interactive example' })
       .map((group) => group.querySelector('[data-walled]') !== null);
     expect(isWalled.filter(Boolean)).toHaveLength(1);
-    expect(isWalled[7]).toBe(true);
+    expect(isWalled[8]).toBe(true);
   });
 
   it('holds only one card of the page', async () => {

@@ -9,7 +9,7 @@ const open = async (page: Page) => {
 };
 const example = (page: Page, index: number) =>
   page.getByRole('group', { name: 'Interactive example' }).nth(index);
-const COMBO = 8;
+const COMBO = 9;
 
 test('a card dragged to the marked cell makes the play of the example', async ({
   page,

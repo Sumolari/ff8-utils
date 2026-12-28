@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type Cause, playCard, stepsOf } from './arena';
+import { type Cause, modifierOf, playCard, stepsOf } from './arena';
+import { cardOf } from './cards';
 import {
   type ExampleName,
   RULE_EXAMPLES,
@@ -25,6 +26,7 @@ describe('the examples of the rules', () => {
       ],
     ],
     ['sameOwn', [[3, 'same']]],
+    ['sameElemental', []],
     [
       'plus',
       [
@@ -81,6 +83,15 @@ describe('the examples of the rules', () => {
     },
   );
 
+  it('has a card that looks equal only because of its element', () => {
+    const { board, cell } = play('sameElemental');
+    const rules = new Set(RULE_EXAMPLES.sameElemental.rules);
+    const [, left] = cardOf(board[cell].card?.id ?? -1).values;
+    const [, , right] = cardOf(board[3].card?.id ?? -1).values;
+    expect(right).not.toBe(left);
+    expect(right + modifierOf(board[3], rules)).toBe(left);
+  });
+
   it('gives the comparisons of a play', () => {
     const lines = (name: ExampleName) =>
       stepsOf(play(name)).map(
@@ -94,6 +105,10 @@ describe('the examples of the rules', () => {
     expect(lines('sameOwn')).toEqual([
       'top 2 equal 2 own',
       'left 4 equal 4 same',
+    ]);
+    expect(lines('sameElemental')).toEqual([
+      'top 4 equal 4 -',
+      'left 3 less 4 -',
     ]);
     expect(lines('plus')).toEqual([
       'bottom 2 sum 6 plus',

@@ -1285,6 +1285,14 @@
         ],
         "result": "Il 2 è uguale al numero della tua carta, e il 4 è uguale al numero della carta dell'avversario. Sono due coppie, quindi catturi la carta dell'avversario."
       },
+      "sameElemental": {
+        "title": "Gli elementi non cambiano Coppia",
+        "text": [
+          "Con la regola Elementale, una casella con un elemento aggiunge o toglie 1 ai numeri della sua carta. Coppia ignora questo cambiamento: confronta sempre i numeri stampati.",
+          "Anche Plus lo ignora. Il cambiamento conta solo nelle catture normali e nelle combo."
+        ],
+        "result": "Il 4 è uguale al 4 sopra. A sinistra, il −1 sembra trasformare il 4 in un 3, uguale al tuo, ma Coppia confronta il tuo 3 con il 4 stampato. C'è una sola coppia uguale, quindi non catturi niente."
+      },
       "plus": {
         "title": "Due somme uguali",
         "text": [

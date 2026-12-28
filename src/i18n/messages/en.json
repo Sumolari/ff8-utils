@@ -1285,6 +1285,14 @@
         ],
         "result": "The 2 is equal to the number of your own card, and the 4 is equal to the number of the card of the opponent. These are two pairs, so you capture the card of the opponent."
       },
+      "sameElemental": {
+        "title": "Elements do not change Same",
+        "text": [
+          "With the rule Elemental, a cell with an element adds 1 to the numbers of its card or subtracts 1 from them. Same ignores this change: it always compares the printed numbers.",
+          "Plus also ignores it. The change counts only in normal captures and in combos."
+        ],
+        "result": "The 4 is equal to the 4 above it. On the left, the −1 seems to change the 4 into a 3, equal to yours, but Same compares your 3 with the printed 4. There is only one equal pair, so you capture nothing."
+      },
       "plus": {
         "title": "Two equal sums",
         "text": [

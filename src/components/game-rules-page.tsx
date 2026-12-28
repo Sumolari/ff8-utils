@@ -7,7 +7,7 @@ import { Window } from './window';
 
 const RULES = [
   ['capture', ['capture']],
-  ['same', ['same', 'sameOwn']],
+  ['same', ['same', 'sameOwn', 'sameElemental']],
   ['plus', ['plus', 'plusOwn', 'plusPairs', 'plusPairsOwn']],
   ['sameWall', ['sameWall']],
   ['combo', ['combo', 'comboOnly']],

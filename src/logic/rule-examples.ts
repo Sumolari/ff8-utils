@@ -1,3 +1,4 @@
+import { Element } from '@/models/element';
 import {
   type Board,
   type BoardRule,
@@ -14,12 +15,14 @@ export interface RuleExample {
   goal: number;
 }
 
-const boardOf = (cards: Record<number, [id: number, owner: Owner]>): Board =>
+const boardOf = (
+  cards: Record<number, [id: number, owner: Owner, element?: Element]>,
+): Board =>
   EMPTY_BOARD.map((_, cell) => {
     if (!cards[cell]) return {};
-    const [id, owner] = cards[cell];
+    const [id, owner, element] = cards[cell];
     const card: PlacedCard = { id, owner };
-    return { card };
+    return { card, element };
   });
 
 const RED_BAT = 3;
@@ -72,6 +75,16 @@ export const RULE_EXAMPLES = {
     start: boardOf({ 1: [BUEL, 'player'], 3: [GRENDEL, 'rival'] }),
     rules: ['same'],
     card: GAYLA,
+    goal: 4,
+  },
+  /** The change of the element makes the numbers 3 and 4 look equal, but Same compares the printed ones. */
+  sameElemental: {
+    start: boardOf({
+      1: [GLACIAL_EYE, 'rival'],
+      3: [BELHELMEL, 'rival', Element.wind],
+    }),
+    rules: ['same', 'elemental'],
+    card: CATERCHIPILLAR,
     goal: 4,
   },
   plus: {

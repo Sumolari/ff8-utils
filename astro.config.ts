@@ -23,6 +23,32 @@ export default defineConfig({
   prefetch: { defaultStrategy: 'hover' },
   vite: {
     assetsInclude: ['**/*.wasm'],
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                // With a file for each shared module, a page has 40 files and starts too late: the first click is lost.
+                groups: [{ name: 'shared', minShareCount: 3 }],
+              },
+            },
+          },
+        },
+      },
+      prerender: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                // The order of the styles is important, so they stay in one file for all the pages.
+                groups: [{ name: 'styles', test: /\.css$/ }],
+              },
+            },
+          },
+        },
+      },
+    },
     css: { modules: { generateScopedName: shortClassName } },
   },
   // The web server does these redirects (release.json). These pages are for a server without them.

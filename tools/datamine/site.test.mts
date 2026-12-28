@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
-import { versionsOf } from '../../src/logic/image-versions.ts';
+import { avifOf, versionsOf } from '../../src/logic/image-versions.ts';
 import { MATS } from './card-board.mts';
 import { FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import {
@@ -112,7 +112,16 @@ it('there are all the versions of the map and of each scene of the zones', () =>
     ),
     ['world-map', [2048, 1536]] as const,
   ].flatMap(([name, size]) => versionsOf(name, size));
+  const levels = Array.from({ length: 10 }, (_, i) => `cards/${i + 1}.webp`);
+  const avif = [
+    ...levels,
+    'card-frames-1x.webp',
+    'card-frames.webp',
+    ...versionsOf('world-map', [2048, 1536]).map(({ path }) => path),
+  ].map(avifOf);
   const others = [
+    ...levels,
+    ...avif,
     'card-back-1x.webp',
     'card-back.webp',
     ...Object.keys(MATS),
@@ -132,6 +141,8 @@ it('there are all the versions of the map and of each scene of the zones', () =>
   );
   for (const { path, width, height } of versions)
     expect(sizeOf(`${PICTURE_FOLDER}/${path}`), path).toEqual([width, height]);
+  for (const path of levels)
+    expect(sizeOf(`${PICTURE_FOLDER}/${path}`), path).toEqual([11 * 64, 64]);
 });
 
 it('the image of the zones has a cell for each zone', () => {

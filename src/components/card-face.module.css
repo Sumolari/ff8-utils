@@ -2,8 +2,10 @@
 /* The disc has only 64 pixels for a card, so there are no other versions of the pictures. */
 .face {
   --frames: image-set(
-    url("/pictures/card-frames-1x.webp") 1x,
-    url("/pictures/card-frames.webp") 2x
+    url("/pictures/card-frames-1x.avif") type("image/avif") 1x,
+    url("/pictures/card-frames.avif") type("image/avif") 2x,
+    url("/pictures/card-frames-1x.webp") type("image/webp") 1x,
+    url("/pictures/card-frames.webp") type("image/webp") 2x
   );
 
   position: relative;
@@ -11,9 +13,8 @@
   width: 100%;
   aspect-ratio: 1;
   background:
-    url("/pictures/cards.webp") calc((var(--column) * 64 + 1) / 642 * 100%)
-    calc((var(--row) * 64 + 1) / 578 * 100%) / calc(704 / 62 * 100%) auto
-    no-repeat,
+    var(--cards) calc((var(--column) * 64 + 1) / 642 * 100%) 50% /
+    calc(704 / 62 * 100%) auto no-repeat,
     linear-gradient(
       to bottom,
       var(--card-top, var(--player-top)),
@@ -21,6 +22,77 @@
     );
   container-type: inline-size;
   forced-color-adjust: none;
+}
+
+/* Each level is a separate image, so a page loads only the levels that it shows. */
+.face[data-level="1"] {
+  --cards: image-set(
+    url("/pictures/cards/1.avif") type("image/avif"),
+    url("/pictures/cards/1.webp") type("image/webp")
+  );
+}
+
+.face[data-level="2"] {
+  --cards: image-set(
+    url("/pictures/cards/2.avif") type("image/avif"),
+    url("/pictures/cards/2.webp") type("image/webp")
+  );
+}
+
+.face[data-level="3"] {
+  --cards: image-set(
+    url("/pictures/cards/3.avif") type("image/avif"),
+    url("/pictures/cards/3.webp") type("image/webp")
+  );
+}
+
+.face[data-level="4"] {
+  --cards: image-set(
+    url("/pictures/cards/4.avif") type("image/avif"),
+    url("/pictures/cards/4.webp") type("image/webp")
+  );
+}
+
+.face[data-level="5"] {
+  --cards: image-set(
+    url("/pictures/cards/5.avif") type("image/avif"),
+    url("/pictures/cards/5.webp") type("image/webp")
+  );
+}
+
+.face[data-level="6"] {
+  --cards: image-set(
+    url("/pictures/cards/6.avif") type("image/avif"),
+    url("/pictures/cards/6.webp") type("image/webp")
+  );
+}
+
+.face[data-level="7"] {
+  --cards: image-set(
+    url("/pictures/cards/7.avif") type("image/avif"),
+    url("/pictures/cards/7.webp") type("image/webp")
+  );
+}
+
+.face[data-level="8"] {
+  --cards: image-set(
+    url("/pictures/cards/8.avif") type("image/avif"),
+    url("/pictures/cards/8.webp") type("image/webp")
+  );
+}
+
+.face[data-level="9"] {
+  --cards: image-set(
+    url("/pictures/cards/9.avif") type("image/avif"),
+    url("/pictures/cards/9.webp") type("image/webp")
+  );
+}
+
+.face[data-level="10"] {
+  --cards: image-set(
+    url("/pictures/cards/10.avif") type("image/avif"),
+    url("/pictures/cards/10.webp") type("image/webp")
+  );
 }
 
 .face::after {
@@ -94,8 +166,10 @@
 @media (width < 700px) {
   .face {
     --frames: image-set(
-      url("/pictures/card-frames-1x.webp") 2x,
-      url("/pictures/card-frames.webp") 3x
+      url("/pictures/card-frames-1x.avif") type("image/avif") 2x,
+      url("/pictures/card-frames.avif") type("image/avif") 3x,
+      url("/pictures/card-frames-1x.webp") type("image/webp") 2x,
+      url("/pictures/card-frames.webp") type("image/webp") 3x
     );
   }
 }

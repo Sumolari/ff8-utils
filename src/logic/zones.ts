@@ -97,7 +97,6 @@ export interface Entrance {
 }
 
 export const ZONES = data as unknown as Zone[];
-export const SCENES = map.scenes as unknown as Record<string, Scene>;
 export const REGIONS = map.regions as unknown as Region[];
 export const ENTRANCES = map.entrances as unknown as Entrance[];
 /** The event after which other enemies replace the usual ones of some regions. */
@@ -123,16 +122,6 @@ export const stateOfZone = ({ periods }: Zone, story: number) =>
   stateAt(periods, story);
 
 const zonesOfArea = Map.groupBy(ZONES, ({ area }) => area);
-/** The pictures of a zone to which no exit leads from this picture, also through other pictures of the zone. */
-export const separateScenes = (zone: number, from: string): string[] => {
-  const { scenes = [] } = zoneOf(zone);
-  const found = new Set([from]);
-  for (const scene of found)
-    for (const { to } of SCENES[scene].exits)
-      if (to && scenes.includes(to)) found.add(to);
-  return scenes.filter((scene) => !found.has(scene));
-};
-
 /** An exit goes to the map, to another picture of the same zone or to another zone. */
 export const targetOf = ({ to, zone: next }: Exit, zone: number) => {
   if (!to || next === undefined) return { kind: 'map' } as const;

@@ -15,3 +15,8 @@ export const versionsOf = (
   })),
   { path: `${name}.webp`, width, height },
 ];
+
+/** The images that also have all their versions in AVIF, which is smaller. Old browsers use the WebP ones. */
+const AVIF_IMAGES = new Set(['world-map']);
+export const hasAvif = (name: string) => AVIF_IMAGES.has(name);
+export const avifOf = (path: string) => path.replace(/\.webp$/, '.avif');

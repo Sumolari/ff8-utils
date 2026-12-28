@@ -10,6 +10,7 @@ import {
   stateOfPoint,
   visibilityOf,
 } from './draw-points';
+import { SCENES, separateScenes } from './scenes';
 import { stateAt } from './story';
 import { positionOfEntry, regionAt, squaresOf, zoneAt } from './world-map';
 import { REGION_TINTS } from './world-map.build';
@@ -20,8 +21,6 @@ import {
   parseEntry,
   pointsOfZone,
   REGIONS,
-  SCENES,
-  separateScenes,
   ZONES,
   zoneOf,
 } from './zones';

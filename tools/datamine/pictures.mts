@@ -1,4 +1,4 @@
-// Convert the pictures of the disc to small WebP images for the site.
+// Convert the pictures of the disc to small WebP and AVIF images for the site.
 // Usage: node pictures.mts
 import {
   mkdirSync,
@@ -7,9 +7,10 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
-import { versionsOf } from '../../src/logic/image-versions.ts';
+import sharp, { type AvifOptions } from 'sharp';
+import { avifOf, hasAvif, versionsOf } from '../../src/logic/image-versions.ts';
 import { MATS } from './card-board.mts';
 import { drawCards, FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import { SYMBOLS_IMAGE } from './card-symbols.mts';
@@ -125,9 +126,13 @@ const DRAWINGS: Drawing[] = [
   })),
 ];
 
-const draw = ({ width, height, quality, parts }: Drawing, page: Page) =>
+const draw = (
+  { width, height, quality, parts }: Drawing,
+  page: Page,
+  type = 'image/webp',
+) =>
   page.evaluate(
-    async ({ width, height, quality, parts }) => {
+    async ({ width, height, quality, parts, type }) => {
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
@@ -145,18 +150,45 @@ const draw = ({ width, height, quality, parts }: Drawing, page: Page) =>
         const [left, top, toWidth, toHeight] = to;
         context.drawImage(image, x, y, w, h, left, top, toWidth, toHeight);
       }
-      return canvas.toDataURL('image/webp', quality);
+      return canvas.toDataURL(type, quality);
     },
-    { width, height, quality, parts },
+    { width, height, quality, parts, type },
   );
 
 const CARDS = 'cards.webp';
 const FRAMES = 'card-frames.webp';
 const SMALL_FRAMES = 'card-frames-1x.webp';
-const save = (path: string, image: string) => {
+const saved = new Set<string>();
+const bytesOf = (image: string) => Buffer.from(image.split(',')[1], 'base64');
+const save = (path: string, bytes: Buffer) => {
   mkdirSync(dirname(join(OUTPUT, path)), { recursive: true });
-  writeFileSync(join(OUTPUT, path), Buffer.from(image.split(',')[1], 'base64'));
+  writeFileSync(join(OUTPUT, path), bytes);
+  saved.add(path);
 };
+
+/** The map has soft colors, so a lower quality of the color is not visible. The cards need the best one. */
+const MAP_AVIF: AvifOptions = {
+  quality: 60,
+  effort: 7,
+  chromaSubsampling: '4:2:0',
+};
+const CARD_AVIF: AvifOptions = { ...MAP_AVIF, chromaSubsampling: '4:4:4' };
+const saveAvif = async (path: string, png: Buffer, options: AvifOptions) =>
+  save(avifOf(path), await sharp(png).avif(options).toBuffer());
+
+/** A page shows the cards of some levels only, so each level is also a separate image. */
+async function saveLevels(cards: Buffer) {
+  const width = CARD_COLUMNS * CARD_SIZE;
+  for (let row = 0; row < CARD_COUNT / CARD_COLUMNS; row++) {
+    const level = await sharp(cards)
+      .extract({ left: 0, top: row * CARD_SIZE, width, height: CARD_SIZE })
+      .png()
+      .toBuffer();
+    const path = `cards/${row + 1}.webp`;
+    save(path, await sharp(level).webp({ quality: 90 }).toBuffer());
+    await saveAvif(path, level, CARD_AVIF);
+  }
+}
 
 async function drawAllCards(page: Page) {
   const { cards, frames, smallFrames } = await page.evaluate(drawCards, {
@@ -167,9 +199,15 @@ async function drawAllCards(page: Page) {
     cell: CARD_SIZE,
     size: FRAME_SIZE,
   });
-  save(CARDS, cards);
-  save(FRAMES, frames);
-  save(SMALL_FRAMES, smallFrames);
+  save(CARDS, bytesOf(cards.webp));
+  await saveLevels(bytesOf(cards.png));
+  for (const [path, { webp, png }] of [
+    [FRAMES, frames],
+    [SMALL_FRAMES, smallFrames],
+  ] as const) {
+    save(path, bytesOf(webp));
+    await saveAvif(path, bytesOf(png), CARD_AVIF);
+  }
 }
 
 const browser = await chromium.launch();
@@ -194,18 +232,17 @@ try {
       await page.goto(`${HOST}/`);
       if (index === 0) await drawAllCards(page);
       for (let next = waiting.shift(); next; next = waiting.shift()) {
-        save(next.path, await draw(next, page));
+        save(next.path, bytesOf(await draw(next, page)));
+        if (hasAvif(basename(next.path, '.webp'))) {
+          const png = bytesOf(await draw(next, page, 'image/png'));
+          await saveAvif(next.path, png, MAP_AVIF);
+        }
       }
     }),
   );
-  const paths = new Set([
-    CARDS,
-    FRAMES,
-    SMALL_FRAMES,
-    ...DRAWINGS.map(({ path }) => path),
-  ]);
   for (const file of readdirSync(OUTPUT, { recursive: true, encoding: 'utf8' }))
-    if (file.endsWith('.webp') && !paths.has(file)) rmSync(join(OUTPUT, file));
+    if (/\.(webp|avif)$/.test(file) && !saved.has(file))
+      rmSync(join(OUTPUT, file));
 } finally {
   await browser.close();
 }

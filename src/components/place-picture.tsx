@@ -2,14 +2,9 @@ import { useId, useRef, useState } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { type DrawPoint, drawPoint, type Position } from '@/logic/draw-points';
 import { imageSources } from '@/logic/image-sources';
+import { SCENES, separateScenes } from '@/logic/scenes';
 import { MAP_SIZE } from '@/logic/world-map';
-import {
-  type Exit,
-  SCENES,
-  separateScenes,
-  targetOf,
-  zoneOf,
-} from '@/logic/zones';
+import { type Exit, targetOf, zoneOf } from '@/logic/zones';
 import { isZoneHidden, openViewer, revealZone } from '@/state/store';
 import { InfoTip } from './info-tip';
 import {

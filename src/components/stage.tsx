@@ -7,10 +7,10 @@ import {
 import { useContext, useId, useRef } from 'preact/hooks';
 import heights from '@/data/heights.json';
 import type { Position } from '@/logic/draw-points';
-import { imageSources } from '@/logic/image-sources';
 import { useMessages } from './messages-context';
 import styles from './stage.module.css';
 import { isLargest, isSmallest, type PanZoom, ZOOM_STEP } from './use-pan-zoom';
+import { VersionedImage } from './versioned-image';
 
 /** The style that puts an element at a position of the image. See stage.module.css. */
 export const at = ([x, y]: Position) => ({ '--x': x, '--y': y });
@@ -203,16 +203,12 @@ interface ImageProps {
 export function StageImage({ name, size, label = '' }: ImageProps) {
   const { sizes, loading } = useContext(ImageWidthContext);
   return (
-    <img
-      // The browser reads these two before it starts to load the image.
+    <VersionedImage
+      name={name}
+      size={size}
       loading={loading}
       sizes={sizes}
-      {...imageSources(name, size)}
-      width={size[0]}
-      height={size[1]}
       alt={label}
-      draggable={false}
-      decoding="async"
       class={styles.image}
       style={{ '--w': size[0], '--h': size[1] }}
     />

@@ -7,8 +7,8 @@ import {
   pointsOfSpell,
   visibilityOf,
 } from '@/logic/draw-points';
+import { SCENES } from '@/logic/scenes';
 import { MAP_SIZE, positionOfTile } from '@/logic/world-map';
-import { SCENES } from '@/logic/zones';
 import type { SpellName } from '@/models/spell';
 import { isZoneHidden, openViewer, storyPoint } from '@/state/store';
 import detailStyles from './detail-panel.module.css';

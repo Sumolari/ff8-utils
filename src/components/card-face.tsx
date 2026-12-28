@@ -23,14 +23,15 @@ interface Props {
 export function CardFace({ id, isHidden, isSmall }: Props) {
   if (isHidden) return <span aria-hidden="true" class={styles.back} />;
   const { element, values } = cardOf(id);
+  const level = levelOfCard(id);
   return (
     <span
       aria-hidden="true"
       class={styles.face}
+      data-level={level}
       style={{
         '--column': id % COLUMNS,
-        '--row': Math.floor(id / COLUMNS),
-        '--frame': FRAMES.indexOf(kindOfLevel(levelOfCard(id))),
+        '--frame': FRAMES.indexOf(kindOfLevel(level)),
       }}
     >
       {!isSmall && <CardValues values={values} class={styles.values} />}

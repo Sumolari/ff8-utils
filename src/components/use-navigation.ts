@@ -5,6 +5,7 @@ import type { Messages } from '@/i18n/messages';
 import { type Address, addressOf } from '@/i18n/routes';
 import { readHash } from '@/state/browser';
 import { closeTemporary, menuOpen } from '@/state/store';
+import { isPageLoaded, loadPage } from './page-parts';
 
 const isPlainClick = (event: MouseEvent) =>
   event.button === 0 &&
@@ -17,7 +18,7 @@ interface Shown extends Address {
 
 /**
  * Changes the page and the language without a new document, so the state stays. The document has the texts of
- * its first language, and the browser gets the other ones when the user selects them.
+ * its first language and the code of its first page, and the browser gets the other ones if it needs them.
  */
 export const useNavigation = (first: Shown) => {
   const [shown, setShown] = useState(first);
@@ -42,7 +43,7 @@ export const useNavigation = (first: Shown) => {
       document.title = pageTitle(messages, page);
     };
 
-    /** The user can select a different page before the texts arrive. */
+    /** The user can select a different page before the files arrive. */
     let request = 0;
     const open = async (
       address: Address,
@@ -52,13 +53,17 @@ export const useNavigation = (first: Shown) => {
       request += 1;
       const own = request;
       const { language, messages } = current.current;
-      if (address.language === language) {
+      const isLanguageLoaded = address.language === language;
+      if (isLanguageLoaded && isPageLoaded(address.page)) {
         onShow();
         show({ ...address, messages }, hash);
         return;
       }
       try {
-        const loaded = await loadMessages(address.language);
+        const [loaded] = await Promise.all([
+          isLanguageLoaded ? messages : loadMessages(address.language),
+          loadPage(address.page),
+        ]);
         if (own !== request) return;
         onShow();
         show({ ...address, messages: loaded }, hash);

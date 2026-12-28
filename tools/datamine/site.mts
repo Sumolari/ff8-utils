@@ -262,6 +262,7 @@ export function siteFiles(): Record<string, object> {
   const {
     zones,
     points: drawPoints,
+    scenes,
     ...map
   } = sitePlaces((id) => ENEMY_KEYS[id]);
   const { items, shops, gifts } = siteItems();
@@ -316,6 +317,7 @@ export function siteFiles(): Record<string, object> {
     'src/data/zones.json': zones,
     'src/data/points.json': drawPoints,
     'src/data/map.json': map,
+    'src/data/scenes.json': scenes,
     'src/data/items.json': items,
     'src/data/shops.json': shops,
     'src/data/gifts.json': gifts,

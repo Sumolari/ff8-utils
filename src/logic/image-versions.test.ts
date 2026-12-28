@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { imageSources } from './image-sources';
+import { avifSources, imageSources } from './image-sources';
 import { versionsOf } from './image-versions';
 
 it('an image has smaller versions, but none that is almost as large', () => {
@@ -16,4 +16,11 @@ it('the browser gets the width of each version', () => {
     srcset:
       '/pictures/72/bg.webp 123w, /pictures/144/bg.webp 247w, /pictures/bg.webp 384w',
   });
+});
+
+it('only some images have AVIF versions', () => {
+  expect(avifSources('bg', [384, 224])).toBeUndefined();
+  expect(avifSources('world-map', [128, 96])).toBe(
+    '/pictures/72/world-map.avif 96w, /pictures/world-map.avif 128w',
+  );
 });

@@ -1,6 +1,6 @@
 import { fill } from '@/i18n/format';
 import type { Position } from '@/logic/draw-points';
-import { SCENES } from '@/logic/zones';
+import { SCENES } from '@/logic/scenes';
 import styles from './marked-picture.module.css';
 import { useMessages } from './messages-context';
 import { usePlaceNames } from './place-name';

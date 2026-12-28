@@ -432,9 +432,13 @@ export async function drawCards({
   const small = contextOf(frames.canvas.width / 2, size / 2);
   small.imageSmoothingQuality = 'high';
   small.drawImage(frames.canvas, 0, 0, small.canvas.width, size / 2);
+  const imagesOf = ({ canvas }: CanvasRenderingContext2D, quality: number) => ({
+    webp: canvas.toDataURL('image/webp', quality),
+    png: canvas.toDataURL('image/png'),
+  });
   return {
-    cards: cards.canvas.toDataURL('image/webp', 0.9),
-    frames: frames.canvas.toDataURL('image/webp', 0.92),
-    smallFrames: small.canvas.toDataURL('image/webp', 0.92),
+    cards: imagesOf(cards, 0.9),
+    frames: imagesOf(frames, 0.92),
+    smallFrames: imagesOf(small, 0.92),
   };
 }

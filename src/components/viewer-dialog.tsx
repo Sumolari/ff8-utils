@@ -1,7 +1,8 @@
 import type { Position } from '@/logic/draw-points';
+import { SCENES } from '@/logic/scenes';
 import { type Limits, type View, viewOf } from '@/logic/view';
 import { boundsOf, MAP_SIZE, squaresOf } from '@/logic/world-map';
-import { SCENES, zoneOf } from '@/logic/zones';
+import { zoneOf } from '@/logic/zones';
 import { type Viewer, viewer, viewerOpen } from '@/state/store';
 import { DialogWindow } from './dialog-window';
 import { MapStage, useMapPanZoom } from './map-stage';

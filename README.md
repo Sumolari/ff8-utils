@@ -58,7 +58,9 @@ pnpm dev
 
 Other devices of the local network can open the development server with the `Network` address that `pnpm dev` shows.
 
-The build puts a hash of the content in the name of each file of `public/`, so that a browser never shows an old file after an update. In the code, use `assetUrl()` for the address of these files. In CSS files, `url()` is sufficient. Only `favicon.ico` keeps its name.
+The build puts a hash of the content of its folder in the name of each file of `public/`, so that a browser never shows an old file after an update. In the code, use `assetUrl()` for the address of these files. In CSS files, `url()` is sufficient. The icons (`favicon.ico`, `icon.svg` and `apple-icon.png`) keep their names, because browsers request them without a link or remember an old address.
+
+Each page of the site is a separate JavaScript file (`src/components/pages/`), and the HTML loads only the file of its page. The browser gets the other pages and the dialogs after that, so that they open immediately.
 
 Before you run the browser tests for the first time, install Chromium:
 

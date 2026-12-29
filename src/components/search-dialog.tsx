@@ -35,6 +35,7 @@ import { Dialog } from './dialog';
 import { CloseButton } from './dialog-window';
 import { EnemyThumbnail } from './enemy-thumbnail';
 import { ItemIcon } from './item-icon';
+import { TO_LIST } from './mention-link';
 import { useMessages, usePage } from './messages-context';
 import { ZoneThumbnail } from './place-name';
 import styles from './search-dialog.module.css';
@@ -235,6 +236,7 @@ function Search({ cards, enemyNames, gfs, items, shops, zones }: Known) {
             index,
           ) => (
             <a
+              {...TO_LIST}
               key={href}
               id={optionId(index)}
               href={href}

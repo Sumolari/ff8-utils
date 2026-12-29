@@ -971,13 +971,14 @@ describe('details of an enemy', () => {
     expect(group('Elemental weakness')).toHaveTextContent('Ice300%');
   });
 
-  it('shows a spell in the spells list', async () => {
+  it('shows a spell in a dialog', async () => {
     useScreen(COMPUTER);
     const { user } = renderPage('enemyList');
     await user.click(button('Bomb'));
     await user.click(screen.getAllByRole('link', { name: 'Fire' })[0]);
-    expect(location.pathname).toBe('/en/spells/list');
-    expect(screen.getByRole('heading', { name: 'Fire' })).toBeInTheDocument();
+    const dialog = within(screen.getByRole('dialog', { name: 'Spell' }));
+    expect(dialog.getByRole('heading', { name: 'Fire' })).toHaveFocus();
+    expect(location.pathname).not.toBe('/en/spells/list');
   });
 });
 

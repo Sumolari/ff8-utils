@@ -32,6 +32,7 @@ import {
   spellDetail,
 } from '@/state/store';
 import { Bar } from './bar';
+import { BuilderAction, DetailActions } from './detail-actions';
 import styles from './detail-panel.module.css';
 import { EffectIcon } from './effect-icons';
 import { EncounterIcon } from './encounter-icon';
@@ -59,7 +60,7 @@ export function SpellPanel() {
 }
 
 export function SpellDetails({ spell }: { spell: SpellName }) {
-  const { language, messages } = usePage();
+  const messages = useMessages();
   const { spells, ui } = messages;
   const slot = slotOfSpell(junctions.value, spell);
   return (
@@ -70,7 +71,7 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
       data-locked={spellDetail.locked.value === spell || undefined}
     >
       <div class={styles.heading}>
-        <h3>{spells[spell]}</h3>
+        <h3 tabIndex={-1}>{spells[spell]}</h3>
         <span class={styles.where}>
           {slot
             ? fill(ui.junctionedTo, { slot: slotShortName(messages, slot) })
@@ -102,14 +103,9 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
           <SpellRefinements spell={spell} />
         </div>
       </section>
-      <div class={styles.actions}>
-        <a
-          class="button button-main"
-          href={`${PATHS[language].builder}#${spell}`}
-        >
-          {ui.useInBuilder}
-        </a>
-      </div>
+      <DetailActions>
+        <BuilderAction spell={spell} />
+      </DetailActions>
     </div>
   );
 }

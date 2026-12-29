@@ -20,6 +20,7 @@ import {
   storyPoint,
 } from '@/state/store';
 import { CardFace } from './card-face';
+import { DetailActions, SolverAction } from './detail-actions';
 import detailStyles from './detail-panel.module.css';
 import { StoryPeriods } from './enemy-story';
 import { PlayerPicture } from './giver-picture';
@@ -162,17 +163,12 @@ export function PlayerDetails({ number }: { number: number }) {
         </div>
       </section>
       {!isHidden && (
-        <div class={`${detailStyles.actions} ${styles.actions}`}>
-          <a
-            class="button button-main"
-            href={`${PATHS[language].solver}#player-${number}`}
-          >
-            {playerTexts.solveMatch}
-          </a>
+        <DetailActions class={styles.actions}>
+          <SolverAction player={number} />
           <a class="button" href={`${PATHS[language].zoneList}#zone-${zone}`}>
             {zoneTexts.showZone}
           </a>
-        </div>
+        </DetailActions>
       )}
     </div>
   );

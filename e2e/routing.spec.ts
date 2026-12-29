@@ -269,12 +269,18 @@ for (const [device, viewport] of [
   ['computer', { width: 1440, height: 900 }],
   ['phone', { width: 390, height: 844 }],
 ] as const)
-  test(`an enemy in the details of a spell opens in the enemies list on a ${device}`, async ({
+  test(`an enemy in the details of a spell opens in a dialog, and then in its list, on a ${device}`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto(`${PATHS.en.spellList}#cura`);
     await page.getByRole('link', { name: /^Geezard/ }).click();
+    const dialog = page.getByRole('dialog', { name: 'Enemy' });
+    await expect(
+      dialog.getByRole('heading', { name: 'Geezard' }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(PATHS.en.spellList);
+    await dialog.getByRole('link', { name: /^Open in the/ }).click();
     await expect(page).toHaveURL(PATHS.en.enemyList);
     await expect(page.getByRole('heading', { name: 'Geezard' })).toBeVisible();
     if (device === 'computer')
@@ -283,6 +289,7 @@ for (const [device, viewport] of [
       ).toBeInViewport();
     await page.goBack();
     await expect(page).toHaveURL(PATHS.en.spellList);
+    await expect(dialog).toBeVisible();
   });
 
 test('the breadcrumb opens under the mouse and stays open after a click', async ({

@@ -1,5 +1,6 @@
 import { computed, effect, signal } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
+import type { Mention } from '@/logic/mentions';
 import type { Detail } from './detail';
 import {
   abilityDetail,
@@ -8,6 +9,7 @@ import {
   gfDetail,
   itemDetail,
   mapDetail,
+  mentions,
   playerDetail,
   pointDetail,
   shopDetail,
@@ -40,14 +42,26 @@ const DETAILS: Partial<Record<Page, ReturnType<typeof detailOf>>> = {
 
 const shownPage = signal<Page | null>(null);
 
-/** The selection of a history entry, or nothing if the entry is new. */
-const recorded = (): { selected: Name | null } | null =>
-  history.state && 'selected' in history.state ? history.state : null;
+interface Entry {
+  selected: Name | null;
+  /** The dialog above the selection. */
+  mentions: readonly Mention[];
+}
 
-/** Shows the selection that the page had in this history entry. */
+const areEqual = (a: Entry, b: Entry) =>
+  JSON.stringify([a.selected, a.mentions]) ===
+  JSON.stringify([b.selected, b.mentions]);
+
+/** What the page shows in a history entry, or nothing if the entry is new. */
+const recorded = (): Entry | null =>
+  history.state && 'mentions' in history.state ? history.state : null;
+
+/** Shows the selection and the dialog that the page had in this history entry. */
 export const restoreSelection = (page: Page) => {
   const entry = recorded();
-  if (entry) DETAILS[page]?.select(entry.selected);
+  if (!entry) return;
+  DETAILS[page]?.select(entry.selected);
+  mentions.value = entry.mentions;
 };
 
 /** Call it in the same batch as the changes that a new page makes to the selection. */
@@ -56,16 +70,19 @@ export const recordPage = (page: Page) => {
 };
 
 /**
- * Each selection of an entry adds one to the history of the browser. The address stays the same, because the name
+ * Each selection of an entry and each mention adds one to the history of the browser. The address stays the same, because the name
  * of an entry can be a spoiler.
  */
 export const connectHistory = (page: Page) => {
   recordPage(page);
   return effect(() => {
     if (!shownPage.value) return;
-    const selected = DETAILS[shownPage.value]?.selected.value ?? null;
+    const shown: Entry = {
+      selected: DETAILS[shownPage.value]?.selected.value ?? null,
+      mentions: mentions.value,
+    };
     const entry = recorded();
-    if (!entry) history.replaceState({ selected }, '');
-    else if (entry.selected !== selected) history.pushState({ selected }, '');
+    if (!entry) history.replaceState(shown, '');
+    else if (!areEqual(entry, shown)) history.pushState(shown, '');
   });
 };

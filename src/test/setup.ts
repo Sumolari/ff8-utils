@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/preact';
+import { act, cleanup } from '@testing-library/preact';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { simulator } from '@/state/arena';
 import { resetSolver } from '@/state/solver';
@@ -26,13 +26,15 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = () => {};
 });
 
-afterEach(() => {
-  cleanup();
+afterEach(async () => {
+  // Without `act`, Preact ends the effects later, when the last test can already be without a document.
+  await act(cleanup);
   resetStore();
   simulator.restart();
   resetSolver();
   resetTeam();
   localStorage.clear();
+  sessionStorage.clear();
   history.replaceState(null, '');
   vi.unstubAllGlobals();
 });

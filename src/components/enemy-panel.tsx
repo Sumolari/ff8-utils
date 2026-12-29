@@ -96,7 +96,7 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
     >
       <div class={styles.overview}>
         <div class={styles.heading}>
-          <h3>
+          <h3 tabIndex={-1}>
             <EnemyLabel enemy={enemy} />
           </h3>
           {hasWideHeading && (

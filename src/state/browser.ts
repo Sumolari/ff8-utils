@@ -2,19 +2,19 @@ import { batch, effect } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
 import { isBoardRule, parseBoard } from '@/logic/arena';
 import { isPlayer } from '@/logic/card-players';
-import { isCard, isCardView } from '@/logic/cards';
+import { isCardView } from '@/logic/cards';
 import { isEnemy } from '@/logic/enemies';
-import { isAbility, isGf } from '@/logic/guardian-forces';
-import { isItem, isPeriodEnd, isWeapon } from '@/logic/items';
+import { isPeriodEnd } from '@/logic/items';
 import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
-import { isShop, shopOfGroup, WEAPON_SHOPS } from '@/logic/shops';
+import type { Mention } from '@/logic/mentions';
 import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
 import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
+import { mentionOf } from './mentions';
 import { connectHistory, restoreSelection } from './selection';
 import { startMatchAgainst } from './solver';
 import {
@@ -23,7 +23,6 @@ import {
   cardDetail,
   countsCards,
   enemyDetail,
-  enemyOfHash,
   fighters,
   gfDetail,
   gfFilter,
@@ -38,6 +37,7 @@ import {
   layout,
   linkedScene,
   linkedWeapon,
+  mentions,
   partyEvent,
   partyLevels,
   playerDetail,
@@ -189,58 +189,53 @@ const watchLayout = () => {
   };
 };
 
-/** The filter of the list can hide the entry of a link. */
-const readEntry = (name: string, page: Page) => {
-  const entry = parseEntry(name);
-  if (!entry) return;
-  const { kind, id } = entry;
-  if (page === 'pointList' && kind === 'point') {
-    pointFilter.value = 'all';
-    pointDetail.lock(id);
-  }
-  if (page === 'zoneList' && kind === 'zone') {
-    zoneFilter.value = 'all';
-    linkedScene.value = entry.scene ?? null;
-    zoneDetail.lock(id);
-  }
-  if (page === 'map') {
-    if (kind === 'point') setLayer('points', true);
-    else setLayer(zoneOf(id).cells ? 'zones' : 'entrances', true);
-    showOnMap(`${kind}-${id}`);
+/** Shows an entry in its list. The filter of the list can hide the entry of a link. */
+const showInList = (mention: Mention) => {
+  switch (mention.kind) {
+    case 'spell':
+      return spellDetail.lock(mention.id);
+    case 'enemy':
+      return enemyDetail.lock(mention.id);
+    case 'gf':
+      gfFilter.value = 'all';
+      return gfDetail.lock(mention.id);
+    case 'ability':
+      abilityFilter.value = 'all';
+      return abilityDetail.lock(mention.id);
+    case 'item':
+      itemFilter.value = 'all';
+      return itemDetail.lock(mention.id);
+    case 'shop':
+      shopFilter.value = 'all';
+      linkedWeapon.value = mention.weapon ?? null;
+      return shopDetail.lock(mention.id);
+    case 'card':
+      return cardDetail.lock(mention.id);
+    case 'player':
+      playerFilter.value = 'all';
+      return playerDetail.lock(mention.id);
+    case 'zone':
+      zoneFilter.value = 'all';
+      linkedScene.value = mention.scene ?? null;
+      return zoneDetail.lock(mention.id);
+    case 'point':
+      pointFilter.value = 'all';
+      return pointDetail.lock(mention.id);
   }
 };
 
-const readNumber = (name: string, page: Page) => {
-  const [, kind, digits] =
-    /^(item|shop|weapon|card|player|ability)-(\d+)$/.exec(name) ?? [];
-  const number = Number(digits);
-  if (page === 'itemList' && kind === 'item' && isItem(number)) {
-    itemFilter.value = 'all';
-    itemDetail.lock(number);
-  }
-  if (page === 'cardList' && kind === 'card' && isCard(number))
-    cardDetail.lock(number);
-  if (page === 'playerList' && kind === 'player' && isPlayer(number)) {
-    playerFilter.value = 'all';
-    playerDetail.lock(number);
-  }
-  if (page === 'solver' && kind === 'player' && isPlayer(number))
-    startMatchAgainst(number);
-  if (page === 'abilityList' && kind === 'ability' && isAbility(number)) {
-    abilityFilter.value = 'all';
-    abilityDetail.lock(number);
-  }
-  if (page !== 'shopList') return;
-  if (kind === 'shop' && isShop(number)) {
-    shopFilter.value = 'all';
-    linkedWeapon.value = null;
-    shopDetail.lock(number);
-  }
-  if (kind === 'weapon' && isWeapon(number)) {
-    shopFilter.value = 'all';
-    linkedWeapon.value = number;
-    shopDetail.lock(shopOfGroup(WEAPON_SHOPS, storyPoint.value).number);
-  }
+const readMapEntry = (name: string) => {
+  const entry = parseEntry(name);
+  if (!entry) return;
+  const { kind, id } = entry;
+  if (kind === 'point') setLayer('points', true);
+  else setLayer(zoneOf(id).cells ? 'zones' : 'entrances', true);
+  showOnMap(`${kind}-${id}`);
+};
+
+const readOpponent = (name: string) => {
+  const number = Number(/^player-(\d+)$/.exec(name)?.[1]);
+  if (isPlayer(number)) startMatchAgainst(number);
 };
 
 /**
@@ -252,22 +247,15 @@ const readNumber = (name: string, page: Page) => {
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
   if (!name) return;
+  const mention = mentionOf(page, hash);
+  mentions.value = [];
+  if (mention) showInList(mention);
   if (page === 'builder' && isSpell(name)) held.value = name;
-  if (page === 'spellList') {
-    if (isSpell(name)) spellDetail.lock(name);
-    else if (ALL_STATS.includes(name as Stat)) spellSort.by(name as Stat);
-  }
-  if (page === 'enemyList') {
-    const enemy = enemyOfHash(name);
-    if (enemy) enemyDetail.lock(enemy);
-  }
-  if (page === 'gfList' && isGf(name)) {
-    gfFilter.value = 'all';
-    gfDetail.lock(name);
-  }
+  if (page === 'spellList' && ALL_STATS.includes(name as Stat))
+    spellSort.by(name as Stat);
   if (page === 'team') offerHash(name);
-  readEntry(name, page);
-  readNumber(name, page);
+  if (page === 'map') readMapEntry(name);
+  if (page === 'solver') readOpponent(name);
   history.replaceState(history.state, '', location.pathname);
 };
 

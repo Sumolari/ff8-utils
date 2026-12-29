@@ -204,7 +204,8 @@ export const hiddenLast = <T,>(
   ...entries.filter(isHidden),
 ];
 
-const useDiscs = () => {
+/** Returns a function that writes the first and the last disc. */
+export const useDiscs = () => {
   const { itemTexts } = useMessages();
   return ([first, last]: [string, string] | [DiscNumber, DiscNumber]) =>
     first === last

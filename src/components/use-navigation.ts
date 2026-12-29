@@ -5,8 +5,11 @@ import { loadMessages } from '@/i18n/load-messages';
 import type { Messages } from '@/i18n/messages';
 import { type Address, addressOf } from '@/i18n/routes';
 import { readHash } from '@/state/browser';
+import { mentionOpen, openMention } from '@/state/mentions';
 import { recordPage, restoreSelection } from '@/state/selection';
 import { closeTemporary, menuOpen } from '@/state/store';
+import { loadDialogs } from './late-dialogs';
+import { mentionOfLink } from './mention-link';
 import { isPageLoaded, loadPage } from './page-parts';
 
 const isPlainClick = (event: MouseEvent) =>
@@ -21,6 +24,7 @@ interface Shown extends Address {
 /**
  * Changes the page and the language without a new document, so the state stays. The document has the texts of
  * its first language and the code of its first page, and the browser gets the other ones if it needs them.
+ * A link to an entry of a different page opens a dialog, so that the reader stays at the same place.
  */
 export const useNavigation = (first: Shown) => {
   const [shown, setShown] = useState(first);
@@ -85,6 +89,13 @@ export const useNavigation = (first: Shown) => {
       const next = addressOf(link.pathname);
       if (!next) return;
       event.preventDefault();
+      const mention = mentionOfLink(link);
+      const isOfOtherPage = next.page !== current.current.page;
+      if (mention && (isOfOtherPage || mentionOpen.value)) {
+        openMention(mention, Boolean(link.closest('[data-mention]')));
+        loadDialogs().catch(() => location.assign(link.href));
+        return;
+      }
       const isLanguage = Boolean(link.hreflang);
       if (isLanguage && next.language === current.current.language) return;
       open(next, link, () => {

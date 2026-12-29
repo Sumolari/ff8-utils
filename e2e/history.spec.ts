@@ -28,20 +28,3 @@ test('the browser goes back to the previous selections of a list', async ({
   await expect(heading('Bomb')).toBeVisible();
   await expect(page).toHaveURL(PATHS.en.enemyList);
 });
-
-test('a link to a different page goes back to the selection', async ({
-  page,
-}) => {
-  await page.goto(`${PATHS.en.cardList}#card-104`);
-  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  const card = page.getByRole('heading', { level: 3, name: /Irvine/ });
-  await expect(card).toBeVisible();
-  await page.getByRole('link', { name: /^Flo/ }).click();
-  await expect(page).toHaveURL(PATHS.en.playerList);
-  await expect(
-    page.getByRole('heading', { level: 3, name: /Flo/ }),
-  ).toBeVisible();
-  await page.goBack();
-  await expect(page).toHaveURL(PATHS.en.cardList);
-  await expect(card).toBeVisible();
-});

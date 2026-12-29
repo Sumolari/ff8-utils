@@ -269,7 +269,7 @@ const sceneOf = (source: string | null) =>
   source?.split('/').at(-1)?.split('.')[0];
 
 for (const from of ['letter', 'strip'])
-  test(`the ${from} of a draw point opens the linked picture in the list`, async ({
+  test(`the ${from} of a draw point opens the linked picture of its zone`, async ({
     page,
   }) => {
     await open(page, `${pointList}#point-10`);
@@ -285,35 +285,41 @@ for (const from of ['letter', 'strip'])
       .locator('img')
       .getAttribute('src');
     await place.getByRole('link', { name: 'Exit A' }).click();
-    await expect(page).toHaveURL(zoneList);
-    await expect(picture).not.toHaveAttribute('src', first ?? '');
-    expect(sceneOf(await picture.getAttribute('src'))).toBe(sceneOf(target));
-    await expect(page.locator('tr[data-selected]')).toHaveAttribute(
-      'data-name',
-      '93',
-    );
+    const linked = page
+      .getByRole('dialog', { name: 'Zone' })
+      .getByRole('img', { name: /^Picture/ });
+    await expect(linked).not.toHaveAttribute('src', first ?? '');
+    expect(sceneOf(await linked.getAttribute('src'))).toBe(sceneOf(target));
   });
 
-for (const [kind, name, list, entry] of [
-  ['mark', 'a[data-point="10"]', pointList, '10'],
-  ['letter', 'a[data-placed]', zoneList, '97'],
-])
-  test(`the ${kind} of a large picture closes it and selects the entry`, async ({
-    page,
-  }) => {
-    // The phone shows only the part of the picture near the draw point.
-    if (kind === 'letter') onlyOn('computer', 'tablet');
-    await open(page, `${zoneList}#zone-93`);
-    await button(page, 'Enlarge the picture').click();
-    const viewer = page.getByRole('dialog', { name: /Dollet/ }).last();
-    await viewer.locator(name).first().click();
-    await expect(page).toHaveURL(list);
-    await expect(button(page, 'Zoom in')).toBeHidden();
-    await expect(page.locator('tr[data-selected]')).toHaveAttribute(
-      'data-name',
-      entry,
-    );
-  });
+test('the letter of a large picture closes it and selects the zone', async ({
+  page,
+}) => {
+  // The phone shows only the part of the picture near the draw point.
+  onlyOn('computer', 'tablet');
+  await open(page, `${zoneList}#zone-93`);
+  await button(page, 'Enlarge the picture').click();
+  const viewer = page.getByRole('dialog', { name: /Dollet/ }).last();
+  await viewer.locator('a[data-placed]').first().click();
+  await expect(button(page, 'Zoom in')).toBeHidden();
+  await expect(page.locator('tr[data-selected]')).toHaveAttribute(
+    'data-name',
+    '97',
+  );
+});
+
+test('the mark of a large picture opens the point above it', async ({
+  page,
+}) => {
+  await open(page, `${zoneList}#zone-93`);
+  await button(page, 'Enlarge the picture').click();
+  const viewer = page.getByRole('dialog', { name: /Dollet/ }).last();
+  await viewer.locator('a[data-point="10"]').first().click();
+  const point = page.getByRole('dialog', { name: 'Draw point' });
+  await expect(point.getByRole('heading', { name: 'Silence' })).toBeVisible();
+  await point.getByRole('button', { name: 'Close' }).click();
+  await expect(button(page, 'Zoom in')).toBeVisible();
+});
 
 test('the strip has a shadow only where it has more pictures', async ({
   page,
@@ -650,11 +656,11 @@ for (const [zone, point, spell] of [
       await expect(name).toBeVisible();
     }
     await mark.click();
-    await expect(page).toHaveURL(new RegExp(`${pointList}(#point-${point})?$`));
-    await expect(page.locator('tr[data-selected]')).toHaveAttribute(
-      'data-name',
-      String(point),
-    );
+    await expect(
+      page
+        .getByRole('dialog', { name: 'Draw point' })
+        .getByRole('heading', { level: 3 }),
+    ).toHaveText(spell);
   });
 
 test('the strip has only the exits, and the map at its end', async ({

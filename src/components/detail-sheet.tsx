@@ -1,5 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { Detail } from '@/state/detail';
+import { mentions } from '@/state/store';
+import styles from './detail-sheet.module.css';
 import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 
 interface Props<Name extends string | number> {
@@ -17,7 +19,11 @@ export function DetailSheet<Name extends string | number>({
   const name = detail.shown.value;
   if (name === null) return null;
   return (
-    <DialogWindow open={detail.open} title={title}>
+    <DialogWindow
+      open={detail.open}
+      title={title}
+      class={mentions.value.length ? styles.covered : undefined}
+    >
       {/* Safari keeps the shadows of the previous entry if the area is the same element. */}
       <DialogBody key={name}>{children(name)}</DialogBody>
       <DialogActions autofocus />

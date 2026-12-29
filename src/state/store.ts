@@ -42,6 +42,7 @@ import {
   type Target,
 } from '@/logic/junctions';
 import { averageLevel } from '@/logic/levels';
+import type { Mention } from '@/logic/mentions';
 import { type Shop, type ShopFilter, shopOf } from '@/logic/shops';
 import {
   type BuilderTab,
@@ -450,6 +451,7 @@ export const closeTemporary = () =>
     menuOpen.value = false;
     searchOpen.value = false;
     modelOpen.value = false;
+    mentions.value = [];
   });
 
 export const openSearch = () =>
@@ -508,6 +510,8 @@ export const showOnMap = (key: string) =>
     mapDetail.locked.value = layout.value === 'phone' ? null : key;
     mapTarget.value = key;
   });
+/** The entries of the dialog of the mentions, from the first one to the one that it shows. */
+export const mentions = signal<readonly Mention[]>([]);
 /** The entry that a link puts in the middle of the map. */
 export const mapTarget = signal<string | null>(null);
 

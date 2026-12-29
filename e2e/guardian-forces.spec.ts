@@ -43,8 +43,8 @@ test('an ability opens its Guardian Force, and the model opens large', async ({
 }) => {
   await open(page, `${abilityList}#ability-99`, STATES.all);
   await page.getByRole('link', { name: 'Ifrit' }).click();
-  await expect(page).toHaveURL(gfList);
-  await expect(page.getByRole('heading', { level: 3 })).toHaveText('Ifrit');
+  const dialog = page.getByRole('dialog', { name: 'Guardian Force' });
+  await expect(dialog.getByRole('heading', { level: 3 })).toHaveText('Ifrit');
   await page
     .getByRole('button', { name: 'Show the 3D model of Ifrit' })
     .click();

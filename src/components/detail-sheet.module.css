@@ -1,0 +1,8 @@
+/* The dialog of a mention takes the place of this one, which keeps its scroll position. */
+.covered {
+  visibility: hidden;
+}
+
+.covered::backdrop {
+  background: none;
+}

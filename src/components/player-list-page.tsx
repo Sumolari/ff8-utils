@@ -32,7 +32,7 @@ import { useRevealLocked } from './use-reveal-locked';
 import { Window } from './window';
 
 export function PlayerListPage() {
-  const { pages, playerTexts } = useMessages();
+  const { mentionTexts, pages, playerTexts } = useMessages();
   return (
     <main class={pageStyles.page} data-details="long">
       <Window title={pages.playerList} class={pageStyles.list}>
@@ -44,7 +44,7 @@ export function PlayerListPage() {
         />
         <PlayerTable />
       </Window>
-      <Window title={playerTexts.player} class={pageStyles.panel}>
+      <Window title={mentionTexts.player} class={pageStyles.panel}>
         <PlayerPanel />
       </Window>
     </main>

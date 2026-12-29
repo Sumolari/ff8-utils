@@ -712,7 +712,7 @@
     "now": "Ora: {event}",
     "nowMark": "(ora)",
     "shops": "Negozi",
-    "cards": "Giocatori di carte"
+    "cards": "Giocatori di Triple Triad"
   },
   "areas": {
     "balambGarden": "Garden di Balamb",
@@ -1591,5 +1591,33 @@
     "searchLearned": "Cerca un'abilità",
     "abilityHint": "Seleziona un'abilità per assegnarla, oppure trascinala su uno spazio di {name}. Selezionala di nuovo per toglierla.",
     "noFreeSlot": "Tutti gli spazi per questa abilità sono pieni. Prima svuotane uno."
+  },
+  "mentionTexts": {
+    "back": "Torna a {name}",
+    "openShort": "Apri nella lista",
+    "open": {
+      "spell": "Apri nella lista delle magie",
+      "enemy": "Apri nella lista dei nemici",
+      "gf": "Apri nella lista dei Guardian Force",
+      "ability": "Apri nella lista delle abilità",
+      "item": "Apri nella lista degli oggetti",
+      "shop": "Apri nella lista dei negozi",
+      "card": "Apri nella lista delle carte",
+      "player": "Apri nella lista dei giocatori",
+      "zone": "Apri nella lista delle zone",
+      "point": "Apri nella lista delle fonti energetiche"
+    },
+    "player": "Giocatore di Triple Triad",
+    "weakness": "Debole contro",
+    "immunity": "Immune a",
+    "winAgainst": "Vinci contro",
+    "also": "Anche qui",
+    "bestFor": "Ideale per",
+    "getFrom": "Si ottiene da",
+    "defeat": "Sconfiggi {enemy}",
+    "draw": "Assimilalo da {enemy}",
+    "useItem": "Usa {item}",
+    "more": "e altri {count}",
+    "prices": "{price} per comprare, {sellPrice} per vendere"
   }
 }

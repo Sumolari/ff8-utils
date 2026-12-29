@@ -4,7 +4,7 @@ import { useContext, useEffect, useRef } from 'preact/hooks';
 import styles from './dialog.module.css';
 
 interface Props {
-  open: Signal<boolean>;
+  open: Pick<Signal<boolean>, 'value'>;
   label: string;
   class?: string;
   children: ComponentChildren;

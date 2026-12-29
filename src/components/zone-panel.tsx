@@ -21,6 +21,7 @@ import {
   storyPoint,
   zoneDetail,
 } from '@/state/store';
+import { DetailActions, MapAction } from './detail-actions';
 import detailStyles from './detail-panel.module.css';
 import { EnemyLinks } from './enemy-link';
 import { StoryPeriods } from './enemy-story';
@@ -29,6 +30,7 @@ import { InfoTip } from './info-tip';
 import { ItemIcon } from './item-icon';
 import { ItemLink, useItemName } from './item-name';
 import { hiddenLast, ShopEntry } from './item-panel';
+import { TO_LIST } from './mention-link';
 import { useFormats, useMessages, usePage } from './messages-context';
 import { PanelGroup } from './panel-group';
 import { AreaLabel, PlaceTitle, usePlaceNames } from './place-name';
@@ -55,11 +57,13 @@ export function ZonePanel() {
 
 interface Props {
   id: number;
+  /** The picture that a link names. */
+  scene?: string | null;
   /** The map already shows the place of its zones. */
   isOnMap?: boolean;
 }
 
-export function ZoneDetails({ id, isOnMap }: Props) {
+export function ZoneDetails({ id, scene = linkedScene.value, isOnMap }: Props) {
   const { language, messages } = usePage();
   const { zoneTexts } = messages;
   const nameOf = useItemName();
@@ -93,7 +97,9 @@ export function ZoneDetails({ id, isOnMap }: Props) {
         tabIndex={0}
       >
         <div class={styles.content}>
-          {!(isOnMap && zone.cells) && <ZonePicture zone={zone} />}
+          {!(isOnMap && zone.cells) && (
+            <ZonePicture zone={zone} scene={scene} />
+          )}
           <div class={styles.content}>
             <PanelGroup title={zoneTexts.visit}>
               <StoryPeriods periods={zone.periods} />
@@ -154,24 +160,35 @@ function Actions({
   isOnMap,
 }: {
   zone: Zone;
-  paths: Record<'map' | 'zoneList', string>;
+  paths: Record<'zoneList', string>;
   isOnMap?: boolean;
 }) {
   const { zoneTexts } = useMessages();
   if (!center) return null;
   return (
-    <div class={detailStyles.actions}>
-      <a
-        class="button button-main"
-        href={`${isOnMap ? paths.zoneList : paths.map}#zone-${id}`}
-      >
-        {isOnMap ? zoneTexts.showInList : zoneTexts.showOnMap}
-      </a>
-    </div>
+    <DetailActions>
+      {isOnMap ? (
+        <a
+          {...TO_LIST}
+          class="button button-main"
+          href={`${paths.zoneList}#zone-${id}`}
+        >
+          {zoneTexts.showInList}
+        </a>
+      ) : (
+        <MapAction kind="zone" id={id} />
+      )}
+    </DetailActions>
   );
 }
 
-function ZonePicture({ zone }: { zone: Zone }) {
+function ZonePicture({
+  zone,
+  scene: linked,
+}: {
+  zone: Zone;
+  scene: string | null;
+}) {
   const { zoneTexts } = useMessages();
   const { nameOf } = usePlaceNames();
   const { cells, id, points, scenes } = zone;
@@ -189,8 +206,7 @@ function ZonePicture({ zone }: { zone: Zone }) {
       </div>
     );
   if (!scenes?.length) return null;
-  const firstScene =
-    scenes.find((scene) => scene === linkedScene.value) ?? scenes[0];
+  const firstScene = scenes.find((scene) => scene === linked) ?? scenes[0];
   return (
     <PlacePicture
       key={firstScene}

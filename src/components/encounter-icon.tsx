@@ -4,6 +4,13 @@ import styles from './encounter-icon.module.css';
 import { InfoTip } from './info-tip';
 import { useMessages } from './messages-context';
 
+type Encounter = NonNullable<(typeof ENEMIES)[EnemyName]['encounter']>;
+
+/** Only the icon, next to its name. */
+export function EncounterMark({ type }: { type: Encounter }) {
+  return <i aria-hidden="true" class={`${styles.encounter} ${styles[type]}`} />;
+}
+
 /** Shows that the player cannot always find an enemy, and why. */
 export function EncounterIcon({ enemy }: { enemy: EnemyName }) {
   const { encounters } = useMessages();

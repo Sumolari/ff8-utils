@@ -1,12 +1,12 @@
 import type { Signal } from '@preact/signals';
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, HTMLAttributes } from 'preact';
 import { Dialog, useCloseDialog } from './dialog';
 import styles from './dialog-window.module.css';
 import { useMessages } from './messages-context';
 import { Window } from './window';
 
 interface WindowProps {
-  open: Signal<boolean>;
+  open: Pick<Signal<boolean>, 'value'>;
   title: string;
   /** The name for screen readers, if the title is too short. */
   label?: string;
@@ -32,15 +32,19 @@ export function DialogWindow({
   );
 }
 
-interface BodyProps {
+interface BodyProps extends HTMLAttributes<HTMLDivElement> {
   class?: string;
   children: ComponentChildren;
 }
 
 /** The part of a dialog that scrolls. */
-export function DialogBody({ class: className = '', children }: BodyProps) {
+export function DialogBody({
+  class: className = '',
+  children,
+  ...attributes
+}: BodyProps) {
   return (
-    <div class={`${styles.body} ${className}`} data-scroll="y">
+    <div {...attributes} class={`${styles.body} ${className}`} data-scroll="y">
       {children}
     </div>
   );

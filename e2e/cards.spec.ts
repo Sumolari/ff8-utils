@@ -58,8 +58,11 @@ test('a card in the dialog of a player opens the card', async ({ page }) => {
   await open(page, `${playerList}#player-${owner}`);
   await button(page, /^Show the \d+ cards$/).click();
   await page.getByRole('link', { name: 'Siren', exact: true }).click();
-  await expect(page).toHaveURL(cardList);
-  await expect(page.getByRole('heading', { name: 'Siren' })).toBeVisible();
+  const card = page.getByRole('dialog', { name: 'Card', exact: true });
+  await expect(card.getByRole('heading', { name: 'Siren' })).toBeVisible();
+  await card.getByRole('button', { name: 'Close' }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: /^Cards of/ })).toBeVisible();
 });
 
 for (const language of LANGUAGES)

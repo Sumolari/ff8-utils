@@ -1,5 +1,4 @@
-import { useSignalEffect } from '@preact/signals';
-import { useRef } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
 import { FAMILIAR } from '@/logic/guardian-forces';
@@ -18,6 +17,7 @@ import {
   storyPoint,
 } from '@/state/store';
 import { AbilityLink } from './ability-name';
+import { DetailActions } from './detail-actions';
 import detailStyles from './detail-panel.module.css';
 import { StoryPeriods } from './enemy-story';
 import { ItemIcon } from './item-icon';
@@ -57,7 +57,16 @@ export function ShopPanel() {
   );
 }
 
-export function ShopDetails({ number }: { number: number }) {
+interface DetailsProps {
+  number: number;
+  /** The weapon that a link names. */
+  weapon?: number | null;
+}
+
+export function ShopDetails({
+  number,
+  weapon = linkedWeapon.value,
+}: DetailsProps) {
   const { language, messages } = usePage();
   const { areas, itemTexts, shopTexts, zoneTexts } = messages;
   const shop = shopOf(number);
@@ -120,18 +129,22 @@ export function ShopDetails({ number }: { number: number }) {
           <PanelGroup title={zoneTexts.story}>
             <StoryPeriods periods={periods} />
           </PanelGroup>
-          {stock === undefined ? <WeaponList /> : <Stock shop={shop} />}
+          {stock === undefined ? (
+            <WeaponList linked={weapon} />
+          ) : (
+            <Stock shop={shop} />
+          )}
         </div>
       </section>
       {!isHidden && (
-        <div class={detailStyles.actions}>
+        <DetailActions>
           <a
             class="button button-main"
             href={`${PATHS[language].zoneList}#zone-${zone}`}
           >
             {zoneTexts.showZone}
           </a>
-        </div>
+        </DetailActions>
       )}
     </div>
   );
@@ -194,20 +207,19 @@ function Stock({ shop }: { shop: Shop }) {
 const WEAPONS_OF = [...Map.groupBy(WEAPONS, ({ character }) => character)];
 
 /** All the shops of this type improve the same weapons. */
-function WeaponList() {
+function WeaponList({ linked }: { linked: number | null }) {
   const { shopTexts } = useMessages();
   const table = useRef<HTMLTableElement>(null);
-  useSignalEffect(() => {
-    const weapon = linkedWeapon.value;
-    if (weapon === null) return;
+  useEffect(() => {
+    if (linked === null) return;
     // On the phone, the dialog opens after this component is ready.
     const frame = requestAnimationFrame(() =>
       table.current
-        ?.querySelector(`[data-weapon="${weapon}"]`)
+        ?.querySelector(`[data-weapon="${linked}"]`)
         ?.scrollIntoView({ block: 'center' }),
     );
     return () => cancelAnimationFrame(frame);
-  });
+  }, [linked]);
   const isHidden = ([character]: [Character, unknown]) =>
     isCharacterHidden(character);
   return (
@@ -228,6 +240,7 @@ function WeaponList() {
             key={character}
             character={character}
             weapons={weapons}
+            linked={linked}
           />
         ))}
       </table>
@@ -238,9 +251,10 @@ function WeaponList() {
 interface CharacterProps {
   character: Character;
   weapons: typeof WEAPONS;
+  linked: number | null;
 }
 
-function CharacterWeapons({ character, weapons }: CharacterProps) {
+function CharacterWeapons({ character, weapons, linked }: CharacterProps) {
   const messages = useMessages();
   const { characters, itemTexts, zoneTexts } = messages;
   const priceText = usePrice();
@@ -286,7 +300,7 @@ function CharacterWeapons({ character, weapons }: CharacterProps) {
         <tr
           key={index}
           data-weapon={index}
-          data-current={linkedWeapon.value === index || undefined}
+          data-current={linked === index || undefined}
         >
           <td>
             <span class={styles.item}>

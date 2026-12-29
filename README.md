@@ -63,6 +63,8 @@ The build puts a hash of the content of its folder in the name of each file of `
 
 Each page of the site is a separate JavaScript file (`src/components/pages/`), and the HTML loads only the file of its page. The browser gets the other pages and the dialogs after that, so that they open immediately.
 
+A link to an entry of a different page (for example, an enemy in the details of a spell) opens a dialog with the details of the entry, and does not change the page. If the mouse stays on the link, a tooltip shows the most important facts. The links are usual links to the lists: `src/components/use-navigation.ts` finds the entry in the address. A link that must go to the list has the attributes of `TO_LIST`.
+
 Before you run the browser tests for the first time, install Chromium:
 
 ```bash

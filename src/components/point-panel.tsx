@@ -20,9 +20,11 @@ import {
   storyPoint,
 } from '@/state/store';
 import { AbilityLink } from './ability-name';
+import { DetailActions, MapAction, SpellAction } from './detail-actions';
 import detailStyles from './detail-panel.module.css';
 import { StoryPeriods } from './enemy-story';
 import { usePointName } from './marks';
+import { TO_LIST } from './mention-link';
 import { useMessages, usePage } from './messages-context';
 import { HintIcon, PanelGroup } from './panel-group';
 import { AreaLabel, PlaceLabel, PlaceLink, ZoneThumbnail } from './place-name';
@@ -70,7 +72,7 @@ export function PointDetails({ id, isOnMap }: Props) {
       data-locked={isLocked || undefined}
     >
       <div class={detailStyles.heading}>
-        <h3>{spells[spell]}</h3>
+        <h3 tabIndex={-1}>{spells[spell]}</h3>
         <span class={styles.state} data-state={state}>
           {zoneTexts.longStates[state]}
         </span>
@@ -117,27 +119,24 @@ export function PointDetails({ id, isOnMap }: Props) {
           </div>
         </div>
       </section>
-      <div class={detailStyles.actions}>
+      <DetailActions>
         {isOnMap ? (
-          <a class="button button-main" href={`${paths.pointList}#point-${id}`}>
+          <a
+            {...TO_LIST}
+            class="button button-main"
+            href={`${paths.pointList}#point-${id}`}
+          >
             {zoneTexts.showInList}
           </a>
+        ) : tile ? (
+          <MapAction kind="point" id={id} />
         ) : (
-          <a
-            class="button button-main"
-            href={
-              tile
-                ? `${paths.map}#point-${id}`
-                : `${paths.zoneList}#zone-${zone}`
-            }
-          >
-            {tile ? zoneTexts.showOnMap : zoneTexts.showZone}
+          <a class="button button-main" href={`${paths.zoneList}#zone-${zone}`}>
+            {zoneTexts.showZone}
           </a>
         )}
-        <a class="button" href={`${paths.spellList}#${spell}`}>
-          {zoneTexts.showSpell}
-        </a>
-      </div>
+        <SpellAction spell={spell} />
+      </DetailActions>
     </div>
   );
 }

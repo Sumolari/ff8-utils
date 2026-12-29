@@ -712,7 +712,7 @@
     "now": "現在：{event}",
     "nowMark": "（現在）",
     "shops": "ショップ",
-    "cards": "カードの対戦相手"
+    "cards": "カードゲームの対戦相手"
   },
   "areas": {
     "balambGarden": "バラムガーデン",
@@ -1586,5 +1586,33 @@
     "searchLearned": "アビリティを検索",
     "abilityHint": "アビリティを選ぶとつけられます。{name}の欄にドラッグすることもできます。もう一度選ぶと外れます。",
     "noFreeSlot": "このアビリティをつけられる欄がすべて埋まっています。先に1つ空けてください。"
+  },
+  "mentionTexts": {
+    "back": "{name}に戻る",
+    "openShort": "一覧で開く",
+    "open": {
+      "spell": "魔法一覧で開く",
+      "enemy": "敵一覧で開く",
+      "gf": "G.F.一覧で開く",
+      "ability": "アビリティ一覧で開く",
+      "item": "アイテム一覧で開く",
+      "shop": "ショップ一覧で開く",
+      "card": "カード一覧で開く",
+      "player": "対戦相手一覧で開く",
+      "zone": "エリア一覧で開く",
+      "point": "ドローポイント一覧で開く"
+    },
+    "player": "カードゲームの対戦相手",
+    "weakness": "弱点",
+    "immunity": "無効",
+    "winAgainst": "勝ち取れる相手",
+    "also": "ほかにあるもの",
+    "bestFor": "おすすめ",
+    "getFrom": "入手元",
+    "defeat": "{enemy}を倒す",
+    "draw": "{enemy}からドロー",
+    "useItem": "{item}を使う",
+    "more": "ほか{count}件",
+    "prices": "買値{price}、売値{sellPrice}"
   }
 }

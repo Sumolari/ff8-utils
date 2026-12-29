@@ -1,0 +1,152 @@
+.preview {
+  --thumbnail: 24px;
+  --card-size: 32px;
+  --place-width: 40px;
+  --icon: 17px;
+
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.preview header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview header > div {
+  min-width: 0;
+}
+
+.preview small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.preview strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 27px;
+}
+
+.subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--text-soft);
+}
+
+.subtitle > span:last-child {
+  flex: 1;
+}
+
+.preview dl {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.preview dl > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.preview dt {
+  color: var(--text-dim);
+}
+
+.preview dd {
+  margin: 0;
+}
+
+/* The pictures have their own size, so the box of the header sets it again. */
+.picture {
+  --thumbnail: 68px;
+  --card-size: 68px;
+  --place-width: 68px;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 68px;
+  min-height: 42px;
+}
+
+.preview .picture > *,
+.preview .entries > * > * {
+  --size: var(--thumbnail);
+}
+
+.noPicture {
+  flex: none;
+  width: var(--thumbnail);
+  height: var(--thumbnail);
+  border: 1px solid #3a3a3a;
+  background: #0c0c0c;
+}
+
+.kindIcon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  background: #1c1c1c;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.kindIcon > i {
+  width: 42px;
+  height: 42px;
+}
+
+.entries,
+.effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.entries > span,
+.effects > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.effects {
+  gap: 2px 8px;
+}
+
+.entries[data-columns] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+  gap: 2px 6px;
+}
+
+.others {
+  color: var(--text-dim);
+}
+
+.encounter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.encounter > i {
+  width: 14px;
+  height: 14px;
+}
+
+.encounter > i::before {
+  inset: 0;
+}

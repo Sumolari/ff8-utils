@@ -712,7 +712,7 @@
     "now": "Now: {event}",
     "nowMark": "(now)",
     "shops": "Shops",
-    "cards": "Card players"
+    "cards": "Triple Triad players"
   },
   "areas": {
     "balambGarden": "Balamb Garden",
@@ -1591,5 +1591,33 @@
     "searchLearned": "Search for an ability",
     "abilityHint": "Select an ability to equip it, or drag it to a slot of {name}. Select it again to remove it.",
     "noFreeSlot": "All the slots for this ability are full. Empty one first."
+  },
+  "mentionTexts": {
+    "back": "Back to {name}",
+    "openShort": "Open in the list",
+    "open": {
+      "spell": "Open in the spells list",
+      "enemy": "Open in the enemies list",
+      "gf": "Open in the Guardian Forces list",
+      "ability": "Open in the abilities list",
+      "item": "Open in the items list",
+      "shop": "Open in the shops list",
+      "card": "Open in the cards list",
+      "player": "Open in the players list",
+      "zone": "Open in the zones list",
+      "point": "Open in the draw points list"
+    },
+    "player": "Triple Triad player",
+    "weakness": "Weak against",
+    "immunity": "Immune to",
+    "winAgainst": "Win against",
+    "also": "Also here",
+    "bestFor": "Best for",
+    "getFrom": "Get it from",
+    "defeat": "Defeat {enemy}",
+    "draw": "Draw it from {enemy}",
+    "useItem": "Use {item}",
+    "more": "and {count} more",
+    "prices": "{price} to buy, {sellPrice} to sell"
   }
 }

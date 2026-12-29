@@ -6,9 +6,9 @@ import { PlayerDetails } from '../player-panel';
 export { PlayerListPage as Content } from '../player-list-page';
 
 export function Details() {
-  const { playerTexts } = useMessages();
+  const { mentionTexts } = useMessages();
   return (
-    <DetailSheet detail={playerDetail} title={playerTexts.player}>
+    <DetailSheet detail={playerDetail} title={mentionTexts.player}>
       {(player) => <PlayerDetails key={player} number={player} />}
     </DetailSheet>
   );

@@ -1,6 +1,8 @@
 import { DeckDialog } from './deck-dialog';
 import { EnemyModelDialog } from './enemy-model';
 import { GfModelDialog } from './gf-model';
+import { MentionDialog } from './mention-dialog';
+import { MentionTooltip } from './mention-tooltip';
 import { PlayerModelDialog } from './player-model';
 import { SearchDialog } from './search-dialog';
 import { SettingsDialog } from './settings-dialog';
@@ -15,12 +17,14 @@ export function Dialogs() {
       <SettingsDialog />
       <StoryPicker />
       <SearchDialog />
+      <MentionDialog />
       <GfModelDialog />
       <DeckDialog />
       <PlayerModelDialog />
       <SourceDialog />
       <EnemyModelDialog />
       <ViewerDialog />
+      <MentionTooltip />
     </>
   );
 }

@@ -18,19 +18,19 @@ describe('the selection in the history of the browser', () => {
     spellDetail.toggleLock('ultima');
     spellDetail.toggleLock('aura');
     expect(history.length).toBe(before + 2);
-    expect(history.state).toEqual({ selected: 'aura' });
+    expect(history.state).toEqual({ selected: 'aura', mentions: [] });
     spellDetail.toggleLock('aura');
-    expect(history.state).toEqual({ selected: null });
+    expect(history.state).toEqual({ selected: null, mentions: [] });
     expect(location.hash).toBe('');
   });
 
   it('shows the selection of an entry without a new one', () => {
     spellDetail.lock('ultima');
     const push = vi.spyOn(history, 'pushState');
-    history.replaceState({ selected: 'cure' }, '');
+    history.replaceState({ selected: 'cure', mentions: [] }, '');
     restoreSelection('spellList');
     expect(spellDetail.locked.value).toBe('cure');
-    history.replaceState({ selected: null }, '');
+    history.replaceState({ selected: null, mentions: [] }, '');
     restoreSelection('spellList');
     expect(spellDetail.locked.value).toBeNull();
     expect(push).not.toHaveBeenCalled();
@@ -39,10 +39,10 @@ describe('the selection in the history of the browser', () => {
   it('also has the details that the phone opens and closes', () => {
     layout.value = 'phone';
     spellDetail.lock('ultima');
-    expect(history.state).toEqual({ selected: 'ultima' });
+    expect(history.state).toEqual({ selected: 'ultima', mentions: [] });
     spellDetail.open.value = false;
-    expect(history.state).toEqual({ selected: null });
-    history.replaceState({ selected: 'ultima' }, '');
+    expect(history.state).toEqual({ selected: null, mentions: [] });
+    history.replaceState({ selected: 'ultima', mentions: [] }, '');
     restoreSelection('spellList');
     expect(spellDetail.open.value).toBe(true);
     closeTemporary();

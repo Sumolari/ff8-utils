@@ -712,7 +712,7 @@
     "now": "Ahora: {event}",
     "nowMark": "(ahora)",
     "shops": "Tiendas",
-    "cards": "Jugadores de cartas"
+    "cards": "Jugadores de Triple Triad"
   },
   "areas": {
     "balambGarden": "Jardín de Balamb",
@@ -1591,5 +1591,33 @@
     "searchLearned": "Buscar una habilidad",
     "abilityHint": "Selecciona una habilidad para equiparla, o arrástrala hasta un hueco de {name}. Selecciónala otra vez para quitarla.",
     "noFreeSlot": "Todos los huecos para esta habilidad están llenos. Vacía uno antes."
+  },
+  "mentionTexts": {
+    "back": "Volver a {name}",
+    "openShort": "Abrir en la lista",
+    "open": {
+      "spell": "Abrir en la lista de magias",
+      "enemy": "Abrir en la lista de enemigos",
+      "gf": "Abrir en la lista de G. F.",
+      "ability": "Abrir en la lista de habilidades",
+      "item": "Abrir en la lista de objetos",
+      "shop": "Abrir en la lista de tiendas",
+      "card": "Abrir en la lista de cartas",
+      "player": "Abrir en la lista de jugadores",
+      "zone": "Abrir en la lista de zonas",
+      "point": "Abrir en la lista de puntos de extracción"
+    },
+    "player": "Jugador de Triple Triad",
+    "weakness": "Débil contra",
+    "immunity": "Inmune a",
+    "winAgainst": "Gánasela a",
+    "also": "También aquí",
+    "bestFor": "Ideal para",
+    "getFrom": "Se obtiene de",
+    "defeat": "Derrota a {enemy}",
+    "draw": "Extráela de {enemy}",
+    "useItem": "Usa {item}",
+    "more": "y {count} más",
+    "prices": "{price} al comprar, {sellPrice} al vender"
   }
 }

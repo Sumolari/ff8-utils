@@ -712,7 +712,7 @@
     "now": "Jetzt: {event}",
     "nowMark": "(jetzt)",
     "shops": "Shops",
-    "cards": "Kartenspieler"
+    "cards": "Triple-Triad-Spieler"
   },
   "areas": {
     "balambGarden": "Balamb-Garden",
@@ -1591,5 +1591,33 @@
     "searchLearned": "Ability suchen",
     "abilityHint": "Wähle eine Ability aus, um sie auszurüsten, oder ziehe sie auf einen Platz von {name}. Wähle sie noch einmal aus, um sie zu entfernen.",
     "noFreeSlot": "Alle Plätze für diese Ability sind belegt. Leere zuerst einen."
+  },
+  "mentionTexts": {
+    "back": "Zurück zu {name}",
+    "openShort": "In der Liste öffnen",
+    "open": {
+      "spell": "In der Zauberliste öffnen",
+      "enemy": "In der Gegnerliste öffnen",
+      "gf": "In der Liste der G.F. öffnen",
+      "ability": "In der Liste der Abilitys öffnen",
+      "item": "In der Itemliste öffnen",
+      "shop": "In der Liste der Shops öffnen",
+      "card": "In der Kartenliste öffnen",
+      "player": "In der Spielerliste öffnen",
+      "zone": "In der Liste der Zonen öffnen",
+      "point": "In der Liste der Draw-Punkte öffnen"
+    },
+    "player": "Triple-Triad-Spieler",
+    "weakness": "Schwach gegen",
+    "immunity": "Immun gegen",
+    "winAgainst": "Gewinne gegen",
+    "also": "Auch hier",
+    "bestFor": "Am besten für",
+    "getFrom": "Erhältlich bei",
+    "defeat": "{enemy} besiegen",
+    "draw": "Mit Draw von {enemy}",
+    "useItem": "{item} benutzen",
+    "more": "und {count} weitere",
+    "prices": "{price} im Kauf, {sellPrice} im Verkauf"
   }
 }

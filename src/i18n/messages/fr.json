@@ -712,7 +712,7 @@
     "now": "Maintenant : {event}",
     "nowMark": "(maintenant)",
     "shops": "Boutiques",
-    "cards": "Joueurs de cartes"
+    "cards": "Joueurs de Triple Triad"
   },
   "areas": {
     "balambGarden": "BGU",
@@ -1591,5 +1591,33 @@
     "searchLearned": "Rechercher une capacité",
     "abilityHint": "Sélectionnez une capacité pour l'équiper, ou faites-la glisser sur un emplacement de {name}. Sélectionnez-la de nouveau pour la retirer.",
     "noFreeSlot": "Tous les emplacements pour cette capacité sont pleins. Videz-en un d'abord."
+  },
+  "mentionTexts": {
+    "back": "Retour à {name}",
+    "openShort": "Ouvrir dans la liste",
+    "open": {
+      "spell": "Ouvrir dans la liste des magies",
+      "enemy": "Ouvrir dans la liste des ennemis",
+      "gf": "Ouvrir dans la liste des G-Forces",
+      "ability": "Ouvrir dans la liste des capacités",
+      "item": "Ouvrir dans la liste des objets",
+      "shop": "Ouvrir dans la liste des boutiques",
+      "card": "Ouvrir dans la liste des cartes",
+      "player": "Ouvrir dans la liste des joueurs",
+      "zone": "Ouvrir dans la liste des zones",
+      "point": "Ouvrir dans la liste des sources de magie"
+    },
+    "player": "Joueur de Triple Triad",
+    "weakness": "Faible contre",
+    "immunity": "Immunisé contre",
+    "winAgainst": "Gagner contre",
+    "also": "Aussi ici",
+    "bestFor": "Idéale pour",
+    "getFrom": "S'obtient via",
+    "defeat": "Vaincre {enemy}",
+    "draw": "La voler à {enemy}",
+    "useItem": "Utiliser {item}",
+    "more": "et {count} de plus",
+    "prices": "{price} à l'achat, {sellPrice} à la vente"
   }
 }

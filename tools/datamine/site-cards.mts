@@ -93,6 +93,58 @@ export const QUEEN_CARDS = [
   { needs: 97, card: 95, deck: 110 },
 ];
 
+/**
+ * Where the Queen of Cards goes from each region, in eighths: the scripts divide a random number from 0 to 255 by 32.
+ * The regions have the order of `REGIONS`. The README tells how to find these numbers in the scripts.
+ */
+export const QUEEN_ROUTES: [region: number, eighths: number][][] = [
+  [
+    [1, 5],
+    [4, 3],
+  ],
+  [
+    [5, 5],
+    [0, 1],
+    [3, 1],
+    [4, 1],
+  ],
+  [
+    [4, 4],
+    [0, 2],
+    [6, 2],
+  ],
+  [
+    [1, 3],
+    [4, 3],
+    [5, 2],
+  ],
+  [
+    [1, 5],
+    [0, 3],
+  ],
+  [
+    [7, 5],
+    [3, 2],
+    [4, 1],
+  ],
+  [
+    [0, 1],
+    [1, 1],
+    [2, 1],
+    [3, 1],
+    [4, 1],
+    [5, 1],
+    [6, 1],
+    [7, 1],
+  ],
+  [
+    [6, 4],
+    [2, 2],
+    [4, 1],
+    [5, 1],
+  ],
+];
+
 /** The game reads only 7 levels, but the scripts of 4 players also set the bit of the level 8. */
 const HIGHEST_LEVEL = 7;
 const levelsOf = ({ field, deck, levels }: PlayerEvent) =>
@@ -283,6 +335,6 @@ export function siteCards(nameOf: (id: string) => string | undefined) {
       rules: rulesOf(rules),
     })),
     ai: cardAi,
-    queen: { deck: QUEEN_DECK, cards: QUEEN_CARDS },
+    queen: { deck: QUEEN_DECK, cards: QUEEN_CARDS, routes: QUEEN_ROUTES },
   };
 }

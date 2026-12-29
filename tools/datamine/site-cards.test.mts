@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { SITE_TEXTS } from './game-names.mts';
 import cardTable from './output/card-players.json' with { type: 'json' };
 import { ZONES } from './places.mts';
-import { PLAYERS, QUEEN_CARDS, QUEEN_DECK, siteCards } from './site-cards.mts';
+import {
+  PLAYERS,
+  QUEEN_CARDS,
+  QUEEN_DECK,
+  QUEEN_ROUTES,
+  siteCards,
+} from './site-cards.mts';
 
 const { cards, regions } = siteCards((id) => id);
 
@@ -98,6 +104,12 @@ describe('the exchanges of the Queen of Cards', () => {
   it('give the cards to players that exist', () => {
     const decks = PLAYERS.map(({ deck }) => deck);
     for (const { deck } of QUEEN_CARDS) expect(decks).toContain(deck);
+  });
+
+  it('have a route from each region, and its parts are complete', () => {
+    expect(QUEEN_ROUTES).toHaveLength(regions.length);
+    for (const route of QUEEN_ROUTES)
+      expect(route.reduce((sum, [, eighths]) => sum + eighths, 0)).toBe(8);
   });
 });
 

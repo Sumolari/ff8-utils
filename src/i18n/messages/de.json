@@ -37,6 +37,7 @@
     "cardList": "Kartenliste",
     "playerList": "Spielerliste",
     "gameRules": "Regeln",
+    "queen": "Card-Queen",
     "arena": "Partiesimulator",
     "solver": "Partielöser",
     "about": "Über"
@@ -1073,7 +1074,7 @@
     "showPlayers": "Spieler anzeigen",
     "chance": "Wahrscheinlichkeit: {percent}%",
     "chances": "Wahrscheinlichkeit: {from}–{to}%",
-    "queenHint": "Zuerst muss die Card-Queen die {card} von dir gewinnen. Dann malt ihr Vater diese Karte, und dieser Spieler bekommt sie. Du kannst die andere Karte von ihrem Sohn in Dollet zurückgewinnen.",
+    "queenHint": "Zuerst muss die [Card-Queen](queen) die {card} von dir gewinnen. Dann malt ihr Vater diese Karte, und dieser Spieler bekommt sie. Du kannst die andere Karte von [ihrem Sohn](son) in [Dollet](dollet) zurückgewinnen.",
     "noSource": "In den Daten der Discs gibt es keinen Weg, diese Karte zu bekommen."
   },
   "playerTexts": {
@@ -1109,7 +1110,7 @@
     "unique": "Einmalige Karte",
     "uniqueText": "Level {level}. Der Spieler benutzt sie in {percent}% der Partien.",
     "uniqueRange": "Level {level}. Der Spieler benutzt sie in {from}% bis {to}% der Partien, weil er nicht immer auf dieselbe Weise spielt.",
-    "queenNote": "Der Spieler hat diese Karte erst, nachdem die Card-Queen die {card} von dir gewonnen hat.",
+    "queenNote": "Der Spieler hat diese Karte erst, nachdem die [Card-Queen](queen) die {card} von dir gewonnen hat.",
     "rinoaNote": "Der Spieler benutzt diese Karte erst, nachdem er die Ifrit-Karte von dir gewonnen hat.",
     "changes": "Dieser Spieler spielt nicht immer auf dieselbe Weise.",
     "difficulty": "Schwierigkeit",
@@ -1354,6 +1355,53 @@
     "sandboxText": "Übe hier mit den Regeln, die du willst. Lege deine Karten und die Karten des Gegners auf das Brett, und sieh dir die Details jedes Zuges an, bevor du die Karte ablegst.",
     "otherCards": "Karten wechseln",
     "allCards": "Um mit allen Karten und mit den Elementen zu spielen:"
+  },
+  "queenTexts": {
+    "show": "Die ganze Aufgabe anzeigen",
+    "intro": "Die [Card-Queen](queen) reist durch die Welt. Wenn sie bestimmte einmalige Karten von dir gewinnt, malt ihr Vater fünf neue, und andere Spieler bekommen sie. Vor Disc 4 ist das der einzige Weg zu diesen fünf Karten.",
+    "rules": "So funktioniert die Aufgabe",
+    "ruleList": [
+      "Ihr Vater malt die neuen Karten nur in der Reihenfolge dieser Seite. Wenn die [Card-Queen](queen) eine spätere Karte gewinnt, behält sie diese, bis sie an der Reihe ist.",
+      "Der Tausch findet nur in [Dollet](dollet) statt. Wenn sie die Karte in einer anderen Region gewinnt, behält sie diese, bis sie in [Dollet](dollet) ist: Spiele dann mit ihr oder frage sie nach ihrem Vater.",
+      "Mit der Tauschregel One nimmt sie die stärkste der fünf Karten, die du benutzt hast. Benutze die Karte des Schritts mit vier Karten der Level 1 bis 7, und verliere die Partie.",
+      "Nach dem Tausch hat [ihr Sohn](son) in [Dollet](dollet) die Karte, die du verloren hast, und du kannst sie zurückgewinnen.",
+      "Jedes Mal, wenn sie eine einmalige Karte von dir gewinnt oder du eine von ihr, geht sie in eine andere Region."
+    ],
+    "order": "Empfohlene Reihenfolge",
+    "orderText": [
+      "Du kannst die Karte von Schritt 1 in [Balamb](balamb) verlieren, wo die [Card-Queen](queen) beginnt: Sie behält sie, bis sie in [Dollet](dollet) ist. Gewinne nach jedem Schritt deine Karte von [ihrem Sohn](son) zurück. In Schritt 5 verlierst du die Karte, die du in Schritt 4 gewonnen hast."
+    ],
+    "step": "Schritt {number}",
+    "lose": "Verlieren",
+    "win": "Neue Karte",
+    "when": "Wann",
+    "source": "So bekommst du die Karte, die du verlierst",
+    "newOwner": "Wer die neue Karte bekommt",
+    "recover": "Deine Karten zurückholen",
+    "recoverText": [
+      "[Ihr Sohn](son), im [Haus des Malers](house) in [Dollet](dollet), hat die Karten, die du beim Tausch verloren hast. Gewinne sie vor Disc 4 zurück, denn dann ist [Dollet](dollet) geschlossen.",
+      "Wenn der Tausch noch nicht stattgefunden hat, hat die [Card-Queen](queen) deine Karte noch, und du kannst sie von ihr zurückgewinnen."
+    ],
+    "travel": "Wohin die Card-Queen geht",
+    "travelText": [
+      "Sie beginnt in [Balamb](balamb). Wenn sie die Region wechselt, sprich noch einmal mit ihr, bevor du hinausgehst: Sie sagt dir, wohin sie geht.",
+      "Vor Disc 3 kann sie in eine Region gehen, die noch nicht offen ist, und dann kannst du erst weitermachen, wenn du dort bist. Speichere vor jeder Partie mit ihr, und lade den Spielstand, wenn dir ihr Ziel nicht gefällt."
+    ],
+    "from": "Von",
+    "to": "Mögliche Ziele",
+    "lastDisc": "Auf Disc 4",
+    "lastDiscText": [
+      "Die [Card-Queen](lastQueen) reist nicht. Sie hat jede der fünf neuen Karten, die du nicht bekommen hast, auch wenn du die Aufgabe nicht gemacht hast. Sie sieht deine Karten, und sie benutzt in allen Partien eine einmalige Karte."
+    ],
+    "clubText": [
+      "Die CC-Freaks nehmen die anderen einmaligen Karten, die du nicht hast, eine nach der anderen. Sie sind nur dort, wenn du die Aufgabe der CC-Freaks abgeschlossen hast."
+    ],
+    "similar": "Ein ähnlicher Tausch",
+    "similarText": [
+      "Diese Karte kommt nicht von der [Card-Queen](queen), aber auch sie braucht eine Niederlage. Wenn [dieser Spieler](general) deine Karte hat, benutzt er auch die neue. Du kannst deine Karte von [einem anderen Spieler](martine) zurückgewinnen."
+    ],
+    "loseTo": "Verliere sie an ihn, und gewinne die neue von ihm",
+    "recoverFrom": "Gewinne deine Karte zurück von"
   },
   "importTexts": {
     "button": "Bild importieren",

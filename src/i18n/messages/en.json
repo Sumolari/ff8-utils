@@ -37,6 +37,7 @@
     "cardList": "Cards list",
     "playerList": "Players",
     "gameRules": "Rules",
+    "queen": "Queen of Cards",
     "arena": "Match simulator",
     "solver": "Match solver",
     "about": "About"
@@ -1073,7 +1074,7 @@
     "showPlayers": "Show the players",
     "chance": "Chance: {percent}%",
     "chances": "Chance: {from}–{to}%",
-    "queenHint": "First, the Queen of Cards must win the {card} from you. Then her father draws this card, and this player gets it. You can win the other card back from her son in Dollet.",
+    "queenHint": "First, the [Queen of Cards](queen) must win the {card} from you. Then her father draws this card, and this player gets it. You can win the other card back from [her son](son) in [Dollet](dollet).",
     "noSource": "The data of the discs has no way to get this card."
   },
   "playerTexts": {
@@ -1109,7 +1110,7 @@
     "unique": "Unique card",
     "uniqueText": "Level {level}. The player uses it in {percent}% of the games.",
     "uniqueRange": "Level {level}. The player uses it in {from}% to {to}% of the games, because they do not always play in the same way.",
-    "queenNote": "The player only has this card after the Queen of Cards wins the {card} from you.",
+    "queenNote": "The player only has this card after the [Queen of Cards](queen) wins the {card} from you.",
     "rinoaNote": "The player only uses this card after they win the Ifrit Card from you.",
     "changes": "This player does not always play in the same way.",
     "difficulty": "Difficulty",
@@ -1354,6 +1355,53 @@
     "sandboxText": "Practice here with the rules that you want. Put your cards and the cards of the opponent on the board, and see the details of each play before you drop the card.",
     "otherCards": "Change the cards",
     "allCards": "To play with all the cards and with the elements:"
+  },
+  "queenTexts": {
+    "show": "Show the full quest",
+    "intro": "The [Queen of Cards](queen) travels around the world. If she wins some unique cards from you, her father paints five new ones, and other players get them. Before disc 4, this is the only way to get these five cards.",
+    "rules": "How the quest works",
+    "ruleList": [
+      "Her father paints the new cards only in the order of this page. If the [Queen](queen) wins a later card, she keeps it until its turn.",
+      "The exchange occurs only in [Dollet](dollet). If she wins the card in a different region, she keeps it until she is in [Dollet](dollet): then play with her or ask her about her father.",
+      "With the trade rule One, she takes the strongest of the five cards that you used. Use the card of the step with four cards of levels 1 to 7, and lose the match.",
+      "After the exchange, the card that you lost goes to [her son](son) in [Dollet](dollet), and you can win it back.",
+      "Each time that she wins a unique card from you, or you win one from her, she goes to a different region."
+    ],
+    "order": "Suggested order",
+    "orderText": [
+      "You can lose the card of step 1 in [Balamb](balamb), where the [Queen](queen) starts: she keeps it until she is in [Dollet](dollet). After each step, win your card back from [her son](son). In step 5 you lose the card that you won in step 4."
+    ],
+    "step": "Step {number}",
+    "lose": "Lose",
+    "win": "New card",
+    "when": "When",
+    "source": "How to get the card that you lose",
+    "newOwner": "Who gets the new card",
+    "recover": "Get your cards back",
+    "recoverText": [
+      "[Her son](son), at [the house of the painter](house) in [Dollet](dollet), has the cards that you lost in the exchanges. Win them back before disc 4, because [Dollet](dollet) is closed then.",
+      "If the exchange did not occur yet, the [Queen](queen) still has your card, and you can win it back from her."
+    ],
+    "travel": "Where the Queen goes",
+    "travelText": [
+      "She starts in [Balamb](balamb). When she changes her region, talk to her again before you go out: she tells you where she goes.",
+      "Before disc 3 she can go to a region that is not open yet, and then you cannot continue until you get there. Save the game before each match with her, and load it if you do not like her destination."
+    ],
+    "from": "From",
+    "to": "She can go to",
+    "lastDisc": "On disc 4",
+    "lastDiscText": [
+      "The [Queen](lastQueen) does not travel. She has each of the five new cards that you did not get, also if you did not do the quest. She sees your cards, and she uses a unique card in all the matches."
+    ],
+    "clubText": [
+      "The members of the CC group take the other unique cards that you do not have, one at a time. They are there only if you completed the quest of the group."
+    ],
+    "similar": "A similar exchange",
+    "similarText": [
+      "This card is not from the [Queen](queen), but it also needs a defeat. When [this player](general) has your card, they start to use the new one. You can win your card back from [a different player](martine)."
+    ],
+    "loseTo": "Lose it to, and win the new one from",
+    "recoverFrom": "Win your card back from"
   },
   "importTexts": {
     "button": "Import a picture",

@@ -1,0 +1,154 @@
+.facts,
+.text {
+  max-width: 68ch;
+  line-height: 1.45;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.text + .text {
+  margin-top: 10px;
+}
+
+.text + :is(ul, ol),
+.text + table,
+.text + .exchange,
+ul + .text {
+  margin-top: 16px;
+}
+
+.steps {
+  display: grid;
+  gap: 24px;
+}
+
+.steps > li + li {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.steps h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.exchange {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 28px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.exchange small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.arrow {
+  align-self: center;
+  text-align: center;
+
+  &::before {
+    content: "→";
+  }
+}
+
+.data {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.data dt {
+  color: var(--text-soft);
+}
+
+.data dd {
+  margin: 0;
+}
+
+.players small {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.routes {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.routes th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.routes thead th {
+  padding-bottom: 6px;
+  color: var(--text-dim);
+}
+
+.routes tbody :is(th, td) {
+  padding: 8px 16px 8px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.routes tbody th {
+  width: 34%;
+}
+
+.routes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 6px 16px;
+}
+
+.routes li {
+  display: flex;
+  gap: 10px;
+}
+
+.routes b {
+  flex: none;
+  width: 58px;
+  color: var(--text-soft);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.routes a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
+@media (width < 900px) {
+  .exchange {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cards {
+    max-width: 330px;
+  }
+}

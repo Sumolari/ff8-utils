@@ -206,6 +206,23 @@ The conditions of the card players also use other variables than the story, for 
 
 `site-cards.mts` makes `cards.json` from this file and from `actors.json`. It has these corrections, each with its reason: the Ragnarok on disc 4, the escape pod (`eapod1`), and the fields that change the story when the party arrives. The name of a player is the one before its messages. The last form of the Queen of Cards, on disc 4, uses fixed rules.
 
+### The quest of the Queen of Cards
+
+The scripts of the Queen are in the fields `bcsta_1`, `dopub_2`, `glhtl1`, `gfhtl1a`, `fhedge2`, `tmhtl1`, `ephall1`, `escouse1`, `escouse2` and `eapod1`. They prove these facts:
+
+- Variable 295 is her region: 1 Balamb, 2 Galbadia, 3 Trabia, 4 Centra, 5 Dollet, 6 Fishermans Horizon, 7 the space (at the Lunar Gate), 8 Esthar. The new game (`start`) sets it to 1. In each field, she is there only if the variable has the number of the field.
+- Instruction `0x160` gives the owner of a unique card, and `0x15e` changes it. The owner is the number of a deck, and 240 is the user. The deck of the Queen is 1.
+- Her script counts her unique cards before and after a match. If the number is different, she goes to a new region: `QUEEN_ROUTES` has the destinations. She says the destination when the user talks to her again.
+- `escouse1`, the Lunar Gate before the trip to the space, has different destinations: Dollet 6/8, Centra 1/8, Esthar 1/8. The site shows only the ones of `escouse2`, which the user sees after the trip.
+- Only `dopub_2` makes the exchanges: before a match, after a match, and when the user asks about her father. Variable 300 is the number of exchanges, and each one needs the previous one. The lost card goes to deck 72, the son of the painter.
+- On disc 4, the first visit to `eapod1` gives the Queen the five new cards, except the ones of the user and of the card club on the Ragnarok. On that disc, each member of the club without a unique card takes one from the other owners, but not one of these five (`rgexit2`, `rgroad11`). This needs bit 32 of variable 475.
+- General Caraway (`glfurin1`) has a similar exchange: after he wins the Ifrit card (84), he can use the Rinoa card. The Ifrit card goes to deck 121 (Martine, `fhparar1`).
+
+The code of the card game proves which cards the players use and take (addresses for the load address `0x80098000`, USA disc):
+
+- `0x8009f5f0`: a player tries each unique card of its deck with its `rareChance`. After it selects one, the probability of the next ones is the half.
+- `0x800a0f0c`: a player that wins takes the card with the highest `power` (byte 5 of the card values). If two cards have the same number, it takes the first one.
+
 The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDur/FF8ModdingWiki) of the FF8 Modding Wiki (opcode `13A`) gives their meaning, and it describes the PC version.
 
 ## Data of the site

@@ -37,6 +37,7 @@
     "cardList": "Liste des cartes",
     "playerList": "Joueurs",
     "gameRules": "Règles",
+    "queen": "La quête d'Ishtar",
     "arena": "Simulateur de parties",
     "solver": "Solveur de parties",
     "about": "À propos"
@@ -1073,7 +1074,7 @@
     "showPlayers": "Afficher les joueurs",
     "chance": "Probabilité : {percent}%",
     "chances": "Probabilité : {from}–{to}%",
-    "queenHint": "D'abord, Ishtar doit vous gagner la {card}. Ensuite, son père dessine cette carte, et ce joueur la reçoit. Vous pouvez regagner l'autre carte contre le fils d'Ishtar à Dollet.",
+    "queenHint": "D'abord, [Ishtar](queen) doit vous gagner la {card}. Ensuite, son père dessine cette carte, et ce joueur la reçoit. Vous pouvez regagner l'autre carte contre le [fils d'Ishtar](son) à [Dollet](dollet).",
     "noSource": "Les données des disques n'ont aucun moyen d'obtenir cette carte."
   },
   "playerTexts": {
@@ -1109,7 +1110,7 @@
     "unique": "Carte unique",
     "uniqueText": "Niveau {level}. Le joueur l'utilise dans {percent}% des parties.",
     "uniqueRange": "Niveau {level}. Le joueur l'utilise dans {from}% à {to}% des parties, car il ne joue pas toujours de la même façon.",
-    "queenNote": "Le joueur n'a cette carte qu'après qu'Ishtar vous a gagné la {card}.",
+    "queenNote": "Le joueur n'a cette carte qu'après qu'[Ishtar](queen) vous a gagné la {card}.",
     "rinoaNote": "Le joueur n'utilise cette carte qu'après vous avoir gagné la Carte Ifrit.",
     "changes": "Ce joueur ne joue pas toujours de la même façon.",
     "difficulty": "Difficulté",
@@ -1354,6 +1355,53 @@
     "sandboxText": "Entraînez-vous ici avec les règles que vous voulez. Placez vos cartes et celles de l'adversaire sur le plateau, et voyez les détails de chaque coup avant de poser la carte.",
     "otherCards": "Changer les cartes",
     "allCards": "Pour jouer avec toutes les cartes et avec les éléments :"
+  },
+  "queenTexts": {
+    "show": "Voir la quête complète",
+    "intro": "[Ishtar](queen) voyage dans le monde entier. Si elle vous gagne certaines cartes uniques, son père en peint cinq nouvelles, et d'autres joueurs les reçoivent. Avant le disque 4, c'est la seule façon d'obtenir ces cinq cartes.",
+    "rules": "Comment fonctionne la quête",
+    "ruleList": [
+      "Son père ne peint les nouvelles cartes que dans l'ordre de cette page. Si [Ishtar](queen) gagne une carte suivante, elle la garde jusqu'à son tour.",
+      "L'échange n'a lieu qu'à [Dollet](dollet). Si elle gagne la carte dans une autre région, elle la garde jusqu'à ce qu'elle soit à [Dollet](dollet) : jouez alors contre elle, ou posez-lui une question sur son père.",
+      "Avec la règle d'échange One, elle prend la plus forte des cinq cartes que vous avez utilisées. Utilisez la carte de l'étape avec quatre cartes des niveaux 1 à 7, et perdez la partie.",
+      "Après l'échange, la carte perdue va à [son fils](son), à [Dollet](dollet), et vous pouvez la regagner.",
+      "Chaque fois qu'elle vous gagne une carte unique, ou que vous lui en gagnez une, elle part dans une autre région."
+    ],
+    "order": "Ordre conseillé",
+    "orderText": [
+      "Vous pouvez perdre la carte de l'étape 1 à [Balamb](balamb), où [Ishtar](queen) commence : elle la garde jusqu'à ce qu'elle soit à [Dollet](dollet). Après chaque étape, regagnez votre carte contre [son fils](son). À l'étape 5, vous perdez la carte gagnée à l'étape 4."
+    ],
+    "step": "Étape {number}",
+    "lose": "À perdre",
+    "win": "Nouvelle carte",
+    "when": "Quand",
+    "source": "Comment obtenir la carte à perdre",
+    "newOwner": "Qui reçoit la nouvelle carte",
+    "recover": "Récupérer vos cartes",
+    "recoverText": [
+      "[Son fils](son), dans [la maison du peintre](house) à [Dollet](dollet), a les cartes que vous avez perdues dans les échanges. Regagnez-les avant le disque 4, car [Dollet](dollet) est alors fermée.",
+      "Si l'échange n'a pas encore eu lieu, [Ishtar](queen) a toujours votre carte, et vous pouvez la lui regagner."
+    ],
+    "travel": "Où va Ishtar",
+    "travelText": [
+      "Elle commence à [Balamb](balamb). Quand elle change de région, reparlez-lui avant de sortir : elle vous dit où elle va.",
+      "Avant le disque 3, elle peut aller dans une région qui n'est pas encore ouverte, et vous ne pouvez alors pas continuer avant d'y arriver. Sauvegardez avant chaque partie contre elle, et chargez la sauvegarde si sa destination ne vous convient pas."
+    ],
+    "from": "Depuis",
+    "to": "Elle peut aller à",
+    "lastDisc": "Sur le disque 4",
+    "lastDiscText": [
+      "[Ishtar](lastQueen) ne voyage pas. Elle a chacune des cinq nouvelles cartes que vous n'avez pas obtenues, même si vous n'avez pas fait la quête. Elle voit vos cartes, et elle utilise une carte unique dans toutes les parties."
+    ],
+    "clubText": [
+      "Les membres du Groupe CC prennent les autres cartes uniques que vous n'avez pas, une à la fois. Ils ne sont là que si vous avez terminé la quête du groupe."
+    ],
+    "similar": "Un échange semblable",
+    "similarText": [
+      "Cette carte ne dépend pas d'[Ishtar](queen), mais elle demande aussi une défaite. Quand [ce joueur](general) a votre carte, il commence à utiliser la nouvelle. Vous pouvez regagner votre carte contre [un autre joueur](martine)."
+    ],
+    "loseTo": "Perdez-la contre lui, et gagnez-lui la nouvelle",
+    "recoverFrom": "Regagnez votre carte contre"
   },
   "importTexts": {
     "button": "Importer une image",

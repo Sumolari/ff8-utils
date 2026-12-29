@@ -37,6 +37,7 @@
     "cardList": "Lista delle carte",
     "playerList": "Giocatori",
     "gameRules": "Regole",
+    "queen": "Regina delle carte",
     "arena": "Simulatore di partite",
     "solver": "Risolutore di partite",
     "about": "Info"
@@ -1073,7 +1074,7 @@
     "showPlayers": "Mostra i giocatori",
     "chance": "Probabilità: {percent}%",
     "chances": "Probabilità: {from}–{to}%",
-    "queenHint": "Prima la Regina delle carte deve vincerti la {card}. Poi suo padre disegna questa carta, e questo giocatore la riceve. Puoi rivincere l'altra carta contro suo figlio, a Dollet.",
+    "queenHint": "Prima la [Regina delle carte](queen) deve vincerti la {card}. Poi suo padre disegna questa carta, e questo giocatore la riceve. Puoi rivincere l'altra carta contro [suo figlio](son), a [Dollet](dollet).",
     "noSource": "Nei dati dei dischi non c'è modo di ottenere questa carta."
   },
   "playerTexts": {
@@ -1109,7 +1110,7 @@
     "unique": "Carta unica",
     "uniqueText": "Livello {level}. Il giocatore la usa nel {percent}% delle partite.",
     "uniqueRange": "Livello {level}. Il giocatore la usa dal {from}% al {to}% delle partite, perché non gioca sempre nello stesso modo.",
-    "queenNote": "Il giocatore ha questa carta solo dopo che la Regina delle carte ti ha vinto la {card}.",
+    "queenNote": "Il giocatore ha questa carta solo dopo che la [Regina delle carte](queen) ti ha vinto la {card}.",
     "rinoaNote": "Il giocatore usa questa carta solo dopo che ti ha vinto la Carta Ifrid.",
     "changes": "Questo giocatore non gioca sempre nello stesso modo.",
     "difficulty": "Difficoltà",
@@ -1354,6 +1355,53 @@
     "sandboxText": "Fai pratica qui con le regole che vuoi. Metti sul tavolo le tue carte e quelle dell'avversario, e guarda i dettagli di ogni mossa prima di rilasciare la carta.",
     "otherCards": "Cambia le carte",
     "allCards": "Per giocare con tutte le carte e con gli elementi:"
+  },
+  "queenTexts": {
+    "show": "Mostra la missione completa",
+    "intro": "La [Regina delle carte](queen) viaggia per il mondo. Se ti vince certe carte uniche, suo padre ne dipinge cinque nuove, e le ricevono altri giocatori. Prima del disco 4, è l'unico modo per ottenere queste cinque carte.",
+    "rules": "Come funziona la missione",
+    "ruleList": [
+      "Suo padre dipinge le carte nuove solo nell'ordine di questa pagina. Se la [Regina](queen) vince una carta successiva, la tiene fino al suo turno.",
+      "Lo scambio avviene solo a [Dollet](dollet). Se vince la carta in un'altra regione, la tiene finché non è a [Dollet](dollet): allora gioca con lei o chiedile di suo padre.",
+      "Con la regola di scambio Uno, prende la più forte delle cinque carte che hai usato. Usa la carta del passo con quattro carte dei livelli da 1 a 7, e perdi la partita.",
+      "Dopo lo scambio, la carta che hai perso va a [suo figlio](son), a [Dollet](dollet), e puoi rivincerla.",
+      "Ogni volta che ti vince una carta unica, o che tu ne vinci una a lei, va in un'altra regione."
+    ],
+    "order": "Ordine consigliato",
+    "orderText": [
+      "Puoi perdere la carta del passo 1 a [Balamb](balamb), dove la [Regina](queen) comincia: la tiene finché non è a [Dollet](dollet). Dopo ogni passo, rivinci la tua carta contro [suo figlio](son). Nel passo 5 perdi la carta che hai vinto nel passo 4."
+    ],
+    "step": "Passo {number}",
+    "lose": "Da perdere",
+    "win": "Carta nuova",
+    "when": "Quando",
+    "source": "Come ottenere la carta da perdere",
+    "newOwner": "Chi riceve la carta nuova",
+    "recover": "Recuperare le tue carte",
+    "recoverText": [
+      "[Suo figlio](son), nella [casa del pittore](house) a [Dollet](dollet), ha le carte che hai perso negli scambi. Rivincile prima del disco 4, perché allora [Dollet](dollet) è chiusa.",
+      "Se lo scambio non è ancora avvenuto, la [Regina](queen) ha ancora la tua carta, e puoi rivincerla contro di lei."
+    ],
+    "travel": "Dove va la Regina",
+    "travelText": [
+      "Comincia a [Balamb](balamb). Quando cambia regione, parlale di nuovo prima di uscire: ti dice dove va.",
+      "Prima del disco 3 può andare in una regione che non è ancora aperta, e allora non puoi continuare finché non ci arrivi. Salva prima di ogni partita con lei, e carica il salvataggio se la sua destinazione non ti piace."
+    ],
+    "from": "Da",
+    "to": "Può andare a",
+    "lastDisc": "Nel disco 4",
+    "lastDiscText": [
+      "La [Regina](lastQueen) non viaggia. Ha ognuna delle cinque carte nuove che non hai ottenuto, anche se non hai fatto la missione. Vede le tue carte, e usa una carta unica in tutte le partite."
+    ],
+    "clubText": [
+      "I membri del gruppo CC prendono le altre carte uniche che non hai, una alla volta. Sono lì solo se hai completato la missione del gruppo."
+    ],
+    "similar": "Uno scambio simile",
+    "similarText": [
+      "Questa carta non dipende dalla [Regina](queen), ma richiede anch'essa una sconfitta. Quando [questo giocatore](general) ha la tua carta, comincia a usare quella nuova. Puoi rivincere la tua carta contro [un altro giocatore](martine)."
+    ],
+    "loseTo": "Perdila contro di lui, e vincigli quella nuova",
+    "recoverFrom": "Rivinci la tua carta contro"
   },
   "importTexts": {
     "button": "Importa un'immagine",

@@ -1,6 +1,5 @@
 import { fill } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
-import { type CardPlayer, stateOfPlayer } from '@/logic/card-players';
 import {
   cardOf,
   giftsOfCard,
@@ -23,23 +22,21 @@ import {
   isGiftHidden,
   isPlayerHidden,
   layout,
-  revealPlayer,
   revealSecret,
-  storyPoint,
 } from '@/state/store';
 import { CardFace } from './card-face';
 import styles from './card-panel.module.css';
 import detailStyles from './detail-panel.module.css';
 import { EffectIcon } from './effect-icons';
 import { EnemyLinks } from './enemy-link';
-import { PlayerPicture } from './giver-picture';
 import type { IconName } from './item-icon';
 import { useCardName } from './item-name';
 import { GiftEntry, hiddenLast, Refinements, SourceGroup } from './item-panel';
 import itemStyles from './item-panel.module.css';
 import { useMessages, usePage } from './messages-context';
 import placeStyles from './place-panel.module.css';
-import { usePlayerTexts } from './player-name';
+import { PlayerEntry } from './player-entry';
+import { QuestText } from './quest-text';
 import { Secret } from './secret';
 
 /** The details of the card that the user points at or touches. */
@@ -156,7 +153,7 @@ const CHARACTER_RINOA = 106;
 
 function Players({ id }: { id: number }) {
   const { language, messages } = usePage();
-  const { cardTexts, itemTexts, playerTexts } = messages;
+  const { cardTexts, itemTexts, playerTexts, queenTexts } = messages;
   const nameOf = useCardName();
   const owners = ownersOf(id);
   const count = owners.length || usersOf(id).length;
@@ -184,50 +181,20 @@ function Players({ id }: { id: number }) {
       )}
       {queen && (
         <p class={styles.note}>
-          {fill(cardTexts.queenHint, { card: nameOfNeeded(queen.needs) })}
+          <QuestText
+            text={fill(cardTexts.queenHint, {
+              card: nameOfNeeded(queen.needs),
+            })}
+          />{' '}
+          <a class={detailStyles.link} href={PATHS[language].queen}>
+            {queenTexts.show}
+          </a>
         </p>
       )}
       {id === CHARACTER_RINOA && (
         <p class={styles.note}>{playerTexts.rinoaNote}</p>
       )}
     </SourceGroup>
-  );
-}
-
-function PlayerEntry({ player }: { player: CardPlayer }) {
-  const { language, messages } = usePage();
-  const { cardTexts, playerTexts, zoneTexts } = messages;
-  const { titleOf } = usePlayerTexts();
-  const { chance, number } = player;
-  const [from, to] = chance;
-  const isHidden = isPlayerHidden(player);
-  const chanceText =
-    from === to
-      ? fill(cardTexts.chance, { percent: to })
-      : fill(cardTexts.chances, { from, to });
-  return (
-    <li>
-      <PlayerPicture player={player} isHidden={isHidden} />
-      <div>
-        <Secret
-          isHidden={isHidden}
-          label={playerTexts.hidden}
-          onReveal={() => revealPlayer(number)}
-        >
-          <a
-            class={detailStyles.link}
-            href={`${PATHS[language].playerList}#player-${number}`}
-          >
-            {titleOf(player)}
-          </a>
-        </Secret>
-        <small>
-          {isHidden
-            ? zoneTexts.states[stateOfPlayer(player, storyPoint.value)]
-            : chanceText}
-        </small>
-      </div>
-    </li>
   );
 }
 

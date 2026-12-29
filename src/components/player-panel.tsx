@@ -36,6 +36,7 @@ import {
   usePlayerTexts,
 } from './player-name';
 import styles from './player-panel.module.css';
+import { QuestText } from './quest-text';
 import { Secret } from './secret';
 
 /** The details of the player that the user points at or touches. */
@@ -180,7 +181,8 @@ export function PlayerDetails({ number }: { number: number }) {
 const RINOA = 106;
 
 function UniqueCard({ player, card }: { player: CardPlayer; card: number }) {
-  const { itemTexts, playerTexts } = useMessages();
+  const { language, messages } = usePage();
+  const { itemTexts, playerTexts, queenTexts } = messages;
   const nameOf = useCardName();
   const [from, to] = player.chance;
   const level = levelOfCard(card);
@@ -200,11 +202,16 @@ function UniqueCard({ player, card }: { player: CardPlayer; card: number }) {
           </p>
           {queen?.card === card && (
             <p>
-              {fill(playerTexts.queenNote, {
-                card: isCardHidden(queen.needs)
-                  ? itemTexts.hidden.card
-                  : fill(itemTexts.card, { name: nameOf(queen.needs) }),
-              })}
+              <QuestText
+                text={fill(playerTexts.queenNote, {
+                  card: isCardHidden(queen.needs)
+                    ? itemTexts.hidden.card
+                    : fill(itemTexts.card, { name: nameOf(queen.needs) }),
+                })}
+              />{' '}
+              <a class={detailStyles.link} href={PATHS[language].queen}>
+                {queenTexts.show}
+              </a>
             </p>
           )}
           {card === RINOA && <p>{playerTexts.rinoaNote}</p>}

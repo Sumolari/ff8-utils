@@ -57,6 +57,11 @@ body {
   text-size-adjust: 100%;
 }
 
+/* The browser can paint a part of a table, and the next rows then change the width of the columns. */
+body:not(:has(> #page-end)) main {
+  visibility: hidden;
+}
+
 h1,
 h2,
 h3,

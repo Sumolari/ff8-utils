@@ -15,6 +15,7 @@ import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
+import { connectHistory, restoreSelection } from './selection';
 import { startMatchAgainst } from './solver';
 import {
   abilityDetail,
@@ -277,13 +278,16 @@ export const connectBrowser = (page: Page) => {
     restoreSession();
     const stop = watchLayout();
     // The layout decides how the details open.
+    restoreSelection(page);
     readHash(location.hash, page);
     return stop;
   });
+  const stopHistory = connectHistory(page);
   const stopSave = effect(save);
   const stopSaveSession = effect(saveSession);
   return () => {
     stopLayout();
+    stopHistory();
     stopSave();
     stopSaveSession();
   };

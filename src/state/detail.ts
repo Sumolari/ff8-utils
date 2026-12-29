@@ -1,4 +1,4 @@
-import { batch, type ReadonlySignal, signal } from '@preact/signals';
+import { batch, computed, type ReadonlySignal, signal } from '@preact/signals';
 
 /**
  * The entry of a list that the details show. An entry under the pointer is only a preview. A locked
@@ -29,13 +29,33 @@ export const createDetail = <Name extends string | number>(
     });
   const toggleLock = (name: Name) =>
     locked.value === name ? unlock() : lock(name);
+  /** The entry that the user selected. A preview is not a selection. */
+  const selected = computed(
+    () => locked.value ?? (open.value ? shown.value : null),
+  );
+  const select = (name: Name | null) => {
+    if (name !== null) lock(name);
+    else if (locked.value !== null) unlock();
+    else open.value = false;
+  };
   const reset = () =>
     batch(() => {
       shown.value = null;
       locked.value = null;
       open.value = false;
     });
-  return { shown, locked, open, preview, lock, unlock, toggleLock, reset };
+  return {
+    shown,
+    locked,
+    open,
+    selected,
+    preview,
+    lock,
+    unlock,
+    toggleLock,
+    select,
+    reset,
+  };
 };
 export type Detail<Name extends string | number> = ReturnType<
   typeof createDetail<Name>

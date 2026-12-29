@@ -33,5 +33,6 @@ afterEach(() => {
   resetSolver();
   resetTeam();
   localStorage.clear();
+  history.replaceState(null, '');
   vi.unstubAllGlobals();
 });

@@ -1,9 +1,11 @@
+import { batch } from '@preact/signals';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { pageTitle } from '@/i18n/format';
 import { loadMessages } from '@/i18n/load-messages';
 import type { Messages } from '@/i18n/messages';
 import { type Address, addressOf } from '@/i18n/routes';
 import { readHash } from '@/state/browser';
+import { recordPage, restoreSelection } from '@/state/selection';
 import { closeTemporary, menuOpen } from '@/state/store';
 import { isPageLoaded, loadPage } from './page-parts';
 
@@ -31,12 +33,16 @@ export const useNavigation = (first: Shown) => {
       const before = current.current;
       const isOnlyLanguage =
         language !== before.language && page === before.page && !hash;
-      if (isOnlyLanguage) menuOpen.value = false;
-      else closeTemporary();
+      batch(() => {
+        if (isOnlyLanguage) menuOpen.value = false;
+        else closeTemporary();
+        restoreSelection(page);
+        readHash(hash, page);
+        recordPage(page);
+      });
       setAnnouncement(
         isOnlyLanguage ? messages.languages[language] : messages.pages[page],
       );
-      readHash(hash, page);
       current.current = next;
       setShown(next);
       document.documentElement.lang = language;

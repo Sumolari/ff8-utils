@@ -48,6 +48,23 @@
   white-space: nowrap;
 }
 
+/* The icon stays with the first line of the name. */
+.item {
+  display: inline-flex;
+  align-items: start;
+  gap: 5px;
+  max-width: 100%;
+  vertical-align: top;
+
+  & > i {
+    margin-top: 2px;
+  }
+
+  & > span {
+    min-width: 0;
+  }
+}
+
 /* The text of the level is a button that explains it. */
 .levelTip {
   display: flex;

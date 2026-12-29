@@ -12,6 +12,7 @@ import {
 } from '@/logic/enemies';
 import { relativeValue } from '@/logic/enemy-bars';
 import type { GfName } from '@/logic/guardian-forces';
+import { itemOf } from '@/logic/items';
 import { type Effect, isSpell } from '@/logic/spells';
 import type { Element } from '@/models/element';
 import { BaseStat, ElementalStat, type Stat, StatusStat } from '@/models/stat';
@@ -35,6 +36,7 @@ import { EnemyPlacesList } from './enemy-places';
 import { EnemyScript } from './enemy-script';
 import { EnemyStory } from './enemy-story';
 import { InfoTip } from './info-tip';
+import { ItemIcon } from './item-icon';
 import { CardName, ItemLink } from './item-name';
 import { useFormats, useMessages, usePage } from './messages-context';
 
@@ -78,9 +80,12 @@ export function EnemyDetails({ enemy }: { enemy: EnemyName }) {
   const nameOfItem = ([item, smallest, largest]: [number, number, number]) => {
     const amount = smallest === largest ? smallest : `${smallest}–${largest}`;
     return (
-      <>
-        <ItemLink id={item} /> ×{amount}
-      </>
+      <span class={styles.item}>
+        <ItemIcon name={itemOf(item).kind} />
+        <span>
+          <ItemLink id={item} /> ×{amount}
+        </span>
+      </span>
     );
   };
   const elements = Object.entries(data.elements) as [Element, number][];

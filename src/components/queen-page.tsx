@@ -207,7 +207,10 @@ function Routes() {
         {QUEEN_ROUTES.map(({ from, to }) => (
           <tr key={from.number}>
             <th scope="row">
-              <PlaceLink zone={from.zone} />
+              <div class={styles.origin}>
+                <ZoneThumbnail zone={from.zone} />
+                <PlaceLink zone={from.zone} />
+              </div>
             </th>
             <td>
               <ul>
@@ -218,6 +221,7 @@ function Routes() {
                         percent: formatNumber(percent),
                       })}
                     </b>
+                    <ZoneThumbnail zone={queen.zone} />
                     <PlaceLink zone={queen.zone} />
                   </li>
                 ))}

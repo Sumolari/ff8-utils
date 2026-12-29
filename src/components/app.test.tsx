@@ -1203,6 +1203,18 @@ describe('level of an enemy', () => {
 });
 
 describe('draw, mug and drop of an enemy', () => {
+  it('has the icon of the type of each item', () => {
+    history.replaceState(null, '', '/en/enemies/list#bite-bug');
+    renderPage('enemyList');
+    const panel = screen.getByRole('region', { name: 'Enemy' });
+    const items = panel.querySelectorAll('a[href*="#item-"]');
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items)
+      expect(
+        item.closest('span:has(> i)')?.querySelector('i[data-icon]'),
+      ).toBeInTheDocument();
+  });
+
   const dimRows = () =>
     ['Draw', 'Mug', 'Drop'].map((name) =>
       within(screen.getByRole('heading', { name }).parentElement as HTMLElement)

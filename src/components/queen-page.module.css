@@ -123,8 +123,10 @@ ul + .text {
   gap: 6px 16px;
 }
 
-.routes li {
+.routes li,
+.origin {
   display: flex;
+  align-items: center;
   gap: 10px;
 }
 
@@ -143,7 +145,32 @@ ul + .text {
   line-height: 24px;
 }
 
+/* The bar of a hidden name fits next to the picture on a phone. */
+@media (width < 600px) {
+  .routes tbody :global(.hidden-name) {
+    width: 64px;
+  }
+
+  .routes b {
+    width: 48px;
+  }
+
+  .routes li {
+    gap: 8px;
+  }
+
+  .routes tbody td {
+    padding-right: 0;
+  }
+}
+
 @media (width < 900px) {
+  .origin {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+
   .exchange {
     grid-template-columns: minmax(0, 1fr);
   }

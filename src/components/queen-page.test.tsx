@@ -32,6 +32,12 @@ describe('the quest of the Queen of Cards', () => {
     expect(rows[1]).toHaveTextContent(
       /^Balamb.*62\.5%.*Deling.*37\.5%.*Dollet/,
     );
+    for (const row of rows.slice(1)) {
+      const links = within(row).getAllByRole('link');
+      expect(links.length).toBeGreaterThan(1);
+      for (const link of links)
+        expect(link.previousElementSibling).toHaveClass(/thumbnail/);
+    }
   });
 
   it('has links to the players and the places in its texts', () => {

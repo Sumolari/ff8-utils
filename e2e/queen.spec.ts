@@ -34,3 +34,24 @@ test('the texts of the quest open the places and the players', async ({
     page.getByRole('heading', { level: 3, name: /Dollet/ }),
   ).toBeVisible();
 });
+
+for (const width of [320, 390])
+  test(`the routes with hidden names fit in ${width} pixels`, async ({
+    page,
+  }) => {
+    test.skip(test.info().project.name !== 'phone', 'It is for a phone.');
+    await page.setViewportSize({ width, height: 800 });
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'ff8-utils.state',
+        JSON.stringify({ spoilers: false, story: 65 }),
+      );
+    });
+    await page.goto(PATHS.en.queen);
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await expect(page.locator('table .hidden-name').first()).toBeAttached();
+    const overflow = await page
+      .getByRole('main')
+      .evaluate((main) => main.scrollWidth - main.clientWidth);
+    expect(overflow).toBe(0);
+  });

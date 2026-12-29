@@ -2,6 +2,7 @@ import { computed, effect, signal } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
 import type { Mention } from '@/logic/mentions';
 import type { Detail } from './detail';
+import { hashOf } from './mentions';
 import {
   abilityDetail,
   cardDetail,
@@ -19,28 +20,38 @@ import {
 
 type Name = string | number;
 
-const detailOf = <Entry extends Name>(detail: Detail<Entry>) => ({
+const detailOf = <Entry extends Name>(
+  detail: Detail<Entry>,
+  toHash: (name: Entry) => string,
+) => ({
   selected: computed(() => detail.selected.value as Name | null),
   select: (name: Name | null) => detail.select(name as Entry | null),
+  hash: computed(() => {
+    const name = detail.selected.value;
+    return name === null ? '' : `#${toHash(name)}`;
+  }),
 });
 
+const SPELL = detailOf(spellDetail, (id) => hashOf({ kind: 'spell', id }));
+const SHOP = detailOf(shopDetail, (id) => hashOf({ kind: 'shop', id }));
 const DETAILS: Partial<Record<Page, ReturnType<typeof detailOf>>> = {
-  best: detailOf(spellDetail),
-  spellList: detailOf(spellDetail),
-  enemyList: detailOf(enemyDetail),
-  gfList: detailOf(gfDetail),
-  abilityList: detailOf(abilityDetail),
-  itemList: detailOf(itemDetail),
-  shopList: detailOf(shopDetail),
-  shopMatrix: detailOf(shopDetail),
-  cardList: detailOf(cardDetail),
-  playerList: detailOf(playerDetail),
-  map: detailOf(mapDetail),
-  zoneList: detailOf(zoneDetail),
-  pointList: detailOf(pointDetail),
+  best: SPELL,
+  spellList: SPELL,
+  enemyList: detailOf(enemyDetail, (id) => hashOf({ kind: 'enemy', id })),
+  gfList: detailOf(gfDetail, (id) => hashOf({ kind: 'gf', id })),
+  abilityList: detailOf(abilityDetail, (id) => hashOf({ kind: 'ability', id })),
+  itemList: detailOf(itemDetail, (id) => hashOf({ kind: 'item', id })),
+  shopList: SHOP,
+  shopMatrix: SHOP,
+  cardList: detailOf(cardDetail, (id) => hashOf({ kind: 'card', id })),
+  playerList: detailOf(playerDetail, (id) => hashOf({ kind: 'player', id })),
+  map: detailOf(mapDetail, (name) => name),
+  zoneList: detailOf(zoneDetail, (id) => hashOf({ kind: 'zone', id })),
+  pointList: detailOf(pointDetail, (id) => hashOf({ kind: 'point', id })),
 };
 
-const shownPage = signal<Page | null>(null);
+/** The object is new after each change of page or of language, so the history always gets it. */
+const shown = signal<{ page: Page } | null>(null);
 
 interface Entry {
   selected: Name | null;
@@ -53,7 +64,7 @@ const areEqual = (a: Entry, b: Entry) =>
   JSON.stringify([b.selected, b.mentions]);
 
 /** What the page shows in a history entry, or nothing if the entry is new. */
-const recorded = (): Entry | null =>
+export const recorded = (): Entry | null =>
   history.state && 'mentions' in history.state ? history.state : null;
 
 /** Shows the selection and the dialog that the page had in this history entry. */
@@ -66,23 +77,27 @@ export const restoreSelection = (page: Page) => {
 
 /** Call it in the same batch as the changes that a new page makes to the selection. */
 export const recordPage = (page: Page) => {
-  shownPage.value = page;
+  shown.value = { page };
 };
 
 /**
- * Each selection of an entry and each mention adds one to the history of the browser. The address stays the same, because the name
- * of an entry can be a spoiler.
+ * Each selection of an entry and each mention adds one to the history of the browser. The address has the selection,
+ * so that the user can share it.
  */
 export const connectHistory = (page: Page) => {
   recordPage(page);
   return effect(() => {
-    if (!shownPage.value) return;
-    const shown: Entry = {
-      selected: DETAILS[shownPage.value]?.selected.value ?? null,
+    if (!shown.value) return;
+    const detail = DETAILS[shown.value.page];
+    const next: Entry = {
+      selected: detail?.selected.value ?? null,
       mentions: mentions.value,
     };
+    const hash = detail?.hash.value ?? '';
+    const address = `${location.pathname}${location.search}${hash}`;
     const entry = recorded();
-    if (!entry) history.replaceState(shown, '');
-    else if (!areEqual(entry, shown)) history.pushState(shown, '');
+    if (entry && !areEqual(entry, next)) history.pushState(next, '', address);
+    else if (!entry || location.hash !== hash)
+      history.replaceState(next, '', address);
   });
 };

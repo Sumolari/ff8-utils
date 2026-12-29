@@ -2,7 +2,7 @@ import { batch } from '@preact/signals';
 import type { Page } from '@/i18n/routes';
 import { isPlayer } from '@/logic/card-players';
 import { isCard } from '@/logic/cards';
-import { isAbility, isGf } from '@/logic/guardian-forces';
+import { isAbility } from '@/logic/guardian-forces';
 import { isItem, isWeapon } from '@/logic/items';
 import { isSameMention, type Mention } from '@/logic/mentions';
 import { isShop, shopOfGroup, WEAPON_SHOPS } from '@/logic/shops';
@@ -14,8 +14,11 @@ import {
   cardDetail,
   deckOpen,
   enemyDetail,
+  enemyHash,
   enemyOfHash,
   gfDetail,
+  gfHash,
+  gfOfHash,
   itemDetail,
   mapDetail,
   mentions,
@@ -36,8 +39,10 @@ export const mentionOf = (page: Page, hash: string): Mention | undefined => {
   const name = hash.slice(1);
   if (page === 'spellList')
     return isSpell(name) ? { kind: 'spell', id: name } : undefined;
-  if (page === 'gfList')
-    return isGf(name) ? { kind: 'gf', id: name } : undefined;
+  if (page === 'gfList') {
+    const id = gfOfHash(name);
+    return id && { kind: 'gf', id };
+  }
   if (page === 'enemyList') {
     const id = enemyOfHash(name);
     return id && { kind: 'enemy', id };
@@ -62,6 +67,17 @@ export const mentionOf = (page: Page, hash: string): Mention | undefined => {
       weapon: id,
     };
   return undefined;
+};
+
+/** The part of an address that names an entry: `mentionOf` finds the entry again. */
+export const hashOf = (mention: Mention): string => {
+  const { kind, id } = mention;
+  if (kind === 'spell') return id;
+  if (kind === 'enemy') return enemyHash(id);
+  if (kind === 'gf') return gfHash(id);
+  if (kind === 'shop' && mention.weapon !== undefined)
+    return `weapon-${mention.weapon}`;
+  return `${kind}-${id}`;
 };
 
 /** The details of a list. On the phone, they are a dialog below the one of the mentions. */

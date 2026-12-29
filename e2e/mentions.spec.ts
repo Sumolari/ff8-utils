@@ -21,7 +21,7 @@ test('a mention opens a dialog, and a mention inside it goes back', async ({
   const link = page.getByRole('link', { name: /^Flo/ });
   await link.click();
   await expect(player(page).getByRole('heading', { level: 3 })).toBeFocused();
-  await expect(page).toHaveURL(cardList);
+  await expect(page).toHaveURL(IRVINE);
   expect(await accessibilityDefects(page)).toEqual([]);
 
   await player(page)
@@ -64,7 +64,7 @@ test('the buttons of the dialog go to the list and to the solver', async ({
   await player(page)
     .getByRole('link', { name: /^Open in the/ })
     .click();
-  await expect(page).toHaveURL(playerList);
+  await expect(page).toHaveURL(new RegExp(`${playerList}#player-\\d+$`));
   await page.goBack();
   await expect(player(page)).toBeVisible();
   await player(page)
@@ -183,6 +183,6 @@ test('a click with the Ctrl key opens the list in a new tab', async ({
   await page
     .getByRole('link', { name: /^Geezard/ })
     .click({ modifiers: ['ControlOrMeta'] });
-  await expect(await opened).toHaveURL(PATHS.en.enemyList);
+  await expect(await opened).toHaveURL(`${PATHS.en.enemyList}#geezard`);
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });

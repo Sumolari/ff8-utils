@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { connectBrowser, readHash } from './browser';
 import {
   goBackInMentions,
+  hashOf,
   mentionOf,
   mentionOpen,
   openMention,
@@ -54,6 +55,24 @@ describe('the entry of a link', () => {
     storyPoint.value = 0;
     expect(mentionOf('enemyList', '#hidden-1')?.kind).toBe('enemy');
     resetStore();
+  });
+});
+
+describe('the address of an entry', () => {
+  afterEach(resetStore);
+
+  it('does not have a hidden name, and is the same for all the users', () => {
+    const gf = { kind: 'gf', id: 'eden' } as const;
+    const enemy = { kind: 'enemy', id: 'tonberry-king' } as const;
+    expect(hashOf(gf)).toBe('eden');
+    showSpoilers.value = false;
+    storyPoint.value = 65;
+    const [gfHash, enemyHash] = [hashOf(gf), hashOf(enemy)];
+    expect(gfHash).toMatch(/^hidden-\d+$/);
+    expect(enemyHash).toMatch(/^hidden-\d+$/);
+    showSpoilers.value = true;
+    expect(mentionOf('gfList', `#${gfHash}`)).toEqual(gf);
+    expect(mentionOf('enemyList', `#${enemyHash}`)).toEqual(enemy);
   });
 });
 

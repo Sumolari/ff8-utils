@@ -22,6 +22,8 @@ describe('the selection in the history of the browser', () => {
     spellDetail.toggleLock('aura');
     expect(history.state).toEqual({ selected: null, mentions: [] });
     expect(location.hash).toBe('');
+    spellDetail.toggleLock('ultima');
+    expect(location.hash).toBe('#ultima');
   });
 
   it('shows the selection of an entry without a new one', () => {

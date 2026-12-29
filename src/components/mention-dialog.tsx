@@ -3,8 +3,13 @@ import { fill } from '@/i18n/format';
 import { PATHS } from '@/i18n/routes';
 import { drawPoint } from '@/logic/draw-points';
 import { LIST_OF_KIND, type Mention } from '@/logic/mentions';
-import { goBackInMentions, mentionOpen, sheetMention } from '@/state/mentions';
-import { enemyHash, layout, mentions } from '@/state/store';
+import {
+  goBackInMentions,
+  hashOf,
+  mentionOpen,
+  sheetMention,
+} from '@/state/mentions';
+import { layout, mentions } from '@/state/store';
 import { AbilityDetails } from './ability-panel';
 import { CardDetails } from './card-panel';
 import {
@@ -140,11 +145,3 @@ function ListLink({ mention, isShort }: ListProps) {
     </a>
   );
 }
-
-const hashOf = (mention: Mention) => {
-  if (mention.kind === 'spell' || mention.kind === 'gf') return mention.id;
-  if (mention.kind === 'enemy') return enemyHash(mention.id);
-  if (mention.kind === 'shop' && mention.weapon !== undefined)
-    return `weapon-${mention.weapon}`;
-  return keyOf(mention);
-};

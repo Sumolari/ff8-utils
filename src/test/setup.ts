@@ -35,6 +35,6 @@ afterEach(async () => {
   resetTeam();
   localStorage.clear();
   sessionStorage.clear();
-  history.replaceState(null, '');
+  history.replaceState(null, '', location.pathname);
   vi.unstubAllGlobals();
 });

@@ -15,7 +15,7 @@ import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
 import { mentionOf } from './mentions';
-import { connectHistory, restoreSelection } from './selection';
+import { connectHistory, recorded, restoreSelection } from './selection';
 import { startMatchAgainst } from './solver';
 import {
   abilityDetail,
@@ -238,6 +238,12 @@ const readOpponent = (name: string) => {
   if (isPlayer(number)) startMatchAgainst(number);
 };
 
+/** These pages show the same entries as a list. */
+const LISTS: Partial<Record<Page, Page>> = {
+  best: 'spellList',
+  shopMatrix: 'shopList',
+};
+
 /**
  * A link can name a spell to junction (builder), a spell to show or a stat to sort by (spells list),
  * an enemy to show (enemies list), a draw point or a zone (their lists and the map), an item (items list),
@@ -247,7 +253,7 @@ const readOpponent = (name: string) => {
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
   if (!name) return;
-  const mention = mentionOf(page, hash);
+  const mention = mentionOf(LISTS[page] ?? page, hash);
   mentions.value = [];
   if (mention) showInList(mention);
   if (page === 'builder' && isSpell(name)) held.value = name;
@@ -266,8 +272,8 @@ export const connectBrowser = (page: Page) => {
     restoreSession();
     const stop = watchLayout();
     // The layout decides how the details open.
-    restoreSelection(page);
-    readHash(location.hash, page);
+    if (recorded()) restoreSelection(page);
+    else readHash(location.hash, page);
     return stop;
   });
   const stopHistory = connectHistory(page);

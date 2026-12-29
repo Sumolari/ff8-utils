@@ -166,14 +166,14 @@ test('a new language keeps the state of the page', async ({ page }, {
 
   for (const language of ['fr', 'it', 'ja', 'de', 'es'] as const) {
     await languageLink(language).click();
-    await expect(page).toHaveURL(PATHS[language].enemyList);
+    await expect(page).toHaveURL(`${PATHS[language].enemyList}#bite-bug`);
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     await expect(heading).toHaveText(MESSAGES[language].enemies['bite-bug']);
     await expect(sorted).toHaveCount(1);
     await expect(row).toBeInViewport();
   }
   await page.goBack();
-  await expect(page).toHaveURL(PATHS.de.enemyList);
+  await expect(page).toHaveURL(`${PATHS.de.enemyList}#bite-bug`);
   await expect(heading).toHaveText(MESSAGES.de.enemies['bite-bug']);
   await expect(page).toHaveTitle(new RegExp(MESSAGES.de.pages.enemyList));
   await expect(page.locator('body[data-document="first"]')).toHaveCount(1);
@@ -248,7 +248,7 @@ test('a search result opens its details', async ({ page }, { project }) => {
   await expect(search).toBeFocused();
   await search.fill('artema');
   await page.getByRole('option', { name: /^Artema Magias/ }).click();
-  await expect(page).toHaveURL(PATHS.es.spellList);
+  await expect(page).toHaveURL(`${PATHS.es.spellList}#ultima`);
   const details = (name: string) =>
     project.name === 'phone'
       ? page.getByRole('dialog', { name })
@@ -279,16 +279,16 @@ for (const [device, viewport] of [
     await expect(
       dialog.getByRole('heading', { name: 'Geezard' }),
     ).toBeVisible();
-    await expect(page).toHaveURL(PATHS.en.spellList);
+    await expect(page).toHaveURL(`${PATHS.en.spellList}#cura`);
     await dialog.getByRole('link', { name: /^Open in the/ }).click();
-    await expect(page).toHaveURL(PATHS.en.enemyList);
+    await expect(page).toHaveURL(`${PATHS.en.enemyList}#geezard`);
     await expect(page.getByRole('heading', { name: 'Geezard' })).toBeVisible();
     if (device === 'computer')
       await expect(
         page.getByRole('button', { name: 'Geezard', pressed: true }),
       ).toBeInViewport();
     await page.goBack();
-    await expect(page).toHaveURL(PATHS.en.spellList);
+    await expect(page).toHaveURL(`${PATHS.en.spellList}#cura`);
     await expect(dialog).toBeVisible();
   });
 

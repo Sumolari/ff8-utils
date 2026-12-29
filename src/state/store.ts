@@ -19,12 +19,11 @@ import {
   type EnemyName,
   firstStory,
   isAvailable,
-  isEnemy,
   isPresent,
   levelsOf,
   type Situation,
 } from '@/logic/enemies';
-import type { GfName } from '@/logic/guardian-forces';
+import { type GfName, GUARDIAN_FORCES } from '@/logic/guardian-forces';
 import {
   type Gift,
   type ItemColumn,
@@ -362,17 +361,30 @@ export const revealShop = (number: number) =>
   revealSecret('shop', number, shopOf(number).zone);
 export const revealPlayer = (number: number) =>
   revealSecret('player', number, playerOf(number).zone);
-const HIDDEN_ENEMY = 'hidden-';
-/** The part of a link that names an enemy. The browser shows it, so it does not reveal a hidden enemy. */
+const HIDDEN = 'hidden-';
+/**
+ * The part of an address that names an entry. The browser shows it, so a hidden entry has only its place in the data.
+ * That place is the same for all the users, because they share the addresses.
+ */
+const hashIn = <Name extends string>(
+  names: readonly Name[],
+  name: Name,
+  isHidden: boolean,
+) => (isHidden ? `${HIDDEN}${names.indexOf(name) + 1}` : name);
+const nameInHash = <Name extends string>(
+  names: readonly Name[],
+  hash: string,
+): Name | undefined =>
+  hash.startsWith(HIDDEN)
+    ? names[Number(hash.slice(HIDDEN.length)) - 1]
+    : names.find((name) => name === hash);
+
 export const enemyHash = (enemy: EnemyName) =>
-  isEnemyHidden(enemy)
-    ? `${HIDDEN_ENEMY}${futureEnemies.value.indexOf(enemy) + 1}`
-    : enemy;
-export const enemyOfHash = (name: string) => {
-  if (isEnemy(name)) return name;
-  if (!name.startsWith(HIDDEN_ENEMY)) return undefined;
-  return futureEnemies.value[Number(name.slice(HIDDEN_ENEMY.length)) - 1];
-};
+  hashIn(ALL_ENEMIES, enemy, isEnemyHidden(enemy));
+export const enemyOfHash = (hash: string) => nameInHash(ALL_ENEMIES, hash);
+const ALL_GFS = GUARDIAN_FORCES.map(({ id }) => id);
+export const gfHash = (gf: GfName) => hashIn(ALL_GFS, gf, isGfHidden(gf));
+export const gfOfHash = (hash: string) => nameInHash(ALL_GFS, hash);
 /** A link can show an enemy that is not available at the point of the story. */
 export const enemyLevels = (enemy: EnemyName) =>
   availableLevels.value.get(enemy) ?? levelsOf(enemy, situation.value);

@@ -6,7 +6,7 @@ import type { Messages } from '@/i18n/messages';
 import { type Address, addressOf } from '@/i18n/routes';
 import { readHash } from '@/state/browser';
 import { mentionOpen, openMention } from '@/state/mentions';
-import { recordPage, restoreSelection } from '@/state/selection';
+import { recorded, recordPage, restoreSelection } from '@/state/selection';
 import { closeTemporary, menuOpen } from '@/state/store';
 import { loadDialogs } from './late-dialogs';
 import { mentionOfLink } from './mention-link';
@@ -57,7 +57,7 @@ export const useNavigation = (first: Shown) => {
     let request = 0;
     const open = async (
       address: Address,
-      { hash, href }: HTMLAnchorElement | Location,
+      { hash, href }: Pick<Location, 'hash' | 'href'>,
       onShow: () => void,
     ) => {
       request += 1;
@@ -106,7 +106,10 @@ export const useNavigation = (first: Shown) => {
     };
     const onPopState = () => {
       const next = addressOf(location.pathname);
-      if (next) open(next, location, () => {});
+      if (!next) return;
+      // The user can also write a different entry in the address.
+      const hash = recorded() ? '' : location.hash;
+      open(next, { hash, href: location.href }, () => {});
     };
     document.addEventListener('click', onClick);
     addEventListener('popstate', onPopState);

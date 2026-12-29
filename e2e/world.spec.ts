@@ -214,7 +214,7 @@ test('a click on the map selects a zone and a point', async ({ page }) => {
     'Water',
   );
   await page.getByRole('link', { name: 'Show in the list' }).click();
-  await expect(page).toHaveURL(pointList);
+  await expect(page).toHaveURL(`${pointList}#point-138`);
   await expect(page.locator('tr[data-selected]')).toBeInViewport();
 });
 

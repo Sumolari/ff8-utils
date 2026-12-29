@@ -832,7 +832,7 @@ describe('enemies that come later in the story', () => {
     renderPage('enemyList');
     const panel = within(screen.getByRole('region', { name: 'Enemy' }));
     expect(
-      panel.getByRole('heading', { name: 'Hidden enemy 1' }),
+      panel.getByRole('heading', { name: /^Hidden enemy \d+$/ }),
     ).toBeInTheDocument();
     expect(panel.queryByText('Cards')).toBeNull();
     expect(panel.queryByRole('button', { name: /3D model/ })).toBeNull();

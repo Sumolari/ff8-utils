@@ -35,6 +35,37 @@ test('the solver gives a way to win and follows the match', async ({
   });
 });
 
+test('the user selects the card to win with the rule Direct', async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Direct', exact: true }).click();
+  await addHand(page, HAND);
+  await page.getByRole('button', { name: "Opponent's cards" }).click();
+  await addHand(page, [0, 1, 2, 3, 4]);
+  const wanted = page
+    .getByRole('group', { name: 'Card to win' })
+    .getByRole('button')
+    .nth(2);
+  await wanted.click();
+  await expect(wanted).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-target="rival-1"]')).toHaveAccessibleName(
+    /Card to win/,
+  );
+  await expect(page.getByText(/^Goal: win /)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /goal/ })).toBeVisible({
+    timeout: 20_000,
+  });
+  expect(await accessibilityDefects(page)).toEqual([]);
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+});
+
 test('a drag puts a card in the hand of the rival', async ({ page }, {
   project,
 }) => {

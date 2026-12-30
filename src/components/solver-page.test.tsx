@@ -10,12 +10,15 @@ import { PLAYERS, uniqueCardOf } from '@/logic/card-players';
 import { certainCardOf, type Job, runJob } from '@/logic/solver';
 import { Element } from '@/models/element';
 import {
+  goal,
   hands,
+  leastScore,
   match,
   removeFromHand,
   rivalPlayer,
   selectPlayer,
   slotName,
+  tradeRule,
 } from '@/state/solver';
 import { renderPage } from '@/test/render';
 
@@ -111,16 +114,92 @@ it('numbers the next plays only against a player with certain answers', async ()
       .sort();
   // Each number is on a card and on a cell.
   await waitFor(
-    () => expect(numbered()).toEqual(['1', '1', '2', '2', '3', '3']),
-    {
-      timeout: 5000,
-    },
+    () =>
+      expect(numbered()).toEqual(
+        [1, 1, 2, 2, 3, 3, 4, 4, 5, 5].map((number) => String(number)),
+      ),
+    { timeout: 5000 },
   );
+  const cells = within(screen.getByRole('list', { name: 'Board' }));
+  expect(
+    cells.getByRole('button', { name: /Play 2\. Opponent\. \w/ }),
+  ).toBeVisible();
+  expect(
+    cells.getAllByRole('button', { name: /Play \d\. You\./ }),
+  ).toHaveLength(3);
   act(() => selectPlayer(null));
   await waitFor(() => screen.getByText('You can always win'), {
     timeout: 5000,
   });
   expect(numbered()).toEqual([]);
+});
+
+it('uses the trade rule and the wanted card as the goal', async () => {
+  renderPage('solver');
+  const press = (name: string, group = 'Trade rule') =>
+    fireEvent.click(
+      within(screen.getByRole('group', { name: group })).getByRole('button', {
+        name,
+      }),
+    );
+  press('Direct');
+  expect(screen.getByText(/add it to the opponent's hand/)).toBeVisible();
+  const board = [
+    ['player', 109, 0],
+    ['rival', 0, 8],
+    ['player', 108, 2],
+    ['rival', 1, 6],
+  ] as const;
+  act(() => {
+    hands.value = {
+      player: [109, 108, 105, 102, 100],
+      rival: [0, 1, 2, 3, 4],
+    };
+    for (const [owner, id, cell] of board) {
+      const slot = slotName(owner, hands.value[owner].indexOf(id));
+      match.holdCard({ id, owner, from: null, slot });
+      match.placeCard(cell);
+    }
+  });
+  expect(goal.value).toEqual({ score: 6, kept: { cells: [0, 2] } });
+  press('Red Bat', 'Card to win');
+  expect(goal.value?.kept).toEqual({ cells: [0, 2], rivalCard: 1 });
+  expect(slots("Opponent's cards")[3]).toHaveAccessibleName(/Card to win/);
+  press('Funguar', 'Card to win');
+  expect(goal.value?.kept).toEqual({ cells: [0, 2, 6] });
+  expect(screen.getByText(/^Goal: win Funguar/)).toBeVisible();
+  await waitFor(() => screen.getByText('You can always reach the goal'), {
+    timeout: 5000,
+  });
+  press('Diff');
+  expect(goal.value).toBeUndefined();
+  press('4', 'Cards to win');
+  expect(goal.value).toEqual({ score: 7 });
+  expect(screen.getByText(/7–3/)).toBeVisible();
+  press('All');
+  expect(goal.value).toBeUndefined();
+});
+
+it('tells if the user reached the goal', () => {
+  renderPage('solver');
+  act(() => {
+    tradeRule.value = 'direct';
+    hands.value = { player: [0, 0, 0, 0, 0], rival: [1, 1, 1, 1, 1] };
+    match.loadBoard(
+      Array.from({ length: 9 }, (_, cell) => {
+        const playedBy = cell % 2 ? 'rival' : 'player';
+        const owner = cell === 1 ? 'player' : playedBy;
+        return { card: { id: cell % 2, owner, playedBy } };
+      }),
+    );
+  });
+  expect(screen.getByText('You won')).toBeVisible();
+  expect(screen.getByText('You reached the goal.')).toBeVisible();
+  act(() => {
+    tradeRule.value = 'diff';
+    leastScore.value = 8;
+  });
+  expect(screen.getByText('You did not reach the goal.')).toBeVisible();
 });
 
 it('puts the certain card of a player in the hand of the rival', () => {

@@ -17,6 +17,18 @@ export interface EngineRules {
   sameWall: boolean;
   elemental: boolean;
 }
+/** What the user wants to get. A usual victory has a score of 6 and no other condition. */
+export interface Goal {
+  /** The least score of the user. */
+  score: number;
+  /** The cards that the user must own at the end, together with all the cards of its hand. */
+  kept?: {
+    /** The cells of the board where these cards are. */
+    cells: number[];
+    /** The index in the hand of the rival of a card that the user must also capture. */
+    rivalCard?: number;
+  };
+}
 export interface EngineMatch {
   rules: EngineRules;
   elements: readonly (Element | undefined)[];
@@ -30,6 +42,8 @@ export interface EngineMatch {
   unknown: number;
   board: readonly { card: EngineCard; isUser: boolean; cell: number }[];
   isUserFirst: boolean;
+  /** Without it, the user wants a victory. */
+  goal?: Goal;
   /** All the cards that a player can imagine in the hand of the user. */
   seen?: readonly EngineCard[];
 }
@@ -64,7 +78,7 @@ const HAND_LIMIT = 5;
 const TABLE_BITS = 20;
 const TABLE_SIZE = 1 << TABLE_BITS;
 /** The user needs more than half of the ten cards. */
-const NEEDED = 6;
+export const VICTORY_SCORE = 6;
 /** It separates the positions of `couldWin` from the ones of `isWin` in the table. */
 const TOGETHER = 0x5bd1e995;
 
@@ -338,7 +352,24 @@ export const createEngine = (match: EngineMatch) => {
     return count;
   };
 
-  const isWon = (owners: number) => BITS[owners] + secondCard >= NEEDED;
+  const { kept, score: neededScore } = match.goal ?? { score: VICTORY_SCORE };
+  const isKept = cards.map((_, card) => kept !== undefined && card < userEnd);
+  for (const cell of kept?.cells ?? []) isKept[at[cell]] = true;
+  const rivalCard =
+    kept?.rivalCard === undefined ? -1 : userEnd + kept.rivalCard;
+
+  /** Did the user get its goal? The board must be full. */
+  const isWon = (owners: number) => {
+    if (BITS[owners] + secondCard < neededScore) return false;
+    if (!kept) return true;
+    let isCaptured = rivalCard < 0;
+    for (let cell = 0; cell < CELLS; cell++) {
+      const card = at[cell];
+      if ((owners >> cell) & 1) isCaptured ||= card === rivalCard;
+      else if (isKept[card]) return false;
+    }
+    return isCaptured;
+  };
 
   const hasLastWin = (
     cell: number,
@@ -385,7 +416,7 @@ export const createEngine = (match: EngineMatch) => {
     return !isUser;
   };
 
-  /** Is there a way for the user to win, for all the possible plays of the rival? */
+  /** Is there a way for the user to get the goal, for all the possible plays of the rival? */
   const wins = (
     ply: number,
     filled: number,
@@ -436,7 +467,7 @@ export const createEngine = (match: EngineMatch) => {
     return result;
   };
 
-  /** Is there a way for the user to win if the rival helps? */
+  /** Is there a way for the user to get the goal if the rival helps? */
   const couldWin = (
     ply: number,
     filled: number,

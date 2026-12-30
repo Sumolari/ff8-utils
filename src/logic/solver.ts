@@ -12,6 +12,7 @@ import {
   createEngine,
   type Engine,
   type EngineMatch,
+  type Goal,
   type Move,
   type Position,
   SearchLimit,
@@ -47,6 +48,8 @@ export interface Match {
   unknown: number;
   board: { id: number; isUser: boolean; cell: number }[];
   isUserFirst: boolean;
+  /** Without it, the user wants a victory. In the results, a match with the goal counts as won. */
+  goal?: Goal;
   /** The levels and the unique card from which the rival takes the unknown cards. */
   levels: number[];
   unique?: { id: number; percent: number };
@@ -126,6 +129,7 @@ export const engineOf = (match: Match, rivalHand?: number[]): Engine => {
       card: cardOf(id),
     })),
     isUserFirst: match.isUserFirst,
+    goal: match.goal,
     seen: match.duel && CARDS,
   };
   return createEngine(input);
@@ -152,11 +156,17 @@ export type Job = { match: Match } & (
   | { kind: 'proof'; move: Move | null; limit: number }
   | { kind: 'luck'; seed: number; moves: Move[] | null; times: number }
   | { kind: 'plan'; seed: number; move: Move; isLucky: boolean }
+  /** Without a play, the rival plays now. */
+  | { kind: 'sequence'; move: Move | null }
   | { kind: 'possible'; limit: number }
 );
 /** One step of a plan: the play, and the share of the answers of the rival after which it works. */
 export interface PlanStep extends Move {
   share: number;
+}
+/** One play of the user or of the rival. `card` is the index in the hand of its owner. */
+export interface NextPlay extends Move {
+  isUser: boolean;
 }
 /** The results of some matches. The hands do not all have the same probability. */
 export interface Tally {
@@ -185,6 +195,7 @@ export interface JobResults {
   duel: number[];
   race: Tally;
   plan: PlanStep[];
+  sequence: NextPlay[];
   possible: boolean;
 }
 
@@ -341,12 +352,11 @@ const planFrom = (
   random: Random,
   isLuckNecessary: boolean,
 ): PlanStep[] => {
-  const isFixed = isPredictable(match);
   const hands = match.duel ? HANDS_IN_DUEL_PLAN : HANDS_IN_PLAN;
-  const count = match.unknown || (match.duel && !isFixed) ? hands : 1;
+  const count = match.unknown || match.duel ? hands : 1;
   let lines: Line[] = Array.from({ length: count }, () => {
     const engine = engineOf(match, dealRival(match, random));
-    const duel = match.duel && createDuel(engine, match.duel, random, isFixed);
+    const duel = match.duel && createDuel(engine, match.duel, random, false);
     return { engine, duel, path: [first] };
   });
   const isOpenLine = ({ duel, engine }: Line, position: Position) =>
@@ -365,7 +375,7 @@ const planFrom = (
         const { duel } = line;
         if (duel)
           return Array.from(
-            { length: isFixed ? 1 : ANSWERS_IN_DUEL_PLAN },
+            { length: ANSWERS_IN_DUEL_PLAN },
             (): Line => ({
               ...line,
               path: [...line.path, duel.answer(position)],
@@ -420,6 +430,35 @@ const planFrom = (
     lines = best.lines;
   }
   return steps;
+};
+
+/** All the plays until the end of a match that the user wins against a player with fixed answers. */
+const sequenceFrom = (match: Match, first: Move | null): NextPlay[] => {
+  const engine = engineOf(match);
+  const duel = createDuel(engine, match.duel as Duel, randomFrom(1), true);
+  const winningPlay = (position: Position) =>
+    engine
+      .movesAt(position)
+      .find((move) =>
+        engine.after(
+          move,
+          position,
+          (next) => duel.afterAnswer(next, 1, true) === 1,
+        ),
+      );
+  const walk = (position: Position, known: Move | null): NextPlay[] => {
+    if (position.ply === CELL_COUNT) return [];
+    const isUser = engine.isUserTurn(position);
+    const move = isUser
+      ? (known ?? winningPlay(position))
+      : duel.answer(position);
+    if (!move) return [];
+    return engine.after(move, position, (next) => [
+      { ...move, isUser },
+      ...walk(next, null),
+    ]);
+  };
+  return walk(engine.start, first);
 };
 
 const isWinnable = (match: Match, move: Move | null, hand: number[]) => {
@@ -495,6 +534,7 @@ const RUN: {
   },
   plan: ({ isLucky, match, move, seed }) =>
     planFrom(match, move, randomFrom(seed), isLucky),
+  sequence: ({ match, move }) => sequenceFrom(match, move),
   possible: ({ limit, match }) => {
     const engine = engineOf(match);
     engine.setLimit(limit);
@@ -539,8 +579,8 @@ export interface Solution {
   isFinal: boolean;
   /** The rival is a player of the game, and it answers as in the game. */
   isDuel?: boolean;
-  /** The rival always answers in the same way, so the steps of the way are all the next plays. */
-  isExact?: boolean;
+  /** All the next plays of the two sides, if the rival always answers in the same way. */
+  sequence?: NextPlay[];
   /** The first plays that the solver found. Their shares are too high, because the user sees the hidden cards. */
   isRough?: boolean;
   /** The solver looks for a play that always wins. */
@@ -661,14 +701,21 @@ export const solveMatch = async (
       }),
     );
   };
-  const sure = async (entry: Entry): Promise<Solution> => ({
-    kind: 'sure',
-    ways: await plan([entry], () => 1),
-    share: 1,
-    hands,
-    isFinal: true,
-    isExact: isPredictable(match),
-  });
+  const sure = async (entry: Entry): Promise<Solution> => {
+    const result = { kind: 'sure', share: 1, hands, isFinal: true } as const;
+    if (!isPredictable(match))
+      return { ...result, ways: await plan([entry], () => 1) };
+    const { move } = entry;
+    const sequence = await run({ kind: 'sequence', match, move });
+    const steps = sequence
+      .filter(({ isUser }) => isUser)
+      .map(({ card, cell }) => ({ card, cell, share: 1 }));
+    return {
+      ...result,
+      ways: move ? [{ move, share: 1, steps }] : [],
+      sequence,
+    };
+  };
 
   /** Only a play that never lost can win against all the hands. */
   const prove = async () => {

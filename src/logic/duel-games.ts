@@ -2,7 +2,7 @@ import { CARD_AI } from './card-players';
 import { CARDS, isUnique, levelOfCard } from './cards';
 import wasmUrl from './duel.wasm?inline';
 import type { Duel, Match } from './solver';
-import type { Move } from './solver-engine';
+import { type Move, VICTORY_SCORE } from './solver-engine';
 
 /** The functions and the addresses of assembly/duel.ts. */
 interface DuelExports extends Record<string, unknown> {
@@ -40,6 +40,20 @@ const FIRST_PLAY = 13;
 /** The game stores the preferences as integers with 12 bits for the fraction. */
 const FRACTION_BITS = 12;
 const POWER_SCALE = 200;
+
+/** The bit of the card of the rival that the user wants, while it is not on the board. */
+const NOT_PLAYED = 1 << CELL_COUNT;
+/** The numbers of the goal, for WebAssembly and for the graphics card. */
+export const goalNumbers = ({ goal }: Match) => {
+  const { cells = [], rivalCard = -1 } = goal?.kept ?? {};
+  const cellBits = cells.reduce((bits, cell) => bits | (1 << cell), 0);
+  return {
+    score: goal?.score ?? VICTORY_SCORE,
+    hasKept: goal?.kept !== undefined,
+    rivalCard,
+    required: rivalCard < 0 ? cellBits : cellBits | NOT_PLAYED,
+  };
+};
 
 const load = () => {
   const text = atob(wasmUrl.slice(wasmUrl.indexOf(',') + 1));
@@ -109,6 +123,7 @@ const load = () => {
     bytesOf('OWN_HAND').set(duel.ownHand);
     bytesOf('HAND').set(hand);
     new Float64Array(buffer, addressOf('PERCENT'))[0] = unique?.percent ?? 0;
+    const { hasKept, required, rivalCard, score } = goalNumbers(match);
     numbersOf('CONFIG').set([
       Number(rules.includes('same')),
       Number(rules.includes('plus')),
@@ -126,6 +141,10 @@ const load = () => {
       -1,
       0,
       Number(duel.isOpen),
+      score,
+      Number(hasKept),
+      rivalCard,
+      required,
     ]);
     wasm.setup();
   };

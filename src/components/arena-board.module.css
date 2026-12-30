@@ -228,6 +228,17 @@
   display: block;
 }
 
+/* A card that the match solver expects in this cell. */
+.phantom {
+  position: absolute;
+  inset: 8%;
+  outline: 3px dashed var(--owner);
+}
+
+.phantom > * {
+  opacity: 0.7;
+}
+
 .back {
   display: none;
 }

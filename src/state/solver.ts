@@ -19,6 +19,8 @@ import {
   type Solution,
   solveMatch,
 } from '@/logic/solver';
+import { type Goal, VICTORY_SCORE } from '@/logic/solver-engine';
+import type { TradeRule } from '@/logic/trade-rules';
 import { createArena, type HeldCard } from './arena';
 import { createWorkers } from './solver-workers';
 import { isCardHidden, revealSecret } from './store';
@@ -41,6 +43,11 @@ export const rivalPlayer = signal<number | null>(null);
 export const playerPickerOpen = signal(false);
 export const importOpen = signal(false);
 export const starter = signal<Owner>('player');
+export const tradeRule = signal<TradeRule>('one');
+/** With the rule Diff, a higher score wins more cards. */
+export const leastScore = signal(VICTORY_SCORE);
+/** With the rule Direct, the card of the rival that the user wants to win. */
+export const wantedCard = signal<number | null>(null);
 
 const setSlot = (owner: Owner, index: number, id: number | null) => {
   hands.value = {
@@ -214,6 +221,35 @@ export const emptyHands = () =>
     hands.value = { player: EMPTY_HAND, rival: EMPTY_HAND };
   });
 
+/** The place of the wanted card in the hand of the rival. */
+export const wantedSlot = computed(() => {
+  if (tradeRule.value !== 'direct' || wantedCard.value === null) return null;
+  const index = hands.value.rival.indexOf(wantedCard.value);
+  return index < 0 ? null : index;
+});
+
+/** With One and All, each victory gives the same, so they need no special goal. */
+export const goal = computed((): Goal | undefined => {
+  if (tradeRule.value === 'diff' && leastScore.value > VICTORY_SCORE)
+    return { score: leastScore.value };
+  if (tradeRule.value !== 'direct') return undefined;
+  const played = playedSlots.value.rival;
+  const slot = wantedSlot.value;
+  const isWantedPlayed = slot !== null && played[slot];
+  const cells = match.board.value.flatMap(({ card }, cell) =>
+    card?.playedBy === 'player' ||
+    (isWantedPlayed && card?.id === wantedCard.value)
+      ? cell
+      : [],
+  );
+  if (slot === null || isWantedPlayed)
+    return { score: VICTORY_SCORE, kept: { cells } };
+  const rivalCard = hands.value.rival.filter(
+    (id, index) => id !== null && !played[index] && index < slot,
+  ).length;
+  return { score: VICTORY_SCORE, kept: { cells, rivalCard } };
+});
+
 /** The question for the solver. Null: the hand of the user is not complete, or the match is over. */
 const question = computed((): Match | null => {
   const { player, rival } = hands.value;
@@ -246,6 +282,7 @@ const question = computed((): Match | null => {
       card ? { id: card.id, isUser: card.owner === 'player', cell } : [],
     ),
     isUserFirst: starter.value === 'player',
+    goal: goal.value,
   };
 });
 /** A change that is not a change of the question does not start the solver again. */
@@ -258,23 +295,25 @@ export const isPaused = signal(false);
 /** `left` is an estimate, in seconds. */
 export const progress = signal<(Progress & { left: number }) | null>(null);
 
-/** The cards of the hand in the order of the solver, which does not know the played ones. */
-export const slotOfPlay = (card: number) =>
-  hands.value.player
+/** The cards of a hand in the order of the solver, which does not know the played ones. */
+export const slotOfPlay = (card: number, owner: Owner = 'player') =>
+  hands.value[owner]
     .map((_, index) => index)
-    .filter((index) => !playedSlots.value.player[index])[card];
+    .filter((index) => !playedSlots.value[owner][index])[card];
 
-/** The next plays of the user, if the solver knows all the answers of the rival. */
-const exactSteps = computed(() =>
-  solution.value?.isExact ? (solution.value.ways[0]?.steps ?? []) : [],
+/** The next plays, if the solver knows all the answers of the rival. */
+const nextPlays = computed(() =>
+  (solution.value?.sequence ?? []).flatMap(({ card, cell, isUser }, index) => {
+    const owner: Owner = isUser ? 'player' : 'rival';
+    const slot = slotOfPlay(card, owner);
+    const id = hands.value[owner][slot] ?? null;
+    return id === null ? [] : [{ cell, id, number: index + 1, owner, slot }];
+  }),
 );
-/** The place of a card of the user in the sequence of plays, from 1. */
-export const playNumberOf = (index: number) => {
-  const step = exactSteps.value.findIndex(
-    ({ card }) => slotOfPlay(card) === index,
-  );
-  return step < 0 ? undefined : step + 1;
-};
+/** The place of a card of a hand in the sequence of plays, from 1. */
+export const playNumberOf = (owner: Owner, index: number) =>
+  nextPlays.value.find((play) => play.owner === owner && play.slot === index)
+    ?.number;
 
 /** The page calculates the solution only while the user sees it. */
 export const startSolver = () => {
@@ -322,8 +361,8 @@ export const startSolver = () => {
     });
   });
   const stopNumbers = effect(() => {
-    match.playNumbers.value = new Map(
-      exactSteps.value.map(({ cell }, index) => [cell, index + 1]),
+    match.nextPlays.value = new Map(
+      nextPlays.value.map((play) => [play.cell, play]),
     );
   });
   const stopPause = isPaused.subscribe((value) => {
@@ -355,14 +394,31 @@ export const playWay = ({ card, cell }: { card: number; cell: number }) => {
   match.placeCard(cell);
 };
 
+/** The player who starts plays five cards, and the other one keeps a card in the hand. */
+const finalScore = computed(
+  () =>
+    countCards(match.board.value, 'player') +
+    (starter.value === 'rival' ? 1 : 0),
+);
 export const winner = computed(() => {
   if (turn.value !== null) return null;
-  // The player who starts plays five cards, and the other one keeps a card in the hand.
-  const mine =
-    countCards(match.board.value, 'player') +
-    (starter.value === 'rival' ? 1 : 0);
+  const mine = finalScore.value;
   if (mine === HAND_SIZE) return 'draw' as const;
   return mine > HAND_SIZE ? ('player' as const) : ('rival' as const);
+});
+
+/** Null: the match is not over, or a victory is the goal. */
+export const isGoalReached = computed(() => {
+  if (turn.value !== null || !goal.value) return null;
+  const { kept, score } = goal.value;
+  if (finalScore.value < score) return false;
+  // A card that stays in the hand of the rival is not captured.
+  return (
+    kept?.rivalCard === undefined &&
+    (kept?.cells ?? []).every(
+      (cell) => match.board.value[cell].card?.owner === 'player',
+    )
+  );
 });
 
 export const resetSolver = () =>
@@ -373,4 +429,7 @@ export const resetSolver = () =>
     playerPickerOpen.value = false;
     importOpen.value = false;
     starter.value = 'player';
+    tradeRule.value = 'one';
+    leastScore.value = VICTORY_SCORE;
+    wantedCard.value = null;
   });

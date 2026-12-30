@@ -83,7 +83,7 @@ The matches against a player of the game have three versions, which give the sam
 | `assembly/duel.ts`           | WebAssembly (AssemblyScript), for the processor.           |
 | `src/logic/duel-shader.ts`   | WebGPU (WGSL), for the graphics card.                      |
 
-If you change the rules of a match, change the three versions. The unit tests, the development server and the build compile `assembly/` to `src/logic/duel.wasm` at the start, if it changed. Git ignores this file. The unit tests compare WebAssembly with the reference, and a browser test compares the graphics card with WebAssembly.
+If you change the rules of a match, change the three versions. This includes the goal of the user (`Goal` in `src/logic/solver-engine.ts`), which comes from the trade rule: a victory, a least score (Diff), or a card of the rival without the loss of a card (Direct). The unit tests, the development server and the build compile `assembly/` to `src/logic/duel.wasm` at the start, if it changed. Git ignores this file. The unit tests compare WebAssembly with the reference, and a browser test compares the graphics card with WebAssembly.
 
 The page also compares the first matches of the graphics card with WebAssembly. If they are different, or if the graphics card is slow or fails, only the processor continues.
 

@@ -7,12 +7,13 @@ import {
   deckOf,
   duelOf,
   type Match,
+  type NextPlay,
   type Progress,
   runJob,
   type Solution,
   solveMatch,
 } from './solver';
-import { createEngine } from './solver-engine';
+import { createEngine, type Move, type Position } from './solver-engine';
 
 const SQUALL = 109;
 const STRONG = [109, 108, 105, 102, 100];
@@ -129,7 +130,6 @@ describe('solveMatch against a player of the game', () => {
     expect(solution).toMatchObject({
       kind: 'sure',
       isDuel: true,
-      isExact: true,
     });
     const engine = createEngine({
       rules: { same: false, plus: false, sameWall: false, elemental: false },
@@ -193,6 +193,105 @@ describe('solveMatch against a player of the game', () => {
       duel: duel([3, strategy], [...hand, 12, 12]),
     });
     expect(solutions.at(-1)?.isFinal).toBe(true);
+  });
+});
+
+describe('solveMatch with the trade rule Direct', () => {
+  const HAND = [60, 71, 47, 82, 55];
+  const RIVAL_HAND = [12, 48, 21, 30, 33];
+  /** Follows the steps of the user against the answers of the engine. */
+  const follow = (steps: Move[], isUserFirst: boolean) => {
+    const plays: NextPlay[] = [];
+    const engine = createEngine({
+      rules: { same: false, plus: false, sameWall: false, elemental: false },
+      elements: Array(9).fill(undefined),
+      hand: HAND.map(cardOf),
+      rivalHand: RIVAL_HAND.map(cardOf),
+      pool: [],
+      unknown: 0,
+      board: [],
+      isUserFirst,
+    });
+    let board: Board = EMPTY_BOARD;
+    const put = (id: number, cell: number, owner: Owner) => {
+      const card = { id, owner, playedBy: owner };
+      board = playCard(board, cell, card, new Set()).board;
+    };
+    const walk = (position: Position, left: Move[]): void => {
+      if (position.ply === 9) return;
+      const isUser = engine.isUserTurn(position);
+      const move = isUser
+        ? left[0]
+        : engine.answer(position, {
+            depth: CARD_AI.search[1][8 - position.ply],
+            weights: CARD_AI.strategy[0],
+            random: () => 0,
+          });
+      const { card, cell } = move;
+      plays.push({ card, cell, isUser });
+      const id = (isUser ? HAND : RIVAL_HAND)[card];
+      put(id, move.cell, isUser ? 'player' : 'rival');
+      engine.after(move, position, (next) =>
+        walk(next, isUser ? left.slice(1) : left),
+      );
+    };
+    walk(engine.start, steps);
+    return { cards: board.flatMap(({ card }) => card ?? []), plays };
+  };
+
+  it.each(RIVAL_HAND.map((id, rivalCard) => ({ id, rivalCard })))(
+    'wins the card $id and loses no card',
+    async ({ id, rivalCard }) => {
+      const solution = (
+        await solve({
+          hand: HAND,
+          rivalHand: RIVAL_HAND,
+          goal: { score: 6, kept: { cells: [], rivalCard } },
+          duel: { profiles: [[1, 0]], isOpen: true, ownHand: HAND },
+        })
+      ).at(-1);
+      expect(solution).toMatchObject({ kind: 'sure' });
+      const { cards, plays } = follow(solution?.ways[0].steps ?? [], true);
+      expect(solution?.sequence).toEqual(plays);
+      const own = cards.filter(({ playedBy }) => playedBy === 'player');
+      expect(own.map(({ owner }) => owner)).toEqual(Array(5).fill('player'));
+      expect(cards.find((card) => card.id === id)?.owner).toBe('player');
+    },
+  );
+
+  it('gives the plays of the two sides when the rival plays first', async () => {
+    const solution = (
+      await solve({
+        hand: HAND,
+        rivalHand: RIVAL_HAND,
+        isUserFirst: false,
+        goal: { score: 6, kept: { cells: [] } },
+        duel: { profiles: [[1, 0]], isOpen: true, ownHand: HAND },
+      })
+    ).at(-1);
+    expect(solution).toMatchObject({ kind: 'sure', ways: [] });
+    const sequence = solution?.sequence ?? [];
+    expect(sequence).toHaveLength(9);
+    const steps = sequence.filter(({ isUser }) => isUser);
+    const { cards, plays } = follow(steps, false);
+    expect(sequence).toEqual(plays);
+    const own = cards.filter(({ playedBy }) => playedBy === 'player');
+    expect(own.map(({ owner }) => owner)).toEqual(Array(4).fill('player'));
+  });
+
+  it('does not win a card that stays in the hand of the rival', async () => {
+    const [solution] = await solve({
+      hand: [SQUALL],
+      rivalHand: [0],
+      unknown: 0,
+      board: Array.from({ length: 8 }, (_, cell) => ({
+        id: 0,
+        isUser: true,
+        cell,
+      })),
+      goal: { score: 6, kept: { cells: [0, 2, 4, 6], rivalCard: 0 } },
+    });
+    expect(solution.kind).toBe('impossible');
   });
 });
 

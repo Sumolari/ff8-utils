@@ -35,6 +35,8 @@ export const GAME = {
   /** The places of the cards that the rival played, with 4 bits for each one. */
   PLAYED: 13,
   SEEN: 14,
+  /** The cells that the user must own at the end. */
+  REQUIRED: 15,
 };
 export const GAME_SIZE = 16;
 export const STATUS = { LOST: 1, WON: 2, WITHOUT_CHOICE: 3, NEW: 4 };
@@ -44,11 +46,14 @@ export const GAIN_BIT = 28;
 export interface ShaderOptions {
   depth: number;
   hasElements: boolean;
+  hasKept: boolean;
   hasPlus: boolean;
   hasPower: boolean;
   hasSame: boolean;
   hasWall: boolean;
   isUserFirst: boolean;
+  /** The least score of the user. */
+  score: number;
   /** The places for the known plays of the user: a power of 2. */
   slots: number;
 }
@@ -134,8 +139,8 @@ fn look${l}${last ? 'last' : ''}(left: u32, cells: u32, users: u32) {
 /** `playGames` plays matches until the end, or until a play of the user that is not known. `tryPlays`
  * examines one play of the user against some hands. `addKnown` stores the plays of the user. */
 export const createShader = (options: ShaderOptions) => {
-  const { depth, hasElements, hasPlus, hasSame, hasWall, isUserFirst, slots } =
-    options;
+  const { depth, hasElements, hasKept, hasPlus, hasSame } = options;
+  const { hasWall, isUserFirst, score, slots } = options;
   const levels = Array.from({ length: depth }, (_, k) => depth - 1 - k)
     .map(
       (l) =>
@@ -165,7 +170,7 @@ var<private> goneOwn: u32; var<private> goneOthers: u32; var<private> seed: u32;
 var<private> bounds: array<i32, ${depth}>; var<private> hasBound: array<bool, ${depth}>;
 var<private> ownResult: i32; var<private> otherResult: i32;
 var<private> tile: i32; var<private> ownTurn: i32; var<private> inHand: i32; var<private> isNoisy: bool; var<private> isPowered: bool; var<private> powers: u32;
-var<private> cells: u32; var<private> users: u32; var<private> userLeft: u32; var<private> rivalLeft: u32;
+var<private> cells: u32; var<private> users: u32; var<private> userLeft: u32; var<private> rivalLeft: u32; var<private> required: u32;
 var<private> search: u32; var<private> strategy: u32;
 fn config(i: u32) -> u32 { return tables[${TABLES.CONFIG}u + i]; }
 fn powerOf(id: u32) -> i32 { return i32(tables[powers + id]); }
@@ -279,13 +284,22 @@ fn ownersAfter(filled: u32, before: u32, cell: u32, id: u32, isUser: bool) -> u3
   return owners;
 }
 fn isUserPly(at: u32) -> bool { return ((at & 1u) == 0u) == ${isUserFirst}; }
-fn isWon(owners: u32) -> bool { return countOneBits(owners) + ${isUserFirst ? 0 : 1}u >= 6u; }
+fn isWon(owners: u32, must: u32) -> bool { return countOneBits(owners) + ${isUserFirst ? 0 : 1}u >= ${score}u && (owners & must) == must; }
+fn requiredAfter(before: u32, index: u32, c: u32, isUser: bool) -> u32 {
+  ${
+    hasKept
+      ? `if (isUser) { return before | (1u << c); }
+  if (index + 1u == config(8u)) { return (before & 511u) | (1u << c); }`
+      : ''
+  }
+  return before;
+}
 fn handOf(i: u32) -> u32 { return tables[${TABLES.HAND}u + i]; }
-var<private> sCells: array<u32, 10>; var<private> sUsers: array<u32, 10>; var<private> sLeft: array<vec2<u32>, 10>; var<private> sCards: array<u32, 10>; var<private> sRest: array<u32, 10>;
+var<private> sCells: array<u32, 10>; var<private> sUsers: array<u32, 10>; var<private> sLeft: array<vec2<u32>, 10>; var<private> sCards: array<u32, 10>; var<private> sRest: array<u32, 10>; var<private> sRequired: array<u32, 10>;
 fn wins() -> bool {
   let start = countOneBits(cells);
-  if (start == 9u) { return isWon(users); }
-  var d = start; sCells[d] = cells; sUsers[d] = users; sLeft[d] = vec2(rivalLeft, userLeft);
+  if (start == 9u) { return isWon(users, required); }
+  var d = start; sRequired[d] = required; sCells[d] = cells; sUsers[d] = users; sLeft[d] = vec2(rivalLeft, userLeft);
   sCards[d] = select(rivalLeft, userLeft, isUserPly(d)); sRest[d] = ~cells & 511u;
   loop {
     let isUser = isUserPly(d); var isUp = false; var value = false;
@@ -296,9 +310,10 @@ fn wins() -> bool {
       let id = select(RIVAL[index], handOf(index), isUser);
       BOARD[c] = id;
       let after = ownersAfter(sCells[d], sUsers[d], c, id, isUser);
-      if (d == 8u) { value = isWon(after); isUp = value == isUser; }
+      let must = requiredAfter(sRequired[d], index, c, isUser);
+      if (d == 8u) { value = isWon(after, must); isUp = value == isUser; }
       else {
-        sCells[d + 1u] = sCells[d] | (1u << c); sUsers[d + 1u] = after;
+        sCells[d + 1u] = sCells[d] | (1u << c); sUsers[d + 1u] = after; sRequired[d + 1u] = must;
         sLeft[d + 1u] = select(vec2(sLeft[d].x & ~(1u << index), sLeft[d].y), vec2(sLeft[d].x, sLeft[d].y & ~(1u << index)), isUser);
         d++;
         sCards[d] = select(sLeft[d].x, sLeft[d].y, !isUser); sRest[d] = ~sCells[d] & 511u;
@@ -313,7 +328,7 @@ fn wins() -> bool {
 }
 fn play(chosenPlay: u32, isUser: bool) {
   let index = chosenPlay / 9u; let c = chosenPlay % 9u; let id = select(RIVAL[index], handOf(index), isUser);
-  BOARD[c] = id; users = ownersAfter(cells, users, c, id, isUser); cells |= 1u << c;
+  BOARD[c] = id; users = ownersAfter(cells, users, c, id, isUser); cells |= 1u << c; required = requiredAfter(required, index, c, isUser);
   if (isUser) { userLeft &= ~(1u << index); } else { rivalLeft &= ~(1u << index); }
 }
 fn mixed(v: u32) -> u32 { var x = (v ^ (v >> 16u)) * 0x85ebca6bu; x = (x ^ (x >> 13u)) * 0xc2b2ae35u; return x ^ (x >> 16u); }
@@ -322,7 +337,7 @@ fn byteOf(word: u32, i: u32) -> u32 { return (word >> ((i & 3u) * 8u)) & 255u; }
 @compute @workgroup_size(${GROUP_SIZE})
 fn playGames(@builtin(global_invocation_id) g: vec3<u32>) {
   if (g.x >= counts.x) { return; }
-  var w = games[g.x].w;
+  var w = games[g.x].w; required = w[${GAME.REQUIRED}];
   seed = w[${GAME.SEED}]; cells = w[${GAME.POSITION}] & 511u; users = (w[${GAME.POSITION}] >> 9u) & 511u; userLeft = (w[${GAME.POSITION}] >> 18u) & 31u; rivalLeft = (w[${GAME.POSITION}] >> 23u) & 31u;
   for (var c = 0u; c < 9u; c++) { BOARD[c] = byteOf(w[${GAME.BOARD}u + c / 4u], c); }
   for (var i = 0u; i < 5u; i++) { RIVAL[i] = byteOf(w[${GAME.RIVAL}u + i / 4u], i); }
@@ -331,7 +346,7 @@ fn playGames(@builtin(global_invocation_id) g: vec3<u32>) {
   var status = 0u;
   loop {
     let ply = countOneBits(cells);
-    if (ply == 9u) { status = select(${STATUS.LOST}u, ${STATUS.WON}u, isWon(users)); break; }
+    if (ply == 9u) { status = select(${STATUS.LOST}u, ${STATUS.WON}u, isWon(users, required)); break; }
     let isUser = isUserPly(ply); var chosenPlay = 0u;
     if (!isUser) { chosenPlay = answer(); }
     else if (w[${GAME.FIRST}] != 0u) { chosenPlay = w[${GAME.FIRST}] - 1u; }
@@ -353,7 +368,7 @@ fn playGames(@builtin(global_invocation_id) g: vec3<u32>) {
     if (!isUser) { w[${GAME.PLAYED}] = (w[${GAME.PLAYED}] << 4u) | (chosenPlay / 9u + 1u); }
     play(chosenPlay, isUser);
   }
-  w[${GAME.SEED}] = seed; w[${GAME.POSITION}] = cells | (users << 9u) | (userLeft << 18u) | (rivalLeft << 23u); w[${GAME.STATUS}] = status;
+  w[${GAME.SEED}] = seed; w[${GAME.POSITION}] = cells | (users << 9u) | (userLeft << 18u) | (rivalLeft << 23u); w[${GAME.STATUS}] = status; w[${GAME.REQUIRED}] = required;
   for (var i = 0u; i < 3u; i++) { w[${GAME.BOARD}u + i] = 0u; }
   for (var c = 0u; c < 9u; c++) { if (((cells >> c) & 1u) != 0u) { w[${GAME.BOARD}u + c / 4u] |= BOARD[c] << ((c & 3u) * 8u); } }
   games[g.x].w = w;
@@ -380,6 +395,7 @@ fn tryPlays(@builtin(global_invocation_id) g: vec3<u32>) {
   let chosenPlay = task.y & 63u; let firstHand = (task.y >> 6u) & 63u; let to = (task.y >> 12u) & 63u;
   var result = 0u;
   for (var hand = firstHand; hand <= to; hand++) {
+    required = w[${GAME.REQUIRED}];
     cells = w[${GAME.POSITION}] & 511u; users = (w[${GAME.POSITION}] >> 9u) & 511u; userLeft = (w[${GAME.POSITION}] >> 18u) & 31u; rivalLeft = (w[${GAME.POSITION}] >> 23u) & 31u;
     for (var c = 0u; c < 9u; c++) { BOARD[c] = byteOf(w[${GAME.BOARD}u + c / 4u], c); }
     for (var i = 0u; i < 5u; i++) { RIVAL[i] = byteOf(w[${GAME.RIVAL}u + i / 4u], i); }

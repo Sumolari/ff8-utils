@@ -27,6 +27,13 @@ interface MatchRules {
   onDrop: (card: HeldCard, target: string) => void;
 }
 
+/** A card that is not on the board, and its place in the sequence of plays, from 1. */
+export interface NumberedPlay {
+  id: number;
+  owner: Owner;
+  number: number;
+}
+
 interface ArenaOptions {
   start?: Board;
   rules?: readonly BoardRule[];
@@ -59,8 +66,8 @@ export const createArena = ({
   const cardTarget = signal<number | string | null>(null);
   /** The cell of the play that the match solver recommends. */
   const hint = signal<number | null>(null);
-  /** The number of each next play of the user, by its cell, when the match solver knows all of them. */
-  const playNumbers = signal<ReadonlyMap<number, number>>(new Map());
+  /** The next plays of the two sides, by their cells, when the match solver knows all of them. */
+  const nextPlays = signal<ReadonlyMap<number, NumberedPlay>>(new Map());
   const selectedCell = signal<number | null>(null);
   /** The last play stays in the text below the board until the board changes. */
   const lastPlay = signal<PlayResult | null>(null);
@@ -248,7 +255,7 @@ export const createArena = ({
     goal,
     isMatch: match !== undefined,
     hint,
-    playNumbers,
+    nextPlays,
     board,
     boardRules,
     rulesOpen,

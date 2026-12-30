@@ -162,6 +162,11 @@
   outline-offset: 1px;
 }
 
+.slot[data-wanted] {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .slot[data-best] {
   outline: 3px dashed var(--accent);
   outline-offset: 1px;
@@ -207,6 +212,61 @@
 
 .result p + p {
   margin-top: 8px;
+}
+
+.goal {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.goal p + p {
+  margin: 0;
+}
+
+.options {
+  display: grid;
+  gap: 4px;
+}
+
+.options > span {
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.options > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.options button {
+  flex: 1 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  background: #222;
+}
+
+.options [aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  color: var(--accent);
+}
+
+.options button:has(~ .wanted):not(.wanted) {
+  flex-basis: 100%;
+}
+
+.options .wanted {
+  position: relative;
+  flex: 0 0 44px;
+  padding: 0;
+}
+
+.options .wanted[aria-pressed="true"] {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .note {

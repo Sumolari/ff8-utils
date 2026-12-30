@@ -1,8 +1,10 @@
 import { fill } from '@/i18n/format';
 import type { PlanStep, Solution, Way } from '@/logic/solver';
 import {
+  goal,
   hands,
   hasFailed,
+  isGoalReached,
   isPaused,
   playWay,
   progress,
@@ -15,12 +17,21 @@ import { isCardHidden } from '@/state/store';
 import { CardFace } from './card-face';
 import { useCardName } from './item-name';
 import { useFormats, useMessages, usePage } from './messages-context';
+import { SolverGoal } from './solver-goal';
 import styles from './solver-page.module.css';
 
 /** A share that is not complete must not look complete, and a possible one must not look impossible. */
 const percentOf = (share: number) => {
   if (share === 0 || share === 1) return share * 100;
   return Math.min(99, Math.max(1, Math.round(share * 100)));
+};
+
+/** The results speak about the victory, or about the goal if it is a different one. */
+const useResultTexts = () => {
+  const { solverTexts } = useMessages();
+  return goal.value
+    ? { ...solverTexts, ...solverTexts.goal.results }
+    : solverTexts;
 };
 
 /** The share and its margin, with one decimal when the margin is small. */
@@ -65,6 +76,7 @@ export function SolverSolution() {
   return (
     <div class={styles.scroller} data-scroll="y">
       <div class={styles.result}>
+        <SolverGoal />
         {/* The numbers of an estimate change many times. */}
         <div aria-live={result && !result.isFinal ? 'off' : 'polite'}>
           <Summary />
@@ -78,7 +90,7 @@ export function SolverSolution() {
             result={result}
           />
         ))}
-        {result && !result.isExact && result.ways.length > 0 && (
+        {result && !result.sequence && result.ways.length > 0 && (
           <p class={styles.note}>{solverTexts.adapt}</p>
         )}
         {(!isReady || (result && result.kind !== 'sure')) &&
@@ -91,15 +103,27 @@ export function SolverSolution() {
 }
 
 function Summary() {
-  const { solverTexts } = useMessages();
+  const solverTexts = useResultTexts();
   const { formatNumber } = useFormats();
   const shareIn = useShare();
   const result = solution.value;
-  if (winner.value) return <h3>{solverTexts.over[winner.value]}</h3>;
+  if (winner.value)
+    return (
+      <>
+        <h3>{solverTexts.over[winner.value]}</h3>
+        {isGoalReached.value !== null && (
+          <p>
+            {isGoalReached.value
+              ? solverTexts.goal.reached
+              : solverTexts.goal.missed}
+          </p>
+        )}
+      </>
+    );
   if (hands.value.player.includes(null)) return <p>{solverTexts.needHand}</p>;
   if (hasFailed.value) return <p>{solverTexts.failed}</p>;
   if (!result) return <p>{solverTexts.working}</p>;
-  const { isChecking, isDuel, isExact, isRough, kind, share } = result;
+  const { isChecking, isDuel, isRough, kind, sequence, share } = result;
   if (isRough) return <p>{solverTexts.working}</p>;
   const isRivalTurn = turn.value === 'rival';
   const tested = formatNumber(result.hands);
@@ -111,7 +135,7 @@ function Summary() {
     return isPlayer ? solverTexts.sureDuelText : solverTexts.sureText;
   };
   const text = {
-    sure: sureText(isDuel || isExact),
+    sure: sureText(isDuel || sequence !== undefined),
     chance: fill(isDuel ? solverTexts.duelText : solverTexts.chanceText, {
       hands: tested,
     }),
@@ -131,7 +155,7 @@ function Summary() {
       </h3>
       <p>{text}</p>
       {isChecking && <p class={styles.note}>{solverTexts.checking}</p>}
-      {isRivalTurn && kind !== 'impossible' && kind !== 'lost' && (
+      {isRivalTurn && !sequence && kind !== 'impossible' && kind !== 'lost' && (
         <p>
           <b>{solverTexts.rivalTurn}</b>
         </p>
@@ -180,7 +204,7 @@ interface WayProps {
 }
 
 function WayDetails({ way, number, result }: WayProps) {
-  const { solverTexts } = useMessages();
+  const solverTexts = useResultTexts();
   const shareIn = useShare();
   const isOnly = result.kind === 'sure';
   const title = fill(solverTexts.way, { number });
@@ -205,7 +229,7 @@ function WayDetails({ way, number, result }: WayProps) {
           <Step
             key={step.card}
             step={step}
-            isCertain={index === 0 || result.isExact}
+            isCertain={index === 0 || result.sequence !== undefined}
           />
         ))}
       </ol>

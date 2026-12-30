@@ -16,6 +16,7 @@ import {
   slotOfPlay,
   solution,
   turn,
+  wantedSlot,
 } from '@/state/solver';
 import { isCardHidden } from '@/state/store';
 import { useArena } from './arena-context';
@@ -65,7 +66,8 @@ function HandSlot({ owner, index, id }: SlotProps) {
   const isHeld = heldCard.value?.slot === slot;
   const best = solution.value?.ways[0]?.move;
   const isBest = owner === 'player' && best && slotOfPlay(best.card) === index;
-  const playNumber = owner === 'player' ? playNumberOf(index) : undefined;
+  const playNumber = playNumberOf(owner, index);
+  const isWanted = owner === 'rival' && wantedSlot.value === index;
   const isHidden = id !== null && isCardHidden(id);
   const card = id === null || isPlayed ? undefined : { id, owner };
   const describe = () => {
@@ -79,6 +81,7 @@ function HandSlot({ owner, index, id }: SlotProps) {
     fill(solverTexts.slot, { number: index + 1 }),
     describe(),
     ...(isPlayed ? [solverTexts.played] : []),
+    ...(isWanted ? [solverTexts.goal.cardToWin] : []),
     ...(playNumber
       ? [fill(solverTexts.playNumber, { number: playNumber })]
       : []),
@@ -92,6 +95,7 @@ function HandSlot({ owner, index, id }: SlotProps) {
       data-empty={id === null || undefined}
       data-played={isPlayed || undefined}
       data-best={isBest || undefined}
+      data-wanted={isWanted || undefined}
       data-over={cardTarget.value === slot || undefined}
       data-lifted={isHeld || undefined}
       aria-pressed={card ? isHeld : undefined}

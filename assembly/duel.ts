@@ -67,7 +67,16 @@ let hasSpecial: bool = false;
 let hasElements: bool = false;
 let isUserFirst: bool = false;
 
+let neededScore: i32 = 6;
+let hasKept: bool = false;
+let rivalCard: i32 = -1;
+/** The place in `required` of the card of the rival that the user wants and that is not on the board. */
+const NOT_PLAYED: i32 = 1 << 9;
+
 export function setup(): void {
+  neededScore = cfg(16);
+  hasKept = cfg(17) != 0;
+  rivalCard = cfg(18);
   hasSame = cfg(0) != 0;
   hasPlus = cfg(1) != 0;
   hasWall = cfg(2) != 0;
@@ -707,6 +716,7 @@ let users: i32 = 0;
 let ply: i32 = 0;
 let userLeft: i32 = 0;
 let rivalLeft: i32 = 0;
+let required: i32 = 0;
 let searchProfile: i32 = 0;
 let strategy: i32 = 0;
 
@@ -808,11 +818,19 @@ function ownersAfter(filled: i32, before: i32, cell: i32, id: i32, isUser: bool)
 const SCRATCH = memory.data(160, 16);
 
 @inline function isUserPly(at: i32): bool { return ((at & 1) == 0) == isUserFirst; }
-@inline function isWon(owners: i32): bool { return popcnt(owners) + (isUserFirst ? 0 : 1) >= 6; }
+/** `required` has the cells that the user must own at the end. */
+@inline function isWon(owners: i32, required: i32): bool {
+  return popcnt(owners) + (isUserFirst ? 0 : 1) >= neededScore && (owners & required) == required;
+}
+@inline function requiredAfter(required: i32, index: i32, cell: i32, isUser: bool): i32 {
+  if (!hasKept) return required;
+  if (isUser) return required | (1 << cell);
+  return index == rivalCard ? (required & ~NOT_PLAYED) | (1 << cell) : required;
+}
 
-/** Can the user win against all the plays of the rival, with the hands known? */
-function wins(at: i32, filled: i32, owners: i32, mine: i32, theirs: i32): bool {
-  if (at == 9) return isWon(owners);
+/** Can the user get the goal against all the plays of the rival, with the hands known? */
+function wins(at: i32, filled: i32, owners: i32, mine: i32, theirs: i32, required: i32): bool {
+  if (at == 9) return isWon(owners, required);
   const isUser = isUserPly(at);
   const list = isUser ? HAND : RIVAL;
   const left = 9 - at;
@@ -823,9 +841,10 @@ function wins(at: i32, filled: i32, owners: i32, mine: i32, theirs: i32): bool {
       const cell = ctz(rest);
       store<u8>(AT + cell, <u8>id);
       const after = ownersAfter(filled, owners, cell, id, isUser);
+      const kept = requiredAfter(required, index, cell, isUser);
       const isWin = left == 1
-        ? isWon(after)
-        : wins(at + 1, filled | (1 << cell), after, isUser ? mine & ~(1 << index) : mine, isUser ? theirs : theirs & ~(1 << index));
+        ? isWon(after, kept)
+        : wins(at + 1, filled | (1 << cell), after, isUser ? mine & ~(1 << index) : mine, isUser ? theirs : theirs & ~(1 << index), kept);
       if (isWin == isUser) return isUser;
     }
   }
@@ -837,6 +856,7 @@ function wins(at: i32, filled: i32, owners: i32, mine: i32, theirs: i32): bool {
   store<u8>(AT + cell, <u8>id);
   users = ownersAfter(cells, users, cell, id, isUser);
   cells |= 1 << cell;
+  required = requiredAfter(required, index, cell, isUser);
   if (isUser) userLeft &= ~(1 << index); else rivalLeft &= ~(1 << index);
   ply++;
 }
@@ -919,7 +939,7 @@ function searchPlay(): i32 {
     }
   }
   for (let i = 0; i < open; i++) store<i32>(WINS + (<usize>i << 2), 0);
-  const cells0 = cells, users0 = users, ply0 = ply, user0 = userLeft, rival0 = leftAgain();
+  const cells0 = cells, users0 = users, ply0 = ply, user0 = userLeft, rival0 = leftAgain(), required0 = required;
   for (let hand = 1; hand <= 32 && open > 1; hand++) {
     const handSeed = pathSeed + <u32>hand * 0x9e3779b1;
     seed = mix(handSeed);
@@ -936,9 +956,9 @@ function searchPlay(): i32 {
         const reply = answer();
         play(reply / 9, reply % 9, false);
       }
-      if (wins(ply, cells, users, userLeft, rivalLeft))
+      if (wins(ply, cells, users, userLeft, rivalLeft, required))
         store<i32>(WINS + (<usize>i << 2), load<i32>(WINS + (<usize>i << 2)) + 1);
-      cells = cells0; users = users0; ply = ply0; userLeft = user0;
+      cells = cells0; users = users0; ply = ply0; userLeft = user0; required = required0;
     }
     if (hand < 3) continue;
     let most = 0;
@@ -991,6 +1011,7 @@ export function game(start: u32): bool {
   ply = cfg(4);
   userLeft = (1 << cfg(7)) - 1;
   rivalLeft = (1 << cfg(9)) - 1;
+  required = cfg(19);
   playedCount = 0;
   for (let cell = 0; cell < 9; cell++) store<u8>(AT + cell, load<u8>(BOARD + cell));
   pickProfile();
@@ -1040,7 +1061,7 @@ export function game(start: u32): bool {
     if (!isUser) { store<u8>(PLAYED + playedCount, <u8>index); playedCount++; }
     play(index, cell, isUser);
   }
-  return isWon(users);
+  return isWon(users, required);
 }
 
 /** One answer of the rival, for the tests: the position is in BOARD and the hands in HIDDEN and HAND. */

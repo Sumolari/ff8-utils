@@ -15,6 +15,7 @@ import { cardOf } from '@/logic/cards';
 import { ALL_ELEMENTS } from '@/models/element';
 import { ElementalStat } from '@/models/stat';
 import { isClickOfDrag, startCardDrag } from '@/state/drag';
+import { isCardHidden } from '@/state/store';
 import styles from './arena-board.module.css';
 import { useArena } from './arena-context';
 import { CardFace, sideText } from './card-face';
@@ -102,8 +103,9 @@ function Score({ owner }: { owner: Owner }) {
 }
 
 const useCellName = () => {
-  const { boardRules, goal, playNumbers, shownBoard } = useArena();
-  const { arenaTexts, cardTexts, effects, solverTexts } = useMessages();
+  const { boardRules, goal, nextPlays, shownBoard } = useArena();
+  const { arenaTexts, cardTexts, effects, itemTexts, solverTexts } =
+    useMessages();
   const { formatSentences } = useFormats();
   const nameOf = useCardName();
   return (cell: number) => {
@@ -124,8 +126,13 @@ const useCellName = () => {
       );
     } else {
       parts.push(cell === goal ? arenaTexts.goal : arenaTexts.empty);
-      const number = playNumbers.value.get(cell);
-      if (number) parts.push(fill(solverTexts.playNumber, { number }));
+      const next = nextPlays.value.get(cell);
+      if (next)
+        parts.push(
+          fill(solverTexts.playNumber, { number: next.number }),
+          arenaTexts.owners[next.owner],
+          isCardHidden(next.id) ? itemTexts.hidden.card : nameOf(next.id),
+        );
     }
     return formatSentences(parts);
   };
@@ -144,8 +151,8 @@ function BoardCell({ cell }: { cell: number }) {
     hint,
     isDraggingCard,
     isMatch,
+    nextPlays,
     placeCard,
-    playNumbers,
     selectedCell,
     shownBoard,
     shownPlay,
@@ -163,7 +170,7 @@ function BoardCell({ cell }: { cell: number }) {
   const cause = play?.captures.get(cell);
   const turn = play?.turns.get(cell);
   const isNew = play?.cell === cell;
-  const playNumber = card ? undefined : playNumbers.value.get(cell);
+  const nextPlay = card ? undefined : nextPlays.value.get(cell);
   const setTarget = (target: number | null) => {
     if (heldCard.value && !isDraggingCard.value) cardTarget.value = target;
   };
@@ -224,7 +231,14 @@ function BoardCell({ cell }: { cell: number }) {
             {cause && <span class={styles.back} />}
           </span>
         )}
-        {playNumber && <PlayNumber number={playNumber} />}
+        {nextPlay && (
+          <>
+            <span class={styles.phantom} data-owner={nextPlay.owner}>
+              <CardFace id={nextPlay.id} isHidden={isCardHidden(nextPlay.id)} />
+            </span>
+            <PlayNumber number={nextPlay.number} />
+          </>
+        )}
         {modifier !== 0 && (
           <b class={styles.modifier} data-sign={modifier}>
             {modifier > 0 ? '+1' : '−1'}

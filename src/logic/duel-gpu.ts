@@ -1,4 +1,4 @@
-import { gamesOf } from './duel-games';
+import { gamesOf, goalNumbers } from './duel-games';
 import {
   createShader,
   GAIN_BIT,
@@ -130,6 +130,7 @@ const tablesOf = (match: Match, duel: Duel) => {
       match.rivalHand.length + match.unknown,
       (match.unique?.id ?? -1) + 1,
       Math.min(PENDING, percent),
+      goalNumbers(match).rivalCard + 1,
     ],
     CONFIG,
   );
@@ -144,10 +145,12 @@ const optionsOf = (match: Match, duel: Duel, tables: Int32Array) => {
       return Math.min(index + 1, tables[row + index]);
     }),
   );
+  const { hasKept, score } = goalNumbers(match);
   const options: ShaderOptions = {
     depth: Math.max(1, ...depths),
     hasElements:
       match.rules.includes('elemental') && match.elements.some(Boolean),
+    hasKept,
     hasPlus: match.rules.includes('plus'),
     hasPower: duel.profiles.some(
       ([, strategy]) => tables[TABLES.WEIGHTS + strategy * 8 + 4] !== 0,
@@ -155,6 +158,7 @@ const optionsOf = (match: Match, duel: Duel, tables: Int32Array) => {
     hasSame: match.rules.includes('same'),
     hasWall: match.rules.includes('sameWall'),
     isUserFirst: match.isUserFirst,
+    score,
     slots: SLOTS,
   };
   return options;
@@ -179,6 +183,7 @@ const startOf = (match: Match) => {
   start[GAME.KEY_LOW] = 1;
   start[GAME.PATH_SEED] = 7;
   start[GAME.STATUS] = STATUS.NEW;
+  start[GAME.REQUIRED] = goalNumbers(match).required;
   return start;
 };
 

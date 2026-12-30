@@ -617,11 +617,28 @@ test('the shadows of the details reach the edges of the dialog', async ({
 });
 
 test('the map of a dialog shows its 3D model', async ({ page }) => {
+  await page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype;
+    const kinds: string[] = [];
+    Object.assign(window, { kinds });
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: Parameters<typeof getContext>
+    ) {
+      kinds.push(args[0]);
+      return getContext.apply(this, args);
+    } as typeof getContext;
+  });
   await open(page, `${zoneList}#zone-17`);
   await button(page, 'Enlarge the map').click();
   const large = page.getByRole('group', { name: /Shenand Hill/ });
   for (let i = 0; i < 4; i++) await button(page, 'Zoom in').click();
   await expect(large.locator('canvas')).toBeVisible();
+  // A second model on the same canvas loses its context when the first one closes.
+  const kinds = await page.evaluate(
+    () => (window as unknown as { kinds: string[] }).kinds,
+  );
+  expect(kinds).toEqual(['webgl2']);
 });
 
 test('the map stays flat without WebGL', async ({ page }) => {

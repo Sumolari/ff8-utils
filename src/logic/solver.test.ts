@@ -79,9 +79,10 @@ describe('solveMatch', () => {
     ).at(-1);
     expect(solution?.kind).toBe('chance');
     expect(solution?.ways).toHaveLength(3);
-    const shares = solution?.ways.map(({ share }) => share) ?? [];
-    expect(shares).toEqual(shares.toSorted((a, b) => b - a));
-    expect(shares[0]).toBeLessThan(1);
+    const lowest =
+      solution?.ways.map(({ share, margin = 0 }) => share - margin) ?? [];
+    expect(lowest).toEqual(lowest.toSorted((a, b) => b - a));
+    expect(solution?.share).toBeLessThan(1);
   });
 
   it('needs a mistake of a rival with better cards', async () => {

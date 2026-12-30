@@ -116,10 +116,12 @@ function Terrain({ panZoom, drawing }: TerrainProps) {
     if ((view.value?.scale ?? 0) > LOAD_SCALE) mustLoad.value = true;
   });
 
+  // The signal can change before the effect of this render, which would then load the model two times.
+  const { value: isNeeded } = mustLoad;
   // biome-ignore lint/correctness/useExhaustiveDependencies: the signals do not change.
   useEffect(() => {
     const element = canvas.current;
-    if (!mustLoad.value || !element) return;
+    if (!isNeeded || !element) return;
     let created: TerrainViewer | null = null;
     let isGone = false;
     const onLost = () => {
@@ -144,7 +146,7 @@ function Terrain({ panZoom, drawing }: TerrainProps) {
       viewer.value = null;
       created?.dispose();
     };
-  }, [mustLoad.value]);
+  }, [isNeeded]);
 
   useSignalEffect(() => {
     if (!view.value || !isDeep.value) return;

@@ -5,8 +5,14 @@ const NAME_MISMATCH = 'label-content-name-mismatch';
 
 export const accessibilityDefects = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page })
-    // This rule is not active by default.
-    .options({ rules: { 'target-size': { enabled: true } } })
+    .options({
+      // This rule is not active by default.
+      rules: { 'target-size': { enabled: true } },
+      // Without the details of the elements that are correct, axe is much faster.
+      resultTypes: ['violations'],
+    })
+    // The other mode opens one more page to join the results of the iframes, and the site has none.
+    .setLegacyMode()
     .analyze();
   const defects = violations.flatMap(({ id, nodes }) =>
     nodes

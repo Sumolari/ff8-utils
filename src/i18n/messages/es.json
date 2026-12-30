@@ -1121,7 +1121,7 @@
       },
       {
         "name": "Muy fácil",
-        "hint": "Piensa solo en su jugada. Entre los turnos 5 y 7, prevé también tu respuesta."
+        "hint": "Piensa solo en su jugada. Entre los turnos 6 y 8, prevé también tu respuesta."
       },
       {
         "name": "Fácil",
@@ -1129,23 +1129,23 @@
       },
       {
         "name": "Asequible",
-        "hint": "Prevé su jugada y tu respuesta. Entre los turnos 4 y 6, prevé 3 jugadas."
+        "hint": "Prevé su jugada y tu respuesta. Entre los turnos 5 y 7, prevé 3 jugadas."
       },
       {
         "name": "Normal",
-        "hint": "Prevé 3 jugadas entre los turnos 2 y 6: la suya, tu respuesta y la suya siguiente."
+        "hint": "Prevé 3 jugadas entre los turnos 3 y 7: la suya, tu respuesta y la suya siguiente."
       },
       {
         "name": "Exigente",
-        "hint": "Prevé 3 jugadas desde el turno 2. En el turno 5, prevé 4: dos suyas y dos tuyas."
+        "hint": "Prevé 3 jugadas desde el turno 3. En el turno 6, prevé 4: dos suyas y dos tuyas."
       },
       {
         "name": "Difícil",
-        "hint": "Prevé 3 jugadas desde el principio. En los turnos 4 y 5, prevé 4: dos suyas y dos tuyas."
+        "hint": "Prevé 3 jugadas desde el principio. En los turnos 5 y 6, prevé 4: dos suyas y dos tuyas."
       },
       {
         "name": "Muy difícil",
-        "hint": "Prevé 3 jugadas al principio. Entre los turnos 2 y 5, prevé 4: dos suyas y dos tuyas."
+        "hint": "Prevé 3 jugadas al principio. Entre los turnos 3 y 6, prevé 4: dos suyas y dos tuyas."
       }
     ],
     "cheater": {

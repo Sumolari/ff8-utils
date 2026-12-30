@@ -29,7 +29,7 @@ const SPELL_COUNT = 57;
 /** The first bytes of some tables. The texts before them have a different size in each language. */
 const USE_START = '000a0000000003040000030800000314';
 const CARD_VALUES_START = '01010504001500000501030100120000';
-const CARD_SEARCH_START = '00010101010101010101010202020101';
+const CARD_SEARCH_START = '01010101010101010101020202010101';
 const DRAW_POINT_START = '5544999b0dccc7d5c1e9e6725506e3d8';
 export const WEAPON_COUNT = 28;
 const TEACHING_KIND = 17;
@@ -384,8 +384,7 @@ export function cardValues(cardGame: Buffer) {
 /** Return the profiles that the computer uses to play cards. */
 export function cardAi(cardGame: Buffer) {
   const searchStart = findTable(cardGame, CARD_SEARCH_START);
-  const strategyStart =
-    searchStart + CARD_PROFILE_COUNT * CARD_SEARCH_DEPTHS + 1;
+  const strategyStart = searchStart + CARD_PROFILE_COUNT * CARD_SEARCH_DEPTHS;
   const search = Array.from({ length: CARD_PROFILE_COUNT }, (_, profile) => {
     const offset = searchStart + profile * CARD_SEARCH_DEPTHS;
     return [...cardGame.subarray(offset, offset + CARD_SEARCH_DEPTHS)];

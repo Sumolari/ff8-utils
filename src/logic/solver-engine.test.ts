@@ -131,7 +131,7 @@ it('checks all the cards of the pool, also without the ones that it skips', () =
 
 it('gives the answers of the code of the game', () => {
   for (const example of answers) {
-    const { board, hand, rivalHand, search, strategy } = example;
+    const { board, depth, hand, rivalHand, strategy } = example;
     const cardsOf = (ids: number[]) => ids.map((id) => cardOf(id));
     const engine = createEngine({
       rules: {
@@ -155,7 +155,7 @@ it('gives the answers of the code of the game', () => {
       seen: CARDS,
     });
     const answer = engine.answer(engine.start, {
-      depth: CARD_AI.search[search][8 - board.length],
+      depth,
       weights: CARD_AI.strategy[strategy],
       guess: example.guess,
       random: () => 0,

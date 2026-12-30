@@ -128,9 +128,12 @@ describe('timeline.json', () => {
 });
 
 describe('card-ai.json', () => {
-  it('has the values of the PC version, from the FF8 Modding Wiki', () => {
-    expect(cardAi.search[0]).toEqual([0, 1, 1, 1, 1, 1, 1, 1, 1]);
-    expect(cardAi.search[7]).toEqual([3, 1, 2, 3, 4, 4, 4, 4, 3]);
+  it('has the profiles of the card players', () => {
+    // The code of the game reads them at 0x80182d64. A player never looks after the last play.
+    for (const depths of cardAi.search)
+      expect(depths.every((depth, index) => depth <= index + 1)).toBe(true);
+    expect(cardAi.search[0]).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(cardAi.search[7]).toEqual([1, 2, 3, 4, 4, 4, 4, 3, 3]);
     expect(cardAi.strategy[1]).toEqual({
       tile: 0.5,
       cardPower: 1,

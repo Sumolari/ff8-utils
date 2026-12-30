@@ -1121,7 +1121,7 @@
       },
       {
         "name": "Very easy",
-        "hint": "Thinks only about their own move. Between turns 5 and 7, also foresees your answer."
+        "hint": "Thinks only about their own move. Between turns 6 and 8, also foresees your answer."
       },
       {
         "name": "Easy",
@@ -1129,23 +1129,23 @@
       },
       {
         "name": "Manageable",
-        "hint": "Foresees their move and your answer. Between turns 4 and 6, foresees 3 moves."
+        "hint": "Foresees their move and your answer. Between turns 5 and 7, foresees 3 moves."
       },
       {
         "name": "Normal",
-        "hint": "Foresees 3 moves between turns 2 and 6: their own, your answer and their next one."
+        "hint": "Foresees 3 moves between turns 3 and 7: their own, your answer and their next one."
       },
       {
         "name": "Challenging",
-        "hint": "Foresees 3 moves from turn 2. On turn 5, foresees 4: two of their own and two of yours."
+        "hint": "Foresees 3 moves from turn 3. On turn 6, foresees 4: two of their own and two of yours."
       },
       {
         "name": "Hard",
-        "hint": "Foresees 3 moves from the start. On turns 4 and 5, foresees 4: two of their own and two of yours."
+        "hint": "Foresees 3 moves from the start. On turns 5 and 6, foresees 4: two of their own and two of yours."
       },
       {
         "name": "Very hard",
-        "hint": "Foresees 3 moves at the start. Between turns 2 and 5, foresees 4: two of their own and two of yours."
+        "hint": "Foresees 3 moves at the start. Between turns 3 and 6, foresees 4: two of their own and two of yours."
       }
     ],
     "cheater": {

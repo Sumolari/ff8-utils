@@ -1121,7 +1121,7 @@
       },
       {
         "name": "Molto facile",
-        "hint": "Pensa solo alla propria mossa. Tra i turni 5 e 7 prevede anche la tua risposta."
+        "hint": "Pensa solo alla propria mossa. Tra i turni 6 e 8 prevede anche la tua risposta."
       },
       {
         "name": "Facile",
@@ -1129,23 +1129,23 @@
       },
       {
         "name": "Abbordabile",
-        "hint": "Prevede la propria mossa e la tua risposta. Tra i turni 4 e 6 prevede 3 mosse."
+        "hint": "Prevede la propria mossa e la tua risposta. Tra i turni 5 e 7 prevede 3 mosse."
       },
       {
         "name": "Normale",
-        "hint": "Prevede 3 mosse tra i turni 2 e 6: la propria, la tua risposta e la sua successiva."
+        "hint": "Prevede 3 mosse tra i turni 3 e 7: la propria, la tua risposta e la sua successiva."
       },
       {
         "name": "Impegnativo",
-        "hint": "Prevede 3 mosse dal turno 2. Nel turno 5 ne prevede 4: due sue e due tue."
+        "hint": "Prevede 3 mosse dal turno 3. Nel turno 6 ne prevede 4: due sue e due tue."
       },
       {
         "name": "Difficile",
-        "hint": "Prevede 3 mosse dall'inizio. Nei turni 4 e 5 ne prevede 4: due sue e due tue."
+        "hint": "Prevede 3 mosse dall'inizio. Nei turni 5 e 6 ne prevede 4: due sue e due tue."
       },
       {
         "name": "Molto difficile",
-        "hint": "Prevede 3 mosse all'inizio. Tra i turni 2 e 5 ne prevede 4: due sue e due tue."
+        "hint": "Prevede 3 mosse all'inizio. Tra i turni 3 e 6 ne prevede 4: due sue e due tue."
       }
     ],
     "cheater": {

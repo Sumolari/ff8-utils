@@ -396,10 +396,5 @@ it('answers as in a real match against the owner of Kiros', () => {
     return answers;
   };
   const real = played.filter((_, index) => index % 2);
-  expect(answersWith([39, 15, 60, 45, 32])).toEqual(real);
-  // Two plays take one card each, so the first card of the hand decides the last answer.
-  expect(answersWith([39, 15, 45, 32, 60])).toEqual([
-    ...real.slice(0, 3),
-    [45, 7],
-  ]);
+  expect(answersWith([39, 15, 45, 32, 60])).toEqual(real);
 });

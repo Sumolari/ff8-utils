@@ -1121,7 +1121,7 @@
       },
       {
         "name": "Très facile",
-        "hint": "Ne pense qu'à son propre coup. Entre les tours 5 et 7, prévoit aussi votre réponse."
+        "hint": "Ne pense qu'à son propre coup. Entre les tours 6 et 8, prévoit aussi votre réponse."
       },
       {
         "name": "Facile",
@@ -1129,23 +1129,23 @@
       },
       {
         "name": "Abordable",
-        "hint": "Prévoit son coup et votre réponse. Entre les tours 4 et 6, prévoit 3 coups."
+        "hint": "Prévoit son coup et votre réponse. Entre les tours 5 et 7, prévoit 3 coups."
       },
       {
         "name": "Normal",
-        "hint": "Prévoit 3 coups entre les tours 2 et 6 : le sien, votre réponse et son coup suivant."
+        "hint": "Prévoit 3 coups entre les tours 3 et 7 : le sien, votre réponse et son coup suivant."
       },
       {
         "name": "Corsé",
-        "hint": "Prévoit 3 coups à partir du tour 2. Au tour 5, en prévoit 4 : deux des siens et deux des vôtres."
+        "hint": "Prévoit 3 coups à partir du tour 3. Au tour 6, en prévoit 4 : deux des siens et deux des vôtres."
       },
       {
         "name": "Difficile",
-        "hint": "Prévoit 3 coups dès le début. Aux tours 4 et 5, en prévoit 4 : deux des siens et deux des vôtres."
+        "hint": "Prévoit 3 coups dès le début. Aux tours 5 et 6, en prévoit 4 : deux des siens et deux des vôtres."
       },
       {
         "name": "Très difficile",
-        "hint": "Prévoit 3 coups au début. Entre les tours 2 et 5, en prévoit 4 : deux des siens et deux des vôtres."
+        "hint": "Prévoit 3 coups au début. Entre les tours 3 et 6, en prévoit 4 : deux des siens et deux des vôtres."
       }
     ],
     "cheater": {

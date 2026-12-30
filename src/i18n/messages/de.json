@@ -1121,7 +1121,7 @@
       },
       {
         "name": "Sehr leicht",
-        "hint": "Denkt nur an den eigenen Zug. In den Zügen 5 bis 7 sieht er auch deine Antwort voraus."
+        "hint": "Denkt nur an den eigenen Zug. In den Zügen 6 bis 8 sieht er auch deine Antwort voraus."
       },
       {
         "name": "Leicht",
@@ -1129,23 +1129,23 @@
       },
       {
         "name": "Machbar",
-        "hint": "Sieht den eigenen Zug und deine Antwort voraus. In den Zügen 4 bis 6 sieht er 3 Züge voraus."
+        "hint": "Sieht den eigenen Zug und deine Antwort voraus. In den Zügen 5 bis 7 sieht er 3 Züge voraus."
       },
       {
         "name": "Normal",
-        "hint": "Sieht in den Zügen 2 bis 6 jeweils 3 Züge voraus: den eigenen, deine Antwort und den eigenen nächsten."
+        "hint": "Sieht in den Zügen 3 bis 7 jeweils 3 Züge voraus: den eigenen, deine Antwort und den eigenen nächsten."
       },
       {
         "name": "Anspruchsvoll",
-        "hint": "Sieht ab Zug 2 jeweils 3 Züge voraus. In Zug 5 sind es 4: zwei eigene und zwei von dir."
+        "hint": "Sieht ab Zug 3 jeweils 3 Züge voraus. In Zug 6 sind es 4: zwei eigene und zwei von dir."
       },
       {
         "name": "Schwer",
-        "hint": "Sieht von Anfang an 3 Züge voraus. In den Zügen 4 und 5 sind es 4: zwei eigene und zwei von dir."
+        "hint": "Sieht von Anfang an 3 Züge voraus. In den Zügen 5 und 6 sind es 4: zwei eigene und zwei von dir."
       },
       {
         "name": "Sehr schwer",
-        "hint": "Sieht am Anfang 3 Züge voraus. In den Zügen 2 bis 5 sind es 4: zwei eigene und zwei von dir."
+        "hint": "Sieht am Anfang 3 Züge voraus. In den Zügen 3 bis 6 sind es 4: zwei eigene und zwei von dir."
       }
     ],
     "cheater": {

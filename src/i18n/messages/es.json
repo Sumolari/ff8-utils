@@ -1422,7 +1422,7 @@
     "ruleList": [
       "Su padre solo pinta las cartas nuevas en el orden de esta página. Si la [Reina](queen) gana una carta posterior, la guarda hasta que le toca.",
       "El intercambio solo ocurre en [Dollet](dollet). Si gana la carta en otra región, la guarda hasta que está en [Dollet](dollet): entonces juega con ella o pregúntale por su padre.",
-      "Con la regla de intercambio Una, se queda con la más fuerte de las cinco cartas que has usado. Usa la carta del paso con cuatro cartas de los niveles 1 a 7, y pierde la partida.",
+      "Con la regla de pago Una, se queda con la más fuerte de las cinco cartas que has usado. Usa la carta del paso con cuatro cartas de los niveles 1 a 7, y pierde la partida.",
       "Después del intercambio, la carta que has perdido pasa a [su hijo](son), en [Dollet](dollet), y puedes recuperarla.",
       "Cada vez que te gana una carta única, o que tú le ganas una, se va a otra región."
     ],

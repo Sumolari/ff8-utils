@@ -1242,7 +1242,7 @@
     "noCards": "Es gibt keine Karten mit diesem Namen."
   },
   "gameRuleTexts": {
-    "intro": "Die besonderen Regeln von Triple Triad ändern, welche Karten du mit einem Zug eroberst. Zu jeder gibt es ein Beispiel, das du hier spielen kannst: Ziehe deine Karte auf das markierte Feld, und starte das Beispiel so oft neu, wie du willst. Deine Karten sind blau, und die Karten des Gegners sind rot.",
+    "intro": "Die besonderen Regeln von Triple Triad ändern, welche Karten du mit einem Zug eroberst. Zu jeder gibt es ein Beispiel, das du hier spielen kannst: Ziehe deine Karte auf das markierte Feld, und starte das Beispiel so oft neu, wie du willst. Deine Karten sind blau, und die Karten des Gegners sind rot. Nach den Beispielen findest du die Regeln der Partie und die Tauschregeln.",
     "capture": "Normale Eroberung",
     "example": "Interaktives Beispiel",
     "yourCard": "Deine Karte",
@@ -1349,6 +1349,65 @@
           "Die Kette prüft weder Same noch Plus, auch wenn die Zahlen passen: Diese Regeln gelten nur für die Karte, die du auf das Brett legst."
         ],
         "result": "Same erobert Mesmerize und Heulechse, und Mesmerize setzt die Kette bis Beißkäfer fort (4 gegen 3). Kaktor ist sicher: Mesmerize hätte zwei gleiche Paare (3 und 3), aber sie zählen in der Kette nicht. Cocutos ist auch sicher: Heulechse hätte zwei Summen von 8 (1 + 7 und 4 + 4), die auch nicht zählen."
+      },
+      "elemental": {
+        "title": "Das Element des Feldes ändert die Zahlen",
+        "text": [
+          "Bei der Regel Element haben einige Felder des Bretts ein Element. Wenn die Karte auf dem Feld dasselbe Element hat, steigen ihre Zahlen um 1. Wenn sie ein anderes oder kein Element hat, sinken ihre Zahlen um 1.",
+          "Vor jeder Partie hat jedes Feld eine Wahrscheinlichkeit von 30 %, ein Element zu bekommen.",
+          "Die Änderung zählt bei normalen Eroberungen und in Combos, aber nicht für Same und Plus."
+        ],
+        "result": "Die Kälte des Feldes macht aus deiner 6 eine 7, und die ist höher als die 6 darüber. Unten wird deine 4 zu einer 5, und die 5 von Fongo Ongo wird zu einer 4, weil die Karte nicht das Element Hitze ihres Feldes hat. Links wird deine 3 zu einer 4, gleich der Zahl der anderen Karte, also eroberst du sie nicht."
+      }
+    },
+    "match": {
+      "title": "Regeln der Partie",
+      "open": [
+        "Alle Karten sind offen: Du siehst die Hand des Gegners von Anfang an.",
+        "Die Regel hilft auch dem Gegner. Ohne Open sehen die meisten Gegner deine Karten nicht und müssen sie erraten. Einige sehen sie immer."
+      ],
+      "random": [
+        "Du wählst deine Hand nicht aus: Das Spiel nimmt zufällig fünf deiner Karten, und es können auch einmalige Karten sein.",
+        "Jede verschiedene Karte hat dieselbe Wahrscheinlichkeit, und mehr Exemplare einer Karte ändern sie nicht. Die Regel ändert nicht, wie der Gegner seine Hand bekommt."
+      ],
+      "suddenDeath": [
+        "Bei einem Unentschieden beginnt sofort eine neue Runde. Jeder Spieler spielt mit den fünf Karten, die am Ende der Runde seine Farbe haben, auch mit den eroberten.",
+        "Die Zahl der Runden ist nicht begrenzt: Die Partie geht weiter, bis ein Spieler gewinnt. Mit Element ändern sich die Elemente des Bretts in jeder Runde.",
+        "Der Tausch findet erst nach der letzten Runde statt, und er benutzt die Hände der ersten."
+      ]
+    },
+    "trade": {
+      "title": "Tauschregeln",
+      "text": [
+        "Die Tauschregel bestimmt, welche Karten am Ende der Partie den Besitzer wechseln. Es gibt immer nur eine, und sie hängt nicht von den anderen Regeln ab. Am Anfang des Spiels ist es in allen Regionen One, aber das kann sich später ändern.",
+        "Der Punktestand eines Spielers ist die Zahl der Karten in seiner Farbe, auch mit der Karte, die auf der Hand bleibt."
+      ],
+      "caption": "Karten, die der Gewinner nimmt",
+      "score": "Endstand",
+      "draw": "Remis",
+      "orMore": "oder mehr",
+      "byColor": "Jeder Spieler behält die Karten in seiner Farbe",
+      "names": {
+        "diff": "Diff",
+        "direct": "Direct",
+        "all": "Full"
+      },
+      "rules": {
+        "one": [
+          "Der Gewinner nimmt eine der fünf Karten, die der Verlierer benutzt hat. Er kann jede davon wählen, auch eine, die er nicht erobert hat.",
+          "Wenn du verlierst, nimmt der Gegner deine stärkste Karte."
+        ],
+        "diff": [
+          "Der Gewinner nimmt so viele Karten, wie die Differenz der beiden Punktestände beträgt: zwei Karten bei 6–4 und vier bei 7–3. Ab 8–2 nimmt er alle fünf Karten.",
+          "Wenn du verlierst, nimmt der Gegner deine stärksten Karten."
+        ],
+        "direct": [
+          "Jeder Spieler behält die Karten, die am Ende seine Farbe haben. Du bekommst die Karten des Gegners, die du erobert hast, und du verlierst die, die er von dir erobert hat.",
+          "Das Ergebnis der Partie ist nicht wichtig: Du kannst gewinnen und eine Karte verlieren, und auch nach einem Unentschieden gibt es einen Tausch."
+        ],
+        "all": [
+          "Der Gewinner nimmt die fünf Karten, die der Verlierer benutzt hat."
+        ]
       }
     },
     "sandbox": "Übungsbrett",

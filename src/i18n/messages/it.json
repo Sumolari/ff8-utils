@@ -1242,7 +1242,7 @@
     "noCards": "Nessuna carta ha questo nome."
   },
   "gameRuleTexts": {
-    "intro": "Le regole speciali di Triple Triad cambiano le carte che catturi con una mossa. Ognuna ha un esempio che puoi giocare qui: trascina la tua carta sulla casella segnata, e ricomincia l'esempio tutte le volte che vuoi. Le tue carte sono blu e quelle dell'avversario sono rosse.",
+    "intro": "Le regole speciali di Triple Triad cambiano le carte che catturi con una mossa. Ognuna ha un esempio che puoi giocare qui: trascina la tua carta sulla casella segnata, e ricomincia l'esempio tutte le volte che vuoi. Le tue carte sono blu e quelle dell'avversario sono rosse. Dopo gli esempi trovi le regole della partita e le regole di scambio.",
     "capture": "Cattura normale",
     "example": "Esempio interattivo",
     "yourCard": "La tua carta",
@@ -1349,6 +1349,63 @@
           "La catena non controlla Coppia né Plus, anche quando i numeri coincidono: queste regole valgono solo per la carta che metti sul tavolo."
         ],
         "result": "Coppia cattura Mesmerize e Geezard, e Mesmerize estende la catena a Lesmathor (4 contro 3). Kyactus è al sicuro: Mesmerize avrebbe due coppie uguali (3 e 3), ma nella catena non contano. Anche Krysta è al sicuro: Geezard avrebbe due somme di 8 (1 + 7 e 4 + 4), che non contano neppure loro."
+      },
+      "elemental": {
+        "title": "L'elemento della casella cambia i numeri",
+        "text": [
+          "Con la regola Elementale, alcune caselle del tavolo hanno un elemento. Se la carta sulla casella ha lo stesso elemento, i suoi numeri aumentano di 1. Se ha un altro elemento o nessuno, i suoi numeri diminuiscono di 1.",
+          "Prima di ogni partita, ogni casella ha una probabilità del 30% di avere un elemento.",
+          "Il cambiamento conta nelle catture normali e nelle combo, ma non per Coppia e Plus."
+        ],
+        "result": "Il Gelo della casella trasforma il tuo 6 in un 7, più alto del 6 sopra. Sotto, il tuo 4 diventa un 5 e il 5 di FungOngo diventa un 4, perché la carta non ha l'elemento Fuoco della sua casella. A sinistra, il tuo 3 diventa un 4, uguale a quello dell'altra carta, quindi non la catturi."
+      }
+    },
+    "match": {
+      "title": "Regole della partita",
+      "open": [
+        "Tutte le carte sono scoperte: vedi la mano dell'avversario dall'inizio.",
+        "La regola aiuta anche l'avversario. Senza Carte scoperte, la maggior parte degli avversari non vede le tue carte e deve indovinarle. Alcuni le vedono sempre."
+      ],
+      "random": [
+        "Non scegli la tua mano: il gioco prende cinque delle tue carte a caso, e possono essere carte uniche.",
+        "Ogni carta diversa ha la stessa probabilità, e avere più copie di una carta non la cambia. La regola non cambia il modo in cui l'avversario ottiene la sua mano."
+      ],
+      "suddenDeath": [
+        "Se la partita finisce in pareggio, comincia subito un nuovo turno di gioco. Ogni giocatore gioca con le cinque carte che hanno il suo colore alla fine del turno, anche quelle catturate.",
+        "Non c'è un limite di turni: la partita continua finché un giocatore non vince. Con Elementale, gli elementi del tavolo cambiano a ogni turno.",
+        "Lo scambio avviene solo dopo l'ultimo turno, e usa le mani del primo."
+      ]
+    },
+    "trade": {
+      "title": "Regole di scambio",
+      "text": [
+        "La regola di scambio decide quali carte cambiano proprietario alla fine della partita. Ce n'è sempre una sola, e non dipende dalle altre regole. All'inizio del gioco è Uno in tutte le regioni, ma può cambiare in seguito.",
+        "Il punteggio di un giocatore è il numero di carte del suo colore, compresa quella che resta in mano."
+      ],
+      "caption": "Carte che prende il vincitore",
+      "score": "Risultato",
+      "draw": "pareggio",
+      "orMore": "o più",
+      "byColor": "Ogni giocatore tiene le carte del suo colore",
+      "names": {
+        "diff": "Diff",
+        "direct": "Diretto",
+        "all": "Totale"
+      },
+      "rules": {
+        "one": [
+          "Il vincitore prende una delle cinque carte che il perdente ha usato. Può scegliere qualsiasi carta, anche una che non ha catturato.",
+          "Se perdi, l'avversario prende la tua carta più forte."
+        ],
+        "diff": [
+          "Il vincitore prende tante carte quanta è la differenza tra i due punteggi: due carte con un 6–4 e quattro con un 7–3. A partire dall'8–2, prende tutte e cinque le carte.",
+          "Se perdi, l'avversario prende le tue carte più forti."
+        ],
+        "direct": [
+          "Ogni giocatore tiene le carte che hanno il suo colore alla fine. Ottieni le carte dell'avversario che hai catturato, e perdi quelle che ti ha catturato lui.",
+          "Il risultato della partita non conta: puoi vincere e perdere una carta, e c'è uno scambio anche dopo un pareggio."
+        ],
+        "all": ["Il vincitore prende le cinque carte che il perdente ha usato."]
       }
     },
     "sandbox": "Prova libera",

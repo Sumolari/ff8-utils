@@ -53,6 +53,49 @@
   margin-top: 10px;
 }
 
+.explanation {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.trade {
+  width: 100%;
+  max-width: 68ch;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+.trade caption {
+  padding-bottom: 8px;
+  color: var(--text-soft);
+  text-align: left;
+}
+
+.trade :is(th, td) {
+  padding: 8px 6px;
+  font-weight: 400;
+  text-align: center;
+  vertical-align: top;
+}
+
+.trade :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.trade thead th {
+  color: var(--text-dim);
+}
+
+.trade small {
+  display: block;
+  font-size: 16px;
+}
+
+.trade tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+
 @media (width < 700px) {
   .page {
     --scroll-top: 16px;

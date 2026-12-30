@@ -1242,7 +1242,7 @@
     "noCards": "Aucune carte ne porte ce nom."
   },
   "gameRuleTexts": {
-    "intro": "Les règles spéciales de Triple Triad changent les cartes que vous capturez avec un coup. Chacune a un exemple que vous pouvez jouer ici : faites glisser votre carte sur la case marquée, et recommencez l'exemple autant de fois que vous voulez. Vos cartes sont bleues et celles de l'adversaire sont rouges.",
+    "intro": "Les règles spéciales de Triple Triad changent les cartes que vous capturez avec un coup. Chacune a un exemple que vous pouvez jouer ici : faites glisser votre carte sur la case marquée, et recommencez l'exemple autant de fois que vous voulez. Vos cartes sont bleues et celles de l'adversaire sont rouges. Après les exemples, vous trouverez les règles de la partie et les règles du vainqueur.",
     "capture": "Capture normale",
     "example": "Exemple interactif",
     "yourCard": "Votre carte",
@@ -1349,6 +1349,63 @@
           "La chaîne ne vérifie ni Identique ni Plus, même quand les chiffres correspondent : ces règles ne valent que pour la carte que vous placez sur le plateau."
         ],
         "result": "Identique capture Licorne et Bogomile, et Licorne prolonge la chaîne jusqu'à Elmidea (4 contre 3). Pampa est à l'abri : Licorne aurait deux paires égales (3 et 3), mais elles ne comptent pas dans la chaîne. Krystal est aussi à l'abri : Bogomile aurait deux sommes de 8 (1 + 7 et 4 + 4), qui ne comptent pas non plus."
+      },
+      "elemental": {
+        "title": "L'élément de la case change les chiffres",
+        "text": [
+          "Avec la règle Élémentaire, certaines cases du plateau ont un élément. Si la carte posée a le même élément, ses chiffres augmentent de 1. Si elle a un autre élément ou aucun, ses chiffres diminuent de 1.",
+          "Avant chaque partie, chaque case a une probabilité de 30 % d'avoir un élément.",
+          "Le changement compte dans les captures normales et dans les combos, mais pas pour Identique ni pour Plus."
+        ],
+        "result": "L'élément Neige de la case change votre 6 en 7, supérieur au 6 du dessus. En bas, votre 4 devient un 5, et le 5 de Fungus devient un 4, car cette carte n'a pas l'élément Feu de sa case. À gauche, votre 3 devient un 4, égal à celui de l'autre carte, donc vous ne la capturez pas."
+      }
+    },
+    "match": {
+      "title": "Règles de la partie",
+      "open": [
+        "Toutes les cartes sont visibles : vous voyez la main de l'adversaire dès le début.",
+        "La règle aide aussi l'adversaire. Sans Open, la plupart des adversaires ne voient pas vos cartes et doivent les deviner. Certains les voient toujours."
+      ],
+      "random": [
+        "Vous ne choisissez pas votre main : le jeu prend cinq de vos cartes au hasard, et ce peuvent être des cartes uniques.",
+        "Chaque carte différente a la même probabilité, et le nombre d'exemplaires n'y change rien. La règle ne change pas la façon dont l'adversaire obtient sa main."
+      ],
+      "suddenDeath": [
+        "En cas de match nul, une nouvelle manche commence immédiatement. Chaque joueur joue avec les cinq cartes qui ont sa couleur à la fin de la manche, y compris les cartes capturées.",
+        "Le nombre de manches n'a pas de limite : la partie continue jusqu'à ce qu'un joueur gagne. Avec Élémentaire, les éléments du plateau changent à chaque manche.",
+        "L'échange n'a lieu qu'après la dernière manche, et il utilise les mains de la première."
+      ]
+    },
+    "trade": {
+      "title": "Règles du vainqueur",
+      "text": [
+        "La règle du vainqueur détermine quelles cartes changent de propriétaire à la fin de la partie. Il n'y en a toujours qu'une, et elle ne dépend pas des autres règles. Au début du jeu, c'est One dans toutes les régions, mais elle peut changer par la suite.",
+        "Le score d'un joueur est le nombre de cartes de sa couleur, y compris celle qui reste dans la main."
+      ],
+      "caption": "Cartes que prend le gagnant",
+      "score": "Score final",
+      "draw": "nul",
+      "orMore": "ou plus",
+      "byColor": "Chaque joueur garde les cartes de sa couleur",
+      "names": {
+        "diff": "Change",
+        "direct": "Directe",
+        "all": "Totale"
+      },
+      "rules": {
+        "one": [
+          "Le gagnant prend l'une des cinq cartes que le perdant a utilisées. Il peut choisir n'importe laquelle, même s'il ne l'a pas capturée.",
+          "Si vous perdez, l'adversaire prend votre carte la plus forte."
+        ],
+        "diff": [
+          "Le gagnant prend autant de cartes que la différence entre les deux scores : deux cartes pour 6–4 et quatre pour 7–3. À partir de 8–2, il prend les cinq cartes.",
+          "Si vous perdez, l'adversaire prend vos cartes les plus fortes."
+        ],
+        "direct": [
+          "Chaque joueur garde les cartes qui ont sa couleur à la fin. Vous obtenez les cartes de l'adversaire que vous avez capturées, et vous perdez celles qu'il vous a capturées.",
+          "Le résultat de la partie n'a pas d'importance : vous pouvez gagner et perdre une carte, et il y a aussi un échange après un match nul."
+        ],
+        "all": ["Le gagnant prend les cinq cartes que le perdant a utilisées."]
       }
     },
     "sandbox": "Zone d'essai",

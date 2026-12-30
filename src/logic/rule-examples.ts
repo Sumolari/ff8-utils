@@ -17,9 +17,10 @@ export interface RuleExample {
 
 const boardOf = (
   cards: Record<number, [id: number, owner: Owner, element?: Element]>,
+  elements: Record<number, Element> = {},
 ): Board =>
   EMPTY_BOARD.map((_, cell) => {
-    if (!cards[cell]) return {};
+    if (!cards[cell]) return elements[cell] ? { element: elements[cell] } : {};
     const [id, owner, element] = cards[cell];
     const card: PlacedCard = { id, owner };
     return { card, element };
@@ -51,6 +52,7 @@ const MOBILE_TYPE_8 = 70;
 const RED_GIANT = 74;
 const CATOBLEPAS = 75;
 const GEEZARD = 0;
+const FUNGUAR = 1;
 const BITE_BUG = 2;
 const MESMERIZE = 13;
 const TONBERRY = 31;
@@ -155,6 +157,20 @@ export const RULE_EXAMPLES = {
     }),
     rules: ['same', 'plus'],
     card: TONBERRY,
+    goal: 4,
+  },
+  /** The played card gets +1 and the card below it gets −1. Without the elements, it captures nothing. */
+  elemental: {
+    start: boardOf(
+      {
+        1: [BLOOD_SOUL, 'rival'],
+        3: [GEEZARD, 'rival'],
+        7: [FUNGUAR, 'rival', Element.fire],
+      },
+      { 4: Element.ice },
+    ),
+    rules: ['elemental'],
+    card: GLACIAL_EYE,
     goal: 4,
   },
 } as const satisfies Record<string, RuleExample>;

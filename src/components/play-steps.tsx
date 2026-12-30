@@ -22,8 +22,17 @@ export function PlaySteps({ play }: { play: PlayResult }) {
 
 const SIGNS = { equal: '=', greater: '>', less: '<' };
 
-const formulaOf = ({ own, other, relation }: Step, edge: string) => {
-  const [left, right] = [own, other].map(sideText);
+const changedText = (value: number, change: number) => {
+  if (!change) return sideText(value);
+  return `${sideText(value)} ${change > 0 ? '+' : '−'} ${Math.abs(change)}`;
+};
+
+const formulaOf = (
+  { own, other, ownChange, otherChange, relation }: Step,
+  edge: string,
+) => {
+  const left = changedText(own, ownChange);
+  const right = changedText(other, otherChange);
   if (relation === 'wall') return `${left} = ${right} (${edge})`;
   if (relation === 'sum') return `${left} + ${right} = ${own + other}`;
   return `${left} ${SIGNS[relation]} ${right}`;

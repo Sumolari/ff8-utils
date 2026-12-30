@@ -62,6 +62,7 @@ export interface PlayResult {
   sum?: number;
   /** The edges of the board that make the rule Same. */
   walls: readonly Side[];
+  rules: ReadonlySet<BoardRule>;
 }
 
 const neighborOf = (cell: number, side: Side) => {
@@ -198,7 +199,7 @@ export const playCard = (
     for (let step = 1; active.length; step++)
       active = active.flatMap((from) => compare(from, 'combo', step));
 
-  return { board, cell, captures, turns, matches, sum, walls };
+  return { board, cell, captures, turns, matches, sum, walls, rules };
 };
 
 /** The game shows a word for Same or Plus, and marks the cards that make the rule. */
@@ -214,8 +215,12 @@ export interface Step {
   from: number;
   to?: number;
   side: Side;
+  /** The printed numbers. */
   own: number;
   other: number;
+  /** The changes of the elements, if the comparison uses them. */
+  ownChange: number;
+  otherChange: number;
   relation: 'equal' | 'sum' | 'greater' | 'less' | 'wall';
   /** Without a cause, the card did not change its owner. */
   cause?: Cause;
@@ -223,9 +228,15 @@ export interface Step {
   isOwn: boolean;
 }
 
-const relationOf = (own: number, other: number) => {
-  if (own === other) return 'equal';
-  return own > other ? 'greater' : 'less';
+const NO_CHANGES = { ownChange: 0, otherChange: 0 };
+const relationOf = (
+  own: number,
+  other: number,
+  { ownChange, otherChange }: typeof NO_CHANGES,
+) => {
+  const difference = own + ownChange - (other + otherChange);
+  if (difference === 0) return 'equal';
+  return difference > 0 ? 'greater' : 'less';
 };
 
 /** The comparisons that explain a play: first the played card, and then the combos. */
@@ -237,8 +248,14 @@ export const stepsOf = ({
   sum,
   turns,
   walls,
+  rules,
 }: PlayResult): Step[] => {
   const owner = board[cell].card?.owner;
+  const changesOf = (from: number, to: number) => ({
+    ownChange: modifierOf(board[from], rules),
+    otherChange: modifierOf(board[to], rules),
+  });
+  const hasPrintedRule = rules.has('same') || rules.has('plus');
   const first = contactsOf(board, cell).flatMap(
     ({ side, cell: to, card, own, other }): Step[] => {
       const cause = turns.get(to)?.step === 0 ? captures.get(to) : undefined;
@@ -248,8 +265,22 @@ export const stepsOf = ({
       const isSum =
         cause === 'plus' ||
         (isMatch && own !== other && own + other === sum && cause !== 'same');
-      const relation = isSum ? 'sum' : relationOf(own, other);
-      return [{ from: cell, to, side, own, other, relation, cause, isOwn }];
+      const isPrinted = cause ? cause !== 'normal' : isMatch || hasPrintedRule;
+      const changes = isPrinted ? NO_CHANGES : changesOf(cell, to);
+      const relation = isSum ? 'sum' : relationOf(own, other, changes);
+      return [
+        {
+          from: cell,
+          to,
+          side,
+          own,
+          other,
+          ...changes,
+          relation,
+          cause,
+          isOwn,
+        },
+      ];
     },
   );
   const edges = walls.map(
@@ -258,6 +289,7 @@ export const stepsOf = ({
       side,
       own: HIGHEST_VALUE,
       other: HIGHEST_VALUE,
+      ...NO_CHANGES,
       relation: 'wall',
       isOwn: true,
     }),
@@ -273,9 +305,20 @@ export const stepsOf = ({
         contactsOf(board, from).find((other) => other.side === side);
       if (typeof from !== 'number' || !contact) return [];
       const { own, other } = contact;
-      const relation = relationOf(own, other);
+      const changes = changesOf(from, to);
+      const relation = relationOf(own, other, changes);
       return [
-        { from, to, side, own, other, relation, cause: 'combo', isOwn: false },
+        {
+          from,
+          to,
+          side,
+          own,
+          other,
+          ...changes,
+          relation,
+          cause: 'combo',
+          isOwn: false,
+        },
       ];
     });
   return [...edges, ...first, ...combos];

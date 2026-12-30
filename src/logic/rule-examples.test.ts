@@ -61,6 +61,13 @@ describe('the examples of the rules', () => {
         [3, 'same'],
       ],
     ],
+    [
+      'elemental',
+      [
+        [1, 'normal'],
+        [7, 'normal'],
+      ],
+    ],
   ])('%s captures the cards of its text', (name, captures) => {
     expect([...play(name).captures].sort(([a], [b]) => a - b)).toEqual(
       captures,
@@ -109,6 +116,11 @@ describe('the examples of the rules', () => {
     expect(lines('sameElemental')).toEqual([
       'top 4 equal 4 -',
       'left 3 less 4 -',
+    ]);
+    expect(lines('elemental')).toEqual([
+      'top 6 greater 6 normal',
+      'bottom 4 greater 5 normal',
+      'left 3 equal 4 -',
     ]);
     expect(lines('plus')).toEqual([
       'bottom 2 sum 6 plus',

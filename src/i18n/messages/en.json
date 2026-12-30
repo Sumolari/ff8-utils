@@ -1242,7 +1242,7 @@
     "noCards": "There are no cards with this name."
   },
   "gameRuleTexts": {
-    "intro": "The special rules of Triple Triad change which cards you capture with a play. Each one has an example that you can play here: drag your card to the marked cell, and restart the example as many times as you want. Your cards are blue and the cards of the opponent are red.",
+    "intro": "The special rules of Triple Triad change which cards you capture with a play. Each one has an example that you can play here: drag your card to the marked cell, and restart the example as many times as you want. Your cards are blue and the cards of the opponent are red. After the examples, you can read the rules of the match and the trade rules.",
     "capture": "Normal capture",
     "example": "Interactive example",
     "yourCard": "Your card",
@@ -1349,6 +1349,63 @@
           "The chain does not check Same or Plus, also when the numbers agree: these rules are only for the card that you put on the board."
         ],
         "result": "Same captures Mesmerize and Geezard, and Mesmerize extends the chain to Bite Bug (4 against 3). Cactuar is safe: Mesmerize would have two equal pairs (3 and 3), but they do not count in the chain. Krysta is safe too: Geezard would have two sums of 8 (1 + 7 and 4 + 4), which also do not count."
+      },
+      "elemental": {
+        "title": "The element of the cell changes the numbers",
+        "text": [
+          "With the rule Elemental, some cells of the board have an element. If the card on the cell has the same element, its numbers increase by 1. If it has a different element or none, its numbers decrease by 1.",
+          "Before each match, each cell has a probability of 30% of having an element.",
+          "The change counts in normal captures and in combos, but not for Same and Plus."
+        ],
+        "result": "The Ice of the cell changes your 6 into a 7, which is higher than the 6 above it. Below, your 4 is now a 5, and the 5 of Funguar is a 4, because it does not have the Fire of its cell. On the left, your 3 is a 4, equal to the other card, so you do not capture it."
+      }
+    },
+    "match": {
+      "title": "Rules of the match",
+      "open": [
+        "All the cards are face up: you see the hand of the opponent from the start.",
+        "The rule also helps the opponent. Without Open, most opponents do not see your cards and must guess them. Some of them always see your cards."
+      ],
+      "random": [
+        "You do not select your hand: the game takes five of your cards at random, and they can be unique cards.",
+        "Each different card has the same probability, and more copies of a card do not change it. The rule does not change how the opponent gets its hand."
+      ],
+      "suddenDeath": [
+        "If the match is a draw, a new round starts immediately. Each player plays with the five cards that have their color at the end of the round, also the captured ones.",
+        "There is no limit of rounds: the match continues until a player wins. With Elemental, the elements of the board change in each round.",
+        "The trade occurs only after the last round, and it uses the hands of the first one."
+      ]
+    },
+    "trade": {
+      "title": "Trade rules",
+      "text": [
+        "The trade rule sets which cards change their owner at the end of the match. There is always only one, and it is not related to the other rules. At the start of the game, it is One in all the regions, but it can change later.",
+        "The score of a player is the number of cards with their color, and it includes the card that stays in the hand."
+      ],
+      "caption": "Cards that the winner takes",
+      "score": "Final score",
+      "draw": "draw",
+      "orMore": "or more",
+      "byColor": "Each player keeps the cards with their color",
+      "names": {
+        "diff": "Diff",
+        "direct": "Direct",
+        "all": "All"
+      },
+      "rules": {
+        "one": [
+          "The winner takes one of the five cards that the loser used. The winner can select any of them, also one that was not captured.",
+          "If you lose, the opponent takes your strongest card."
+        ],
+        "diff": [
+          "The winner takes as many cards as the difference between the two scores: two cards for 6–4, and four for 7–3. From 8–2, the winner takes the five cards.",
+          "If you lose, the opponent takes your strongest cards."
+        ],
+        "direct": [
+          "Each player keeps the cards that have their color at the end. You get the cards of the opponent that you captured, and you lose the ones that the opponent captured from you.",
+          "The result of the match is not important: you can win and lose a card, and there is also a trade after a draw."
+        ],
+        "all": ["The winner takes the five cards that the loser used."]
       }
     },
     "sandbox": "Sandbox",

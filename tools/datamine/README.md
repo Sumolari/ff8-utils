@@ -206,6 +206,23 @@ The conditions of the card players also use other variables than the story, for 
 
 `site-cards.mts` makes `cards.json` from this file and from `actors.json`. It has these corrections, each with its reason: the Ragnarok on disc 4, the escape pod (`eapod1`), and the fields that change the story when the party arrives. The name of a player is the one before its messages. The last form of the Queen of Cards, on disc 4, uses fixed rules.
 
+### The rules of the match and the trade rules
+
+The rules page of the site uses these facts. They come from the code of the card game (addresses for the load address `0x80098000`, USA disc). The names of the rules come from the tutorial (root file 21) and from the card game module, in the six languages. The rules are one number, with the bits of `RULES` in `site-cards.mts`. The trade rule is a different number: 0 Null, 1 One, 2 Diff, 3 Direct, 4 All.
+
+- Trade rules, `0x800a18d0`: it calculates how many cards the winner selects. The score includes the card that stays in the hand.
+  - One: 1. All: 5. With a draw, there is no trade.
+  - Diff: two times the score of the winner, minus 10. This is the difference between the two scores: 2 for 6–4 and 4 for 7–3. With a draw, there is no trade.
+  - Direct (`0x800a1080`): each player keeps the cards that they own at the end. The code does not examine who wins, so it also occurs with a draw.
+  - `0x800a168c`: if the winner must select 5 cards or more, the game gives all the cards (`0x800a1260`), without a selection. Thus, Diff gives all the cards from 8–2.
+  - The winner selects from the five first cards of the loser, also after Sudden Death. The game does not write these hands again during a match.
+- Random, `0x8009faf8`: only the hand of the user changes. `0x8009f844` selects a random number from 0 to 109 until the user has that card, so each different card has the same probability, and the copies do not change it. The hand of the opponent always comes from `0x8009f5f0`.
+- Sudden Death, `0x8009a170`: after a draw, `0x8009953c` gives each player the cards that they own, removes the cards from the board and starts again. There is no limit of rounds.
+- Elemental, `0x8009c7a8`: each cell has an element with a probability of 30 %, and the eight elements have the same probability. Sudden Death calls the same function, so the elements change in each round.
+- The field `start` sets the trade rule of the eight regions (variables 280 to 287) to 1, One.
+
+These facts come from a reading of the code. They were not compared with a real game.
+
 ### The quest of the Queen of Cards
 
 The scripts of the Queen are in the fields `bcsta_1`, `dopub_2`, `glhtl1`, `gfhtl1a`, `fhedge2`, `tmhtl1`, `ephall1`, `escouse1`, `escouse2` and `eapod1`. They prove these facts:

@@ -1242,7 +1242,7 @@
     "noCards": "No hay ninguna carta con ese nombre."
   },
   "gameRuleTexts": {
-    "intro": "Las reglas especiales de Triple Triad cambian qué cartas capturas al hacer una jugada. Aquí tienes cada una con un ejemplo que puedes jugar: arrastra tu carta a la casilla marcada y reinicia el ejemplo las veces que quieras. Las tuyas son azules y las del rival, rojas.",
+    "intro": "Las reglas especiales de Triple Triad cambian qué cartas capturas al hacer una jugada. Aquí tienes cada una con un ejemplo que puedes jugar: arrastra tu carta a la casilla marcada y reinicia el ejemplo las veces que quieras. Las tuyas son azules y las del rival, rojas. Después de los ejemplos están las reglas de la partida y las reglas de pago.",
     "capture": "Captura normal",
     "example": "Ejemplo interactivo",
     "yourCard": "Tu carta",
@@ -1349,6 +1349,65 @@
           "En la cadena no se comprueban Igual ni Suma, aunque los valores coincidan: esas reglas solo valen para la carta que acabas de poner."
         ],
         "result": "Igual captura Unipladio y Álagar, y Unipladio extiende la cadena a Mosquito (4 contra 3). Cactilio se salva: Unipladio tendría dos igualdades (3 y 3), pero en la cadena no cuentan. Cristalino también: Álagar tendría dos sumas de 8 (1 + 7 y 4 + 4), que tampoco cuentan."
+      },
+      "elemental": {
+        "title": "El elemento de la casilla cambia los valores",
+        "text": [
+          "Con la regla Elemental, algunas casillas del tablero tienen un elemento. Si la carta que pones es de ese elemento, sus valores suben 1. Si es de otro elemento o no tiene ninguno, bajan 1.",
+          "Antes de cada partida, cada casilla tiene un 30 % de probabilidad de tener un elemento.",
+          "El cambio vale en las capturas normales y en las cadenas, pero no en Igual ni en Suma."
+        ],
+        "result": "El Frío de la casilla convierte tu 6 en un 7, que supera al 6 de arriba. Abajo, tu 4 pasa a ser un 5 y el 5 de Fungo baja a 4, porque no es del Fuego de su casilla. A la izquierda, tu 3 pasa a ser un 4, igual que el de la otra carta, así que no la capturas."
+      }
+    },
+    "match": {
+      "title": "Reglas de la partida",
+      "open": [
+        "Todas las cartas están boca arriba: ves la mano del rival desde el principio.",
+        "La regla también ayuda al rival. Sin Abierto, la mayoría de los rivales no ve tus cartas y tiene que adivinarlas. Algunos las ven siempre."
+      ],
+      "random": [
+        "No eliges tu mano: el juego toma cinco de tus cartas al azar, y pueden ser cartas únicas.",
+        "Todas tus cartas distintas tienen la misma probabilidad de salir, y tener más copias de una no la cambia. La regla no cambia cómo consigue su mano el rival."
+      ],
+      "suddenDeath": [
+        "Si la partida acaba en empate, comienza de inmediato otra ronda. Cada jugador juega con las cinco cartas que son de su color al final de la ronda, también las que ha capturado.",
+        "No hay límite de rondas: la partida sigue hasta que alguien gana. Con Elemental, los elementos del tablero cambian en cada ronda.",
+        "El pago solo se hace después de la última ronda, y con las manos de la primera."
+      ]
+    },
+    "trade": {
+      "title": "Reglas de pago",
+      "text": [
+        "La regla de pago decide qué cartas cambian de dueño al final de la partida. Siempre hay una sola, y no depende de las demás reglas. Al principio del juego es Una en todas las regiones, pero puede cambiar más adelante.",
+        "La puntuación de un jugador es el número de cartas de su color, contando la que se queda en la mano."
+      ],
+      "caption": "Cartas que se lleva el ganador",
+      "score": "Resultado",
+      "draw": "empate",
+      "orMore": "o más",
+      "byColor": "Cada jugador se queda las cartas de su color",
+      "names": {
+        "diff": "Diferencia",
+        "direct": "Directo",
+        "all": "Todas"
+      },
+      "rules": {
+        "one": [
+          "El ganador se lleva una de las cinco cartas que ha utilizado el perdedor. Puede elegir cualquiera, aunque no la haya capturado.",
+          "Si pierdes, el rival se lleva tu carta más fuerte."
+        ],
+        "diff": [
+          "El ganador se lleva tantas cartas como la diferencia entre las dos puntuaciones: dos cartas con un 6–4 y cuatro con un 7–3. A partir del 8–2, se lleva las cinco.",
+          "Si pierdes, el rival se lleva tus cartas más fuertes."
+        ],
+        "direct": [
+          "Cada jugador se queda las cartas que son de su color al final. Consigues las cartas del rival que has capturado y pierdes las tuyas que ha capturado él.",
+          "No importa quién gana: puedes ganar la partida y perder una carta, y también hay intercambio después de un empate."
+        ],
+        "all": [
+          "El ganador se lleva las cinco cartas que ha utilizado el perdedor."
+        ]
       }
     },
     "sandbox": "Zona de pruebas",

@@ -25,6 +25,9 @@ import cardShapes from './output/card-shapes.json' with { type: 'json' };
 import characterStats from './output/character-stats.json' with {
   type: 'json',
 };
+import chocoboForests from './output/chocobo-forests.json' with {
+  type: 'json',
+};
 import monsters from './output/enemies.json' with { type: 'json' };
 import attacks from './output/enemy-attacks.json' with { type: 'json' };
 import scripts from './output/enemy-scripts.json' with { type: 'json' };
@@ -326,6 +329,7 @@ export function siteFiles(): Record<string, object> {
       original: cardShapes,
       remastered: remasteredShapes,
     },
+    'src/data/chocobo-forests.json': chocoboForests,
     'src/data/guardian-forces.json': siteGuardianForces((id) => ENEMY_KEYS[id]),
     'src/data/character-stats.json': {
       ...characterStats,

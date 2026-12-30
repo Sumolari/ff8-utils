@@ -1121,33 +1121,37 @@
     },
     "chocobo-forest-287": {
       "who": "I Chocobo",
-      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+      "how": "Cattura il Chocobo di questo bosco. Poi usa il ChocoZiner nel punto degli oggetti nascosti."
     },
     "chocobo-forest-288": {
       "who": "I Chocobo",
-      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+      "how": "Cattura il Chocobo di questo bosco. Poi usa il ChocoZiner nel punto degli oggetti nascosti."
     },
     "chocobo-forest-289": {
       "who": "I Chocobo",
-      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+      "how": "Cattura il Chocobo di questo bosco. Poi usa il ChocoZiner nel punto degli oggetti nascosti."
     },
     "chocobo-forest-291": {
       "who": "I Chocobo",
-      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+      "how": "Cattura il Chocobo di questo bosco. Poi usa il ChocoZiner nel punto degli oggetti nascosti."
     },
     "chocobo-forest-292": {
       "who": "I Chocobo",
-      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+      "how": "Cattura il Chocobo di questo bosco. Poi usa il ChocoZiner nel punto degli oggetti nascosti."
     },
     "chocobo-forest-293": {
       "who": "I Chocobo",
-      "how": "Trova tutti i Kochocobo di questo bosco. I Chocobo ti danno gli oggetti nascosti lì."
+      "how": "Cattura il Chocobo di questo bosco. Poi usa il ChocoZiner nel punto degli oggetti nascosti."
     },
     "chocoboy": {
       "who": "Chocoboy",
       "how": "Comprale da lui per 600 guil l'una. In alcuni boschi vende confezioni da 5 o 10."
     },
     "chocobo-sanctuary": {
+      "who": "Un Kochocobo",
+      "how": "È la ricompensa di una missione secondaria. Risolvi gli enigmi dei sei chocoboschi e ottieni i loro oggetti nascosti. Poi parla con il Kochocobo nel Santuario dei Chocobo."
+    },
+    "chocobo-sanctuary-greens": {
       "who": "Un Kochocobo",
       "how": "Parlagli di nuovo dopo che ti ha dato la sua carta. Prende 600 guil."
     },

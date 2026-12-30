@@ -132,8 +132,8 @@ function camera(ca: Buffer, left: number, top: number) {
     );
     const distance = Math.max(depth, NEAREST);
     return {
-      x: Math.round((x * zoom) / distance - left),
-      y: Math.round((y * zoom) / distance - top),
+      x: (x * zoom) / distance - left,
+      y: (y * zoom) / distance - top,
       isBehind: depth <= 0,
     };
   };
@@ -209,13 +209,18 @@ export function readView(parts: FieldSections) {
   if (!tiles.length) return null;
   const left = Math.min(...tiles.map(({ x }) => x));
   const top = Math.min(...tiles.map(({ y }) => y));
+  const exactMarkOf = camera(parts.ca, left, top);
   return {
     tiles,
     left,
     top,
     width: Math.max(...tiles.map(({ x }) => x)) + TILE - left,
     height: Math.max(...tiles.map(({ y }) => y)) + TILE - top,
-    markOf: camera(parts.ca, left, top),
+    exactMarkOf,
+    markOf: (place: Vector) => {
+      const { x, y, isBehind } = exactMarkOf(place);
+      return { x: Math.round(x), y: Math.round(y), isBehind };
+    },
   };
 }
 

@@ -1115,33 +1115,37 @@
     },
     "chocobo-forest-287": {
       "who": "Los chocobos",
-      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+      "how": "Captura al chocobo de este bosque. Después, usa el chococebo en el lugar de los objetos ocultos."
     },
     "chocobo-forest-288": {
       "who": "Los chocobos",
-      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+      "how": "Captura al chocobo de este bosque. Después, usa el chococebo en el lugar de los objetos ocultos."
     },
     "chocobo-forest-289": {
       "who": "Los chocobos",
-      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+      "how": "Captura al chocobo de este bosque. Después, usa el chococebo en el lugar de los objetos ocultos."
     },
     "chocobo-forest-291": {
       "who": "Los chocobos",
-      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+      "how": "Captura al chocobo de este bosque. Después, usa el chococebo en el lugar de los objetos ocultos."
     },
     "chocobo-forest-292": {
       "who": "Los chocobos",
-      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+      "how": "Captura al chocobo de este bosque. Después, usa el chococebo en el lugar de los objetos ocultos."
     },
     "chocobo-forest-293": {
       "who": "Los chocobos",
-      "how": "Encuentra a todos los chocobitos de este bosque. Los chocobos te dan los objetos que están ocultos allí."
+      "how": "Captura al chocobo de este bosque. Después, usa el chococebo en el lugar de los objetos ocultos."
     },
     "chocoboy": {
       "who": "Chocopeque",
       "how": "Cómpraselas por 600 guiles cada una. En algunos bosques las vende en lotes de 5 o de 10."
     },
     "chocobo-sanctuary": {
+      "who": "Un chocobito",
+      "how": "Es la recompensa de una misión secundaria. Resuelve los rompecabezas de los seis bosques de los chocobos y consigue sus objetos ocultos. Después, habla con el chocobito en el Santuario de los chocobos."
+    },
+    "chocobo-sanctuary-greens": {
       "who": "Un chocobito",
       "how": "Habla con él otra vez después de que te dé su carta. Te quita 600 guiles."
     },

@@ -28,6 +28,7 @@ This website is a reference for Final Fantasy VIII. You can use it in English, S
 - **World**
   - **Map**: explore the map of the world in 3D.
   - **Zones list**: see what each zone has and when you can go there.
+  - **Chocobo forests**: solve the puzzle of each forest, with its places on the picture.
   - **Shops**: see where each shop is, what it sells and its prices.
 - **Settings**
   - **Story point**: select your point in the story and hide the spoilers.

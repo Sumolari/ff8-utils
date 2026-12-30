@@ -586,6 +586,7 @@ describe('header', () => {
     expect(links()).toEqual([
       ['Map', '/en/world/map'],
       ['Zones list', '/en/world/zones'],
+      ['Chocobo forests', '/en/world/chocobo-forests'],
       ['Draw points', '/en/spells/draw-points'],
       ['Shops', '/en/world/shops'],
       ['About', '/en/about'],

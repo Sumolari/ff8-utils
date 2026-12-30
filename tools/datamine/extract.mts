@@ -12,6 +12,7 @@ import {
 import { cardPlayerNames, loadActors } from './actors.mts';
 import { cardShapes, cardSymbols } from './card-symbols.mts';
 import { characterStats, weaponStats } from './character-stats.mts';
+import { chocoboForests } from './chocobo-forests.mts';
 import {
   Disc,
   type DiscSource,
@@ -384,6 +385,7 @@ export function extract(source: DiscSource): Record<string, object> {
       ),
     },
     'card-ai': cardAi(cardGame),
+    'chocobo-forests': chocoboForests(source),
     'card-shapes': cardShapes(cardGame),
     junctions: junctions(kernel),
     sources: buildSources({

@@ -33,6 +33,7 @@
     "team": "Crea la squadra",
     "map": "Mappa",
     "zoneList": "Lista delle zone",
+    "chocobo": "Chocoboschi",
     "shopList": "Negozi",
     "cardList": "Lista delle carte",
     "playerList": "Giocatori",
@@ -1460,6 +1461,78 @@
     ],
     "loseTo": "Perdila contro di lui, e vincigli quella nuova",
     "recoverFrom": "Rivinci la tua carta contro"
+  },
+  "chocoboTexts": {
+    "show": "Mostra la missione dei Chocobo",
+    "intro": "Sei boschi hanno un enigma con i Kochocobo. Se risolvi i sei enigmi, un Kochocobo ti dà la sua carta unica in un settimo bosco. Ogni bosco ha anche delle pietre nascoste.",
+    "whistles": { "sonar": "ChocoSonar", "ziner": "ChocoZiner" },
+    "rules": "Come funzionano gli enigmi",
+    "ruleList": [
+      "Chocoboy, che è in ogni bosco, ti dà due flauti gratis. La sua spiegazione costa 1.000 guil, e puoi rifiutarla.",
+      "Il ChocoSonar trova i Kochocobo: il suo suono cambia nei punti in cui si trovano.",
+      "Il ChocoZiner fa cadere dagli alberi i Kochocobo di quel punto. Se sono già a terra, li fa risalire.",
+      "Quando a terra c'è un solo Kochocobo, parlagli. Arriva sua madre, e puoi cavalcarla.",
+      "Non uscire ancora dal bosco. Usa il ChocoZiner nel punto con il segno ◆ per ottenere gli oggetti nascosti. Solo allora il bosco è completo. Se esci prima, l'enigma ricomincia.",
+      "Se usi il ChocoZiner in un punto senza Kochocobo, perdi il flauto, e uno nuovo costa 700 guil. Quando hai già il Chocobo, non puoi perderlo.",
+      "L'opzione “Aiutami!” costa 1.200 guil. Chocoboy cattura un Chocobo per te, ma il bosco non è completo.",
+      "Il Chocobo resta nel bosco completo, e puoi cavalcarlo ogni volta che torni."
+    ],
+    "where": "Dove sono i boschi",
+    "solutions": "La soluzione di ogni bosco",
+    "solutionsText": "Vai in ogni area nell'ordine dei numeri e usa lì il ChocoZiner. I piedi del personaggio devono essere nell'area. Prima usa il ChocoSonar per essere sicuro del punto. Se sbagli, esci dal bosco ed entra di nuovo.",
+    "picture": "I punti dell'enigma: {forest}",
+    "items": "Oggetti nascosti",
+    "forests": {
+      "beginner": {
+        "name": "Bosco dei principianti",
+        "steps": ["In fondo, a sinistra."],
+        "items": "In fondo, a destra."
+      },
+      "basics": {
+        "name": "Bosco livello base",
+        "steps": ["Al centro della radura.", "Subito davanti al primo punto."],
+        "items": "Sul bordo sinistro della radura, dietro l'albero sottile."
+      },
+      "roaming": {
+        "name": "Bosco della lontananza",
+        "steps": ["Sul sentiero, vicino all'entrata."],
+        "items": "In fondo alla radura."
+      },
+      "solitude": {
+        "name": "Bosco della solitudine",
+        "steps": [
+          "In un punto molto piccolo, in fondo. Cercalo con il ChocoSonar."
+        ],
+        "items": "Un po' più vicino, sul lato destro del sentiero."
+      },
+      "fun": {
+        "name": "Bosco del gioco",
+        "steps": [
+          "In fondo, al centro.",
+          "Davanti al primo punto, a destra.",
+          "Sul lato sinistro. Usa il ChocoZiner due volte: il Kochocobo abbatte gli altri quattro."
+        ],
+        "items": "In fondo a destra, vicino all'albero sottile."
+      },
+      "enclosed": {
+        "name": "Bosco del recinto",
+        "steps": [
+          "Sul lato sinistro del sentiero.",
+          "In fondo, a sinistra.",
+          "Davanti, a destra.",
+          "In fondo, a destra.",
+          "Al centro."
+        ],
+        "items": "All'estrema destra, dietro la roccia grande."
+      }
+    },
+    "sanctuary": "Santuario dei Chocobo",
+    "sanctuarySteps": [
+      "Completa i sei boschi, con i loro oggetti nascosti.",
+      "Cavalca il Chocobo del Bosco dei principianti e attraversa il mare fino al santuario, nel nord-est di Esthar.",
+      "I Chocobo dei sei boschi si riuniscono. Poi parla con il Kochocobo, e ti dà la sua carta."
+    ],
+    "queen": "Questa carta fa parte anche della missione della Regina delle carte."
   },
   "importTexts": {
     "button": "Importa un'immagine",

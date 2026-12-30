@@ -33,6 +33,7 @@
     "team": "Team builder",
     "map": "Map",
     "zoneList": "Zones list",
+    "chocobo": "Chocobo forests",
     "shopList": "Shops",
     "cardList": "Cards list",
     "playerList": "Players",
@@ -1460,6 +1461,81 @@
     ],
     "loseTo": "Lose it to, and win the new one from",
     "recoverFrom": "Win your card back from"
+  },
+  "chocoboTexts": {
+    "show": "Show the chocobo quest",
+    "intro": "Six forests have a puzzle with chicobos. If you complete the six puzzles, a chicobo gives you its unique card in a seventh forest. Each forest also has hidden stones.",
+    "whistles": { "sonar": "ChocoSonar", "ziner": "ChocoZiner" },
+    "rules": "How the puzzles work",
+    "ruleList": [
+      "The Chocoboy, who is in each forest, gives you two whistles free of charge. His lecture costs 1,000 gil, and you can refuse it.",
+      "The ChocoSonar finds the chicobos: its sound changes in the places that have them.",
+      "The ChocoZiner makes the chicobos of that place fall from the trees. If they are already on the ground, it makes them go up again.",
+      "When only one chicobo is on the ground, talk to it. Its mother comes, and you can ride her.",
+      "Do not leave the forest yet. Use the ChocoZiner in the place with the mark ◆ to get the hidden items. Only then is the forest complete. If you leave before, the puzzle starts again.",
+      "If you use the ChocoZiner in a place without chicobos, you lose the whistle, and a new one costs 700 gil. When you already have the chocobo, you cannot lose it.",
+      "The option “Help Me” costs 1,200 gil. The Chocoboy catches a chocobo for you, but the forest is not complete.",
+      "The chocobo stays in a complete forest, and you can ride it each time that you come back."
+    ],
+    "where": "Where the forests are",
+    "solutions": "The solution of each forest",
+    "solutionsText": "Go to each area in the order of the numbers, and use the ChocoZiner there. The feet of the character must be in the area. Before, use the ChocoSonar to be sure of the place. If you make a mistake, leave the forest and enter again.",
+    "picture": "The places of the puzzle in the {forest}",
+    "items": "Hidden items",
+    "forests": {
+      "beginner": {
+        "name": "Beginner's Forest",
+        "steps": ["At the back, on the left."],
+        "items": "At the back, on the right."
+      },
+      "basics": {
+        "name": "Basics Forest",
+        "steps": [
+          "In the middle of the clearing.",
+          "Just in front of the first place."
+        ],
+        "items": "At the left edge of the clearing, behind the thin tree."
+      },
+      "roaming": {
+        "name": "Roaming Forest",
+        "steps": ["On the path, near the entrance."],
+        "items": "At the far end of the clearing."
+      },
+      "solitude": {
+        "name": "Forest of Solitude",
+        "steps": [
+          "In a very small place at the back. Look for it with the ChocoSonar."
+        ],
+        "items": "A little nearer, on the right side of the path."
+      },
+      "fun": {
+        "name": "Forest of Fun",
+        "steps": [
+          "At the back, in the middle.",
+          "In front of the first place, on the right.",
+          "On the left side. Use the ChocoZiner two times: the chicobo knocks the other four down."
+        ],
+        "items": "At the far right, near the thin tree."
+      },
+      "enclosed": {
+        "name": "Enclosed Forest",
+        "steps": [
+          "On the left side of the path.",
+          "At the back, on the left.",
+          "In front, on the right.",
+          "At the back, on the right.",
+          "In the center."
+        ],
+        "items": "At the far right, behind the large rock."
+      }
+    },
+    "sanctuary": "Chocobo Sanctuary",
+    "sanctuarySteps": [
+      "Complete the six forests, with their hidden items.",
+      "Ride the chocobo of the Beginner's Forest and cross the sea to the Sanctuary, in the northeast of Esthar.",
+      "The chocobos of the six forests come together. Then talk to the chicobo, and it gives you its card."
+    ],
+    "queen": "This card is also part of the quest of the Queen of Cards."
   },
   "importTexts": {
     "button": "Import a picture",

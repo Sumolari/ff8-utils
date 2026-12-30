@@ -20,6 +20,7 @@ import {
 } from '@/logic/items';
 import { type Shop, shopsOfItem, stateOfShop, stockEntry } from '@/logic/shops';
 import { type DiscNumber, discsOf } from '@/logic/story';
+import { CHOCOBO_FOREST } from '@/logic/zones';
 import {
   isAbilityAvailable,
   isCardHidden,
@@ -322,7 +323,8 @@ interface GiftProps extends GiftSource {
 }
 
 export function GiftEntry({ item, card, gift, entry, periods }: GiftProps) {
-  const { itemTexts, zoneTexts } = useMessages();
+  const { language, messages } = usePage();
+  const { chocoboTexts, itemTexts, zoneTexts } = messages;
   const { formatSentences } = useFormats();
   const textsOf = useGiftTexts();
   if (isGiftHidden(gift, periods))
@@ -369,6 +371,11 @@ export function GiftEntry({ item, card, gift, entry, periods }: GiftProps) {
           <dt>{itemTexts.how}</dt>
           <dd>
             {how}{' '}
+            {gift.zone === CHOCOBO_FOREST && (
+              <a class={detailStyles.link} href={PATHS[language].chocobo}>
+                {chocoboTexts.show}
+              </a>
+            )}{' '}
             {gift.relation && (
               <button
                 type="button"

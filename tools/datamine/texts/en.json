@@ -786,33 +786,37 @@
     },
     "chocobo-forest-287": {
       "who": "The chocobos",
-      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+      "how": "Catch the chocobo of this forest. Then use the ChocoZiner in the place with the hidden items."
     },
     "chocobo-forest-288": {
       "who": "The chocobos",
-      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+      "how": "Catch the chocobo of this forest. Then use the ChocoZiner in the place with the hidden items."
     },
     "chocobo-forest-289": {
       "who": "The chocobos",
-      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+      "how": "Catch the chocobo of this forest. Then use the ChocoZiner in the place with the hidden items."
     },
     "chocobo-forest-291": {
       "who": "The chocobos",
-      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+      "how": "Catch the chocobo of this forest. Then use the ChocoZiner in the place with the hidden items."
     },
     "chocobo-forest-292": {
       "who": "The chocobos",
-      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+      "how": "Catch the chocobo of this forest. Then use the ChocoZiner in the place with the hidden items."
     },
     "chocobo-forest-293": {
       "who": "The chocobos",
-      "how": "Find all the chicobos of this forest. The chocobos give you the items that are hidden there."
+      "how": "Catch the chocobo of this forest. Then use the ChocoZiner in the place with the hidden items."
     },
     "chocoboy": {
       "who": "The Chocoboy",
       "how": "Buy them from him for 600 gil each. In some forests he sells packs of 5 or 10."
     },
     "chocobo-sanctuary": {
+      "who": "A chicobo",
+      "how": "It is the reward of a side quest. Solve the puzzles of the six chocobo forests and get their hidden items. Then talk to the chicobo in the Chocobo Sanctuary."
+    },
+    "chocobo-sanctuary-greens": {
       "who": "A chicobo",
       "how": "Talk to it again after it gives you its card. It takes 600 gil."
     },

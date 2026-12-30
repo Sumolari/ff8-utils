@@ -632,10 +632,16 @@ export const GIFTS: GiftSource[] = [
   {
     id: 'chocobo-sanctuary',
     field: 290,
+    entity: 9,
 
-    relation: 'all',
-    items: [always(30)],
+    items: [],
     cards: [cardOnce(81)],
+  },
+  {
+    id: 'chocobo-sanctuary-greens',
+    field: 290,
+
+    items: [always(30)],
   },
   {
     id: 'esthar-soldier',

@@ -33,6 +33,7 @@
     "team": "Truppensimulator",
     "map": "Weltkarte",
     "zoneList": "Liste der Zonen",
+    "chocobo": "Chocobo-Wälder",
     "shopList": "Shops",
     "cardList": "Kartenliste",
     "playerList": "Spielerliste",
@@ -1462,6 +1463,81 @@
     ],
     "loseTo": "Verliere sie an ihn, und gewinne die neue von ihm",
     "recoverFrom": "Gewinne deine Karte zurück von"
+  },
+  "chocoboTexts": {
+    "show": "Die Chocobo-Aufgabe anzeigen",
+    "intro": "Sechs Wälder haben ein Rätsel mit Chocobo-Kids. Wenn du alle sechs Rätsel löst, gibt dir ein Chocobo-Kid in einem siebten Wald seine einmalige Karte. Jeder Wald hat auch versteckte Steine.",
+    "whistles": { "sonar": "Choco-Sonar", "ziner": "Choco-Zack" },
+    "rules": "Wie die Rätsel funktionieren",
+    "ruleList": [
+      "Der Choco-Boy, der in jedem Wald steht, gibt dir zwei Flöten umsonst. Seine Erklärung kostet 1.000 Gil, und du kannst sie ablehnen.",
+      "Der Choco-Sonar findet die Chocobo-Kids: Sein Ton ändert sich an den Stellen, an denen sie sind.",
+      "Der Choco-Zack lässt die Chocobo-Kids dieser Stelle von den Bäumen fallen. Wenn sie schon am Boden sind, schickt er sie wieder nach oben.",
+      "Wenn nur ein Chocobo-Kid am Boden ist, sprich mit ihm. Seine Mutter kommt, und du kannst auf ihr reiten.",
+      "Verlass den Wald noch nicht. Benutze den Choco-Zack an der Stelle mit dem Zeichen ◆, um die versteckten Items zu bekommen. Erst dann ist der Wald abgeschlossen. Wenn du vorher gehst, beginnt das Rätsel von vorn.",
+      "Wenn du den Choco-Zack an einer Stelle ohne Chocobo-Kids benutzt, verlierst du die Flöte, und eine neue kostet 700 Gil. Wenn du den Chocobo schon hast, kannst du sie nicht verlieren.",
+      "Die Option „Hilfe!“ kostet 1.200 Gil. Der Choco-Boy fängt einen Chocobo für dich, aber der Wald ist nicht abgeschlossen.",
+      "Der Chocobo bleibt in einem abgeschlossenen Wald, und du kannst bei jedem Besuch auf ihm reiten."
+    ],
+    "where": "Wo die Wälder sind",
+    "solutions": "Die Lösung jedes Waldes",
+    "solutionsText": "Geh in der Reihenfolge der Zahlen zu jedem Bereich und benutze dort den Choco-Zack. Die Füße der Figur müssen im Bereich sein. Benutze vorher den Choco-Sonar, um die Stelle zu prüfen. Wenn du einen Fehler machst, verlass den Wald und komm wieder herein.",
+    "picture": "Die Stellen des Rätsels: {forest}",
+    "items": "Versteckte Items",
+    "forests": {
+      "beginner": {
+        "name": "Wald für Anfänger",
+        "steps": ["Hinten links."],
+        "items": "Hinten rechts."
+      },
+      "basics": {
+        "name": "Wald der Grundlagen",
+        "steps": [
+          "In der Mitte der Lichtung.",
+          "Direkt vor der ersten Stelle."
+        ],
+        "items": "Am linken Rand der Lichtung, hinter dem dünnen Baum."
+      },
+      "roaming": {
+        "name": "Wald der Trennung",
+        "steps": ["Auf dem Weg, nahe am Eingang."],
+        "items": "Ganz am Ende der Lichtung."
+      },
+      "solitude": {
+        "name": "Wald der Einsamkeit",
+        "steps": [
+          "An einer sehr kleinen Stelle hinten. Such sie mit dem Choco-Sonar."
+        ],
+        "items": "Etwas weiter vorn, auf der rechten Seite des Weges."
+      },
+      "fun": {
+        "name": "Wald des Spieles",
+        "steps": [
+          "Hinten in der Mitte.",
+          "Vor der ersten Stelle, rechts.",
+          "Auf der linken Seite. Benutze den Choco-Zack zweimal: Das Chocobo-Kid wirft die anderen vier um."
+        ],
+        "items": "Ganz hinten rechts, nahe am dünnen Baum."
+      },
+      "enclosed": {
+        "name": "Wald der Umzäunung",
+        "steps": [
+          "Auf der linken Seite des Weges.",
+          "Hinten links.",
+          "Vorn rechts.",
+          "Hinten rechts.",
+          "In der Mitte."
+        ],
+        "items": "Ganz rechts, hinter dem großen Felsen."
+      }
+    },
+    "sanctuary": "Heiligtum der Chocobos",
+    "sanctuarySteps": [
+      "Schließ die sechs Wälder ab, mit ihren versteckten Items.",
+      "Reite auf dem Chocobo aus dem Wald für Anfänger über das Meer zum Heiligtum im Nordosten von Esthar.",
+      "Die Chocobos der sechs Wälder versammeln sich. Sprich danach mit dem Chocobo-Kid, und es gibt dir seine Karte."
+    ],
+    "queen": "Diese Karte gehört auch zur Aufgabe der Card-Queen."
   },
   "importTexts": {
     "button": "Bild importieren",

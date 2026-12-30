@@ -1118,33 +1118,37 @@
     },
     "chocobo-forest-287": {
       "who": "Les chocobos",
-      "how": "Trouvez tous les chicobos de cette forêt. Les chocobos vous donnent les objets qui y sont cachés."
+      "how": "Attrapez le Chocobo de cette forêt. Utilisez ensuite le ChocoAimant à l'endroit des objets cachés."
     },
     "chocobo-forest-288": {
       "who": "Les chocobos",
-      "how": "Trouvez tous les chicobos de cette forêt. Les chocobos vous donnent les objets qui y sont cachés."
+      "how": "Attrapez le Chocobo de cette forêt. Utilisez ensuite le ChocoAimant à l'endroit des objets cachés."
     },
     "chocobo-forest-289": {
       "who": "Les chocobos",
-      "how": "Trouvez tous les chicobos de cette forêt. Les chocobos vous donnent les objets qui y sont cachés."
+      "how": "Attrapez le Chocobo de cette forêt. Utilisez ensuite le ChocoAimant à l'endroit des objets cachés."
     },
     "chocobo-forest-291": {
       "who": "Les chocobos",
-      "how": "Trouvez tous les chicobos de cette forêt. Les chocobos vous donnent les objets qui y sont cachés."
+      "how": "Attrapez le Chocobo de cette forêt. Utilisez ensuite le ChocoAimant à l'endroit des objets cachés."
     },
     "chocobo-forest-292": {
       "who": "Les chocobos",
-      "how": "Trouvez tous les chicobos de cette forêt. Les chocobos vous donnent les objets qui y sont cachés."
+      "how": "Attrapez le Chocobo de cette forêt. Utilisez ensuite le ChocoAimant à l'endroit des objets cachés."
     },
     "chocobo-forest-293": {
       "who": "Les chocobos",
-      "how": "Trouvez tous les chicobos de cette forêt. Les chocobos vous donnent les objets qui y sont cachés."
+      "how": "Attrapez le Chocobo de cette forêt. Utilisez ensuite le ChocoAimant à l'endroit des objets cachés."
     },
     "chocoboy": {
       "who": "Le Chocoboy",
       "how": "Achetez-les-lui pour 600 gils chacun. Dans certaines forêts, il vend des lots de 5 ou 10."
     },
     "chocobo-sanctuary": {
+      "who": "Un chicobo",
+      "how": "C'est la récompense d'une quête annexe. Résolvez les énigmes des six forêts Chocobo et obtenez leurs objets cachés. Parlez ensuite au Chicobo dans le Sanctuaire des Chocobos."
+    },
+    "chocobo-sanctuary-greens": {
       "who": "Un chicobo",
       "how": "Parlez-lui de nouveau après qu'il vous a donné sa carte. Il prend 600 gils."
     },

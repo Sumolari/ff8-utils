@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
+import { PATHS } from '@/i18n/routes';
 import { PLAYERS } from '@/logic/card-players';
 import { STORAGE_KEY } from '@/state/browser';
 import { hands, match, rivalPlayer, slotName } from '@/state/solver';
@@ -43,6 +44,17 @@ describe('list of cards', () => {
     expect(panel('Data of the card')).toHaveTextContent(
       'must win the MiniMog Card from you',
     );
+  });
+
+  it('shows that a card is the reward of a side quest, with a link to it', () => {
+    open('#card-81');
+    renderPage('cardList');
+    const data = panel('Data of the card');
+    expect(data).toHaveTextContent('the reward of a side quest');
+    expect(data).not.toHaveTextContent('600 gil');
+    expect(
+      within(data).getByRole('link', { name: 'Show the chocobo quest' }),
+    ).toHaveAttribute('href', PATHS.en.chocobo);
   });
 
   it('hides the cards that come later, until the user shows one', async () => {

@@ -244,6 +244,20 @@ The code of the card game proves which cards the players use and take (addresses
 
 The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDur/FF8ModdingWiki) of the FF8 Modding Wiki (opcode `13A`) gives their meaning, and it describes the PC version.
 
+### The chocobo forests
+
+`chocobo-forests.mts` draws the places of the puzzles for the site. The forests are the fields `cwwood1` to `cwwood7`, and `cwwood4` is the Sanctuary. Their scripts prove these facts:
+
+- Each forest has a variable: 616 (`cwwood1`), 617 (`cwwood2`), 618 (`cwwood3`), 620 (`cwwood5`), 621 (`cwwood6`) and 622 (`cwwood7`). The value 2 is a forest with a puzzle, 32 is a chocobo from "Help Me", 64 is a chocobo that the user caught, 128 is a complete forest and 1 is a lost whistle.
+- The entity 7 reads the position of the user and compares it with fixed limits. `FORESTS` has these limits. The ChocoZiner shows the chicobos of the place, or hides them if they are already there. One variable counts them, and the user can only talk to the last one.
+- The solutions come from a search in all the states of this script. They are the shortest ones, except in `cwwood7`. There, the third place two times is the solution of the hint of the game ("4 bottles, 1 ball"). A different third step is shorter, but its place is very small.
+- Only the ChocoZiner in the last place, with the value 64, gives the items and sets the value 128. When the user enters a forest, each value from 2 to 127 goes back to 2.
+- In a forest with the value 128, the chocobo is visible, and the user can ride it.
+- `cwwood4` compares the six variables with 128. If all of them are complete, the scene of the chocobos occurs (variable 619), and then the chicobo gives the card 81.
+- The scripts of the six languages have the same limits. The Japanese version uses a different button for the whistle.
+
+These facts come from a reading of the scripts. They were not compared with a real game. The way to the Sanctuary, with the chocobo of `cwwood1` across the sea, comes from the user of this project and not from the disc. The names of the forests come from the hints of the Chocoboy (message 53). In the Japanese names, the font does not give the letters 孤独, 遊 and 囲: they come from the meaning of the names in the other languages.
+
 ## Data of the site
 
 `site.mts` makes the enemy data, the 3D models, the portraits and the names that the site uses, from the files in `output`:
@@ -252,7 +266,7 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/scenes.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/data/card-shapes.json`, `src/data/guardian-forces.json`, `src/data/character-stats.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb`, `public/models/guardian-forces/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/scenes.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/data/card-shapes.json`, `src/data/chocobo-forests.json`, `src/data/guardian-forces.json`, `src/data/character-stats.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb`, `public/models/guardian-forces/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
 
 `remastered-shapes.json` has the numbers of the cards and the marks +1 and -1 of Final Fantasy VIII Remastered, in the form of `card-shapes.json`. They are not from a disc: they come from one official screenshot of the Steam store (application 1026680). This screenshot does not have the number 6, so its shape is the 9 turned by 180°.
 

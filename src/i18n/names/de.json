@@ -1124,33 +1124,37 @@
     },
     "chocobo-forest-287": {
       "who": "Die Chocobos",
-      "how": "Finde alle Chocobo-Kids dieses Waldes. Die Chocobos geben dir die Items, die dort versteckt sind."
+      "how": "Fang den Chocobo dieses Waldes. Benutze dann den Choco-Zack an der Stelle mit den versteckten Items."
     },
     "chocobo-forest-288": {
       "who": "Die Chocobos",
-      "how": "Finde alle Chocobo-Kids dieses Waldes. Die Chocobos geben dir die Items, die dort versteckt sind."
+      "how": "Fang den Chocobo dieses Waldes. Benutze dann den Choco-Zack an der Stelle mit den versteckten Items."
     },
     "chocobo-forest-289": {
       "who": "Die Chocobos",
-      "how": "Finde alle Chocobo-Kids dieses Waldes. Die Chocobos geben dir die Items, die dort versteckt sind."
+      "how": "Fang den Chocobo dieses Waldes. Benutze dann den Choco-Zack an der Stelle mit den versteckten Items."
     },
     "chocobo-forest-291": {
       "who": "Die Chocobos",
-      "how": "Finde alle Chocobo-Kids dieses Waldes. Die Chocobos geben dir die Items, die dort versteckt sind."
+      "how": "Fang den Chocobo dieses Waldes. Benutze dann den Choco-Zack an der Stelle mit den versteckten Items."
     },
     "chocobo-forest-292": {
       "who": "Die Chocobos",
-      "how": "Finde alle Chocobo-Kids dieses Waldes. Die Chocobos geben dir die Items, die dort versteckt sind."
+      "how": "Fang den Chocobo dieses Waldes. Benutze dann den Choco-Zack an der Stelle mit den versteckten Items."
     },
     "chocobo-forest-293": {
       "who": "Die Chocobos",
-      "how": "Finde alle Chocobo-Kids dieses Waldes. Die Chocobos geben dir die Items, die dort versteckt sind."
+      "how": "Fang den Chocobo dieses Waldes. Benutze dann den Choco-Zack an der Stelle mit den versteckten Items."
     },
     "chocoboy": {
       "who": "Der Choco-Boy",
       "how": "Kauf sie ihm für je 600 Gil ab. In manchen Wäldern verkauft er Pakete mit 5 oder 10."
     },
     "chocobo-sanctuary": {
+      "who": "Ein Chocobo-Kid",
+      "how": "Sie ist die Belohnung einer Nebenaufgabe. Löse die Rätsel der sechs Chocobo-Wälder und hol dir ihre versteckten Items. Sprich dann mit dem Chocobo-Kid im Heiligtum der Chocobos."
+    },
+    "chocobo-sanctuary-greens": {
       "who": "Ein Chocobo-Kid",
       "how": "Sprich noch einmal mit ihm, nachdem es dir seine Karte gegeben hat. Es nimmt 600 Gil."
     },

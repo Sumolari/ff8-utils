@@ -33,6 +33,7 @@
     "team": "Creador de equipo",
     "map": "Mapa",
     "zoneList": "Lista de zonas",
+    "chocobo": "Bosques de los chocobos",
     "shopList": "Tiendas",
     "cardList": "Lista de cartas",
     "playerList": "Jugadores",
@@ -1462,6 +1463,78 @@
     ],
     "loseTo": "Piérdela contra él, y gánale la nueva",
     "recoverFrom": "Recupera tu carta de"
+  },
+  "chocoboTexts": {
+    "show": "Ver la misión de los chocobos",
+    "intro": "Seis bosques tienen un rompecabezas con chocobitos. Si completas los seis, un chocobito te da su carta única en un séptimo bosque. Cada bosque tiene también piedras ocultas.",
+    "whistles": { "sonar": "chocosonar", "ziner": "chococebo" },
+    "rules": "Cómo funcionan los rompecabezas",
+    "ruleList": [
+      "Chocopeque, que está en cada bosque, te da dos flautas gratis. Su explicación cuesta 1000 guiles, y puedes rechazarla.",
+      "El chocosonar encuentra a los chocobitos: su sonido cambia en los lugares donde están.",
+      "El chococebo hace que los chocobitos de ese lugar caigan de los árboles. Si ya están en el suelo, hace que vuelvan a subir.",
+      "Cuando solo quede un chocobito en el suelo, habla con él. Viene su madre, y puedes montar en ella.",
+      "No salgas todavía del bosque. Usa el chococebo en el lugar con la marca ◆ para conseguir los objetos ocultos. Solo entonces está completo el bosque. Si sales antes, el rompecabezas vuelve a empezar.",
+      "Si usas el chococebo en un lugar sin chocobitos, pierdes la flauta, y una nueva cuesta 700 guiles. Cuando ya tienes el chocobo, no puedes perderla.",
+      "La opción «Ayúdame» cuesta 1200 guiles. Chocopeque captura un chocobo para ti, pero el bosque no queda completo.",
+      "El chocobo se queda en el bosque completo, y puedes montar en él cada vez que vuelvas."
+    ],
+    "where": "Dónde están los bosques",
+    "solutions": "La solución de cada bosque",
+    "solutionsText": "Ve a cada zona en el orden de los números y usa allí el chococebo. Los pies del personaje tienen que estar en la zona. Antes, usa el chocosonar para asegurarte del lugar. Si te equivocas, sal del bosque y vuelve a entrar.",
+    "picture": "Los lugares del rompecabezas: {forest}",
+    "items": "Objetos ocultos",
+    "forests": {
+      "beginner": {
+        "name": "Bosque de los Principiantes",
+        "steps": ["Al fondo, a la izquierda."],
+        "items": "Al fondo, a la derecha."
+      },
+      "basics": {
+        "name": "Bosque de los Fundamentos",
+        "steps": ["En el centro del claro.", "Justo delante del primer lugar."],
+        "items": "En el borde izquierdo del claro, detrás del árbol fino."
+      },
+      "roaming": {
+        "name": "Bosque de la Distancia",
+        "steps": ["En el camino, cerca de la entrada."],
+        "items": "Al final del claro."
+      },
+      "solitude": {
+        "name": "Bosque de la Soledad",
+        "steps": [
+          "En un lugar muy pequeño, al fondo. Búscalo con el chocosonar."
+        ],
+        "items": "Un poco más cerca, en el lado derecho del camino."
+      },
+      "fun": {
+        "name": "Bosque de la Diversión",
+        "steps": [
+          "Al fondo, en el centro.",
+          "Delante del primer lugar, a la derecha.",
+          "En el lado izquierdo. Usa el chococebo dos veces: el chocobito derriba a los otros cuatro."
+        ],
+        "items": "Al fondo a la derecha, cerca del árbol fino."
+      },
+      "enclosed": {
+        "name": "Bosque del Cerco",
+        "steps": [
+          "En el lado izquierdo del camino.",
+          "Al fondo, a la izquierda.",
+          "Delante, a la derecha.",
+          "Al fondo, a la derecha.",
+          "En el centro."
+        ],
+        "items": "En el extremo derecho, detrás de la roca grande."
+      }
+    },
+    "sanctuary": "Santuario de los chocobos",
+    "sanctuarySteps": [
+      "Completa los seis bosques, con sus objetos ocultos.",
+      "Monta en el chocobo del Bosque de los Principiantes y cruza el mar hasta el santuario, en el noreste de Esthar.",
+      "Los chocobos de los seis bosques se reúnen. Después, habla con el chocobito, y te da su carta."
+    ],
+    "queen": "Esta carta también forma parte de la misión de la Reina de las cartas."
   },
   "importTexts": {
     "button": "Importar imagen",

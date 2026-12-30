@@ -657,8 +657,16 @@
       "scene": "cwwood4",
       "mark": [140, 133],
       "model": "p003",
-      "relation": "all",
       "cards": [{ "card": 81, "isOnce": true }],
+      "periods": [[750]],
+      "items": []
+    },
+    {
+      "id": "chocobo-sanctuary-greens",
+      "zone": 227,
+      "scene": "cwwood4",
+      "mark": [140, 133],
+      "model": "p003",
       "periods": [[750]],
       "items": [{ "item": 30, "amount": 1 }]
     },

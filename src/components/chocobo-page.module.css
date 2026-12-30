@@ -1,0 +1,157 @@
+.frame {
+  border: 1px solid #8a8a8a;
+  background: #000;
+}
+
+.mark {
+  composes: placed from "./stage.module.css";
+}
+
+.letter,
+.badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #0a2433;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.letter {
+  background: var(--selected);
+}
+
+/* The colors of the areas. The numbers have the same information. */
+[data-area] {
+  --area: #ff7d6e;
+}
+
+[data-area="2"] {
+  --area: #6fc3ff;
+}
+
+[data-area="3"] {
+  --area: #6be36b;
+}
+
+[data-area="4"] {
+  --area: #ffe25a;
+}
+
+[data-area="5"] {
+  --area: #ff9bf5;
+}
+
+[data-area="◆"] {
+  --area: #fff;
+}
+
+.badge {
+  background: var(--area);
+}
+
+.drawing {
+  composes: image from "./stage.module.css";
+  pointer-events: none;
+
+  & path {
+    fill: var(--area);
+    opacity: 0.72;
+  }
+
+  & line {
+    stroke: #000;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  }
+}
+
+/* These colors are different from the ones of the areas. */
+.whistle {
+  color: #5eead4;
+  white-space: nowrap;
+}
+
+.whistle[data-whistle="ziner"] {
+  color: #ffb35c;
+}
+
+.world,
+.solution {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 28px;
+}
+
+.forests {
+  margin-top: 20px;
+}
+
+.forests h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.places,
+.areas,
+.things {
+  display: grid;
+  gap: 10px;
+}
+
+.places li,
+.areas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.areas li {
+  align-items: start;
+  line-height: 26px;
+}
+
+.data {
+  display: grid;
+  gap: 16px;
+}
+
+.data h4 {
+  margin: 0 0 6px;
+  color: var(--text-soft);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.data p,
+.numbered {
+  line-height: 1.45;
+}
+
+.numbered {
+  display: grid;
+  gap: 8px;
+  padding-left: 24px;
+  list-style: decimal;
+}
+
+.card {
+  display: grid;
+  gap: 6px;
+  width: 140px;
+}
+
+@media (width < 900px) {
+  .world,
+  .solution {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

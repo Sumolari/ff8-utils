@@ -33,6 +33,7 @@
     "team": "Simulateur d'équipe",
     "map": "Carte du monde",
     "zoneList": "Liste des zones",
+    "chocobo": "Forêts Chocobo",
     "shopList": "Boutiques",
     "cardList": "Liste des cartes",
     "playerList": "Joueurs",
@@ -1460,6 +1461,81 @@
     ],
     "loseTo": "Perdez-la contre lui, et gagnez-lui la nouvelle",
     "recoverFrom": "Regagnez votre carte contre"
+  },
+  "chocoboTexts": {
+    "show": "Voir la quête des Chocobos",
+    "intro": "Six forêts ont une énigme avec des bébés Chocobos. Si vous résolvez les six énigmes, un Chicobo vous donne sa carte unique dans une septième forêt. Chaque forêt a aussi des pierres cachées.",
+    "whistles": { "sonar": "ChocoSonar", "ziner": "ChocoAimant" },
+    "rules": "Comment fonctionnent les énigmes",
+    "ruleList": [
+      "Le Chocoboy, présent dans chaque forêt, vous donne deux appeaux gratuitement. Son explication coûte 1 000 gils, et vous pouvez la refuser.",
+      "Le ChocoSonar trouve les Chicobos : son bruit change aux endroits où ils sont.",
+      "Le ChocoAimant fait tomber des arbres les Chicobos de cet endroit. S'ils sont déjà au sol, il les fait remonter.",
+      "Quand il ne reste qu'un Chicobo au sol, parlez-lui. Sa mère arrive, et vous pouvez la monter.",
+      "Ne quittez pas encore la forêt. Utilisez le ChocoAimant à l'endroit marqué ◆ pour obtenir les objets cachés. La forêt n'est terminée qu'à ce moment. Si vous partez avant, l'énigme recommence.",
+      "Si vous utilisez le ChocoAimant à un endroit sans Chicobo, vous perdez l'appeau, et un nouveau coûte 700 gils. Quand vous avez déjà le Chocobo, vous ne pouvez plus le perdre.",
+      "L'option « Aide » coûte 1 200 gils. Le Chocoboy attrape un Chocobo pour vous, mais la forêt n'est pas terminée.",
+      "Le Chocobo reste dans une forêt terminée, et vous pouvez le monter à chaque visite."
+    ],
+    "where": "Où sont les forêts",
+    "solutions": "La solution de chaque forêt",
+    "solutionsText": "Allez à chaque zone dans l'ordre des numéros, et utilisez-y le ChocoAimant. Les pieds du personnage doivent être dans la zone. Avant, utilisez le ChocoSonar pour être sûr de l'endroit. En cas d'erreur, quittez la forêt et entrez de nouveau.",
+    "picture": "Les endroits de l'énigme : {forest}",
+    "items": "Objets cachés",
+    "forests": {
+      "beginner": {
+        "name": "Forêt des novices",
+        "steps": ["Au fond, à gauche."],
+        "items": "Au fond, à droite."
+      },
+      "basics": {
+        "name": "Forêt Classica",
+        "steps": [
+          "Au milieu de la clairière.",
+          "Juste devant le premier endroit."
+        ],
+        "items": "Au bord gauche de la clairière, derrière l'arbre fin."
+      },
+      "roaming": {
+        "name": "Forêt de l'errance",
+        "steps": ["Sur le chemin, près de l'entrée."],
+        "items": "Tout au bout de la clairière."
+      },
+      "solitude": {
+        "name": "Forêt de la solitude",
+        "steps": [
+          "À un endroit très petit, au fond. Cherchez-le avec le ChocoSonar."
+        ],
+        "items": "Un peu plus près, sur le côté droit du chemin."
+      },
+      "fun": {
+        "name": "Forêt Fun",
+        "steps": [
+          "Au fond, au milieu.",
+          "Devant le premier endroit, à droite.",
+          "Sur le côté gauche. Utilisez le ChocoAimant deux fois : le Chicobo renverse les quatre autres."
+        ],
+        "items": "Au fond à droite, près de l'arbre fin."
+      },
+      "enclosed": {
+        "name": "Forêt clôturée",
+        "steps": [
+          "Sur le côté gauche du chemin.",
+          "Au fond, à gauche.",
+          "Devant, à droite.",
+          "Au fond, à droite.",
+          "Au centre."
+        ],
+        "items": "Tout à droite, derrière le grand rocher."
+      }
+    },
+    "sanctuary": "Sanctuaire des Chocobos",
+    "sanctuarySteps": [
+      "Terminez les six forêts, avec leurs objets cachés.",
+      "Montez le Chocobo de la Forêt des novices et traversez la mer jusqu'au sanctuaire, au nord-est d'Esthar.",
+      "Les Chocobos des six forêts se réunissent. Parlez ensuite au Chicobo, et il vous donne sa carte."
+    ],
+    "queen": "Cette carte fait aussi partie de la quête d'Ishtar."
   },
   "importTexts": {
     "button": "Importer une image",

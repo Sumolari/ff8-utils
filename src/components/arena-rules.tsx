@@ -23,10 +23,8 @@ export function RulesButton() {
 }
 
 export function RulesDialog() {
-  const { language, messages } = usePage();
-  const { arenaTexts } = messages;
-  const { boardRules, rulesOpen } = useArena();
-  const rules = boardRules.value;
+  const { arenaTexts } = useMessages();
+  const { rulesOpen } = useArena();
   return (
     <DialogWindow
       open={rulesOpen}
@@ -39,15 +37,26 @@ export function RulesDialog() {
             <RuleSwitch key={rule} rule={rule} hasHint />
           ))}
         </ul>
-        {rules.has('sameWall') && !rules.has('same') && (
-          <p class={styles.warning}>{arenaTexts.wallNeedsSame}</p>
-        )}
-        <a class={styles.link} href={PATHS[language].gameRules}>
-          {arenaTexts.learnRules}
-        </a>
+        <RuleNotes />
       </DialogBody>
       <DialogActions />
     </DialogWindow>
+  );
+}
+
+export function RuleNotes() {
+  const { language, messages } = usePage();
+  const { arenaTexts } = messages;
+  const rules = useArena().boardRules.value;
+  return (
+    <>
+      {rules.has('sameWall') && !rules.has('same') && (
+        <p class={styles.warning}>{arenaTexts.wallNeedsSame}</p>
+      )}
+      <a class={styles.link} href={PATHS[language].gameRules}>
+        {arenaTexts.learnRules}
+      </a>
+    </>
   );
 }
 

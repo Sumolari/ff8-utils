@@ -198,6 +198,8 @@ The card players do not have scripts, as the enemies do. All of them use the sam
 
 The search (0x52b0 and 0x572c) and the score (0x5154) come from the code of the module. `answer` in `src/logic/solver-engine.ts` does the same. In a comparison of 4160 random positions, the code of the disc and `answer` always selected the same play. Two facts are important: the search does not see the captures of a combo, and between equal results the first play wins (first card of the hand, then the cells from the top left). `power` in `cards.json` is the strength of a card (byte 5 of its entry), which `cardPower` multiplies.
 
+The order of the hand is the one of the screen, from the top to the bottom: `0x8009a6ec` draws the card of the position `n` at `32 * n - 64`. When a card leaves the hand (`0x8009a8cc`), the cards above it go down one position, so the order stays the same. A real match against the owner of Kiros gave the four plays of `answer`, but only for the orders in which Iguion is before Behemoth: at the last play, the two cards captured one card each.
+
 `levels` in `card-players.json` has one bit for each level of cards that the player can use. The code of the card game on the disc reads only the first 7 bits, and it never selects the card 47. The players get the unique cards (levels 8 to 10) in a different way: `rareChance` is the probability, in percent.
 
 The first method of a player can remove the person from the field (instruction `0x1a`), frequently with a condition of the story. The party cannot speak to an absent person, so `story` does not include these values. The rule is only for the card players, because other scripts can start the battles and the gifts of an absent person.

@@ -1,0 +1,22 @@
+.card {
+  flex: none;
+  width: 72px;
+}
+
+.back,
+.none {
+  aspect-ratio: 1;
+}
+
+.back {
+  background:
+    image-set(
+      url("/pictures/card-back-1x.webp") 1x,
+      url("/pictures/card-back.webp") 2x
+    )
+    center / 100% 100%;
+}
+
+.none {
+  border: 2px dashed var(--line);
+}

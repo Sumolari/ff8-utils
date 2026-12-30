@@ -233,7 +233,11 @@ function BoardCell({ cell }: { cell: number }) {
         )}
         {nextPlay && (
           <>
-            <span class={styles.phantom} data-owner={nextPlay.owner}>
+            <span
+              class={styles.phantom}
+              data-owner={nextPlay.owner}
+              data-change={nextPlay.canChange || undefined}
+            >
               <CardFace id={nextPlay.id} isHidden={isCardHidden(nextPlay.id)} />
             </span>
             <PlayNumber number={nextPlay.number} />

@@ -3,9 +3,9 @@ import type { Owner } from '@/logic/arena';
 import { cardOf } from '@/logic/cards';
 import { isClickOfDrag, startCardDrag } from '@/state/drag';
 import {
-  canEmptyRivalHand,
+  canEmptyHand,
+  emptyHand,
   emptyHands,
-  emptyRivalHand,
   hands,
   hasStarted,
   playedSlots,
@@ -26,8 +26,14 @@ import { useFormats, useMessages } from './messages-context';
 import { PlayNumber } from './play-number';
 import styles from './solver-page.module.css';
 
+interface HandProps {
+  owner: Owner;
+  /** What a click on an empty place does. Without it, the next card of the list goes to this hand. */
+  onEmpty?: () => void;
+}
+
 /** The five cards of a player, at the side of the board. */
-export function SolverHand({ owner }: { owner: Owner }) {
+export function SolverHand({ owner, onEmpty }: HandProps) {
   const { arenaTexts } = useMessages();
   return (
     <section
@@ -41,7 +47,7 @@ export function SolverHand({ owner }: { owner: Owner }) {
         {hands.value[owner].map((id, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: a place of the hand is its position.
           <li key={index}>
-            <HandSlot owner={owner} index={index} id={id} />
+            <HandSlot owner={owner} index={index} id={id} onEmpty={onEmpty} />
           </li>
         ))}
       </ul>
@@ -49,13 +55,12 @@ export function SolverHand({ owner }: { owner: Owner }) {
   );
 }
 
-interface SlotProps {
-  owner: Owner;
+interface SlotProps extends HandProps {
   index: number;
   id: number | null;
 }
 
-function HandSlot({ owner, index, id }: SlotProps) {
+function HandSlot({ owner, index, id, onEmpty }: SlotProps) {
   const arena = useArena();
   const { cancelCard, cardTarget, heldCard, holdCard, nextOwner } = arena;
   const { cardTexts, itemTexts, solverTexts } = useMessages();
@@ -109,6 +114,7 @@ function HandSlot({ owner, index, id }: SlotProps) {
           putCard(held.id, slot, held.slot);
           cancelCard();
         } else if (card) holdCard({ ...card, from: null, slot });
+        else if (onEmpty) onEmpty();
         else nextOwner.value = owner;
       }}
     >
@@ -123,35 +129,35 @@ function HandSlot({ owner, index, id }: SlotProps) {
   );
 }
 
+/** Removes the held card from its hand. */
+export function RemoveButton() {
+  const { solverTexts } = useMessages();
+  const { cancelCard, heldCard } = useArena();
+  const slot = heldCard.value?.slot;
+  if (!slot) return null;
+  return (
+    <button
+      type="button"
+      class="button"
+      onClick={() => {
+        removeFromHand(slot);
+        cancelCard();
+      }}
+    >
+      {solverTexts.remove}
+    </button>
+  );
+}
+
 export function SolverActions() {
   const { arenaTexts, solverTexts } = useMessages();
-  const {
-    boardRules,
-    cancelCard,
-    canUndo,
-    clearCards,
-    clearElements,
-    hasElements,
-    heldCard,
-    undo,
-  } = useArena();
+  const { boardRules, canUndo, clearCards, clearElements, hasElements, undo } =
+    useArena();
   // Without the rule, the board does not show its elements.
   const showsElements = boardRules.value.has('elemental') && hasElements.value;
-  const slot = heldCard.value?.slot;
   return (
     <div class={styles.actions}>
-      {slot && (
-        <button
-          type="button"
-          class="button"
-          onClick={() => {
-            removeFromHand(slot);
-            cancelCard();
-          }}
-        >
-          {solverTexts.remove}
-        </button>
-      )}
+      <RemoveButton />
       <button
         type="button"
         class="button"
@@ -179,8 +185,8 @@ export function SolverActions() {
       <button
         type="button"
         class="button"
-        disabled={!canEmptyRivalHand.value}
-        onClick={emptyRivalHand}
+        disabled={!canEmptyHand('rival')}
+        onClick={() => emptyHand('rival')}
       >
         {solverTexts.emptyRivalHand}
       </button>

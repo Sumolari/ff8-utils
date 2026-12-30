@@ -1239,7 +1239,8 @@
     "clear": "Clear the board",
     "dropToRemove": "Drop the card here to remove it",
     "search": "Find a card",
-    "noCards": "There are no cards with this name."
+    "noCards": "There are no cards with this name.",
+    "levels": "Levels of the cards"
   },
   "gameRuleTexts": {
     "intro": "The special rules of Triple Triad change which cards you capture with a play. Each one has an example that you can play here: drag your card to the marked cell, and restart the example as many times as you want. Your cards are blue and the cards of the opponent are red. After the examples, you can read the rules of the match and the trade rules.",
@@ -1490,7 +1491,6 @@
     "review": "Check the cards. Select one to correct it.",
     "cell": "Cell {number}",
     "unsure": "Not sure",
-    "card": "Card",
     "noCard": "No card",
     "faceDown": "Face down",
     "turn": "Turn of",
@@ -1592,7 +1592,26 @@
     "winsMargin": "{percent}% ± {margin} of victories",
     "pause": "Pause",
     "resume": "Continue",
-    "paused": "Paused"
+    "paused": "Paused",
+    "phone": {
+      "steps": "Steps of the match",
+      "begin": "Start the match",
+      "picture": "If the two hands are already on the screen, a picture completes steps 2 and 3.",
+      "newPicture": "Did the trade change your cards? A new picture updates the two hands.",
+      "rivalHand": "Do you see its cards? Add them. If not, continue: the solver tests the hands that it can have.",
+      "rematch": "Rematch player",
+      "order": "Put the cards in the order of the game screen, from top to bottom. With a different order, this player can answer differently. To swap two cards, select one and then the other one.",
+      "canChange": "After the first one, the plays can change with the answers of the opponent.",
+      "rivalCard": "Card of the opponent",
+      "toBoard": "Back to the board",
+      "selectCell": "Select its cell on the board.",
+      "options": "More options ({count})",
+      "details": "Details",
+      "choose": "Choose another",
+      "play": "Play",
+      "next": "Next: {step}",
+      "empty": "Empty"
+    }
   },
   "teamTexts": {
     "team": "Team",

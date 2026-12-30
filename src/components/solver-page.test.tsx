@@ -18,7 +18,9 @@ import {
   rivalPlayer,
   selectPlayer,
   slotName,
+  solverStep,
   tradeRule,
+  undoRematch,
 } from '@/state/solver';
 import { renderPage } from '@/test/render';
 
@@ -317,4 +319,108 @@ it('makes the cards that the selected player does not have dark', () => {
   });
   expect(cardButton(109)).toHaveAttribute('data-dim');
   expect(cardButton(109)).not.toHaveAttribute('aria-disabled');
+});
+
+const onPhone = () =>
+  vi.stubGlobal('matchMedia', (media: string) => ({
+    matches: media === '(width < 700px)',
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+const press = (name: string | RegExp) =>
+  fireEvent.click(screen.getByRole('button', { name }));
+const waitForPlay = () =>
+  waitFor(
+    () =>
+      expect(
+        screen.getByRole('button', { name: 'Make this play' }),
+      ).toBeEnabled(),
+    { timeout: 10_000 },
+  );
+
+it('has the steps of the game on a phone', async () => {
+  onPhone();
+  renderPage('solver');
+  fireEvent.click(screen.getByLabelText('Plus'));
+  press('Next: Cards');
+  for (const id of [109, 108, 105, 102, 100]) fireEvent.click(cardButton(id));
+  expect(hands.value.player).toEqual([109, 108, 105, 102, 100]);
+  press('Next: Opponent');
+  for (const id of [0, 1, 2, 3]) fireEvent.click(cardButton(id));
+  expect(hands.value.rival).toEqual([0, 1, 2, 3, null]);
+  press("Empty: Opponent's cards");
+  expect(hands.value.rival).toEqual([null, null, null, null, null]);
+  press('Start the match');
+  act(() => {
+    // The search is short after some plays.
+    for (const [owner, id, cell] of [
+      ['player', 109, 0],
+      ['rival', 0, 8],
+      ['player', 108, 2],
+      ['rival', 1, 6],
+      ['player', 105, 4],
+    ] as const) {
+      match.holdCard({ id, owner, from: null });
+      match.placeCard(cell);
+    }
+  });
+  press('Card of the opponent');
+  fireEvent.click(cardButton(2));
+  expect(screen.getByText('Select its cell on the board.')).toBeVisible();
+  press('Choose another');
+  fireEvent.click(cardButton(3));
+  press(/^Row 1, column 2/);
+  expect(hands.value.rival).toEqual([0, 1, 3, null, null]);
+  await waitForPlay();
+  const cells = within(screen.getByRole('list', { name: 'Board' }));
+  await waitFor(() =>
+    expect(
+      cells.getAllByRole('button', { name: /Play [13]\. You\./ }),
+    ).toHaveLength(2),
+  );
+
+  press('Rematch player');
+  expect(hands.value.player).toEqual([109, 108, 105, 102, 100]);
+  expect(hands.value.rival).toEqual([null, null, null, null, null]);
+  expect(match.board.value.every(({ card }) => !card)).toBe(true);
+  expect(screen.getByLabelText('Plus')).toBeChecked();
+  act(() => match.setBoardRule('plus', false));
+  press('Undo');
+  expect(hands.value.rival).toEqual([0, 1, 3, null, null]);
+  expect(match.board.value[1].card?.id).toBe(3);
+  expect(match.boardRules.value.has('plus')).toBe(true);
+  press('Undo');
+  expect(match.board.value[1].card).toBeUndefined();
+});
+
+it('makes a play from the details on a phone, and ends with a rematch', async () => {
+  onPhone();
+  renderPage('solver');
+  act(() => {
+    hands.value = { player: [0, 0, 0, 0, 0], rival: [1, 1, 1, 1, 1] };
+    match.loadBoard(
+      Array.from({ length: 9 }, (_, cell) => {
+        if (cell === 8) return {};
+        const playedBy = cell % 2 ? 'rival' : 'player';
+        return { card: { id: cell % 2, owner: 'player', playedBy } };
+      }),
+    );
+    solverStep.value = 'play';
+  });
+  await waitForPlay();
+  press('Details');
+  const dialog = screen.getByRole('dialog', { name: 'Solution' });
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Make this play' }),
+  );
+  expect(dialog).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'You won' })).toBeVisible();
+  press('Rematch player');
+  expect(undoRematch.value).not.toBeNull();
+  act(() => {
+    match.holdCard({ id: 0, owner: 'player', from: null });
+    match.placeCard(0);
+  });
+  // After the first play, the match before it is not necessary.
+  expect(undoRematch.value).toBeNull();
 });

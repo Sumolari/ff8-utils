@@ -21,9 +21,9 @@ import {
 } from '@/logic/solver';
 import { type Goal, VICTORY_SCORE } from '@/logic/solver-engine';
 import type { TradeRule } from '@/logic/trade-rules';
-import { createArena, type HeldCard } from './arena';
+import { createArena, type HeldCard, type NumberedPlay } from './arena';
 import { createWorkers } from './solver-workers';
-import { isCardHidden, revealSecret } from './store';
+import { isCardHidden, layout, revealSecret } from './store';
 
 type Hand = readonly (number | null)[];
 const EMPTY_HAND: Hand = Array.from({ length: HAND_SIZE }, () => null);
@@ -49,6 +49,30 @@ export const leastScore = signal(VICTORY_SCORE);
 /** With the rule Direct, the card of the rival that the user wants to win. */
 export const wantedCard = signal<number | null>(null);
 
+/** On a phone, the match has these steps, in the order of the game. */
+export const SOLVER_STEPS = ['rules', 'cards', 'opponent', 'play'] as const;
+export type SolverStep = (typeof SOLVER_STEPS)[number];
+export const solverStep = signal<SolverStep>('rules');
+/** On a phone, the list of cards for the play of the rival. */
+export const rivalListOpen = signal(false);
+export const goToStep = (step: SolverStep) =>
+  batch(() => {
+    match.cancelCard();
+    match.nextOwner.value = step === 'cards' ? 'player' : 'rival';
+    solverStep.value = step;
+    rivalListOpen.value = false;
+  });
+
+/** Brings back the match before the rematch, until the first play of the new one. */
+export const undoRematch = signal<(() => void) | null>(null);
+
+const keepValue = <T>(kept: { value: T }) => {
+  const { value } = kept;
+  return () => {
+    kept.value = value;
+  };
+};
+
 const setSlot = (owner: Owner, index: number, id: number | null) => {
   hands.value = {
     ...hands.value,
@@ -71,7 +95,7 @@ const isFree = (owner: Owner, index: number) =>
   hands.value[owner][index] !== null && !playedSlots.value[owner][index];
 
 /** The rival can play a card that the user did not know. */
-const canPlay = ({ id, owner, slot }: HeldCard) => {
+export const canPlay = ({ id, owner, slot }: Omit<HeldCard, 'from'>) => {
   if (owner !== turn.value) return false;
   if (slot) return true;
   const hand = hands.value[owner];
@@ -81,6 +105,7 @@ const canPlay = ({ id, owner, slot }: HeldCard) => {
 };
 
 const onPlay = ({ id, owner, slot }: HeldCard) => {
+  undoRematch.value = null;
   if (slot) return;
   const hand = hands.value[owner];
   if (hand.some((entry, index) => entry === id && isFree(owner, index))) return;
@@ -158,17 +183,16 @@ export const selectPlayer = (number: number | null) =>
     if (card !== undefined) addToHand('rival', card);
   });
 
-export const canEmptyRivalHand = computed(() =>
-  hands.value.rival.some((_, index) => isFree('rival', index)),
-);
+export const canEmptyHand = (owner: Owner) =>
+  hands.value[owner].some((_, index) => isFree(owner, index));
 /** The cards on the board stay in the match. */
-export const emptyRivalHand = () =>
+export const emptyHand = (owner: Owner) =>
   batch(() => {
     match.cancelCard();
     hands.value = {
       ...hands.value,
-      rival: hands.value.rival.map((id, index) =>
-        isFree('rival', index) ? null : id,
+      [owner]: hands.value[owner].map((id, index) =>
+        isFree(owner, index) ? null : id,
       ),
     };
   });
@@ -178,10 +202,36 @@ export const startMatchAgainst = (number: number) => {
   if (number === rivalPlayer.value) return;
   batch(() => {
     match.clearCards();
-    emptyRivalHand();
+    emptyHand('rival');
     selectPlayer(number);
+    undoRematch.value = null;
+    goToStep('rules');
   });
 };
+
+/** A new match with the same player, the same rules and the same hand of the user. */
+export const rematch = () =>
+  batch(() => {
+    const undoBoard = match.keep();
+    const undoOthers = [
+      keepValue(hands),
+      keepValue(rivalPlayer),
+      keepValue(starter),
+      keepValue(tradeRule),
+      keepValue(leastScore),
+      keepValue(wantedCard),
+    ];
+    match.clearCards();
+    emptyHand('rival');
+    goToStep('rules');
+    undoRematch.value = () =>
+      batch(() => {
+        undoBoard();
+        for (const undo of undoOthers) undo();
+        undoRematch.value = null;
+        goToStep('play');
+      });
+  });
 
 /** Replaces the match. The picture does not show the rules or the player, so they stay. */
 export const importMatch = (seen: SeenMatch) => {
@@ -201,6 +251,8 @@ export const importMatch = (seen: SeenMatch) => {
     // The user already saw these cards in the game.
     for (const id of seenCards(seen))
       if (isCardHidden(id)) revealSecret('card', id);
+    undoRematch.value = null;
+    goToStep('play');
   });
 };
 
@@ -302,13 +354,36 @@ export const slotOfPlay = (card: number, owner: Owner = 'player') =>
     .filter((index) => !playedSlots.value[owner][index])[card];
 
 /** The next plays, if the solver knows all the answers of the rival. */
-const nextPlays = computed(() =>
+const certainPlays = computed(() =>
   (solution.value?.sequence ?? []).flatMap(({ card, cell, isUser }, index) => {
     const owner: Owner = isUser ? 'player' : 'rival';
     const slot = slotOfPlay(card, owner);
     const id = hands.value[owner][slot] ?? null;
     return id === null ? [] : [{ cell, id, number: index + 1, owner, slot }];
   }),
+);
+/** The plays of the user in the best way. Between them, the rival plays. */
+const likelyPlays = computed(() => {
+  const { isRough, ways = [] } = solution.value ?? {};
+  if (isRough || !ways.length) return [];
+  return ways[0].steps.flatMap(({ card, cell }, index) => {
+    const slot = slotOfPlay(card);
+    const id = hands.value.player[slot] ?? null;
+    const owner: Owner = 'player';
+    const number = 2 * index + 1;
+    return id === null
+      ? []
+      : [{ cell, id, number, owner, slot, canChange: index > 0 }];
+  });
+});
+const nextPlays = computed(
+  (): (NumberedPlay & {
+    cell: number;
+    slot: number;
+  })[] =>
+    certainPlays.value.length || layout.value !== 'phone'
+      ? certainPlays.value
+      : likelyPlays.value,
 );
 /** The place of a card of a hand in the sequence of plays, from 1. */
 export const playNumberOf = (owner: Owner, index: number) =>
@@ -432,4 +507,7 @@ export const resetSolver = () =>
     tradeRule.value = 'one';
     leastScore.value = VICTORY_SCORE;
     wantedCard.value = null;
+    solverStep.value = 'rules';
+    rivalListOpen.value = false;
+    undoRematch.value = null;
   });

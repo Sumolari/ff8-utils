@@ -27,7 +27,7 @@ const percentOf = (share: number) => {
 };
 
 /** The results speak about the victory, or about the goal if it is a different one. */
-const useResultTexts = () => {
+export const useResultTexts = () => {
   const { solverTexts } = useMessages();
   return goal.value
     ? { ...solverTexts, ...solverTexts.goal.results }
@@ -51,6 +51,19 @@ const useShare = () => {
   };
 };
 
+/** The part of the matches that the user wins with a way. */
+export const useWayShare = () => {
+  const solverTexts = useResultTexts();
+  const shareIn = useShare();
+  return ({ margin, share }: Way, { isDuel, kind }: Solution) => {
+    const text = () => {
+      if (kind !== 'chance') return solverTexts.wins;
+      return isDuel ? solverTexts.winsMargin : solverTexts.winnable;
+    };
+    return fill(text(), shareIn(share, margin));
+  };
+};
+
 const UNITS = [
   { unit: 'day', seconds: 86400 },
   { unit: 'hour', seconds: 3600 },
@@ -70,39 +83,53 @@ const durationIn = (language: string, time: number) => {
 };
 
 export function SolverSolution() {
-  const { solverTexts } = useMessages();
-  const result = solution.value;
-  const isReady = !hands.value.player.includes(null);
   return (
     <div class={styles.scroller} data-scroll="y">
       <div class={styles.result}>
         <SolverGoal />
-        {/* The numbers of an estimate change many times. */}
-        <div aria-live={result && !result.isFinal ? 'off' : 'polite'}>
-          <Summary />
-        </div>
-        <WorkProgress />
-        {result?.ways.map((way, index) => (
-          <WayDetails
-            key={`${way.move.card} ${way.move.cell}`}
-            way={way}
-            number={index + 1}
-            result={result}
-          />
-        ))}
-        {result && !result.sequence && result.ways.length > 0 && (
-          <p class={styles.note}>{solverTexts.adapt}</p>
-        )}
-        {(!isReady || (result && result.kind !== 'sure')) &&
-          hands.value.rival.includes(null) && (
-            <p class={styles.note}>{solverTexts.rivalHint}</p>
-          )}
+        <SolutionDetails />
       </div>
     </div>
   );
 }
 
-function Summary() {
+interface DetailsProps {
+  /** With it, the user can make the play of each way, and not only of the best one. */
+  onPlay?: () => void;
+}
+
+export function SolutionDetails({ onPlay }: DetailsProps) {
+  const { solverTexts } = useMessages();
+  const result = solution.value;
+  const isReady = !hands.value.player.includes(null);
+  return (
+    <>
+      {/* The numbers of an estimate change many times. */}
+      <div aria-live={result && !result.isFinal ? 'off' : 'polite'}>
+        <Summary />
+      </div>
+      <WorkProgress />
+      {result?.ways.map((way, index) => (
+        <WayDetails
+          key={`${way.move.card} ${way.move.cell}`}
+          way={way}
+          number={index + 1}
+          result={result}
+          onPlay={onPlay}
+        />
+      ))}
+      {result && !result.sequence && result.ways.length > 0 && (
+        <p class={styles.note}>{solverTexts.adapt}</p>
+      )}
+      {(!isReady || (result && result.kind !== 'sure')) &&
+        hands.value.rival.includes(null) && (
+          <p class={styles.note}>{solverTexts.rivalHint}</p>
+        )}
+    </>
+  );
+}
+
+export function Summary() {
   const solverTexts = useResultTexts();
   const { formatNumber } = useFormats();
   const shareIn = useShare();
@@ -197,31 +224,22 @@ function WorkProgress() {
   );
 }
 
-interface WayProps {
+interface WayProps extends DetailsProps {
   way: Way;
   number: number;
   result: Solution;
 }
 
-function WayDetails({ way, number, result }: WayProps) {
+function WayDetails({ way, number, result, onPlay }: WayProps) {
   const solverTexts = useResultTexts();
-  const shareIn = useShare();
+  const shareOf = useWayShare();
   const isOnly = result.kind === 'sure';
   const title = fill(solverTexts.way, { number });
-  const labelOf = ({ isDuel, kind }: Solution) => {
-    if (kind !== 'chance') return solverTexts.wins;
-    return isDuel ? solverTexts.winsMargin : solverTexts.winnable;
-  };
   return (
     <section class={styles.way} aria-label={title}>
       {!isOnly && (
         <h4>
-          {title}{' '}
-          {!result.isRough && (
-            <small>
-              {fill(labelOf(result), shareIn(way.share, way.margin))}
-            </small>
-          )}
+          {title} {!result.isRough && <small>{shareOf(way, result)}</small>}
         </h4>
       )}
       <ol>
@@ -233,8 +251,15 @@ function WayDetails({ way, number, result }: WayProps) {
           />
         ))}
       </ol>
-      {number === 1 && (
-        <button type="button" class="button" onClick={() => playWay(way.move)}>
+      {(number === 1 || onPlay) && (
+        <button
+          type="button"
+          class="button"
+          onClick={() => {
+            playWay(way.move);
+            onPlay?.();
+          }}
+        >
           {solverTexts.play}
         </button>
       )}

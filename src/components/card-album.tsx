@@ -36,12 +36,14 @@ export function CardTile({ id, isHidden }: TileProps) {
 interface GroupProps {
   title: string;
   note?: string;
+  /** The element that a link to the group shows. */
+  id?: string;
   children: ComponentChildren;
 }
 
-export function AlbumGroup({ title, note, children }: GroupProps) {
+export function AlbumGroup({ title, note, id, children }: GroupProps) {
   return (
-    <section class={styles.group}>
+    <section id={id} class={styles.group}>
       <h2>
         {title} {note && <small>{note}</small>}
       </h2>

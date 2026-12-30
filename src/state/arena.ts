@@ -32,6 +32,8 @@ export interface NumberedPlay {
   id: number;
   owner: Owner;
   number: number;
+  /** The answers of the other player can make a different play better. */
+  canChange?: boolean;
 }
 
 interface ArenaOptions {
@@ -227,6 +229,23 @@ export const createArena = ({
       selectedCell.value = null;
     });
 
+  /** Returns the function that brings the present match back. */
+  const keep = () => {
+    const [cells, active, plays] = [
+      board.value,
+      boardRules.value,
+      history.value,
+    ];
+    return () =>
+      batch(() => {
+        cancelCard();
+        change(cells);
+        boardRules.value = active;
+        history.value = plays;
+        selectedCell.value = null;
+      });
+  };
+
   const hasElements = computed(() =>
     board.value.some(({ element }) => element !== undefined),
   );
@@ -284,6 +303,7 @@ export const createArena = ({
     clearBoard,
     clearCards,
     loadBoard,
+    keep,
     hasElements,
     clearElements,
     restart,

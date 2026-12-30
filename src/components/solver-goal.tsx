@@ -22,13 +22,23 @@ import styles from './solver-page.module.css';
 
 /** What the user wants to win, which depends on the trade rule of the match. */
 export function SolverGoal() {
+  return (
+    <div class={styles.goal}>
+      <TradeSelect />
+      {tradeRule.value === 'direct' && <WantedCard />}
+      <GoalText />
+    </div>
+  );
+}
+
+export function TradeSelect() {
   const { gameRuleTexts, playerTexts } = useMessages();
   const names = {
     one: playerTexts.rules.one.name,
     ...gameRuleTexts.trade.names,
   };
   return (
-    <div class={styles.goal}>
+    <>
       <Options label={playerTexts.tradeRule}>
         {TRADE_RULES.map((rule) => (
           <button
@@ -44,9 +54,7 @@ export function SolverGoal() {
         ))}
       </Options>
       {tradeRule.value === 'diff' && <CardCount />}
-      {tradeRule.value === 'direct' && <WantedCard />}
-      <GoalText />
-    </div>
+    </>
   );
 }
 
@@ -85,7 +93,7 @@ function CardCount() {
   );
 }
 
-function WantedCard() {
+export function WantedCard() {
   const { itemTexts, solverTexts } = useMessages();
   const nameOf = useCardName();
   const known = new Set(hands.value.rival.filter((id) => id !== null));
@@ -131,7 +139,7 @@ function WantedCard() {
   );
 }
 
-function GoalText() {
+export function GoalText() {
   const { itemTexts, solverTexts } = useMessages();
   const nameOf = useCardName();
   if (!goal.value) return null;

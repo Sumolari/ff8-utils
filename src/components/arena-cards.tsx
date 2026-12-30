@@ -12,7 +12,7 @@ import { useMessages } from './messages-context';
 import tableStyles from './places-table.module.css';
 import { SearchInput } from './search-input';
 
-interface ListProps {
+interface EntryProps {
   /** What a click does with a card. Without it, the user holds the card. */
   onSelect?: (id: number) => void;
   /** The user cannot take the other cards. Without it, all the cards are available. */
@@ -20,9 +20,15 @@ interface ListProps {
   /** These cards are dark, but the user can take them. */
   isDim?: (id: number) => boolean;
 }
+interface ListProps extends EntryProps {
+  /** On a phone, the list can be a part of the page, with buttons that go to each level. */
+  isInPage?: boolean;
+}
+
+const levelId = (level: number) => `level-${level}`;
 
 /** The user takes the cards from this list. A card of the board that goes back to it leaves the board. */
-export function ArenaCards({ canTake, isDim, onSelect }: ListProps) {
+export function ArenaCards({ canTake, isDim, isInPage, onSelect }: ListProps) {
   const { nextOwner } = useArena();
   const { arenaTexts, cardTexts } = useMessages();
   const nameOf = useCardName();
@@ -49,16 +55,36 @@ export function ArenaCards({ canTake, isDim, onSelect }: ListProps) {
           query.value = next;
         }}
       />
+      {isInPage && (
+        <nav aria-label={arenaTexts.levels} class={styles.levels}>
+          {CARD_LEVELS.map(([level]) => (
+            <button
+              key={level}
+              type="button"
+              aria-label={fill(cardTexts.level, { level })}
+              disabled={!levels.some(([shown]) => shown === level)}
+              onClick={() =>
+                document.getElementById(levelId(level))?.scrollIntoView()
+              }
+            >
+              {level}
+            </button>
+          ))}
+        </nav>
+      )}
       <div class={styles.list}>
         <div
-          class={`${tableStyles.scroller} ${styles.strip}`}
-          data-scroll="y"
+          class={
+            isInPage ? styles.grid : `${tableStyles.scroller} ${styles.strip}`
+          }
+          data-scroll={isInPage ? undefined : 'y'}
           data-owner={nextOwner.value}
         >
           <Album>
             {levels.map(([level, cards]) => (
               <AlbumGroup
                 key={level}
+                id={isInPage ? levelId(level) : undefined}
                 title={fill(cardTexts.level, { level })}
                 note={cardTexts.groups[kindOfLevel(level)]}
               >
@@ -76,7 +102,7 @@ export function ArenaCards({ canTake, isDim, onSelect }: ListProps) {
           </Album>
           {!levels.length && <p class={styles.none}>{arenaTexts.noCards}</p>}
         </div>
-        <RemovalArea />
+        {!isInPage && <RemovalArea />}
       </div>
     </>
   );
@@ -104,7 +130,7 @@ export function CardEntry({
   canTake,
   isDim,
   onSelect,
-}: ListProps & { id: number }) {
+}: EntryProps & { id: number }) {
   const arena = useArena();
   const { heldCard, holdCard, nextOwner } = arena;
   const owner = nextOwner.value;

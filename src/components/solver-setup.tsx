@@ -13,34 +13,40 @@ import { PlayerSummary } from './player-picker';
 import styles from './solver-page.module.css';
 
 export function SolverSetup() {
-  const { solverTexts } = useMessages();
   return (
     <div class={styles.setup}>
       <PlayerSelect />
-      {/* biome-ignore lint/a11y/useSemanticElements: the group is not a part of a form. */}
-      <div role="group" aria-label={solverTexts.starter} class={styles.starter}>
-        {OWNERS.map((owner) => (
-          <button
-            key={owner}
-            type="button"
-            aria-pressed={starter.value === owner}
-            disabled={hasStarted.value}
-            onClick={() => {
-              starter.value = owner;
-            }}
-          >
-            {solverTexts.starts[owner]}
-          </button>
-        ))}
-      </div>
+      <StarterSelect />
       <RulesButton />
       <ImportButton />
     </div>
   );
 }
 
+export function StarterSelect() {
+  const { solverTexts } = useMessages();
+  return (
+    /* biome-ignore lint/a11y/useSemanticElements: the group is not a part of a form. */
+    <div role="group" aria-label={solverTexts.starter} class={styles.starter}>
+      {OWNERS.map((owner) => (
+        <button
+          key={owner}
+          type="button"
+          aria-pressed={starter.value === owner}
+          disabled={hasStarted.value}
+          onClick={() => {
+            starter.value = owner;
+          }}
+        >
+          {solverTexts.starts[owner]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** The selected player. It opens the list of players. */
-function PlayerSelect() {
+export function PlayerSelect() {
   const { solverTexts } = useMessages();
   const number = rivalPlayer.value;
   return (

@@ -1239,7 +1239,8 @@
     "clear": "Vider le plateau",
     "dropToRemove": "Déposez la carte ici pour la retirer",
     "search": "Trouver une carte",
-    "noCards": "Aucune carte ne porte ce nom."
+    "noCards": "Aucune carte ne porte ce nom.",
+    "levels": "Niveaux des cartes"
   },
   "gameRuleTexts": {
     "intro": "Les règles spéciales de Triple Triad changent les cartes que vous capturez avec un coup. Chacune a un exemple que vous pouvez jouer ici : faites glisser votre carte sur la case marquée, et recommencez l'exemple autant de fois que vous voulez. Vos cartes sont bleues et celles de l'adversaire sont rouges. Après les exemples, vous trouverez les règles de la partie et les règles du vainqueur.",
@@ -1490,7 +1491,6 @@
     "review": "Vérifiez les cartes. Sélectionnez-en une pour la corriger.",
     "cell": "Case {number}",
     "unsure": "Incertaine",
-    "card": "Carte",
     "noCard": "Aucune carte",
     "faceDown": "Face cachée",
     "turn": "Au tour de",
@@ -1592,7 +1592,26 @@
     "winsMargin": "{percent}% ± {margin} de victoires",
     "pause": "Pause",
     "resume": "Continuer",
-    "paused": "En pause"
+    "paused": "En pause",
+    "phone": {
+      "steps": "Étapes de la partie",
+      "begin": "Commencer la partie",
+      "picture": "Si les deux mains sont déjà à l'écran, une image remplit les étapes 2 et 3.",
+      "newPicture": "L'échange a changé vos cartes ? Une nouvelle image met à jour les deux mains.",
+      "rivalHand": "Vous voyez ses cartes ? Ajoutez-les. Sinon, continuez : les mains qu'il peut avoir sont testées.",
+      "rematch": "Revanche",
+      "order": "Mets les cartes dans l'ordre de l'écran du jeu, de haut en bas. Dans un autre ordre, ce joueur peut répondre autrement. Pour échanger deux cartes, sélectionne l'une puis l'autre.",
+      "canChange": "Après le premier, les coups peuvent changer selon les réponses de l'adversaire.",
+      "rivalCard": "Carte de l'adversaire",
+      "toBoard": "Retour au plateau",
+      "selectCell": "Choisissez sa case sur le plateau.",
+      "options": "Plus d'options ({count})",
+      "details": "Détails",
+      "choose": "En choisir une autre",
+      "play": "Jouer",
+      "next": "Suivant : {step}",
+      "empty": "Vider"
+    }
   },
   "teamTexts": {
     "team": "Équipe",

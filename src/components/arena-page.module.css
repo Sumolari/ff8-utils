@@ -109,6 +109,42 @@
   background: #6b3a12;
 }
 
+.grid {
+  --album-card: 78px;
+  --album-gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.grid > div {
+  padding-inline: 0;
+}
+
+.grid section {
+  scroll-margin-top: 92px;
+}
+
+.levels {
+  position: sticky;
+  z-index: 3;
+  top: 48px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin-inline: -12px;
+  background: #222;
+}
+
+.levels button {
+  min-height: 44px;
+  text-align: center;
+}
+
+.levels button:disabled {
+  color: #8a8a8a;
+  cursor: default;
+}
+
 /* Below the board, the cards are one row, so that only the page scrolls vertically. */
 @media not ((width >= 1000px) and (orientation: landscape)) {
   .strip {

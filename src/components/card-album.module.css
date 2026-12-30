@@ -17,12 +17,12 @@
 
 /* A level has 11 cards, so a line never has more. */
 .group ul {
-  --gap: 2px;
+  --gap: var(--album-gap, 2px);
 
   display: grid;
   grid-template-columns: repeat(
       auto-fill,
-      minmax(max(64px, (100% - 10 * var(--gap)) / 11), 1fr)
+      minmax(max(var(--album-card, 64px), (100% - 10 * var(--gap)) / 11), 1fr)
     );
   gap: 8px var(--gap);
 }

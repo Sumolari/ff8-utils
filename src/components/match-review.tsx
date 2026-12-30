@@ -1,8 +1,7 @@
 import type { ComponentChildren } from 'preact';
-import { useId, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { fill } from '@/i18n/format';
 import { OWNERS, type Owner } from '@/logic/arena';
-import { CARDS } from '@/logic/cards';
 import {
   certainTurn,
   isPossible,
@@ -12,8 +11,8 @@ import {
 import type { Corners, FoundMatch } from '@/logic/match-picture';
 import { ElementalStat } from '@/models/stat';
 import { importMatch } from '@/state/solver';
-import { isCardHidden } from '@/state/store';
 import { CardFace } from './card-face';
+import { type CardChoice, CardPicker } from './card-picker';
 import { useCloseDialog } from './dialog';
 import { DialogActions, DialogBody } from './dialog-window';
 import { EffectIcon } from './effect-icons';
@@ -26,9 +25,8 @@ const HAND_SIZE = 5;
 /** Below this score, the user must look at the card. */
 const SURE = 0.62;
 
-/** A place of the match. The card is null if it is face down, and undefined if there is no card. */
 interface Place {
-  card?: number | null;
+  card?: CardChoice;
   owner: Owner;
   isUnsure?: boolean;
 }
@@ -111,8 +109,7 @@ export function MatchReview({
       key={name}
       name={name}
       review={review}
-      isSelected={selected === name}
-      onSelect={() => setSelected(selected === name ? null : name)}
+      onSelect={() => setSelected(name)}
     />
   );
   return (
@@ -125,19 +122,6 @@ export function MatchReview({
           <div class={styles.board}>{CELLS.map(buttonOf)}</div>
           <Hand owner="player">{slotsOf('player').map(buttonOf)}</Hand>
         </div>
-        {selected && (
-          <PlaceEditor
-            key={selected}
-            name={selected}
-            place={review.places[selected]}
-            onChange={(place) =>
-              onChange({
-                ...review,
-                places: { ...review.places, [selected]: place },
-              })
-            }
-          />
-        )}
         <OwnerChoice
           label={importTexts.turn}
           value={turn}
@@ -164,6 +148,19 @@ export function MatchReview({
           {importTexts.submit}
         </button>
       </DialogActions>
+      {selected && (
+        <PlacePicker
+          name={selected}
+          place={review.places[selected]}
+          onChange={(place) =>
+            onChange({
+              ...review,
+              places: { ...review.places, [selected]: place },
+            })
+          }
+          onClose={() => setSelected(null)}
+        />
+      )}
     </>
   );
 }
@@ -186,11 +183,10 @@ function Hand({ owner, children }: HandProps) {
 interface PlaceProps {
   name: PlaceName;
   review: Review;
-  isSelected: boolean;
   onSelect: () => void;
 }
 
-function PlaceButton({ name, review, isSelected, onSelect }: PlaceProps) {
+function PlaceButton({ name, review, onSelect }: PlaceProps) {
   const { arenaTexts, importTexts, effects, solverTexts } = useMessages();
   const { formatSentences } = useFormats();
   const nameOf = useCardName();
@@ -219,7 +215,7 @@ function PlaceButton({ name, review, isSelected, onSelect }: PlaceProps) {
       data-owner={owner}
       data-empty={card === undefined || undefined}
       data-unsure={isUnsure || undefined}
-      aria-pressed={isSelected}
+      aria-haspopup="dialog"
       onClick={onSelect}
     >
       <span class="visually-hidden">{label}</span>
@@ -237,63 +233,45 @@ function PlaceButton({ name, review, isSelected, onSelect }: PlaceProps) {
   );
 }
 
-const NONE = 'none';
-const FACE_DOWN = 'back';
-
-interface EditorProps {
+interface PickerProps {
   name: PlaceName;
   place: Place;
   onChange: (place: Place) => void;
+  onClose: () => void;
 }
 
-function PlaceEditor({ name, place, onChange }: EditorProps) {
+function PlacePicker({ name, place, onChange, onClose }: PickerProps) {
   const { arenaTexts, importTexts } = useMessages();
-  const nameOf = useCardName();
-  const id = useId();
   const { card, owner } = place;
-  const isCell = name.startsWith('cell');
-  // The names that are still a secret are not in the list, but the picture can show them.
-  const cards = CARDS.filter(
-    (entry) => entry.id === card || !isCardHidden(entry.id),
-  )
-    .map((entry) => ({ id: entry.id, text: nameOf(entry.id) }))
-    .sort((a, b) => a.text.localeCompare(b.text));
-  const valueOfCard = () => {
-    if (card === undefined) return NONE;
-    return card === null ? FACE_DOWN : String(card);
-  };
-  const cardFrom = (value: string) => {
-    if (value === NONE) return undefined;
-    return value === FACE_DOWN ? null : Number(value);
-  };
+  const [kind, index] = name.split('-');
+  const isCell = kind === 'cell';
   return (
-    <div class={styles.editor}>
-      <label for={id}>{importTexts.card}</label>
-      <select
-        id={id}
-        value={valueOfCard()}
-        onChange={({ currentTarget }) =>
-          onChange({ owner, card: cardFrom(currentTarget.value) })
-        }
-      >
-        <option value={NONE}>{importTexts.noCard}</option>
-        {name.startsWith('rival') && (
-          <option value={FACE_DOWN}>{importTexts.faceDown}</option>
-        )}
-        {cards.map((entry) => (
-          <option key={entry.id} value={entry.id}>
-            {entry.text}
-          </option>
-        ))}
-      </select>
-      {isCell && typeof card === 'number' && (
+    <CardPicker
+      open={{
+        get value() {
+          return true;
+        },
+        set value(_) {
+          onClose();
+        },
+      }}
+      title={
+        isCell
+          ? fill(importTexts.cell, { number: Number(index) + 1 })
+          : arenaTexts.cardsOf[owner]
+      }
+      value={card}
+      canBeFaceDown={kind === 'rival'}
+      onChoose={(next) => onChange({ owner, card: next })}
+    >
+      {isCell && (
         <OwnerChoice
           label={arenaTexts.owner}
           value={owner}
-          onChange={(next) => onChange({ card, owner: next })}
+          onChange={(next) => onChange({ ...place, owner: next })}
         />
       )}
-    </div>
+    </CardPicker>
   );
 }
 

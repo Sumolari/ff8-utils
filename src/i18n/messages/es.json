@@ -1239,7 +1239,8 @@
     "clear": "Vaciar tablero",
     "dropToRemove": "Suelta aquí la carta para quitarla",
     "search": "Buscar una carta",
-    "noCards": "No hay ninguna carta con ese nombre."
+    "noCards": "No hay ninguna carta con ese nombre.",
+    "levels": "Niveles de las cartas"
   },
   "gameRuleTexts": {
     "intro": "Las reglas especiales de Triple Triad cambian qué cartas capturas al hacer una jugada. Aquí tienes cada una con un ejemplo que puedes jugar: arrastra tu carta a la casilla marcada y reinicia el ejemplo las veces que quieras. Las tuyas son azules y las del rival, rojas. Después de los ejemplos están las reglas de la partida y las reglas de pago.",
@@ -1492,7 +1493,6 @@
     "review": "Comprueba las cartas. Selecciona una para corregirla.",
     "cell": "Casilla {number}",
     "unsure": "Dudosa",
-    "card": "Carta",
     "noCard": "Sin carta",
     "faceDown": "Boca abajo",
     "turn": "Le toca a",
@@ -1594,7 +1594,26 @@
     "winsMargin": "{percent} % ± {margin} de victorias",
     "pause": "Pausar",
     "resume": "Continuar",
-    "paused": "En pausa"
+    "paused": "En pausa",
+    "phone": {
+      "steps": "Pasos de la partida",
+      "begin": "Empezar la partida",
+      "picture": "Si las dos manos ya están en pantalla, una imagen completa los pasos 2 y 3.",
+      "newPicture": "¿El intercambio ha cambiado tus cartas? Una imagen nueva actualiza las dos manos.",
+      "rivalHand": "¿Ves sus cartas? Añádelas. Si no, continúa: se prueban las manos que puede tener.",
+      "rematch": "Revancha",
+      "order": "Pon las cartas en el orden de la pantalla del juego, de arriba abajo. Con otro orden, este jugador puede responder de otra forma. Para intercambiar dos cartas, selecciona una y después la otra.",
+      "canChange": "Tras la primera, las jugadas pueden cambiar según las respuestas del rival.",
+      "rivalCard": "Carta del rival",
+      "toBoard": "Volver al tablero",
+      "selectCell": "Elige su casilla en el tablero.",
+      "options": "Más opciones ({count})",
+      "details": "Detalles",
+      "choose": "Elegir otra",
+      "play": "Jugar",
+      "next": "Siguiente: {step}",
+      "empty": "Vaciar"
+    }
   },
   "teamTexts": {
     "team": "Equipo",

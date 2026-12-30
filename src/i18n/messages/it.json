@@ -1239,7 +1239,8 @@
     "clear": "Svuota il tavolo",
     "dropToRemove": "Rilascia qui la carta per toglierla",
     "search": "Trova una carta",
-    "noCards": "Nessuna carta ha questo nome."
+    "noCards": "Nessuna carta ha questo nome.",
+    "levels": "Livelli delle carte"
   },
   "gameRuleTexts": {
     "intro": "Le regole speciali di Triple Triad cambiano le carte che catturi con una mossa. Ognuna ha un esempio che puoi giocare qui: trascina la tua carta sulla casella segnata, e ricomincia l'esempio tutte le volte che vuoi. Le tue carte sono blu e quelle dell'avversario sono rosse. Dopo gli esempi trovi le regole della partita e le regole di scambio.",
@@ -1490,7 +1491,6 @@
     "review": "Controlla le carte. Selezionane una per correggerla.",
     "cell": "Casella {number}",
     "unsure": "Incerta",
-    "card": "Carta",
     "noCard": "Nessuna carta",
     "faceDown": "Coperta",
     "turn": "Tocca a",
@@ -1592,7 +1592,26 @@
     "winsMargin": "{percent}% ± {margin} di vittorie",
     "pause": "Pausa",
     "resume": "Continua",
-    "paused": "In pausa"
+    "paused": "In pausa",
+    "phone": {
+      "steps": "Passi della partita",
+      "begin": "Inizia la partita",
+      "picture": "Se le due mani sono già sullo schermo, un'immagine completa i passi 2 e 3.",
+      "newPicture": "Lo scambio ha cambiato le tue carte? Una nuova immagine aggiorna le due mani.",
+      "rivalHand": "Vedi le sue carte? Aggiungile. Altrimenti continua: si provano le mani che può avere.",
+      "rematch": "Rivincita",
+      "order": "Metti le carte nell'ordine della schermata del gioco, dall'alto in basso. Con un ordine diverso, questo giocatore può rispondere in un altro modo. Per scambiare due carte, seleziona prima una e poi l'altra.",
+      "canChange": "Dopo la prima, le mosse possono cambiare secondo le risposte dell'avversario.",
+      "rivalCard": "Carta dell'avversario",
+      "toBoard": "Torna al tavolo",
+      "selectCell": "Scegli la sua casella sul tavolo.",
+      "options": "Altre opzioni ({count})",
+      "details": "Dettagli",
+      "choose": "Scegline un'altra",
+      "play": "Gioca",
+      "next": "Avanti: {step}",
+      "empty": "Svuota"
+    }
   },
   "teamTexts": {
     "team": "Squadra",

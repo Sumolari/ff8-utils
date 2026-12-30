@@ -32,6 +32,7 @@ for (const page of [
   'spellList',
   'enemyList',
   'team',
+  'solver',
 ] as const)
   test(`the content does not move when the page starts (${page})`, async ({
     page: tab,

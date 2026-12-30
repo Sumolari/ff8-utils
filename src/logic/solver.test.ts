@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Element } from '@/models/element';
 import { type Board, EMPTY_BOARD, type Owner, playCard } from './arena';
 import { CARD_AI, PLAYERS, uniqueCardOf } from './card-players';
 import { cardOf } from './cards';
@@ -6,6 +7,7 @@ import {
   certainCardOf,
   deckOf,
   duelOf,
+  engineOf,
   type Match,
   type NextPlay,
   type Progress,
@@ -339,4 +341,65 @@ it('gives the margin and the number of the matches', async () => {
   expect(last?.total).toBeGreaterThan(100);
   expect(solutions.at(-1)?.margin).toBeGreaterThan(0);
   expect(solutions.at(-1)?.isRough).toBeFalsy();
+});
+
+it('answers as in a real match against the owner of Kiros', () => {
+  // A photo of the game shows the board after these plays, and the last card of each hand.
+  const player = PLAYERS.find((entry) => uniqueCardOf(entry) === 100);
+  if (!player) throw new Error('no player');
+  const hand = [108, 107, 106, 105, 103];
+  const played = [
+    [108, 0],
+    [39, 1],
+    [106, 2],
+    [15, 3],
+    [107, 6],
+    [32, 4],
+    [103, 8],
+    [60, 5],
+  ];
+  const [[search, strategy]] = player.profiles;
+  const answersWith = (rivalHand: number[]) => {
+    const match: Match = {
+      rules: ['elemental'],
+      // biome-ignore format: the cells of the board.
+      elements: [
+        Element.wind, Element.earth, undefined,
+        Element.water, undefined, Element.wind,
+        undefined, Element.earth, Element.wind,
+      ],
+      hand,
+      rivalHand,
+      unknown: 0,
+      board: [],
+      isUserFirst: true,
+      levels: player.levels,
+    };
+    const engine = engineOf(match, rivalHand);
+    const answers: number[][] = [];
+    const follow = (position: Position) => {
+      if (position.ply === played.length) return;
+      const [id, cell] = played[position.ply];
+      const isUser = engine.isUserTurn(position);
+      if (!isUser) {
+        const move = engine.answer(position, {
+          depth: CARD_AI.search[search & 7][8 - position.ply],
+          weights: CARD_AI.strategy[strategy],
+          random: () => 0,
+        });
+        answers.push([rivalHand[move.card], move.cell]);
+      }
+      const card = (isUser ? hand : rivalHand).indexOf(id);
+      engine.after({ card, cell }, position, follow);
+    };
+    follow(engine.start);
+    return answers;
+  };
+  const real = played.filter((_, index) => index % 2);
+  expect(answersWith([39, 15, 60, 45, 32])).toEqual(real);
+  // Two plays take one card each, so the first card of the hand decides the last answer.
+  expect(answersWith([39, 15, 45, 32, 60])).toEqual([
+    ...real.slice(0, 3),
+    [45, 7],
+  ]);
 });

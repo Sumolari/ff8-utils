@@ -1,6 +1,6 @@
 import type { Signal } from '@preact/signals';
 import { type ComponentChildren, createContext } from 'preact';
-import { useContext, useEffect, useRef } from 'preact/hooks';
+import { useContext, useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import styles from './dialog.module.css';
 
 interface Props {
@@ -38,17 +38,24 @@ export function Dialog({
   children,
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const previous = useRef<Element | null>(null);
   const isOpen = open.value;
 
-  useEffect(() => {
+  // The effects of the content run after this one, when the dialog is visible and can scroll.
+  useLayoutEffect(() => {
     if (!isOpen) return;
-    const previous = document.activeElement;
+    previous.current = document.activeElement;
     rememberOpener();
     ref.current?.showModal();
+  }, [isOpen]);
+  // The page cannot get the focus until the dialog is out of the document.
+  useEffect(() => {
+    if (!isOpen) return;
+    const { current: element } = previous;
     return () => {
       // A dialog can open above a different one, which gets the focus back.
-      const isInDialog = previous?.isConnected && previous.closest('dialog');
-      if (isInDialog && previous instanceof HTMLElement) previous.focus();
+      const isInDialog = element?.isConnected && element.closest('dialog');
+      if (isInDialog && element instanceof HTMLElement) element.focus();
       else focusOpener();
     };
   }, [isOpen]);

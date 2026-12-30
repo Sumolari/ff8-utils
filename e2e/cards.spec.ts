@@ -78,7 +78,10 @@ for (const language of LANGUAGES)
     expect(overflow).toBe(0);
     await link.click();
     await expect(page).toHaveURL(solver);
-    await expect(page.locator('[data-target="player-0"]')).toBeVisible();
+    // On a phone, the match starts with its rules.
+    await expect(
+      page.locator('[data-target="player-0"], input[type="checkbox"]').first(),
+    ).toBeVisible();
   });
 
 for (const path of [playerList, PATHS.es.playerList])

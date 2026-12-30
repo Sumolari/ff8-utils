@@ -65,13 +65,33 @@ test('a picture replaces the match of the solver', async ({ page }) => {
   expect(await accessibilityDefects(page)).toEqual([]);
 
   const wrong = dialog.locator('[data-place="player-4"]');
+  const picker = page.getByRole('dialog', { name: 'Your cards' });
+  const choose = async (option: string, query = '') => {
+    await wrong.click();
+    await picker.getByRole('combobox').fill(query);
+    await picker.getByRole('option', { name: option }).click();
+    await expect(picker).toHaveCount(0);
+    await expect(wrong).toBeFocused();
+  };
   await wrong.click();
-  await dialog.getByLabel('Card', { exact: true }).selectOption('6');
+  await expect(picker.getByRole('option', { selected: true })).toBeInViewport();
   expect(await accessibilityDefects(page)).toEqual([]);
-  await dialog.getByLabel('Card', { exact: true }).selectOption('none');
+  await page.keyboard.press('Escape');
+  await expect(picker).toHaveCount(0);
+  await choose('No card');
   const submit = dialog.getByRole('button', { name: 'Import', exact: true });
   await expect(submit).toBeDisabled();
-  await dialog.getByLabel('Card', { exact: true }).selectOption('6');
+  await choose(MESSAGES.en.cards[6], MESSAGES.en.cards[6].toUpperCase());
+
+  await corner.click();
+  const cell = page.getByRole('dialog', { name: 'Cell 1', exact: true });
+  await expect(cell.getByRole('option', { selected: true })).toBeInViewport();
+  await cell.getByRole('button', { name: 'Opponent' }).click();
+  expect(await accessibilityDefects(page)).toEqual([]);
+  await expect(corner).toHaveAttribute('data-owner', 'rival');
+  await cell.getByRole('button', { name: 'You', exact: true }).click();
+  await cell.getByRole('button', { name: 'Close' }).click();
+  await expect(corner).toHaveAttribute('data-owner', 'player');
   await submit.click();
 
   await expect(dialog).toBeHidden();
@@ -144,10 +164,19 @@ for (const language of LANGUAGES)
     await expect(dialog.locator('[data-place]')).toHaveCount(19, {
       timeout: 20_000,
     });
-    const wide = await dialog.evaluate((element) =>
-      [element, ...element.querySelectorAll('button, p, h3, [data-scroll]')]
-        .filter((part) => part.scrollWidth > part.clientWidth + 1)
-        .map((part) => part.textContent),
-    );
-    expect(wide).toEqual([]);
+    const wide = () =>
+      dialog.evaluate((element) =>
+        [
+          element,
+          ...element.querySelectorAll(
+            'button, p, h3, [data-scroll], [role="option"]',
+          ),
+        ]
+          .filter((part) => part.scrollWidth > part.clientWidth + 1)
+          .map((part) => part.textContent),
+      );
+    expect(await wide()).toEqual([]);
+    await dialog.locator('[data-place="cell-0"]').click();
+    await expect(page.getByRole('option').first()).toBeAttached();
+    expect(await wide()).toEqual([]);
   });

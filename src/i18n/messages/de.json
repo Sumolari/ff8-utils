@@ -1239,7 +1239,8 @@
     "clear": "Brett leeren",
     "dropToRemove": "Lege die Karte hier ab, um sie zu entfernen",
     "search": "Karte suchen",
-    "noCards": "Es gibt keine Karten mit diesem Namen."
+    "noCards": "Es gibt keine Karten mit diesem Namen.",
+    "levels": "Stufen der Karten"
   },
   "gameRuleTexts": {
     "intro": "Die besonderen Regeln von Triple Triad ändern, welche Karten du mit einem Zug eroberst. Zu jeder gibt es ein Beispiel, das du hier spielen kannst: Ziehe deine Karte auf das markierte Feld, und starte das Beispiel so oft neu, wie du willst. Deine Karten sind blau, und die Karten des Gegners sind rot. Nach den Beispielen findest du die Regeln der Partie und die Tauschregeln.",
@@ -1492,7 +1493,6 @@
     "review": "Prüfe die Karten. Wähle eine aus, um sie zu korrigieren.",
     "cell": "Feld {number}",
     "unsure": "Unsicher",
-    "card": "Karte",
     "noCard": "Keine Karte",
     "faceDown": "Verdeckt",
     "turn": "Am Zug",
@@ -1594,7 +1594,26 @@
     "winsMargin": "{percent}% ± {margin} Siege",
     "pause": "Pause",
     "resume": "Weiter",
-    "paused": "Angehalten"
+    "paused": "Angehalten",
+    "phone": {
+      "steps": "Schritte der Partie",
+      "begin": "Partie beginnen",
+      "picture": "Wenn beide Hände schon auf dem Bildschirm sind, füllt ein Bild die Schritte 2 und 3 aus.",
+      "newPicture": "Hat der Tausch deine Karten geändert? Ein neues Bild aktualisiert beide Hände.",
+      "rivalHand": "Siehst du seine Karten? Füge sie hinzu. Wenn nicht, mach weiter: Es werden die Hände getestet, die er haben kann.",
+      "rematch": "Revanche",
+      "order": "Ordne die Karten wie auf dem Bildschirm des Spiels an, von oben nach unten. Bei einer anderen Reihenfolge kann dieser Spieler anders antworten. Um zwei Karten zu tauschen, wähle erst die eine und dann die andere.",
+      "canChange": "Nach dem ersten können sich die Züge je nach den Antworten des Gegners ändern.",
+      "rivalCard": "Karte des Gegners",
+      "toBoard": "Zurück zum Brett",
+      "selectCell": "Wähle ihr Feld auf dem Brett.",
+      "options": "Mehr Optionen ({count})",
+      "details": "Details",
+      "choose": "Andere wählen",
+      "play": "Spielen",
+      "next": "Weiter: {step}",
+      "empty": "Leeren"
+    }
   },
   "teamTexts": {
     "team": "Truppe",

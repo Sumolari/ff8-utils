@@ -6,6 +6,7 @@ import {
   hasFailed,
   isGoalReached,
   isPaused,
+  isUnpredictable,
   playWay,
   progress,
   slotOfPlay,
@@ -118,6 +119,9 @@ export function SolutionDetails({ onPlay }: DetailsProps) {
           onPlay={onPlay}
         />
       ))}
+      {isUnpredictable.value && (
+        <p class={styles.note}>{solverTexts.unpredictable}</p>
+      )}
       {result && !result.sequence && result.ways.length > 0 && (
         <p class={styles.note}>{solverTexts.adapt}</p>
       )}

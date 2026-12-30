@@ -14,6 +14,7 @@ import {
   hasFailed,
   hasStarted,
   isOutOfDeck,
+  isUnpredictable,
   match,
   playWay,
   rematch,
@@ -41,7 +42,7 @@ import { ImportButton } from './match-import';
 import { useMessages } from './messages-context';
 import { GoalText, TradeSelect, WantedCard } from './solver-goal';
 import { RemoveButton, SolverHand } from './solver-hand';
-import { PlayerSelect, StarterSelect } from './solver-setup';
+import { OpenSwitch, PlayerSelect, StarterSelect } from './solver-setup';
 import {
   SolutionDetails,
   Summary,
@@ -178,6 +179,7 @@ function RulesStep() {
       <div class={styles.rules}>
         <span aria-hidden="true">{arenaTexts.rules}</span>
         <ul aria-label={arenaTexts.rules}>
+          <OpenSwitch />
           {BOARD_RULES.map((rule) => (
             <RuleSwitch key={rule} rule={rule} />
           ))}
@@ -419,13 +421,16 @@ function MatchTools() {
   const plays = [...nextPlays.value.values()];
   const noteOf = () => {
     if (!plays.length) return null;
-    return plays.some(({ canChange }) => canChange)
+    return isUnpredictable.value || plays.some(({ canChange }) => canChange)
       ? solverTexts.phone.canChange
       : solverTexts.phone.order;
   };
   return (
     <div class={styles.tools}>
-      <p>{noteOf()}</p>
+      <p>
+        {isUnpredictable.value && `${solverTexts.unpredictable} `}
+        {noteOf()}
+      </p>
       {boardRules.value.has('elemental') && hasElements.value && (
         <button type="button" class="button" onClick={clearElements}>
           {solverTexts.clearElements}

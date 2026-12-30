@@ -37,6 +37,18 @@ export const seenCards = ({ cells, hands }: SeenMatch) =>
     ...hands.rival,
   ].filter((id) => id !== null && id !== undefined);
 
+type SeenCell = SeenMatch['cells'][number];
+
+/** The element of a cell. Null: a card covers it, and only its change is known. */
+export const elementIn = ({ card, element, mark }: SeenCell) => {
+  if (element || !card || !mark) return element;
+  return mark === 1 ? cardOf(card.id).element : null;
+};
+export const markIn = ({ card, element, mark }: SeenCell) => {
+  if (!card || !element) return mark;
+  return cardOf(card.id).element === element ? 1 : -1;
+};
+
 /** A card covers the element of its cell. If the card has a different one, the picture does not tell which. */
 const elementBelow = (id: number, mark?: 1 | -1) => {
   if (!mark) return undefined;
@@ -85,7 +97,7 @@ export const matchFrom = (seen: SeenMatch, certain?: number) => {
   const board: Board = seen.cells.map(({ card, element, mark }, cell) => {
     if (!card) return element ? { element } : {};
     const playedBy = mine.has(cell) ? 'player' : 'rival';
-    const below = elementBelow(card.id, mark);
+    const below = element ?? elementBelow(card.id, mark);
     return { card: { ...card, playedBy }, ...(below && { element: below }) };
   });
   const handOf = (owner: Owner): Hand => [

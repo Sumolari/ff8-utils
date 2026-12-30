@@ -1490,7 +1490,7 @@
     ],
     "read": "Leer la imagen",
     "adjust": "Ajustar las esquinas",
-    "review": "Comprueba las cartas. Selecciona una para corregirla.",
+    "review": "Comprueba las cartas y los elementos. Selecciona una carta o una casilla para corregirla.",
     "cell": "Casilla {number}",
     "unsure": "Dudosa",
     "noCard": "Sin carta",
@@ -1583,6 +1583,7 @@
     "wins": "{percent} % de victorias",
     "holds": "Sigue sirviendo tras el {percent} % de las respuestas del rival",
     "play": "Hacer esta jugada",
+    "unpredictable": "Este jugador elige en parte al azar: el solucionador no puede predecir sus jugadas.",
     "adapt": "Las jugadas siguientes dependen de lo que haga el rival. Pon cada jugada suya en el tablero y la solución se ajustará.",
     "rivalTurn": "Turno del rival: pon su carta en el tablero para saber qué jugar.",
     "over": {

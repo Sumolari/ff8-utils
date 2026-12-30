@@ -399,3 +399,59 @@ it('answers as in a real match against the owner of Kiros', () => {
   const real = played.filter((_, index) => index % 2);
   expect(answersWith([39, 15, 45, 32, 60])).toEqual(real);
 });
+
+describe('the only answers of the rival', () => {
+  const queenOf = (scene: string) => {
+    const player = PLAYERS.find(
+      (entry) => entry.scene === scene && entry.deck === 1,
+    );
+    if (!player) throw new Error('no player');
+    return player;
+  };
+  const hand = [108, 107, 106, 105, 103];
+  const matchWith = (scene: string, isOpen: boolean): Match => {
+    const player = queenOf(scene);
+    return {
+      rules: ['elemental'],
+      elements: Array(9).fill(undefined),
+      hand,
+      rivalHand: [32, 35, 43, 8, 34],
+      unknown: 0,
+      board: [],
+      isUserFirst: true,
+      levels: player.levels,
+      duel: duelOf(player, hand, isOpen),
+    };
+  };
+  const steps = [0, 4, 8].map((cell, card) => ({ card, cell }));
+  const answersOf = (match: Match) =>
+    runJob({ kind: 'answers', match, steps }) as Move[];
+
+  it('gives all of them for a player with fixed answers', () => {
+    expect(answersOf(matchWith('dopub_2', true)).length).toBeGreaterThan(0);
+  });
+
+  it('gives none if the player can make different plays', () => {
+    expect(answersOf(matchWith('glhtl1', true))).toEqual([]);
+    expect(answersOf(matchWith('dopub_2', false))).toEqual([]);
+  });
+
+  it('gives the last play of any rival, because there is only one', () => {
+    const last: Match = {
+      ...matchWith('glhtl1', true),
+      duel: undefined,
+      hand: [],
+      rivalHand: [34],
+      isUserFirst: false,
+      board: Array.from({ length: 8 }, (_, cell) => ({
+        id: 0,
+        isUser: cell % 2 > 0,
+        cell,
+      })),
+    };
+    const ask = (match: Match) => runJob({ kind: 'answers', match, steps: [] });
+    expect(ask(last)).toEqual([{ card: 0, cell: 8 }]);
+    expect(ask({ ...last, rivalHand: [34, 35] })).toEqual([]);
+    expect(ask({ ...last, rivalHand: [], unknown: 1 })).toEqual([]);
+  });
+});

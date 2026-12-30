@@ -4,13 +4,16 @@ import { fill } from '@/i18n/format';
 import { OWNERS, type Owner } from '@/logic/arena';
 import {
   certainTurn,
+  elementIn,
   isPossible,
+  markIn,
   type SeenMatch,
   seenFrom,
 } from '@/logic/match-import';
 import type { Corners, FoundMatch } from '@/logic/match-picture';
 import { ElementalStat } from '@/models/stat';
 import { importMatch } from '@/state/solver';
+import { ElementChoice } from './arena-board';
 import { CardFace } from './card-face';
 import { type CardChoice, CardPicker } from './card-picker';
 import { useCloseDialog } from './dialog';
@@ -64,19 +67,23 @@ export const reviewOf = (found: FoundMatch): Review => {
   return { places, cells, turn: turn ?? 'player' };
 };
 
-const seenOf = ({ places, cells, turn }: Review): SeenMatch => {
+const cellOf = ({ places, cells }: Review, index: number) => {
+  const { card, owner } = places[CELLS[index]];
+  const { element, mark } = cells[index];
+  return typeof card === 'number'
+    ? { card: { id: card, owner }, element, mark }
+    : { element };
+};
+
+const seenOf = (review: Review): SeenMatch => {
+  const { places, cells, turn } = review;
   const handOf = (owner: Owner) =>
     slotsOf(owner).flatMap((slot) => {
       const { card } = places[slot];
       return card === undefined ? [] : [card];
     });
   return {
-    cells: cells.map(({ element, mark }, index) => {
-      const { card, owner } = places[CELLS[index]];
-      return typeof card === 'number'
-        ? { card: { id: card, owner }, mark }
-        : { element };
-    }),
+    cells: cells.map((_, index) => cellOf(review, index)),
     hands: { player: handOf('player'), rival: handOf('rival') },
     turn,
   };
@@ -159,7 +166,21 @@ export function MatchReview({
             })
           }
           onClose={() => setSelected(null)}
-        />
+        >
+          {CELLS.includes(selected) && (
+            <ElementChoice
+              value={elementIn(seen.cells[CELLS.indexOf(selected)])}
+              onChange={(element) =>
+                onChange({
+                  ...review,
+                  cells: review.cells.with(CELLS.indexOf(selected), {
+                    element,
+                  }),
+                })
+              }
+            />
+          )}
+        </PlacePicker>
       )}
     </>
   );
@@ -193,7 +214,9 @@ function PlaceButton({ name, review, onSelect }: PlaceProps) {
   const { card, owner, isUnsure } = review.places[name];
   const [kind, index] = name.split('-');
   const isCell = kind === 'cell';
-  const { element, mark } = isCell ? review.cells[Number(index)] : {};
+  const cell = isCell ? cellOf(review, Number(index)) : {};
+  const element = elementIn(cell);
+  const mark = markIn(cell);
   const describe = () => {
     if (card === null) return importTexts.faceDown;
     return card === undefined ? importTexts.noCard : nameOf(card);
@@ -204,7 +227,7 @@ function PlaceButton({ name, review, onSelect }: PlaceProps) {
     }),
     describe(),
     ...(isCell && typeof card === 'number' ? [arenaTexts.owners[owner]] : []),
-    ...(card === undefined && element ? [effects[element]] : []),
+    ...(element ? [effects[element]] : []),
     ...(isUnsure ? [importTexts.unsure] : []),
   ]);
   return (
@@ -226,8 +249,10 @@ function PlaceButton({ name, review, onSelect }: PlaceProps) {
           {mark > 0 ? '+1' : '−1'}
         </span>
       )}
-      {card === undefined && element && (
-        <EffectIcon effect={element} stat={ElementalStat.atk} />
+      {element && (
+        <span class={styles.element}>
+          <EffectIcon effect={element} stat={ElementalStat.atk} />
+        </span>
       )}
     </button>
   );
@@ -238,9 +263,16 @@ interface PickerProps {
   place: Place;
   onChange: (place: Place) => void;
   onClose: () => void;
+  children?: ComponentChildren;
 }
 
-function PlacePicker({ name, place, onChange, onClose }: PickerProps) {
+function PlacePicker({
+  name,
+  place,
+  onChange,
+  onClose,
+  children,
+}: PickerProps) {
   const { arenaTexts, importTexts } = useMessages();
   const { card, owner } = place;
   const [kind, index] = name.split('-');
@@ -271,6 +303,7 @@ function PlacePicker({ name, place, onChange, onClose }: PickerProps) {
           onChange={(next) => onChange({ ...place, owner: next })}
         />
       )}
+      {children}
     </CardPicker>
   );
 }

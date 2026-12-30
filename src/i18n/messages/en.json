@@ -1488,7 +1488,7 @@
     ],
     "read": "Read the picture",
     "adjust": "Adjust the corners",
-    "review": "Check the cards. Select one to correct it.",
+    "review": "Check the cards and the elements. Select a card or a cell to correct it.",
     "cell": "Cell {number}",
     "unsure": "Not sure",
     "noCard": "No card",
@@ -1581,6 +1581,7 @@
     "wins": "{percent}% of victories",
     "holds": "Still works after {percent}% of the answers of the opponent",
     "play": "Make this play",
+    "unpredictable": "This player chooses partly at random: the solver cannot predict its plays.",
     "adapt": "The next plays depend on what the opponent does. Put each of its plays on the board, and the solution changes.",
     "rivalTurn": "Turn of the opponent: put its card on the board to know what to play.",
     "over": {

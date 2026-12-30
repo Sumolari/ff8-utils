@@ -92,9 +92,33 @@ test('a picture replaces the match of the solver', async ({ page }) => {
   await cell.getByRole('button', { name: 'You', exact: true }).click();
   await cell.getByRole('button', { name: 'Close' }).click();
   await expect(corner).toHaveAttribute('data-owner', 'player');
+
+  // A cell without a card, and a cell with one.
+  const empty = dialog.locator('[data-place="cell-1"]');
+  await empty.click();
+  const other = page.getByRole('dialog', { name: 'Cell 2', exact: true });
+  await other.getByRole('button', { name: 'Fire' }).click();
+  expect(await accessibilityDefects(page)).toEqual([]);
+  await other.getByRole('button', { name: 'Close' }).click();
+  await expect(empty).toHaveAccessibleName(/No card.*Fire/);
+  const center = dialog.locator('[data-place="cell-4"]');
+  await center.click();
+  const middle = page.getByRole('dialog', { name: 'Cell 5', exact: true });
+  await middle.getByRole('button', { name: 'Ice' }).click();
+  await middle.getByRole('button', { name: 'Close' }).click();
+  await expect(center).toHaveAccessibleName(/Ice/);
+  expect(await accessibilityDefects(page)).toEqual([]);
+  await page.screenshot({ path: test.info().outputPath('review.png') });
   await submit.click();
 
   await expect(dialog).toBeHidden();
+  for (const [cell, element] of [
+    [1, /Fire/],
+    [4, /Ice/],
+  ] as const)
+    await expect(page.locator(`[data-target="${cell}"]`)).toHaveAccessibleName(
+      element,
+    );
   const { cards } = MESSAGES.en;
   for (const [slot, id] of [
     ['player-0', 59],

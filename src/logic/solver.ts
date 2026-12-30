@@ -31,9 +31,13 @@ export interface Duel {
   /** The five cards of the user at the start. */
   ownHand: number[];
 }
-export const duelOf = (player: CardPlayer, ownHand: number[]): Duel => ({
+export const duelOf = (
+  player: CardPlayer,
+  ownHand: number[],
+  isOpen = rulesOf(player).includes('open'),
+): Duel => ({
   profiles: player.profiles,
-  isOpen: rulesOf(player).includes('open'),
+  isOpen,
   ownHand,
 });
 
@@ -158,6 +162,8 @@ export type Job = { match: Match } & (
   | { kind: 'plan'; seed: number; move: Move; isLucky: boolean }
   /** Without a play, the rival plays now. */
   | { kind: 'sequence'; move: Move | null }
+  /** The next plays of the user. It is empty if the rival plays now. */
+  | { kind: 'answers'; steps: Move[] }
   | { kind: 'possible'; limit: number }
 );
 /** One step of a plan: the play, and the share of the answers of the rival after which it works. */
@@ -196,6 +202,7 @@ export interface JobResults {
   race: Tally;
   plan: PlanStep[];
   sequence: NextPlay[];
+  answers: Move[];
   possible: boolean;
 }
 
@@ -233,13 +240,15 @@ const MOVES_IN_DUEL = 4;
 const seesCards = ({ isOpen }: Duel, [search]: Profile) =>
   isOpen || (search & SEES_CARDS) > 0;
 
-/** The game never has another answer to the same position. */
-export const isPredictable = ({ duel, unknown }: Match) =>
-  duel !== undefined &&
-  unknown === 0 &&
+/** The player always has the same answer to the same position. */
+export const hasFixedAnswers = (duel: Duel) =>
   duel.profiles.length === 1 &&
   seesCards(duel, duel.profiles[0]) &&
   CARD_AI.strategy[duel.profiles[0][1]].randomness === 0;
+
+/** The solver knows all the answers of the rival. */
+export const isPredictable = ({ duel, unknown }: Match) =>
+  duel !== undefined && unknown === 0 && hasFixedAnswers(duel);
 
 /**
  * If the player does not see the cards of the user, the game gives it five random cards in their
@@ -461,6 +470,55 @@ const sequenceFrom = (match: Match, first: Move | null): NextPlay[] => {
   return walk(engine.start, first);
 };
 
+/** With this number of equal answers, another one has a probability of less than 0.3 % (confidence of 95 %). */
+const EQUAL_ANSWERS = 1000;
+
+/** The play of the rival after these plays. Null: it can make different ones. */
+const onlyAnswer = (match: Match, path: Move[]): Move | null => {
+  const { duel, rivalHand, unknown } = match;
+  if (!duel && unknown) return null;
+  const random = randomFrom(1);
+  const known = unknown ? undefined : engineOf(match, rivalHand);
+  const times = !duel || isPredictable(match) ? 1 : EQUAL_ANSWERS;
+  let only: Move | null = null;
+  for (let time = 0; time < times; time++) {
+    const engine = known ?? engineOf(match, dealRival(match, random));
+    const moves = atEnd({ engine, path }, (position) =>
+      duel
+        ? [createDuel(engine, duel, random, false).answer(position)]
+        : engine.movesAt(position),
+    );
+    for (const move of moves) {
+      if (move.card >= rivalHand.length) return null;
+      only ??= move;
+      if (
+        move.cell !== only.cell ||
+        rivalHand[move.card] !== rivalHand[only.card]
+      )
+        return null;
+    }
+  }
+  return only;
+};
+
+/** The answers of the rival to the next plays of the user, until it can make different ones. */
+const answersTo = (match: Match, steps: Move[]): Move[] => {
+  const answers: Move[] = [];
+  const path: Move[] = [];
+  for (const step of steps.length ? steps : [null]) {
+    if (step) {
+      if (path.some(({ cell }) => cell === step.cell)) break;
+      path.push(step);
+    }
+    if (match.board.length + path.length === CELL_COUNT) break;
+    const answer = onlyAnswer(match, path);
+    if (!answer) break;
+    answers.push(answer);
+    path.push(answer);
+  }
+  return answers;
+};
+
 const isWinnable = (match: Match, move: Move | null, hand: number[]) => {
   const engine = engineOf(match, hand);
   return afterMoves(engine, move && [move], engine.isWin)[0];
@@ -535,6 +593,7 @@ const RUN: {
   plan: ({ isLucky, match, move, seed }) =>
     planFrom(match, move, randomFrom(seed), isLucky),
   sequence: ({ match, move }) => sequenceFrom(match, move),
+  answers: ({ match, steps }) => answersTo(match, steps),
   possible: ({ limit, match }) => {
     const engine = engineOf(match);
     engine.setLimit(limit);

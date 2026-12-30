@@ -1488,7 +1488,7 @@
     ],
     "read": "Lire l'image",
     "adjust": "Ajuster les coins",
-    "review": "Vérifiez les cartes. Sélectionnez-en une pour la corriger.",
+    "review": "Vérifiez les cartes et les éléments. Sélectionnez une carte ou une case pour la corriger.",
     "cell": "Case {number}",
     "unsure": "Incertaine",
     "noCard": "Aucune carte",
@@ -1581,6 +1581,7 @@
     "wins": "{percent}% de victoires",
     "holds": "Fonctionne encore après {percent}% des réponses de l'adversaire",
     "play": "Jouer ce coup",
+    "unpredictable": "Ce joueur choisit en partie au hasard : le solveur ne peut pas prédire ses coups.",
     "adapt": "Les coups suivants dépendent de ce que fait l'adversaire. Placez chacun de ses coups sur le plateau, et la solution change.",
     "rivalTurn": "Tour de l'adversaire : placez sa carte sur le plateau pour savoir quoi jouer.",
     "over": {

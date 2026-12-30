@@ -1,6 +1,13 @@
 import { expect, it } from 'vitest';
+import { Element } from '@/models/element';
 import { cardOf } from './cards';
-import { isPossible, matchFrom, type SeenMatch } from './match-import';
+import {
+  elementIn,
+  isPossible,
+  markIn,
+  matchFrom,
+  type SeenMatch,
+} from './match-import';
 
 const [mine, rival] = ['player', 'rival'] as const;
 const cardsOn = (
@@ -76,4 +83,29 @@ it('puts an element below a card whose numbers change', () => {
   expect(board?.[0].element).toBe(cardOf(59).element);
   expect(board?.[1].element).toBeDefined();
   expect(board?.[1].element).not.toBe(cardOf(63).element);
+});
+
+it('uses the element that the user selects below a card', () => {
+  const cells = cardsOn([0, 59, mine], [1, 63, rival]);
+  cells[0].element = Element.ice;
+  cells[1].element = Element.wind;
+  cells[1].mark = -1;
+  const board = matchFrom({
+    cells,
+    hands: { player: [1, 2, 3, 4], rival: [5, 6, 7, 8] },
+  })?.board;
+  expect(board?.[0].element).toBe(Element.ice);
+  expect(board?.[1].element).toBe(Element.wind);
+});
+
+it('knows the element and the change of a cell with a card', () => {
+  const id = 59;
+  const { element } = cardOf(id);
+  const card = { id, owner: mine };
+  expect(elementIn({ card, mark: 1 })).toBe(element);
+  expect(elementIn({ card, mark: -1 })).toBeNull();
+  expect(elementIn({ card })).toBeUndefined();
+  expect(elementIn({ element: Element.ice })).toBe(Element.ice);
+  expect(markIn({ card, element })).toBe(1);
+  expect(markIn({ card, element: Element.ice })).toBe(-1);
 });

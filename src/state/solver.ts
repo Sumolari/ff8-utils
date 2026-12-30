@@ -14,12 +14,13 @@ import {
   deckOf,
   duelOf,
   HAND_SIZE,
+  hasFixedAnswers,
   type Match,
   type Progress,
   type Solution,
   solveMatch,
 } from '@/logic/solver';
-import { type Goal, VICTORY_SCORE } from '@/logic/solver-engine';
+import { type Goal, type Move, VICTORY_SCORE } from '@/logic/solver-engine';
 import type { TradeRule } from '@/logic/trade-rules';
 import { createArena, type HeldCard, type NumberedPlay } from './arena';
 import { createWorkers } from './solver-workers';
@@ -43,6 +44,8 @@ export const rivalPlayer = signal<number | null>(null);
 export const playerPickerOpen = signal(false);
 export const importOpen = signal(false);
 export const starter = signal<Owner>('player');
+/** The rule Open, which only changes how the selected player thinks. */
+export const isOpen = signal(false);
 export const tradeRule = signal<TradeRule>('one');
 /** With the rule Diff, a higher score wins more cards. */
 export const leastScore = signal(VICTORY_SCORE);
@@ -179,6 +182,7 @@ export const selectPlayer = (number: number | null) =>
     if (number === null) return;
     const player = playerOf(number);
     match.boardRules.value = new Set(rulesOf(player).filter(isBoardRule));
+    isOpen.value = rulesOf(player).includes('open');
     const card = certainCardOf(player);
     if (card !== undefined) addToHand('rival', card);
   });
@@ -217,6 +221,7 @@ export const rematch = () =>
       keepValue(hands),
       keepValue(rivalPlayer),
       keepValue(starter),
+      keepValue(isOpen),
       keepValue(tradeRule),
       keepValue(leastScore),
       keepValue(wantedCard),
@@ -246,6 +251,8 @@ export const importMatch = (seen: SeenMatch) => {
     match.loadBoard(imported.board);
     if (imported.board.some(({ element }) => element))
       match.setBoardRule('elemental', true);
+    if (seen.hands.rival.length)
+      isOpen.value = !seen.hands.rival.includes(null);
     hands.value = imported.hands;
     starter.value = imported.starter;
     // The user already saw these cards in the game.
@@ -321,6 +328,7 @@ const question = computed((): Match | null => {
       duel: duelOf(
         opponent,
         player.filter((id) => id !== null),
+        isOpen.value,
       ),
     }),
     rules: [...rules],
@@ -339,6 +347,12 @@ const question = computed((): Match | null => {
 });
 /** A change that is not a change of the question does not start the solver again. */
 const questionKey = computed(() => JSON.stringify(question.value));
+
+/** The selected player can have different answers to the same position. */
+export const isUnpredictable = computed(() => {
+  const duel = question.value?.duel;
+  return duel !== undefined && !hasFixedAnswers(duel);
+});
 
 export const solution = signal<Solution | null>(null);
 export const hasFailed = signal(false);
@@ -362,28 +376,44 @@ const certainPlays = computed(() =>
     return id === null ? [] : [{ cell, id, number: index + 1, owner, slot }];
   }),
 );
-/** The plays of the user in the best way. Between them, the rival plays. */
-const likelyPlays = computed(() => {
+/** The next plays of the user in the best way. It is empty if the rival plays now. */
+const bestSteps = computed((): Move[] | null => {
+  if (turn.value === 'rival') return [];
   const { isRough, ways = [] } = solution.value ?? {};
-  if (isRough || !ways.length) return [];
-  return ways[0].steps.flatMap(({ card, cell }, index) => {
-    const slot = slotOfPlay(card);
-    const id = hands.value.player[slot] ?? null;
-    const owner: Owner = 'player';
-    const number = 2 * index + 1;
-    return id === null
-      ? []
-      : [{ cell, id, number, owner, slot, canChange: index > 0 }];
-  });
+  if (isRough || !ways.length) return null;
+  return ways[0].steps.map(({ card, cell }) => ({ card, cell }));
+});
+const stepsKey = computed(() => JSON.stringify(bestSteps.value));
+/** The answers of the rival to `bestSteps`, until it can make different plays. */
+const answers = signal<{ key: string; moves: Move[] } | null>(null);
+
+/** The best way, with the plays of the rival that the solver knows. */
+const likelyPlays = computed(() => {
+  const steps = bestSteps.value;
+  if (!steps) return [];
+  const known =
+    answers.value?.key === stepsKey.value ? answers.value.moves : [];
+  const isRivalFirst = turn.value === 'rival';
+  const playOf = ({ card, cell }: Move, owner: Owner, index: number) => {
+    const slot = slotOfPlay(card, owner);
+    const id = hands.value[owner][slot] ?? null;
+    const isSecond = owner === 'rival' && !isRivalFirst;
+    const number = 2 * index + (isSecond ? 2 : 1);
+    const canChange = index > known.length;
+    return id === null ? [] : [{ cell, id, number, owner, slot, canChange }];
+  };
+  const plays = [
+    ...steps.flatMap((step, index) => playOf(step, 'player', index)),
+    ...known.flatMap((move, index) => playOf(move, 'rival', index)),
+  ];
+  if (layout.value === 'phone') return plays;
+  return known.length ? plays.filter(({ canChange }) => !canChange) : [];
 });
 const nextPlays = computed(
   (): (NumberedPlay & {
     cell: number;
     slot: number;
-  })[] =>
-    certainPlays.value.length || layout.value !== 'phone'
-      ? certainPlays.value
-      : likelyPlays.value,
+  })[] => (certainPlays.value.length ? certainPlays.value : likelyPlays.value),
 );
 /** The place of a card of a hand in the sequence of plays, from 1. */
 export const playNumberOf = (owner: Owner, index: number) =>
@@ -395,18 +425,22 @@ export const startSolver = () => {
   const workers = createWorkers();
   let current = 0;
   let wasPaused = false;
+  /** The question after the workers left the previous one. */
+  const askedMatch = signal<Match | null>(null);
   const stop = effect(() => {
     const key = questionKey.value;
     const number = ++current;
     workers.cancel();
     batch(() => {
       solution.value = null;
+      answers.value = null;
       progress.value = null;
       isPaused.value = false;
       hasFailed.value = false;
       match.hint.value = null;
     });
     const asked = JSON.parse(key) as Match | null;
+    askedMatch.value = asked;
     if (!asked) return;
     const onSolution = (next: Solution) => {
       if (number !== current) return;
@@ -435,6 +469,21 @@ export const startSolver = () => {
       if (number === current) hasFailed.value = true;
     });
   });
+  const stopAnswers = effect(() => {
+    const match = askedMatch.value;
+    const key = stepsKey.value;
+    const steps = JSON.parse(key) as Move[] | null;
+    if (!match || !steps || certainPlays.value.length) return;
+    const number = current;
+    workers.run({ kind: 'answers', match, steps }).then(
+      (moves) => {
+        if (number === current && stepsKey.value === key)
+          answers.value = { key, moves };
+      },
+      // Without the answers, the board shows only the plays of the user.
+      () => {},
+    );
+  });
   const stopNumbers = effect(() => {
     match.nextPlays.value = new Map(
       nextPlays.value.map((play) => [play.cell, play]),
@@ -448,6 +497,7 @@ export const startSolver = () => {
     current++;
     stop();
     stopPause();
+    stopAnswers();
     workers.close();
     solution.value = null;
     stopNumbers();
@@ -504,6 +554,7 @@ export const resetSolver = () =>
     playerPickerOpen.value = false;
     importOpen.value = false;
     starter.value = 'player';
+    isOpen.value = false;
     tradeRule.value = 'one';
     leastScore.value = VICTORY_SCORE;
     wantedCard.value = null;

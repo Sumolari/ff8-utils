@@ -1490,7 +1490,7 @@
     ],
     "read": "Bild lesen",
     "adjust": "Ecken anpassen",
-    "review": "Prüfe die Karten. Wähle eine aus, um sie zu korrigieren.",
+    "review": "Prüfe die Karten und die Elemente. Wähle eine Karte oder ein Feld aus, um es zu korrigieren.",
     "cell": "Feld {number}",
     "unsure": "Unsicher",
     "noCard": "Keine Karte",
@@ -1583,6 +1583,7 @@
     "wins": "{percent}% Siege",
     "holds": "Gilt noch nach {percent}% der Antworten des Gegners",
     "play": "Diesen Zug spielen",
+    "unpredictable": "Dieser Spieler wählt teilweise zufällig: Der Löser kann seine Züge nicht vorhersagen.",
     "adapt": "Die nächsten Züge hängen davon ab, was der Gegner tut. Lege jeden seiner Züge auf das Brett, und die Lösung ändert sich.",
     "rivalTurn": "Der Gegner ist am Zug: Lege seine Karte auf das Brett, um zu wissen, was du spielen sollst.",
     "over": {

@@ -2,11 +2,13 @@ import { OWNERS } from '@/logic/arena';
 import { playerOf } from '@/logic/card-players';
 import {
   hasStarted,
+  isOpen,
   playerPickerOpen,
   rivalPlayer,
   starter,
 } from '@/state/solver';
 import { RulesButton } from './arena-rules';
+import ruleStyles from './arena-rules.module.css';
 import { ImportButton } from './match-import';
 import { useMessages } from './messages-context';
 import { PlayerSummary } from './player-picker';
@@ -20,6 +22,26 @@ export function SolverSetup() {
       <RulesButton />
       <ImportButton />
     </div>
+  );
+}
+
+export function OpenSwitch({ hasHint }: { hasHint?: boolean }) {
+  const { name, hint } = useMessages().playerTexts.rules.open;
+  return (
+    <li>
+      <label class={ruleStyles.switch}>
+        <input
+          type="checkbox"
+          aria-describedby={hasHint ? 'rule-open' : undefined}
+          checked={isOpen.value}
+          onChange={({ currentTarget }) => {
+            isOpen.value = currentTarget.checked;
+          }}
+        />
+        {name}
+      </label>
+      {hasHint && <p id="rule-open">{hint}</p>}
+    </li>
   );
 }
 

@@ -21,7 +21,7 @@ import { useMessages } from './messages-context';
 import { PlayerPicker } from './player-picker';
 import { SolverActions, SolverHand } from './solver-hand';
 import styles from './solver-page.module.css';
-import { SolverSetup } from './solver-setup';
+import { OpenSwitch, SolverSetup } from './solver-setup';
 import { SolverSolution } from './solver-solution';
 import { SolverWizard } from './solver-wizard';
 import { Window } from './window';
@@ -46,7 +46,9 @@ export function SolverPage() {
         {(isStatic.value || isPhone) && <SolverWizard />}
         <CardGhost />
       </main>
-      <RulesDialog />
+      <RulesDialog>
+        <OpenSwitch hasHint />
+      </RulesDialog>
       <PlayerPicker />
       <ImportDialog />
     </ArenaContext.Provider>

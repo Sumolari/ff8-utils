@@ -12,7 +12,7 @@ import {
   type PlayResult,
 } from '@/logic/arena';
 import { cardOf } from '@/logic/cards';
-import { ALL_ELEMENTS } from '@/models/element';
+import { ALL_ELEMENTS, type Element } from '@/models/element';
 import { ElementalStat } from '@/models/stat';
 import { isClickOfDrag, startCardDrag } from '@/state/drag';
 import { isCardHidden } from '@/state/store';
@@ -366,8 +366,22 @@ function Actions({ children }: Props) {
 
 export function ElementPicker({ cell }: { cell: number }) {
   const { board, setElement } = useArena();
+  return (
+    <ElementChoice
+      value={board.value[cell].element}
+      onChange={(element) => setElement(cell, element)}
+    />
+  );
+}
+
+interface ElementProps {
+  /** Null: the element is not known. */
+  value: Element | null | undefined;
+  onChange: (element: Element | undefined) => void;
+}
+
+export function ElementChoice({ value, onChange }: ElementProps) {
   const { arenaTexts, cardTexts, effects } = useMessages();
-  const { element } = board.value[cell];
   return (
     // biome-ignore lint/a11y/useSemanticElements: the group is not a part of a form.
     <div
@@ -383,8 +397,8 @@ export function ElementPicker({ cell }: { cell: number }) {
             type="button"
             aria-label={label}
             title={label}
-            aria-pressed={element === name}
-            onClick={() => setElement(cell, name)}
+            aria-pressed={value === name}
+            onClick={() => onChange(name)}
           >
             {name ? <EffectIcon effect={name} stat={ElementalStat.atk} /> : '–'}
           </button>

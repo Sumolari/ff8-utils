@@ -1488,7 +1488,7 @@
     ],
     "read": "Leggi l'immagine",
     "adjust": "Regola gli angoli",
-    "review": "Controlla le carte. Selezionane una per correggerla.",
+    "review": "Controlla le carte e gli elementi. Seleziona una carta o una casella per correggerla.",
     "cell": "Casella {number}",
     "unsure": "Incerta",
     "noCard": "Nessuna carta",
@@ -1581,6 +1581,7 @@
     "wins": "{percent}% di vittorie",
     "holds": "Funziona ancora dopo il {percent}% delle risposte dell'avversario",
     "play": "Fai questa mossa",
+    "unpredictable": "Questo giocatore sceglie in parte a caso: il risolutore non può prevedere le sue mosse.",
     "adapt": "Le mosse successive dipendono da ciò che fa l'avversario. Metti ogni sua mossa sul tavolo, e la soluzione cambia.",
     "rivalTurn": "Turno dell'avversario: metti la sua carta sul tavolo per sapere che cosa giocare.",
     "over": {

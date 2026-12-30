@@ -12,6 +12,8 @@ import { Element } from '@/models/element';
 import {
   goal,
   hands,
+  importMatch,
+  isOpen,
   leastScore,
   match,
   removeFromHand,
@@ -19,6 +21,7 @@ import {
   selectPlayer,
   slotName,
   solverStep,
+  starter,
   tradeRule,
   undoRematch,
 } from '@/state/solver';
@@ -423,4 +426,76 @@ it('makes a play from the details on a phone, and ends with a rematch', async ()
   });
   // After the first play, the match before it is not necessary.
   expect(undoRematch.value).toBeNull();
+});
+
+it('knows that the opponent sees the cards when the rule Open is active', () => {
+  const dollet = PLAYERS.find(({ scene }) => scene === 'dopub_2');
+  if (!dollet) throw new Error('no player');
+  onPhone();
+  renderPage('solver');
+  act(() => selectPlayer(dollet.number));
+  const open = screen.getByLabelText('Open');
+  expect(open).not.toBeChecked();
+  const seen = {
+    cells: Array.from({ length: 9 }, () => ({})),
+    hands: { player: [107, 106, 105, 103, 108], rival: [32, 35, 43, 8, 34] },
+  };
+  act(() => importMatch(seen));
+  expect(isOpen.value).toBe(true);
+  act(() =>
+    importMatch({
+      ...seen,
+      hands: { ...seen.hands, rival: [32, null, null, null, null] },
+    }),
+  );
+  expect(isOpen.value).toBe(false);
+});
+
+it('tells that the plays of a player are partly random', () => {
+  renderPage('solver');
+  const select = (name: string) => {
+    const player = PLAYERS.find(({ scene }) => scene === name);
+    if (!player) throw new Error('no player');
+    selectPlayer(player.number);
+    isOpen.value = true;
+  };
+  const note = () => screen.queryByText(/partly at random/);
+  act(() => {
+    hands.value = {
+      player: [108, 107, 106, 105, 103],
+      rival: [32, 35, 43, 8, 34],
+    };
+    select('glhtl1');
+  });
+  expect(note()).toBeVisible();
+  act(() => select('dopub_2'));
+  expect(note()).toBeNull();
+  // Without the rule Open, the player guesses the cards of the user.
+  act(() => {
+    isOpen.value = false;
+  });
+  expect(note()).toBeVisible();
+});
+
+it('shows the play of the opponent if it can make only one', async () => {
+  const showLast = (rival: number[]) =>
+    act(() => {
+      starter.value = 'rival';
+      hands.value = { player: [0, 0, 0, 0, 0], rival };
+      match.loadBoard(
+        Array.from({ length: 9 }, (_, cell) => {
+          if (cell === 8) return {};
+          const playedBy = cell % 2 ? 'player' : 'rival';
+          return { card: { id: cell % 2 ? 0 : 1, owner: playedBy, playedBy } };
+        }),
+      );
+    });
+  renderPage('solver');
+  showLast([1, 1, 1, 1, 34]);
+  const cells = within(screen.getByRole('list', { name: 'Board' }));
+  await waitFor(() =>
+    expect(
+      cells.getByRole('button', { name: /Play 1\. Opponent\./ }),
+    ).toBeVisible(),
+  );
 });

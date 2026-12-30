@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { PATHS } from '@/i18n/routes';
 import { BOARD_RULES, type BoardRule } from '@/logic/arena';
 import { useArena } from './arena-context';
@@ -22,7 +23,12 @@ export function RulesButton() {
   );
 }
 
-export function RulesDialog() {
+interface DialogProps {
+  /** The rules that do not change the board. */
+  children?: ComponentChildren;
+}
+
+export function RulesDialog({ children }: DialogProps) {
   const { arenaTexts } = useMessages();
   const { rulesOpen } = useArena();
   return (
@@ -33,6 +39,7 @@ export function RulesDialog() {
     >
       <DialogBody>
         <ul class={styles.rules}>
+          {children}
           {BOARD_RULES.map((rule) => (
             <RuleSwitch key={rule} rule={rule} hasHint />
           ))}

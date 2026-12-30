@@ -241,11 +241,13 @@ test.describe('the states of the pages have no defects', () => {
       page.getByRole('spinbutton', { name: 'Level of Selphie' }),
     ).toBeVisible();
     const portraits = page.getByRole('dialog').locator('img');
-    expect(
-      await portraits.evaluateAll((all) =>
-        all.every((image) => (image as HTMLImageElement).naturalWidth === 32),
-      ),
-    ).toBe(true);
+    await expect
+      .poll(() =>
+        portraits.evaluateAll((all) =>
+          all.every((image) => (image as HTMLImageElement).naturalWidth === 32),
+        ),
+      )
+      .toBe(true);
   });
 
   test('note about Apocalypse', async ({ page }) => {

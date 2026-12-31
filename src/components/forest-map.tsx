@@ -60,7 +60,13 @@ export function ForestStage({
 }: MapProps &
   Pick<
     ComponentProps<typeof MapStage>,
-    'class' | 'controls' | 'firstSizes' | 'isInPage' | 'onClose' | 'onEnlarge'
+    | 'class'
+    | 'controls'
+    | 'firstSizes'
+    | 'isAtTop'
+    | 'isInPage'
+    | 'onClose'
+    | 'onEnlarge'
   >) {
   const { view } = panZoom;
   const smallest = useComputed(() =>
@@ -109,13 +115,23 @@ export function ForestStage({
 export const forestMiniMap = (
   route: Position[] | undefined,
   panZoom: MapPanZoom,
-) => !route && <MiniMap name={MAP_IMAGE} image={MAP_SIZE} panZoom={panZoom} />;
+  loading?: 'lazy',
+) =>
+  !route && (
+    <MiniMap
+      name={MAP_IMAGE}
+      image={MAP_SIZE}
+      panZoom={panZoom}
+      loading={loading}
+    />
+  );
 
 /** A map of the world in the page, with the letters of the forests, that the user can move and enlarge. */
 export function ForestMap({
   label,
+  isAtTop,
   ...places
-}: ForestPlaces & { label: string }) {
+}: ForestPlaces & { label: string; isAtTop?: boolean }) {
   const { inView, route } = places;
   const firstView = (limits: Limits): View =>
     inView
@@ -135,10 +151,11 @@ export function ForestMap({
         {...places}
         panZoom={panZoom}
         isInPage
+        isAtTop={isAtTop}
         label={label}
         firstSizes={inView ? undefined : '(width < 900px) 100vw, 640px'}
         class={styles.stage}
-        controls={forestMiniMap(route, panZoom)}
+        controls={forestMiniMap(route, panZoom, 'lazy')}
         onEnlarge={() =>
           openViewer({ type: 'forests', title: label, ...places })
         }

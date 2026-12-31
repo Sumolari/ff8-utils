@@ -89,6 +89,19 @@ test('the buttons of the map do not cover the ways to the Sanctuary', async ({
       ).toBe(true);
 });
 
+test('only the first map loads before the user goes to it', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.chocobo);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await expect(page.locator('[data-mini-map]')).toHaveCount(6);
+  const eager = page.locator('img:not([loading="lazy"])');
+  await expect(page.getByRole('main').locator(eager)).toHaveCount(1);
+  await expect(
+    page.getByRole('group', { name: 'Map of the world' }).locator(eager),
+  ).toHaveCount(1);
+});
+
 test('each map opens in a large dialog', async ({ page }) => {
   await page.goto(PATHS.en.chocobo);
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);

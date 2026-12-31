@@ -92,6 +92,8 @@ interface StageProps {
   children: ComponentChildren;
   /** The stage is a part of a page that moves. */
   isInPage?: boolean;
+  /** The user sees the stage when the page opens, so its image does not wait. */
+  isAtTop?: boolean;
   /** The elements above the image, which do not move with it. */
   controls?: ComponentChildren;
   /** The stage of a dialog has a button that closes it. */
@@ -125,6 +127,7 @@ export function Stage({
   class: className = '',
   children,
   isInPage,
+  isAtTop,
   controls,
   onClose,
   onEnlarge,
@@ -156,7 +159,7 @@ export function Stage({
         }}
       >
         <ImageWidthContext.Provider
-          value={{ sizes, loading: isInPage ? 'lazy' : undefined }}
+          value={{ sizes, loading: isInPage && !isAtTop ? 'lazy' : undefined }}
         >
           {children}
         </ImageWidthContext.Provider>

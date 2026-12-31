@@ -14,10 +14,11 @@ interface Props {
   panZoom: PanZoom;
   /** Points of the map of the world. */
   points?: number[];
+  loading?: 'lazy';
 }
 
 /** All the image, with the part that the large one shows. The keys move the large one. */
-export function MiniMap({ name, image, panZoom, points = [] }: Props) {
+export function MiniMap({ name, image, panZoom, points = [], loading }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const part = useComputed(() => {
     const { value: view } = panZoom.view;
@@ -71,6 +72,7 @@ export function MiniMap({ name, image, panZoom, points = [] }: Props) {
       <VersionedImage
         name={name}
         size={image}
+        loading={loading}
         // The widths of the box in the styles.
         sizes="(width < 700px) 123px, 205px"
         alt=""

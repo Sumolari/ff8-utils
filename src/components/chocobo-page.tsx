@@ -238,7 +238,7 @@ function AllForests() {
   return (
     <div class={styles.world}>
       <div class={styles.pictures}>
-        <ForestMap label={zoneTexts.worldMap} marks={ALL_MARKS} />
+        <ForestMap label={zoneTexts.worldMap} marks={ALL_MARKS} isAtTop />
         <p class={styles.hint}>{chocoboTexts.mapHint}</p>
       </div>
       <ol class={styles.places}>

@@ -1,5 +1,5 @@
 // The differences between the discs of the languages. The files of `output` have the data of the Spanish discs.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   applyPatch,
@@ -51,11 +51,11 @@ export function ofEdition<T extends object>(name: string, data: T): T {
   return data;
 }
 
+/** The list of the own files of a language. Git has the list, but not the pictures. */
+export const OWN_FILES = 'files.json';
+
 /** The pictures and the 3D models of `output` that are different in a language, for example `pictures/cards.png`. */
-export const ownFilesOf = (other: NameLanguage): string[] => {
-  const folder = join(EDITIONS, other);
-  if (!existsSync(folder)) return [];
-  return readdirSync(folder, { recursive: true, encoding: 'utf8' })
-    .filter((path) => /\.(png|glb)$/.test(path))
-    .sort();
-};
+export const ownFilesOf = (other: NameLanguage): string[] =>
+  other === FIRST_LANGUAGE
+    ? []
+    : JSON.parse(readFileSync(join(EDITIONS, other, OWN_FILES), 'utf8'));

@@ -24,7 +24,7 @@ import {
   regionsIn,
   unlzs,
 } from './disc.mts';
-import { dataDifferences } from './editions.mts';
+import { dataDifferences, OWN_FILES } from './editions.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
@@ -464,11 +464,14 @@ function writeDifferences(region: Region) {
   const own = `editions/${LANGUAGE_OF_REGION[region]}`;
   rmSync(join(target, own), { recursive: true, force: true });
   const patches: Record<string, Change> = {};
+  const ownFiles: string[] = [];
   for (const [name, content] of Object.entries(extract({ folder, region }))) {
     const isBinary = Buffer.isBuffer(content);
     const first = readFileSync(join(target, isBinary ? name : `${name}.json`));
     if (isBinary) {
-      if (!first.equals(content)) write(`${own}/${name}`, content);
+      if (first.equals(content)) continue;
+      write(`${own}/${name}`, content);
+      ownFiles.push(name);
       continue;
     }
     const patch = dataDifferences(
@@ -478,6 +481,7 @@ function writeDifferences(region: Region) {
     if (patch) patches[name] = patch;
   }
   write(`${own}.json`, toLines(patches));
+  write(`${own}/${OWN_FILES}`, toLines(ownFiles.sort()));
 }
 
 if (region === FIRST_REGION) writeAll();

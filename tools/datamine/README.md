@@ -28,7 +28,7 @@ node tools/datamine/extract.mts "<folder with the .bin files>" tools/datamine/ou
 ```
 
 - `output/editions/<language>.json` has the different values. The keys are the names of the files of `output`. `src/logic/patch.ts` has the format: `[value]` is a new value, `0` removes the value, and an object has the changes inside a value.
-- `output/editions/<language>/` has the pictures, the 3D models and the textures with different pixels or bytes. Git ignores the pictures.
+- `output/editions/<language>/` has the pictures, the 3D models and the textures with different pixels or bytes. Git ignores the pictures, but it has their names in `files.json`, because CI does not have the pictures.
 
 `editions.mts` gives these data to the other files of the tool.
 

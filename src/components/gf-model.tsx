@@ -1,5 +1,6 @@
 import { fill } from '@/i18n/format';
 import { assetUrl } from '@/logic/asset-url';
+import { modelPath } from '@/logic/edition';
 import type { GfName } from '@/logic/guardian-forces';
 import { gfModelOpen, modelGf, openGfModel } from '@/state/store';
 import { DialogWindow } from './dialog-window';
@@ -9,7 +10,7 @@ import styles from './gf-panel.module.css';
 import { useMessages } from './messages-context';
 import { useModelViewer } from './use-model-viewer';
 
-const urlOf = (model: string) => assetUrl(`/models/${model}.glb`);
+const urlOf = (model: string) => assetUrl(modelPath(model));
 
 /** Returns a function that gives the name of a model. The two brothers are also two enemies. */
 const useModelName = () => {

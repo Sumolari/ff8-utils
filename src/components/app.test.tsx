@@ -84,7 +84,7 @@ describe('builder', () => {
     useScreen(COMPUTER);
     save({ hp: 'full' });
     const { user } = renderPage('builder');
-    await user.click(button('HP: Full 4,800'));
+    await user.click(button('HP: Full-life 4,800'));
     await user.pointer({
       target: button('Ultima, HP: 6,000'),
       coords: { clientX: 40, clientY: 80 },
@@ -95,7 +95,7 @@ describe('builder', () => {
     ).toBeInTheDocument();
 
     await user.hover(screen.getByRole('rowheader', { name: 'Fire' }));
-    expect(button('HP: Full 100 (−4,700)')).toBeInTheDocument();
+    expect(button('HP: Full-life 100 (−4,700)')).toBeInTheDocument();
     expect(
       button(/^Elemental Attack: Empty 50% \(\+50%\)/),
     ).toBeInTheDocument();

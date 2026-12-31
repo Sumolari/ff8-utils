@@ -1,4 +1,4 @@
-import data from '@/data/cards.json';
+import cardsJson from '@/data/cards.json';
 import type { Element } from '@/models/element';
 import {
   type CardPlayer,
@@ -7,9 +7,12 @@ import {
   stateOfPlayer,
   uniqueCardOf,
 } from './card-players';
+import { ofEdition } from './edition';
 import { type EnemyName, isPresent } from './enemies';
 import { GIFTS } from './items';
 import { stateAt } from './story';
+
+const data = ofEdition('cards', cardsJson);
 
 export interface Card {
   id: number;

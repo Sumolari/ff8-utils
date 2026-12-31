@@ -1826,7 +1826,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["gggate1", "gggate2", "gggate3", "ggview1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": [101]
@@ -1836,7 +1836,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 901]],
     "scenes": ["ggsta1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": []
@@ -1846,7 +1846,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["gghall1", "gghall2", "ggroad3"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [15],
     "enemies": ["death-claw", "tri-face", "cerberus"],
     "items": []
@@ -1866,7 +1866,7 @@
       "ggroad8a",
       "ggroad9a"
     ],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [
       "gim52a",
@@ -1886,7 +1886,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["ggroom1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": []
@@ -1896,7 +1896,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["ggroom2", "ggroom6"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": []
@@ -1906,7 +1906,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["ggroom3"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [16],
     "enemies": [],
     "items": []
@@ -1916,7 +1916,7 @@
     "area": "galbadiaGarden",
     "periods": [[893, 900]],
     "scenes": ["ggroom4", "ggroom7"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": []
@@ -1926,7 +1926,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["ggele1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": []
@@ -1936,7 +1936,7 @@
     "area": "galbadiaGarden",
     "periods": [[893, 900]],
     "scenes": ["ggwitch1", "ggwitch2"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": ["seifer-2nd-battle"],
     "items": []
@@ -1946,7 +1946,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 901]],
     "scenes": ["ggkodo1", "ggkodo2", "ggkodo4"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [19],
     "enemies": ["seifer-3rd-battle", "edea-2nd-battle"],
     "items": []
@@ -1956,7 +1956,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["gggro1", "ggstand1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [17],
     "enemies": ["sam08g", "jelleye", "g-soldier", "elite-soldier"],
     "items": []
@@ -1966,7 +1966,7 @@
     "area": "galbadiaGarden",
     "periods": [[893, 900]],
     "scenes": ["ggstaen1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [],
     "enemies": [],
     "items": []
@@ -1976,7 +1976,7 @@
     "area": "galbadiaGarden",
     "periods": [[893, 900]],
     "scenes": ["ggback1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [20],
     "enemies": [],
     "items": []
@@ -1986,7 +1986,7 @@
     "area": "galbadiaGarden",
     "periods": [[320, 900]],
     "scenes": ["gggym2", "gggym1"],
-    "center": [720, 574],
+    "center": [736, 556],
     "points": [18],
     "enemies": ["slapper"],
     "items": []
@@ -2200,7 +2200,7 @@
       "gmtika4",
       "gmtika5"
     ],
-    "center": [480, 672],
+    "center": [480, 678],
     "points": [31, 32, 33],
     "enemies": [
       "thrustaevis",
@@ -2232,7 +2232,7 @@
       "gfvill22",
       "gfvill23"
     ],
-    "center": [624, 817],
+    "center": [625, 817],
     "points": [34, 35, 37],
     "enemies": ["caterchipillar", "bite-bug"],
     "items": [30, 31]
@@ -2242,7 +2242,7 @@
     "area": "winhill",
     "periods": [[750, 3860]],
     "scenes": ["gflain1", "gflain11", "gflain2"],
-    "center": [624, 817],
+    "center": [625, 817],
     "points": [],
     "enemies": [],
     "items": []
@@ -2252,7 +2252,7 @@
     "area": "winhill",
     "periods": [[750, 3860]],
     "scenes": ["gfelone2", "gfelone4", "gfelone1", "gfelone3"],
-    "center": [624, 817],
+    "center": [625, 817],
     "points": [36],
     "enemies": [],
     "items": []
@@ -2262,7 +2262,7 @@
     "area": "winhill",
     "periods": [[750, 3860]],
     "scenes": ["gfrich1"],
-    "center": [624, 817],
+    "center": [625, 817],
     "points": [],
     "enemies": [],
     "items": [26]
@@ -2272,7 +2272,7 @@
     "area": "winhill",
     "periods": [[750, 3860]],
     "scenes": ["gfmin1", "gfmin2"],
-    "center": [624, 817],
+    "center": [625, 817],
     "points": [],
     "enemies": [],
     "items": []
@@ -2282,7 +2282,7 @@
     "area": "winhill",
     "periods": [[750, 3860]],
     "scenes": ["gfhtl1", "gfhtr1"],
-    "center": [624, 817],
+    "center": [625, 817],
     "points": [],
     "enemies": [],
     "items": []
@@ -3011,7 +3011,7 @@
     "area": "trabia",
     "periods": [[750]],
     "scenes": ["tvglen1", "tvglen2", "tvglen3", "tvglen4", "tvglen5"],
-    "center": [1494, 523],
+    "center": [1488, 520],
     "points": [],
     "enemies": ["mesmerize", "bite-bug", "gayla", "ochu", "ruby-dragon"],
     "items": []

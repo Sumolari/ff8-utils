@@ -67,6 +67,13 @@
   );
 }
 
+:global(html[lang="ja"]) .face[data-level="6"] {
+  --cards: image-set(
+    url("/pictures/ja/cards/6.avif") type("image/avif"),
+    url("/pictures/ja/cards/6.webp") type("image/webp")
+  );
+}
+
 .face[data-level="7"] {
   --cards: image-set(
     url("/pictures/cards/7.avif") type("image/avif"),

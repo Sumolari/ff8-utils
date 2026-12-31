@@ -1,7 +1,10 @@
-import data from '@/data/enemy-places.json';
+import enemyPlacesJson from '@/data/enemy-places.json';
+import { ofEdition } from './edition';
 import type { EnemyName } from './enemies';
 import { type Period, type StoryState, stateAt } from './story';
 import type { Ground } from './zones';
+
+const data = ofEdition('enemy-places', enemyPlacesJson);
 
 export interface EnemyZone {
   id: number;

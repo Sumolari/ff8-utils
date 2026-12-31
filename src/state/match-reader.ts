@@ -1,4 +1,5 @@
 import { assetUrl } from '@/logic/asset-url';
+import { pictureFolder } from '@/logic/edition';
 import type { Corners, Picture, ReadingProgress } from '@/logic/match-picture';
 import type {
   PictureMessage,
@@ -56,7 +57,9 @@ export const readPicture = async (
     load(assetUrl('/pictures/card-back.webp')).then((image) =>
       pixelsOf(image, BACK_SIZE, BACK_SIZE),
     ),
-    load(assetUrl('/pictures/cards.webp')).then((image) => pixelsOf(image)),
+    load(assetUrl(`/pictures/${pictureFolder('cards')}cards.webp`)).then(
+      (image) => pixelsOf(image),
+    ),
   ]);
   const worker = new Worker(
     new URL('../logic/match-picture.worker.ts', import.meta.url),

@@ -11,7 +11,12 @@ import {
   playerOf,
 } from '@/logic/card-players';
 import type { CardView } from '@/logic/cards';
-import { hasDrawPoint, type PointFilter } from '@/logic/draw-points';
+import {
+  hasDrawPoint,
+  type PointFilter,
+  type Position,
+} from '@/logic/draw-points';
+import { edition } from '@/logic/edition';
 import {
   ALL_ENEMIES,
   drawsAt,
@@ -192,6 +197,14 @@ export const gfModelOpen = signal(false);
 export const deckPlayer = signal<number | null>(null);
 export const deckOpen = signal(false);
 
+/** What a map of the chocobo forests shows. */
+export interface ForestPlaces {
+  marks: { letter: string; position: Position }[];
+  /** The points of the first view. Without them, it has all the world. */
+  inView?: Position[];
+  route?: Position[];
+}
+
 /** A large picture of a place, or a large map of the world with some points. */
 export type Viewer =
   | {
@@ -202,14 +215,22 @@ export type Viewer =
       /** The other pictures of the zone go to the list of zones. */
       isFixed?: boolean;
     }
-  | { type: 'map'; title: string; points: number[]; zone?: number };
+  | { type: 'map'; title: string; points: number[]; zone?: number }
+  | ({ type: 'forests'; title: string } & ForestPlaces);
 export const viewer = signal<Viewer | null>(null);
 export const viewerOpen = signal(false);
 
 export const isVisible = (spell: SpellName) => !hiddenSpells.value.has(spell);
 export const visibleCount = computed(() => ALL_SPELLS.filter(isVisible).length);
 
-export const parties = computed(() => partiesAt(storyPoint.value));
+/** The calculations that use it repeat also after a change of the data. */
+const storyOfEdition = computed(() => ({
+  edition: edition.value,
+  story: storyPoint.value,
+}));
+export const storyInData = () => storyOfEdition.value.story;
+
+export const parties = computed(() => partiesAt(storyInData()));
 export const party = computed(
   () =>
     parties.value.find(({ from }) => from === partyEvent.value) ??
@@ -220,7 +241,7 @@ export const activeFighters = computed(() =>
   fighters.value.filter((name) => members.value.includes(name)),
 );
 export const situation = computed<Situation>(() => ({
-  story: storyPoint.value,
+  story: storyInData(),
   average: averageLevel(
     activeFighters.value.flatMap((name) => partyLevels.value[name] ?? []),
   ),
@@ -249,7 +270,7 @@ const spellsOfEnemies = computed(
 const isDrawable = (spell: SpellName) =>
   spellsOfEnemies.value.has(spell) || hasDrawPoint(spell, storyPoint.value);
 const obtainableThings = computed(() =>
-  thingsAt(storyPoint.value, {
+  thingsAt(storyInData(), {
     hasSpell: isDrawable,
     countsCards: countsCards.value,
   }),
@@ -271,7 +292,7 @@ export const isCardUseful = (spell: SpellName, card: Refinement) =>
 export const isObtainable = (spell: SpellName) =>
   obtainableThings.value.spell.has(spell);
 const thingsWithCards = computed(() =>
-  thingsAt(storyPoint.value, { hasSpell: isDrawable, countsCards: true }),
+  thingsAt(storyInData(), { hasSpell: isDrawable, countsCards: true }),
 );
 /** The settings do not count the cards, and there is no other way to get the spell. */
 export const needsCards = (spell: SpellName) =>

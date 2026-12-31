@@ -1,8 +1,11 @@
-import data from '@/data/guardian-forces.json';
+import guardianForcesJson from '@/data/guardian-forces.json';
 import type { Element } from '@/models/element';
 import type { SpellName } from '@/models/spell';
+import { ofEdition } from './edition';
 import type { EnemyName } from './enemies';
 import type { Character } from './story';
+
+const data = ofEdition('guardian-forces', guardianForcesJson);
 
 export type GfName = keyof typeof import('@/i18n/names/en.json').guardianForces;
 

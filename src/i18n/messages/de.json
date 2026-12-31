@@ -52,7 +52,7 @@
     "gameData": "Daten, Bilder und 3D-Modelle",
     "gameDataSource": "Originale PlayStation-Discs (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 und SLPS-01880)",
     "versions": "Versionen",
-    "versionsNote": "Die amerikanische und die europäischen Versionen haben die gleichen Daten, aber Seifer hat in der deutschen niedrigere Resistenzen. Die japanische Originalversion (SLPS-01880) hat bei einigen Gegnern und Kämpfen andere Werte. Dieses Tool verwendet die Daten der amerikanischen Version.",
+    "versionsNote": "Jede Sprache zeigt die Daten ihrer eigenen Discs; Englisch benutzt die amerikanischen. Die amerikanische, französische, spanische und italienische Version haben dieselben Werte. In der deutschen und der japanischen Version hat Seifer niedrigere Resistenzen. In der japanischen Originalversion (SLPS-01880) sind auch einige Gegner, Kämpfe, G.F. und Bilder anders.",
     "thanks": "Dank an",
     "redditTable": "Kopplungstabelle von FlickMasher auf Reddit",
     "redditComment": "Sortierte Version dieser Tabelle",
@@ -854,13 +854,15 @@
       "all": "Du bekommst auch andere Items",
       "random": "Du kannst auch andere Items finden",
       "one": "Du kannst stattdessen ein anderes Item bekommen",
-      "story": "Zu einer anderen Zeit gibt es ein anderes Item"
+      "story": "Zu einer anderen Zeit gibt es ein anderes Item",
+      "shops": "Die anderen Shops geben andere Items"
     },
     "othersHints": {
       "all": "Du bekommst alle diese Items gleichzeitig.",
       "random": "Du bekommst nur eines dieser Ergebnisse.",
       "one": "Du bekommst nur eines dieser Items.",
-      "story": "Das Item hängt vom Zeitpunkt der Handlung ab."
+      "story": "Das Item hängt vom Zeitpunkt der Handlung ab.",
+      "shops": "Jeder Shop hat eigene Geschenke, und du kannst sie alle bekommen."
     },
     "thisItem": "Dieses Item",
     "thisCard": "Diese Karte",
@@ -1467,7 +1469,10 @@
   "chocoboTexts": {
     "show": "Die Chocobo-Aufgabe anzeigen",
     "intro": "Sechs Wälder haben ein Rätsel mit Chocobo-Kids. Wenn du alle sechs Rätsel löst, gibt dir ein Chocobo-Kid in einem siebten Wald seine einmalige Karte. Jeder Wald hat auch versteckte Steine.",
-    "whistles": { "sonar": "Choco-Sonar", "ziner": "Choco-Zack" },
+    "whistles": {
+      "sonar": "Choco-Sonar",
+      "ziner": "Choco-Zack"
+    },
     "rules": "Wie die Rätsel funktionieren",
     "ruleList": [
       "Der Choco-Boy, der in jedem Wald steht, gibt dir zwei Flöten umsonst. Seine Erklärung kostet 1.000 Gil, und du kannst sie ablehnen.",
@@ -1480,6 +1485,8 @@
       "Der Chocobo bleibt in einem abgeschlossenen Wald, und du kannst bei jedem Besuch auf ihm reiten."
     ],
     "where": "Wo die Wälder sind",
+    "mapHint": "Um eine Karte zu vergrößern, halte Strg oder ⌘ gedrückt und dreh das Mausrad. Auf einem Touchscreen benutze zwei Finger.",
+    "forestOnMap": "Auf der Karte der Welt: {forest}",
     "solutions": "Die Lösung jedes Waldes",
     "solutionsText": "Geh in der Reihenfolge der Zahlen zu jedem Bereich und benutze dort den Choco-Zack. Die Füße der Figur müssen im Bereich sein. Benutze vorher den Choco-Sonar, um die Stelle zu prüfen. Wenn du einen Fehler machst, verlass den Wald und komm wieder herein.",
     "picture": "Die Stellen des Rätsels: {forest}",
@@ -1532,11 +1539,13 @@
       }
     },
     "sanctuary": "Heiligtum der Chocobos",
+    "sanctuaryShort": "Heiligtum",
     "sanctuarySteps": [
       "Schließ die sechs Wälder ab, mit ihren versteckten Items.",
-      "Reite auf dem Chocobo aus dem Wald für Anfänger über das Meer zum Heiligtum im Nordosten von Esthar.",
+      "Reite auf dem Chocobo aus dem Wald der Trennung, der am nächsten liegt, über das Meer zum Heiligtum im Nordosten von Esthar. Die Chocobos aus dem Wald für Anfänger und dem Wald der Grundlagen können auch dorthin gelangen.",
       "Die Chocobos der sechs Wälder versammeln sich. Sprich danach mit dem Chocobo-Kid, und es gibt dir seine Karte."
     ],
+    "route": "Der Weg des Chocobos zum Heiligtum",
     "queen": "Diese Karte gehört auch zur Aufgabe der Card-Queen."
   },
   "importTexts": {

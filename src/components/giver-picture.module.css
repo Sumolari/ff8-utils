@@ -65,3 +65,11 @@
   background: var(--selected);
   box-shadow: 0 0 0 1.5px #fff;
 }
+
+:global(html[lang="ja"]) .head[data-sheet="players"] {
+  --sheet: image-set(
+    url("/models/ja/players-1x.webp") 1x,
+    url("/models/ja/players-2x.webp") 2x,
+    url("/models/ja/players.webp") 3x
+  );
+}

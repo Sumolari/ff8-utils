@@ -2,6 +2,7 @@ import type { SpellName } from '@/models/spell';
 import { isAbilityAt } from './availability';
 import { cardsAt } from './cards';
 import { pointsOfSpell } from './draw-points';
+import { perEdition } from './edition';
 import { ALL_ENEMIES, ENEMIES } from './enemies';
 import { itemsAt, REFINEMENTS, type Refinement } from './items';
 import { ALL_SPELLS } from './spells';
@@ -38,21 +39,22 @@ const CARDS_INTO_ITEMS = new Map(
 export const cardsForSpell = (spell: SpellName) =>
   CARDS_INTO_ITEMS.get(spell) ?? [];
 
-const FROM_ENEMIES = new Set<string>(
-  ALL_ENEMIES.flatMap((enemy) => ENEMIES[enemy].draw.flat()),
-);
 const hasSource: Record<SpellSource, (spell: SpellName) => boolean> = {
-  enemy: (spell) => FROM_ENEMIES.has(spell),
+  enemy: (spell) =>
+    ALL_ENEMIES.some((enemy) => ENEMIES[enemy].draw.flat().includes(spell)),
   point: (spell) => pointsOfSpell(spell).length > 0,
   refine: (spell) => refinedIntoSpell(spell).length > 0,
   card: (spell) => cardsForSpell(spell).length > 0,
 };
-const SOURCES = new Map(
-  ALL_SPELLS.map((spell) => [
-    spell,
-    SPELL_SOURCES.filter((source) => hasSource[source](spell)),
-  ]),
-);
+let SOURCES: Map<SpellName, SpellSource[]>;
+perEdition(() => {
+  SOURCES = new Map(
+    ALL_SPELLS.map((spell) => [
+      spell,
+      SPELL_SOURCES.filter((source) => hasSource[source](spell)),
+    ]),
+  );
+});
 export const sourcesOfSpell = (spell: SpellName) => SOURCES.get(spell) ?? [];
 
 /** If the player has the ability that changes the item of a card into the spell. */

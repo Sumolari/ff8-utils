@@ -1,5 +1,5 @@
 // The characters of a team: their Guardian Forces, spells, junctions and stats.
-import data from '@/data/character-stats.json';
+import characterStatsJson from '@/data/character-stats.json';
 import type { SpellName } from '@/models/spell';
 import {
   ALL_BASE_STATS,
@@ -8,6 +8,7 @@ import {
   type Stat,
   StatusStat,
 } from '@/models/stat';
+import { ofEdition } from './edition';
 import {
   type Ability,
   abilityOf,
@@ -27,6 +28,8 @@ import {
 } from './slots';
 import { type Effect, effectsOf, isSpell, powerOf } from './spells';
 import { ALL_CHARACTERS, type Character } from './story';
+
+const data = ofEdition('character-stats', characterStatsJson);
 
 export const MOST_COPIES = 100;
 /** The number of different spells that a character can have. */

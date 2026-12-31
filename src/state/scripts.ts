@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals';
+import { ofEdition } from '@/logic/edition';
 import type { EnemyName } from '@/logic/enemies';
 import type { Behavior } from '@/models/script';
 
@@ -12,7 +13,10 @@ export async function loadScripts() {
   scripts.value = 'loading';
   try {
     const file = await import('@/data/enemy-scripts.json');
-    scripts.value = file.default as unknown as Scripts;
+    scripts.value = ofEdition(
+      'enemy-scripts',
+      file.default,
+    ) as unknown as Scripts;
   } catch {
     scripts.value = 'failed';
   }

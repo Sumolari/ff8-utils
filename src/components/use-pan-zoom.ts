@@ -34,6 +34,8 @@ export interface PanZoomOptions {
   heightAt?: (point: Position) => number;
   /** The middle of the part of the frame that nothing covers. The buttons and the keys zoom there. */
   middle?: (frame: HTMLElement) => Position;
+  /** The frame is a part of a page that moves: the wheel and one finger move the page. */
+  isInPage?: boolean;
 }
 export interface PanZoom {
   frame: RefObject<HTMLDivElement | null>;
@@ -65,6 +67,7 @@ export const usePanZoom = ({
   depth,
   heightAt = () => 0,
   middle: freeMiddle,
+  isInPage = false,
 }: PanZoomOptions): PanZoom => {
   const frame = useRef<HTMLDivElement>(null);
   const view = useSignal<View | null>(null);
@@ -159,6 +162,8 @@ export const usePanZoom = ({
     };
     const onMove = (event: PointerEvent) => {
       if (!pointers.has(event.pointerId)) return;
+      const isOnlyFinger = event.pointerType === 'touch' && pointers.size === 1;
+      if (isInPage && isOnlyFinger) return;
       const before = middle();
       pointers.set(event.pointerId, fromMiddle(event));
       const after = middle();
@@ -181,7 +186,11 @@ export const usePanZoom = ({
       event.stopPropagation();
       event.preventDefault();
     };
+    const onTouch = (event: TouchEvent) => {
+      if (isInPage && event.touches.length > 1) event.preventDefault();
+    };
     const onWheel = (event: WheelEvent) => {
+      if (isInPage && !event.ctrlKey && !event.metaKey) return;
       event.preventDefault();
       zoomAt(Math.exp(-event.deltaY * WHEEL_SPEED), fromMiddle(event));
     };
@@ -207,6 +216,7 @@ export const usePanZoom = ({
     addEventListener('pointercancel', onEnd);
     element.addEventListener('click', onClick, { capture: true });
     element.addEventListener('wheel', onWheel, { passive: false });
+    element.addEventListener('touchmove', onTouch, { passive: false });
     element.addEventListener('keydown', onKeyDown);
     return () => {
       element.removeEventListener('pointerdown', onDown);
@@ -215,6 +225,7 @@ export const usePanZoom = ({
       removeEventListener('pointercancel', onEnd);
       element.removeEventListener('click', onClick, { capture: true });
       element.removeEventListener('wheel', onWheel);
+      element.removeEventListener('touchmove', onTouch);
       element.removeEventListener('keydown', onKeyDown);
     };
   }, []);

@@ -1,9 +1,15 @@
-import data from '@/data/chocobo-forests.json';
+import chocoboForestsJson from '@/data/chocobo-forests.json';
+import chocoboRoutesJson from '@/data/chocobo-routes.json';
 import type { Position } from './draw-points';
+import { ofEdition } from './edition';
 import { GIFTS, type Gift } from './items';
 import type { Period } from './story';
 import { zoneAt } from './world-map';
 import { CHOCOBO_FOREST, ENTRANCES, type Entrance } from './zones';
+
+const routes = ofEdition('chocobo-routes', chocoboRoutesJson);
+
+const data = ofEdition('chocobo-forests', chocoboForestsJson);
 
 /** A place of a forest in which the user plays a whistle, in the pixels of its picture. */
 export interface ForestArea {
@@ -212,4 +218,12 @@ export const SANCTUARY = {
   position: entranceOf(GRANDIDI_FOREST).position,
   gift: GIFTS.find(({ id }) => id === 'chocobo-sanctuary') as Gift,
 };
+/** The points of the way of a chocobo across the sea, from the forests in the north to the Sanctuary. */
+export const SANCTUARY_ROUTE = [
+  ...new Map(
+    Object.values(routes)
+      .flat()
+      .map((point) => [point.join(), point as Position]),
+  ).values(),
+];
 export const [{ card: CHICOBO_CARD }] = SANCTUARY.gift.cards ?? [];

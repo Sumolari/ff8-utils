@@ -13,7 +13,7 @@ import { MAP_SIZE } from '@/logic/world-map';
 import styles from './map-stage.module.css';
 import { Stage } from './stage';
 import type { TerrainDrawing, TerrainViewer } from './terrain-viewer';
-import { type PanZoom, usePanZoom } from './use-pan-zoom';
+import { type PanZoom, type PanZoomOptions, usePanZoom } from './use-pan-zoom';
 import { MapDrawing, WorldImage } from './world-map';
 
 const LARGEST_FLAT = 3;
@@ -33,7 +33,7 @@ export interface MapPanZoom extends PanZoom {
 /** A map that shows its 3D model when the user is near. Without WebGL, it is always flat. */
 export const useMapPanZoom = (
   firstView: (limits: Limits) => View,
-  middle?: (frame: HTMLElement) => Position,
+  { middle, isInPage }: Pick<PanZoomOptions, 'middle' | 'isInPage'> = {},
 ) => {
   const viewer = useSignal<TerrainViewer | null>(null);
   const depth = useSignal(0);
@@ -42,6 +42,7 @@ export const useMapPanZoom = (
     largest: () => (viewer.value ? LARGEST : LARGEST_FLAT),
     firstView,
     middle,
+    isInPage,
     depth,
     heightAt: (point) => viewer.peek()?.heightAt(point) ?? 0,
   });

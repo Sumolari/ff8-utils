@@ -52,7 +52,7 @@
     "gameData": "Données, images et modèles 3D",
     "gameDataSource": "Disques PlayStation originaux (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 et SLPS-01880)",
     "versions": "Versions",
-    "versionsNote": "Les versions américaine et européennes ont les mêmes données, mais Seifer a des résistances plus basses dans la version allemande. La version japonaise d'origine (SLPS-01880) a d'autres valeurs pour certains ennemis et combats. Cet outil utilise les données de la version américaine.",
+    "versionsNote": "Chaque langue montre les données de ses propres disques ; l'anglais utilise les disques américains. Les versions américaine, française, espagnole et italienne ont les mêmes valeurs. Dans les versions allemande et japonaise, Seifer a des résistances plus basses. Dans la version japonaise d'origine (SLPS-01880), certains ennemis, combats, G-Forces et images sont aussi différents.",
     "thanks": "Merci à",
     "redditTable": "Tableau d'associations de FlickMasher sur Reddit",
     "redditComment": "Version triée de ce tableau",
@@ -854,13 +854,15 @@
       "all": "Vous obtenez aussi d'autres objets",
       "random": "Vous pouvez aussi trouver d'autres objets",
       "one": "Vous pouvez obtenir un autre objet à la place",
-      "story": "À un autre moment, il y a un autre objet"
+      "story": "À un autre moment, il y a un autre objet",
+      "shops": "Les autres boutiques donnent d'autres objets"
     },
     "othersHints": {
       "all": "Vous obtenez tous ces objets en même temps.",
       "random": "Vous n'obtenez qu'un seul de ces résultats.",
       "one": "Vous n'obtenez qu'un seul de ces objets.",
-      "story": "L'objet dépend du moment de l'histoire."
+      "story": "L'objet dépend du moment de l'histoire.",
+      "shops": "Chaque boutique a ses propres cadeaux, et vous pouvez tous les obtenir."
     },
     "thisItem": "Cet objet",
     "thisCard": "Cette carte",
@@ -1184,7 +1186,7 @@
         "hint": "Pour la règle Identique, le bord du plateau est aussi un chiffre : un A."
       },
       "elemental": {
-        "name": "Élémentaire",
+        "name": "Elémentaire",
         "hint": "Les chiffres des cartes changent selon l'élément de la carte et celui de sa case sur le plateau."
       },
       "one": {
@@ -1291,7 +1293,7 @@
       "sameElemental": {
         "title": "Les éléments ne changent pas Identique",
         "text": [
-          "Avec la règle Élémentaire, une case avec un élément ajoute ou retire 1 aux chiffres de sa carte. Identique ignore ce changement : elle compare toujours les chiffres imprimés.",
+          "Avec la règle Elémentaire, une case avec un élément ajoute ou retire 1 aux chiffres de sa carte. Identique ignore ce changement : elle compare toujours les chiffres imprimés.",
           "Plus l'ignore aussi. Le changement ne compte que dans les captures normales et dans les combos."
         ],
         "result": "Le 4 est égal au 4 du dessus. À gauche, le −1 semble changer le 4 en 3, égal au vôtre, mais Identique compare votre 3 avec le 4 imprimé. Il n'y a qu'une seule paire égale, donc vous ne capturez rien."
@@ -1355,7 +1357,7 @@
       "elemental": {
         "title": "L'élément de la case change les chiffres",
         "text": [
-          "Avec la règle Élémentaire, certaines cases du plateau ont un élément. Si la carte posée a le même élément, ses chiffres augmentent de 1. Si elle a un autre élément ou aucun, ses chiffres diminuent de 1.",
+          "Avec la règle Elémentaire, certaines cases du plateau ont un élément. Si la carte posée a le même élément, ses chiffres augmentent de 1. Si elle a un autre élément ou aucun, ses chiffres diminuent de 1.",
           "Avant chaque partie, chaque case a une probabilité de 30 % d'avoir un élément.",
           "Le changement compte dans les captures normales et dans les combos, mais pas pour Identique ni pour Plus."
         ],
@@ -1374,7 +1376,7 @@
       ],
       "suddenDeath": [
         "En cas de match nul, une nouvelle manche commence immédiatement. Chaque joueur joue avec les cinq cartes qui ont sa couleur à la fin de la manche, y compris les cartes capturées.",
-        "Le nombre de manches n'a pas de limite : la partie continue jusqu'à ce qu'un joueur gagne. Avec Élémentaire, les éléments du plateau changent à chaque manche.",
+        "Le nombre de manches n'a pas de limite : la partie continue jusqu'à ce qu'un joueur gagne. Avec Elémentaire, les éléments du plateau changent à chaque manche.",
         "L'échange n'a lieu qu'après la dernière manche, et il utilise les mains de la première."
       ]
     },
@@ -1465,10 +1467,13 @@
   "chocoboTexts": {
     "show": "Voir la quête des Chocobos",
     "intro": "Six forêts ont une énigme avec des bébés Chocobos. Si vous résolvez les six énigmes, un Chicobo vous donne sa carte unique dans une septième forêt. Chaque forêt a aussi des pierres cachées.",
-    "whistles": { "sonar": "ChocoSonar", "ziner": "ChocoAimant" },
+    "whistles": {
+      "sonar": "ChocoSonar",
+      "ziner": "ChocoAimant"
+    },
     "rules": "Comment fonctionnent les énigmes",
     "ruleList": [
-      "Le Chocoboy, présent dans chaque forêt, vous donne deux appeaux gratuitement. Son explication coûte 1 000 gils, et vous pouvez la refuser.",
+      "Le Chocoboy, présent dans chaque forêt, vous donne gratuitement un appeau, le chocapo, qui a deux fonctions. Son explication coûte 1 000 gils, et vous pouvez la refuser.",
       "Le ChocoSonar trouve les Chicobos : son bruit change aux endroits où ils sont.",
       "Le ChocoAimant fait tomber des arbres les Chicobos de cet endroit. S'ils sont déjà au sol, il les fait remonter.",
       "Quand il ne reste qu'un Chicobo au sol, parlez-lui. Sa mère arrive, et vous pouvez la monter.",
@@ -1478,6 +1483,8 @@
       "Le Chocobo reste dans une forêt terminée, et vous pouvez le monter à chaque visite."
     ],
     "where": "Où sont les forêts",
+    "mapHint": "Pour agrandir une carte, maintenez la touche Ctrl ou ⌘ et tournez la molette. Sur un écran tactile, utilisez deux doigts.",
+    "forestOnMap": "Sur la carte du monde : {forest}",
     "solutions": "La solution de chaque forêt",
     "solutionsText": "Allez à chaque zone dans l'ordre des numéros, et utilisez-y le ChocoAimant. Les pieds du personnage doivent être dans la zone. Avant, utilisez le ChocoSonar pour être sûr de l'endroit. En cas d'erreur, quittez la forêt et entrez de nouveau.",
     "picture": "Les endroits de l'énigme : {forest}",
@@ -1530,11 +1537,13 @@
       }
     },
     "sanctuary": "Sanctuaire des Chocobos",
+    "sanctuaryShort": "sanctuaire",
     "sanctuarySteps": [
       "Terminez les six forêts, avec leurs objets cachés.",
-      "Montez le Chocobo de la Forêt des novices et traversez la mer jusqu'au sanctuaire, au nord-est d'Esthar.",
+      "Montez le Chocobo de la Forêt de l'errance, qui est la plus proche, et traversez la mer jusqu'au sanctuaire, au nord-est d'Esthar. Les Chocobos de la Forêt des novices et de la Forêt Classica peuvent aussi y aller.",
       "Les Chocobos des six forêts se réunissent. Parlez ensuite au Chicobo, et il vous donne sa carte."
     ],
+    "route": "Le chemin du Chocobo jusqu'au sanctuaire",
     "queen": "Cette carte fait aussi partie de la quête d'Ishtar."
   },
   "importTexts": {

@@ -306,7 +306,7 @@
       "area": "trabiaGarden",
       "period": [750, 3860]
     },
-    { "x": 1413, "y": 298, "zone": 227, "period": [750] },
+    { "x": 1430, "y": 266, "zone": 227, "period": [750] },
     { "x": 1788, "y": 388, "zone": 227, "period": [1750] },
     { "x": 696, "y": 480, "zone": 145, "period": [315] },
     { "x": 912, "y": 463, "zone": 93, "area": "dollet", "period": [315, 3860] },
@@ -318,11 +318,12 @@
       "period": [350, 3860]
     },
     {
-      "x": 720,
-      "y": 574,
+      "x": 736,
+      "y": 556,
       "zone": 111,
       "area": "galbadiaGarden",
-      "period": [320, 900]
+      "period": [320, 900],
+      "isApproximate": true
     },
     { "x": 774, "y": 565, "zone": 110, "period": [290, 315] },
     { "x": 1120, "y": 562, "zone": 85, "area": "balamb", "period": [45, 3860] },
@@ -335,10 +336,10 @@
       "isApproximate": true
     },
     { "x": 1261, "y": 538, "zone": 92, "period": [20] },
-    { "x": 1494, "y": 523, "zone": 204, "period": [1750] },
+    { "x": 1488, "y": 520, "zone": 204, "period": [1750] },
     {
       "x": 480,
-      "y": 672,
+      "y": 678,
       "zone": 137,
       "period": [456, 498],
       "isApproximate": true
@@ -368,7 +369,7 @@
     },
     { "x": 1680, "y": 736, "zone": 178, "period": [1750, 3860] },
     {
-      "x": 624,
+      "x": 625,
       "y": 817,
       "zone": 138,
       "area": "winhill",

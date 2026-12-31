@@ -1,11 +1,14 @@
-import data from '@/data/cards.json';
+import cardsJson from '@/data/cards.json';
 import {
   type CardPlayer,
   PLAYERS,
   QUEEN_CARDS,
   type QueenCard,
 } from './card-players';
+import { ofEdition } from './edition';
 import { STORY_POINTS } from './story';
+
+const data = ofEdition('cards', cardsJson);
 
 export interface QuestStep extends QueenCard {
   /** The first point of the story at which the user can have the card and also go to Dollet. */

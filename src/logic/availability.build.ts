@@ -1,7 +1,9 @@
 // The first story value at which the player can get each thing. See integrations/build-time.ts.
+import { EDITIONS } from '@/data/editions';
 import { PLAYERS } from './card-players';
 import { CARDS, isUnique, levelOfCard, ownersOf } from './cards';
 import { pointsOfSpell } from './draw-points';
+import { forEditions } from './edition';
 import { ALL_ENEMIES, ENEMIES, type EnemyName, firstStory } from './enemies';
 import {
   ABILITIES,
@@ -126,20 +128,21 @@ function calculate() {
   return firstOf;
 }
 
-const firstOf = calculate();
-const storiesOf = (kind: Kind, things: { id: string | number }[]) =>
-  Object.fromEntries(
-    things
-      .map(({ id }) => [id, firstOf(kind, id)] as const)
-      .filter(([, story]) => story < NEVER),
-  );
-
 /** Without the things that the player can never get. */
-export const FIRST_STORIES: Record<
-  'ability' | 'gf' | 'item',
-  Record<string, number>
-> = {
-  ability: storiesOf('ability', ABILITIES),
-  gf: storiesOf('gf', GUARDIAN_FORCES),
-  item: storiesOf('item', ITEMS),
-};
+export const FIRST_STORIES = forEditions(EDITIONS, () => {
+  const firstOf = calculate();
+  const storiesOf = (
+    kind: Kind,
+    things: { id: string | number }[],
+  ): Record<string, number> =>
+    Object.fromEntries(
+      things
+        .map(({ id }) => [id, firstOf(kind, id)] as const)
+        .filter(([, story]) => story < NEVER),
+    );
+  return {
+    ability: storiesOf('ability', ABILITIES),
+    gf: storiesOf('gf', GUARDIAN_FORCES),
+    item: storiesOf('item', ITEMS),
+  };
+});

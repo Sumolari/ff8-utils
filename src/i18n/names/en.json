@@ -1152,7 +1152,7 @@
     },
     "esthar-shops": {
       "who": "The shopping center",
-      "how": "Select a shop in the menu. Sometimes you get a gift: Cloud, Johnny, Karen and Cheryl have different ones."
+      "how": "Select a shop in the menu, and repeat until you get its gift. Cloud, Johnny and Karen each give a Hi-Potion first, and then the X-Potion, the Mega-Potion and the Mega Phoenix. Cheryl gives the Rosetta Stone: you always get it while the group waits for the Lunatic Pandora in Esthar."
     },
     "odine-laboratory": { "who": "A magazine", "how": "Examine the place." },
     "presidential-palace": {

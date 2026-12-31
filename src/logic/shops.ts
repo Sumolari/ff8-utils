@@ -1,7 +1,10 @@
-import data from '@/data/shops.json';
+import shopsJson from '@/data/shops.json';
 import type { Position } from './draw-points';
+import { ofEdition } from './edition';
 import { type Period, stateAt } from './story';
 import type { Zone } from './zones';
+
+const data = ofEdition('shops', shopsJson);
 
 export interface Shop {
   /** Its place in the data, from 1. Links use it, because a name can be a spoiler. */

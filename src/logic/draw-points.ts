@@ -1,6 +1,9 @@
-import data from '@/data/points.json';
+import pointsJson from '@/data/points.json';
 import type { SpellName } from '@/models/spell';
+import { ofEdition } from './edition';
 import { type Period, type StoryState, stateAt } from './story';
+
+const data = ofEdition('points', pointsJson);
 
 /** A place on a picture, in the pixels of the picture, or on the map of the world. */
 export type Position = [x: number, y: number];

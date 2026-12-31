@@ -1,4 +1,7 @@
-import data from '@/data/story.json';
+import storyJson from '@/data/story.json';
+import { ofEdition } from './edition';
+
+const data = ofEdition('story', storyJson);
 
 export const ALL_CHARACTERS = [
   'squall',
@@ -36,13 +39,13 @@ export const isStoryPoint = (value: unknown): value is number =>
 export const nextPoint = (story: number) =>
   ALL_POINTS.find((point) => point > story) ?? Number.POSITIVE_INFINITY;
 
-const TIMELINE: number[] = data.timeline;
 /** The place of a story value in the full story, from 0 to 1. */
 export const progressAt = (story: number) => {
-  const index = TIMELINE.findIndex((value) => value >= story);
-  return (index < 0 ? TIMELINE.length : index) / TIMELINE.length;
+  const { timeline } = data;
+  const index = timeline.findIndex((value) => value >= story);
+  return (index < 0 ? timeline.length : index) / timeline.length;
 };
-export const TIMELINE_LENGTH = TIMELINE.length;
+export const timelineLength = () => data.timeline.length;
 
 /** A part of the story. It ends immediately before the second value, or at the end of the game. */
 export type Period = [from: number, until?: number];

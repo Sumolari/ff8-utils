@@ -5,16 +5,19 @@ import {
   FORESTS,
   type Forest,
   type ForestArea,
+  type ForestId,
   SANCTUARY,
+  SANCTUARY_ROUTE,
 } from '@/logic/chocobo-forests';
+import type { Position } from '@/logic/draw-points';
 import { SCENES } from '@/logic/scenes';
-import { MAP_SIZE } from '@/logic/world-map';
 import { CHOCOBO_FOREST } from '@/logic/zones';
-import { isCardHidden, isZoneHidden } from '@/state/store';
+import { type ForestPlaces, isCardHidden, isZoneHidden } from '@/state/store';
 import { CardFace } from './card-face';
 import styles from './chocobo-page.module.css';
 import detailStyles from './detail-panel.module.css';
 import { StoryPeriods } from './enemy-story';
+import { ForestMap } from './forest-map';
 import rulesStyles from './game-rules-page.module.css';
 import { CardName, Thing } from './item-name';
 import { MarkedPicture } from './marked-picture';
@@ -25,7 +28,6 @@ import { HiddenPicture } from './place-picture';
 import questStyles from './queen-page.module.css';
 import { at, StageImage, Still } from './stage';
 import { Window } from './window';
-import { WorldImage } from './world-map';
 
 const ITEMS_SYMBOL = '◆';
 
@@ -46,7 +48,7 @@ export function ChocoboPage() {
           </ul>
         </Window>
         <Window title={chocoboTexts.where} class={rulesStyles.rule}>
-          <ForestMap />
+          <AllForests />
         </Window>
         <Window title={chocoboTexts.solutions} class={rulesStyles.rule}>
           <p class={questStyles.text}>
@@ -54,50 +56,62 @@ export function ChocoboPage() {
           </p>
           <ol class={`${questStyles.steps} ${styles.forests}`}>
             {FORESTS.map((forest, index) => (
-              <li key={forest.id}>
+              <li key={forest.id} id={placeId(forest.id)} class={styles.target}>
                 <h3>
                   <Letter>{letterOf(index)}</Letter>
                   {chocoboTexts.forests[forest.id].name}
                 </h3>
-                <Solution forest={forest} />
+                <Solution forest={forest} mark={FOREST_MARKS[index]} />
               </li>
             ))}
           </ol>
         </Window>
-        <Window title={chocoboTexts.sanctuary} class={rulesStyles.rule}>
-          <div class={styles.solution}>
-            {isZoneHidden(CHOCOBO_FOREST) ? (
-              <HiddenPicture zone={CHOCOBO_FOREST} />
-            ) : (
-              <MarkedPicture
-                scene={SANCTUARY.gift.scene as string}
-                zone={CHOCOBO_FOREST}
-                mark={SANCTUARY.gift.mark}
-                name={gifts['chocobo-sanctuary'].who}
-              />
-            )}
-            <div class={styles.data}>
-              <ol class={styles.numbered}>
-                {chocoboTexts.sanctuarySteps.map((text) => (
-                  <li key={text}>{text}</li>
-                ))}
-              </ol>
-              <div class={styles.card}>
-                <CardFace
-                  id={CHICOBO_CARD}
-                  isHidden={isCardHidden(CHICOBO_CARD)}
+        <div id={placeId('sanctuary')} class={styles.target}>
+          <Window title={chocoboTexts.sanctuary} class={rulesStyles.rule}>
+            <div class={styles.solution}>
+              <div class={styles.pictures}>
+                {isZoneHidden(CHOCOBO_FOREST) ? (
+                  <HiddenPicture zone={CHOCOBO_FOREST} />
+                ) : (
+                  <MarkedPicture
+                    scene={SANCTUARY.gift.scene as string}
+                    zone={CHOCOBO_FOREST}
+                    mark={SANCTUARY.gift.mark}
+                    name={gifts['chocobo-sanctuary'].who}
+                  />
+                )}
+                <ForestMap
+                  label={chocoboTexts.route}
+                  marks={ROUTE_MARKS}
+                  inView={SANCTUARY_ROUTE}
+                  route={SANCTUARY_ROUTE}
                 />
-                <CardName id={CHICOBO_CARD} />
               </div>
-              <p>
-                {chocoboTexts.queen}{' '}
-                <a class={detailStyles.link} href={PATHS[language].queen}>
-                  {queenTexts.show}
-                </a>
-              </p>
+              <div class={styles.data}>
+                <ol class={styles.numbered}>
+                  {chocoboTexts.sanctuarySteps.map((text) => (
+                    <li key={text}>
+                      <ForestText text={text} />
+                    </li>
+                  ))}
+                </ol>
+                <div class={styles.card}>
+                  <CardFace
+                    id={CHICOBO_CARD}
+                    isHidden={isCardHidden(CHICOBO_CARD)}
+                  />
+                  <CardName id={CHICOBO_CARD} />
+                </div>
+                <p>
+                  {chocoboTexts.queen}{' '}
+                  <a class={detailStyles.link} href={PATHS[language].queen}>
+                    {queenTexts.show}
+                  </a>
+                </p>
+              </div>
             </div>
-          </div>
-        </Window>
+          </Window>
+        </div>
       </div>
     </main>
   );
@@ -126,45 +140,121 @@ function WhistleText({ text }: { text: string }) {
   );
 }
 
+type PlaceId = ForestId | 'sanctuary';
+const placeId = (id: PlaceId) => `forest-${id}`;
+
+/** The name of a forest, with its letter on the maps. It goes to the forest in this page. */
+function ForestLink({
+  id,
+  letter,
+  name,
+}: {
+  id: PlaceId;
+  letter?: string;
+  name: string;
+}) {
+  const { language } = usePage();
+  return (
+    <a
+      class={detailStyles.link}
+      href={`${PATHS[language].chocobo}#${placeId(id)}`}
+    >
+      {letter && (
+        <>
+          <SmallLetter>{letter}</SmallLetter>{' '}
+        </>
+      )}
+      {name}
+    </a>
+  );
+}
+
+/** A text of the section of the Sanctuary, in which each forest has its letter and a link. */
+function ForestText({ text }: { text: string }) {
+  const { forests, sanctuaryShort } = useMessages().chocoboTexts;
+  const names = FORESTS.map(({ id }) => forests[id].name);
+  return (
+    <>
+      {text
+        .split(new RegExp(`(${[...names, sanctuaryShort].join('|')})`))
+        .map((part) => {
+          const index = names.indexOf(part);
+          if (index >= 0)
+            return (
+              <ForestLink
+                key={part}
+                id={FORESTS[index].id}
+                letter={letterOf(index)}
+                name={part}
+              />
+            );
+          return part === sanctuaryShort ? (
+            <span key={part}>
+              <SmallLetter>{SANCTUARY_MARK.letter}</SmallLetter> {part}
+            </span>
+          ) : (
+            part
+          );
+        })}
+    </>
+  );
+}
+
+const SmallLetter = ({ children }: { children: string }) => (
+  <span class={`${styles.letter} ${styles.small}`}>{children}</span>
+);
+
 const Letter = ({ children }: { children: string }) => (
   <span class={styles.letter}>{children}</span>
 );
 
+const markOf = (
+  position: Position,
+  index: number,
+): ForestPlaces['marks'][number] => ({
+  letter: letterOf(index),
+  position,
+});
+const FOREST_MARKS = FORESTS.map(({ position }, index) =>
+  markOf(position, index),
+);
+const SANCTUARY_MARK = markOf(SANCTUARY.position, FORESTS.length);
+const ROUTE_FORESTS = ['beginner', 'basics', 'roaming'];
+const ROUTE_MARKS = FOREST_MARKS.filter((_, index) =>
+  ROUTE_FORESTS.includes(FORESTS[index].id),
+).concat(SANCTUARY_MARK);
+
 /** The map of the world with the forests, and their names. */
-function ForestMap() {
-  const { chocoboTexts } = useMessages();
+function AllForests() {
+  const { chocoboTexts, zoneTexts } = useMessages();
   const places = [
-    ...FORESTS.map(({ id, place, position }) => ({
+    ...FORESTS.map(({ id, place }) => ({
+      id,
       name: chocoboTexts.forests[id].name,
       place,
-      position,
     })),
-    { name: chocoboTexts.sanctuary, ...SANCTUARY },
+    {
+      id: 'sanctuary' as const,
+      name: chocoboTexts.sanctuary,
+      place: SANCTUARY.place,
+    },
   ];
   return (
     <div class={styles.world}>
-      <div class={styles.frame}>
-        <Still image={MAP_SIZE}>
-          <WorldImage />
-          {places.map(({ place, position }, index) => (
-            <span
-              key={place}
-              aria-hidden="true"
-              class={`${styles.mark} ${styles.letter}`}
-              style={at(position)}
-            >
-              {letterOf(index)}
-            </span>
-          ))}
-        </Still>
+      <div class={styles.pictures}>
+        <ForestMap
+          label={zoneTexts.worldMap}
+          marks={[...FOREST_MARKS, SANCTUARY_MARK]}
+        />
+        <p class={styles.hint}>{chocoboTexts.mapHint}</p>
       </div>
       <ol class={styles.places}>
-        {places.map(({ name, place }, index) => (
+        {places.map(({ id, name, place }, index) => (
           <li key={place}>
             <Letter>{letterOf(index)}</Letter>
             <ZoneThumbnail zone={place} />
             <div>
-              {name}
+              <ForestLink id={id} name={name} />
               <br />
               <PlaceLink zone={place} />
             </div>
@@ -175,16 +265,28 @@ function ForestMap() {
   );
 }
 
-function Solution({ forest }: { forest: Forest }) {
+interface SolutionProps {
+  forest: Forest;
+  mark: ForestPlaces['marks'][number];
+}
+
+function Solution({ forest, mark }: SolutionProps) {
   const { chocoboTexts, zoneTexts } = useMessages();
   const texts = chocoboTexts.forests[forest.id];
   return (
     <div class={styles.solution}>
-      {isZoneHidden(CHOCOBO_FOREST) ? (
-        <HiddenPicture zone={CHOCOBO_FOREST} />
-      ) : (
-        <ForestPicture forest={forest} name={texts.name} />
-      )}
+      <div class={styles.pictures}>
+        {isZoneHidden(CHOCOBO_FOREST) ? (
+          <HiddenPicture zone={CHOCOBO_FOREST} />
+        ) : (
+          <ForestPicture forest={forest} name={texts.name} />
+        )}
+        <ForestMap
+          label={fill(chocoboTexts.forestOnMap, { forest: texts.name })}
+          marks={[mark]}
+          inView={[mark.position]}
+        />
+      </div>
       <div class={styles.data}>
         <ol class={styles.areas}>
           {texts.steps.map((text, index) => (

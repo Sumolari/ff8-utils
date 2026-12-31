@@ -1,14 +1,21 @@
 .weapon {
   --size: var(--weapon-size, 48px);
+  --sheet: image-set(
+    url("/pictures/weapons-1x.webp") 1x,
+    url("/pictures/weapons.webp") 2x
+  );
 
   flex: none;
   width: var(--size);
   height: var(--size);
   background:
-    image-set(
-      url("/pictures/weapons-1x.webp") 1x,
-      url("/pictures/weapons.webp") 2x
-    )
-    calc(var(--column) * -1 * var(--size)) calc(var(--row) * -1 * var(--size)) /
-    calc(7 * var(--size)) auto no-repeat;
+    var(--sheet) calc(var(--column) * -1 * var(--size))
+    calc(var(--row) * -1 * var(--size)) / calc(7 * var(--size)) auto no-repeat;
+}
+
+:global(html[lang="ja"]) .weapon {
+  --sheet: image-set(
+    url("/pictures/ja/weapons-1x.webp") 1x,
+    url("/pictures/ja/weapons.webp") 2x
+  );
 }

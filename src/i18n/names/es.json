@@ -1155,7 +1155,7 @@
     },
     "esthar-shops": {
       "who": "El centro comercial",
-      "how": "Elige una tienda en el menú. A veces recibes un regalo: Cloud, Johnny, Karen y Cheryl tienen uno distinto."
+      "how": "Elige una tienda en el menú, y repite hasta recibir su regalo. Cloud, Johnny y Karen dan primero una Ultrapoción cada uno, y después la Poción X, la Omnipoción y el Omnifénix. Cheryl da la Piedra Rosetta: siempre la recibes mientras el grupo espera a Lunatic Pandora en Esthar."
     },
     "odine-laboratory": { "who": "Una revista", "how": "Examina el lugar." },
     "presidential-palace": {

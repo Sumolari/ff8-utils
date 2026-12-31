@@ -1158,7 +1158,7 @@
     },
     "esthar-shops": {
       "who": "Le centre commercial",
-      "how": "Choisissez une boutique dans le menu. Vous obtenez parfois un cadeau : Cloud, Johnny, Karen et Cheryl en ont de différents."
+      "how": "Choisissez une boutique dans le menu, et recommencez jusqu'à obtenir son cadeau. Cloud, Johnny et Karen donnent d'abord une Hypra-Potion chacun, puis la Potion totale, la Méga potion et le Maxi MT-Psy. Cheryl donne le Roc Rosette : vous l'obtenez toujours pendant que le groupe attend Lunatic Pandora à Esthar."
     },
     "odine-laboratory": { "who": "Un magazine", "how": "Examinez l'endroit." },
     "presidential-palace": {

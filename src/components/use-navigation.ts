@@ -4,8 +4,14 @@ import { pageTitle } from '@/i18n/format';
 import { loadMessages } from '@/i18n/load-messages';
 import type { Messages } from '@/i18n/messages';
 import { type Address, addressOf } from '@/i18n/routes';
+import { selectEdition } from '@/logic/edition';
 import { readHash } from '@/state/browser';
 import { mentionOpen, openMention } from '@/state/mentions';
+import {
+  isPlaceInPage,
+  recordScroll,
+  restoreScroll,
+} from '@/state/place-in-page';
 import { recorded, recordPage, restoreSelection } from '@/state/selection';
 import { closeTemporary, menuOpen } from '@/state/store';
 import { loadDialogs } from './late-dialogs';
@@ -17,6 +23,10 @@ const isPlainClick = (event: MouseEvent) =>
   !event.defaultPrevented &&
   !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
+/** The browser itself goes to a place of the present page. */
+const isInThisPage = ({ hash, pathname }: HTMLAnchorElement) =>
+  pathname === location.pathname && isPlaceInPage(hash);
+
 interface Shown extends Address {
   messages: Messages;
 }
@@ -27,7 +37,10 @@ interface Shown extends Address {
  * A link to an entry of a different page opens a dialog, so that the reader stays at the same place.
  */
 export const useNavigation = (first: Shown) => {
-  const [shown, setShown] = useState(first);
+  const [shown, setShown] = useState(() => {
+    selectEdition(first.messages.edition);
+    return first;
+  });
   const [announcement, setAnnouncement] = useState('');
   const current = useRef(first);
 
@@ -38,6 +51,7 @@ export const useNavigation = (first: Shown) => {
       const isOnlyLanguage =
         language !== before.language && page === before.page && !hash;
       batch(() => {
+        selectEdition(messages.edition);
         if (isOnlyLanguage) menuOpen.value = false;
         else closeTemporary();
         restoreSelection(page);
@@ -88,8 +102,12 @@ export const useNavigation = (first: Shown) => {
       if (link.origin !== location.origin) return;
       const next = addressOf(link.pathname);
       if (!next) return;
-      event.preventDefault();
       const mention = mentionOfLink(link);
+      if (!mention && isInThisPage(link)) {
+        recordScroll();
+        return;
+      }
+      event.preventDefault();
       const isOfOtherPage = next.page !== current.current.page;
       if (mention && (isOfOtherPage || mentionOpen.value)) {
         openMention(mention, Boolean(link.closest('[data-mention]')));
@@ -109,7 +127,7 @@ export const useNavigation = (first: Shown) => {
       if (!next) return;
       // The user can also write a different entry in the address.
       const hash = recorded() ? '' : location.hash;
-      open(next, { hash, href: location.href }, () => {});
+      open(next, { hash, href: location.href }, restoreScroll);
     };
     document.addEventListener('click', onClick);
     addEventListener('popstate', onPopState);

@@ -52,7 +52,7 @@
     "gameData": "Data, pictures and 3D models",
     "gameDataSource": "Original PlayStation discs (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 and SLPS-01880)",
     "versions": "Versions",
-    "versionsNote": "The American and European versions have the same data, but Seifer has lower resistances in the German one. The original Japanese version (SLPS-01880) has different values for some enemies and battles. This tool uses the data of the American version.",
+    "versionsNote": "Each language shows the data of its own discs; English uses the American ones. The American, French, Spanish and Italian versions have the same values. In the German and Japanese versions, Seifer has lower resistances. In the original Japanese version (SLPS-01880), some enemies, battles, Guardian Forces and pictures are also different.",
     "thanks": "Thanks to",
     "redditTable": "FlickMasher's junction table on Reddit",
     "redditComment": "Sorted version of that table",
@@ -265,7 +265,7 @@
       "short": "SPD"
     },
     "eva": {
-      "full": "Evasion",
+      "full": "Evade",
       "short": "EVA"
     },
     "hit": {
@@ -341,7 +341,7 @@
     "firaga": "Firaga",
     "flare": "Flare",
     "float": "Float",
-    "full": "Full",
+    "full": "Full-life",
     "haste": "Haste",
     "holy": "Holy",
     "life": "Life",
@@ -854,13 +854,15 @@
       "all": "You also get other items",
       "random": "You can also find other items",
       "one": "You can get a different item instead",
-      "story": "At a different time there is another item"
+      "story": "At a different time there is another item",
+      "shops": "The other shops give other items"
     },
     "othersHints": {
       "all": "You get all these items at the same time.",
       "random": "You get only one of these results.",
       "one": "You get only one of these items.",
-      "story": "The item depends on the point of the story."
+      "story": "The item depends on the point of the story.",
+      "shops": "Each shop has its own gifts, and you can get all of them."
     },
     "thisItem": "This item",
     "thisCard": "This card",
@@ -1465,7 +1467,10 @@
   "chocoboTexts": {
     "show": "Show the chocobo quest",
     "intro": "Six forests have a puzzle with chicobos. If you complete the six puzzles, a chicobo gives you its unique card in a seventh forest. Each forest also has hidden stones.",
-    "whistles": { "sonar": "ChocoSonar", "ziner": "ChocoZiner" },
+    "whistles": {
+      "sonar": "ChocoSonar",
+      "ziner": "ChocoZiner"
+    },
     "rules": "How the puzzles work",
     "ruleList": [
       "The Chocoboy, who is in each forest, gives you two whistles free of charge. His lecture costs 1,000 gil, and you can refuse it.",
@@ -1478,6 +1483,8 @@
       "The chocobo stays in a complete forest, and you can ride it each time that you come back."
     ],
     "where": "Where the forests are",
+    "mapHint": "To zoom a map, hold Ctrl or ⌘ and turn the wheel. On a touch screen, use two fingers.",
+    "forestOnMap": "The {forest} on the map of the world",
     "solutions": "The solution of each forest",
     "solutionsText": "Go to each area in the order of the numbers, and use the ChocoZiner there. The feet of the character must be in the area. Before, use the ChocoSonar to be sure of the place. If you make a mistake, leave the forest and enter again.",
     "picture": "The places of the puzzle in the {forest}",
@@ -1530,11 +1537,13 @@
       }
     },
     "sanctuary": "Chocobo Sanctuary",
+    "sanctuaryShort": "Sanctuary",
     "sanctuarySteps": [
       "Complete the six forests, with their hidden items.",
-      "Ride the chocobo of the Beginner's Forest and cross the sea to the Sanctuary, in the northeast of Esthar.",
+      "Ride the chocobo of the Roaming Forest, which is the nearest one, and cross the sea to the Sanctuary, in the northeast of Esthar. The chocobos of the Beginner's Forest and the Basics Forest can also get there.",
       "The chocobos of the six forests come together. Then talk to the chicobo, and it gives you its card."
     ],
+    "route": "The way of the chocobo to the Sanctuary",
     "queen": "This card is also part of the quest of the Queen of Cards."
   },
   "importTexts": {

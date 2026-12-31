@@ -1,5 +1,5 @@
-import map from '@/data/map.json';
-import data from '@/data/zones.json';
+import mapJson from '@/data/map.json';
+import zonesJson from '@/data/zones.json';
 import { playersOfZone } from './card-players';
 import {
   type DrawPoint,
@@ -7,9 +7,14 @@ import {
   isDrawPoint,
   type Position,
 } from './draw-points';
+import { ofEdition } from './edition';
 import type { EnemyName } from './enemies';
 import { shopsOfZone } from './shops';
 import { type Period, stateAt } from './story';
+
+const data = ofEdition('zones', zonesJson);
+
+const map = ofEdition('map', mapJson);
 
 export const AREAS = [
   'balambGarden',

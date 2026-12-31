@@ -1,5 +1,6 @@
 // When the player can get each ability and each Guardian Force for the first time.
 import { FIRST_STORIES } from './availability.build';
+import { builtResult } from './edition';
 import {
   ABILITIES,
   type GfName,
@@ -10,8 +11,9 @@ import { periodsOfEnemy, WEAPONS } from './items';
 import { WEAPON_SHOPS } from './shops';
 import { joinedPeriods, nextPoint, type Period, startOf } from './story';
 
-const firstOf = (kind: keyof typeof FIRST_STORIES, id: string | number) =>
-  FIRST_STORIES[kind][id] ?? Number.POSITIVE_INFINITY;
+const firstStories = builtResult(FIRST_STORIES);
+const firstOf = (kind: keyof typeof firstStories, id: string | number) =>
+  firstStories[kind][id] ?? Number.POSITIVE_INFINITY;
 
 export const firstStoryOfItem = (item: number) => firstOf('item', item);
 export const firstStoryOfGf = (gf: GfName) => firstOf('gf', gf);

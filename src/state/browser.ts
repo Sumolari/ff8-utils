@@ -15,6 +15,7 @@ import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
 import { simulator } from './arena';
 import { mentionOf } from './mentions';
+import { isPlaceInPage } from './place-in-page';
 import { connectHistory, recorded, restoreSelection } from './selection';
 import { startMatchAgainst } from './solver';
 import {
@@ -252,7 +253,7 @@ const LISTS: Partial<Record<Page, Page>> = {
  */
 export const readHash = (hash: string, page: Page) => {
   const name = hash.slice(1);
-  if (!name) return;
+  if (!name || isPlaceInPage(hash)) return;
   const mention = mentionOf(LISTS[page] ?? page, hash);
   mentions.value = [];
   if (mention) showInList(mention);

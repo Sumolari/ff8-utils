@@ -16,7 +16,7 @@ test('the spell filter applies to the other pages', async ({ page }) => {
   await page.getByRole('button', { name: 'Spells list' }).click();
   await page.getByRole('link', { name: 'Best junctions' }).click();
   await expect(page.getByRole('region', { name: 'HP' })).toContainText(
-    'Full4,800',
+    'Full-life4,800',
   );
   await expect(page.getByText('Ultima')).toHaveCount(0);
 });
@@ -245,8 +245,8 @@ test('a click on a value keeps or completes the selected slot', async ({
   await expect(strength).toHaveAttribute('aria-pressed', 'false');
 
   await strength.click();
-  await value('Full, HP: 4,800').click();
-  await expect(slot(/^HP: Full 4,800/)).toHaveAttribute(
+  await value('Full-life, HP: 4,800').click();
+  await expect(slot(/^HP: Full-life 4,800/)).toHaveAttribute(
     'aria-pressed',
     'false',
   );
@@ -318,8 +318,11 @@ test('the best junctions show the junctioned spells without a background', async
     page
       .getByRole('region', { name: 'HP', exact: true })
       .getByRole('button', { name });
-  await expect(spell('Full')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  await expect(spell('Full')).toHaveCSS('color', JUNCTIONED);
+  await expect(spell('Full-life')).toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)',
+  );
+  await expect(spell('Full-life')).toHaveCSS('color', JUNCTIONED);
   await expect(spell('Ultima').getByText('Ultima', { exact: true })).toHaveCSS(
     'color',
     'rgb(196, 196, 196)',
@@ -359,7 +362,7 @@ test('the table of all junctions has the look of the table of the builder, and t
     await page.getByRole('banner').hover();
     await expect(page.locator('tbody tr').first()).toContainText('Ultima');
     return page.locator('table').evaluate((table) =>
-      ['Ultima', 'Full', 'Meteor', 'Holy'].map((spell) => {
+      ['Ultima', 'Full-life', 'Meteor', 'Holy'].map((spell) => {
         const row = [...table.querySelectorAll('tbody tr')].find(
           ({ textContent }) => textContent?.startsWith(spell),
         );
@@ -384,7 +387,7 @@ test('the table of all junctions has the look of the table of the builder, and t
     );
   };
   await page.goto(PATHS.en.builder);
-  await page.getByRole('button', { name: /^HP: Full/ }).click();
+  await page.getByRole('button', { name: /^HP: Full-life/ }).click();
   const builder = await looks();
   await page.goto(PATHS.en.spellList);
   await page.getByRole('button', { name: 'HP', exact: true }).click();

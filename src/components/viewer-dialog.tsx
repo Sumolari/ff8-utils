@@ -5,6 +5,7 @@ import { boundsOf, MAP_SIZE, squaresOf } from '@/logic/world-map';
 import { zoneOf } from '@/logic/zones';
 import { type Viewer, viewer, viewerOpen } from '@/state/store';
 import { DialogWindow } from './dialog-window';
+import { ForestStage, forestMiniMap, wholeMap } from './forest-map';
 import { MapStage, useMapPanZoom } from './map-stage';
 import { PointMarks } from './marks';
 import { MiniMap } from './mini-map';
@@ -16,6 +17,7 @@ import styles from './viewer-dialog.module.css';
 import { CellArea, MAP_IMAGE, ZoneNames } from './world-map';
 
 type PictureViewer = Extract<Viewer, { type: 'picture' }>;
+type ForestViewer = Extract<Viewer, { type: 'forests' }>;
 type MapViewer = Extract<Viewer, { type: 'map' }>;
 
 /** A large picture or a large map. The user can only move it and enlarge it. */
@@ -29,15 +31,18 @@ export function ViewerDialog() {
           viewer.value = { ...shown, scene };
         }
       : undefined;
-  const title = shown.type === 'map' ? shown.title : nameOf(shown.zone);
+  const isPicture = shown.type === 'picture';
+  const title = isPicture ? nameOf(shown.zone) : shown.title;
   return (
     <DialogWindow
       open={viewerOpen}
       title={title}
-      class={`${styles.dialog} ${shown.type === 'map' ? styles.wide : ''}`}
+      class={`${styles.dialog} ${isPicture ? '' : styles.wide}`}
     >
       {shown.type === 'map' ? (
         <LargeMap {...shown} />
+      ) : shown.type === 'forests' ? (
+        <LargeForestMap {...shown} />
       ) : (
         <>
           <LargePicture key={shown.scene} {...shown} onSelect={onSelect} />
@@ -107,6 +112,13 @@ const FIRST_MAP_SCALE = 1.7;
 const MARGIN = 90;
 const NARROW_MARGIN = 40;
 
+const firstMapView = (inView: Position[], limits: Limits) =>
+  viewOf(
+    inView,
+    { ...limits, largest: FIRST_MAP_SCALE },
+    limits.frame[0] < NARROW ? NARROW_MARGIN : MARGIN,
+  );
+
 function LargeMap({ title, points, zone }: MapViewer) {
   const squares = squaresOf(points);
   const positions = squares.map(({ position }) => position);
@@ -118,13 +130,7 @@ function LargeMap({ title, points, zone }: MapViewer) {
         [bounds.x.high, bounds.y.high],
       ]
     : positions;
-  const panZoom = useMapPanZoom((limits) =>
-    viewOf(
-      inView,
-      { ...limits, largest: FIRST_MAP_SCALE },
-      limits.frame[0] < NARROW ? NARROW_MARGIN : MARGIN,
-    ),
-  );
+  const panZoom = useMapPanZoom((limits) => firstMapView(inView, limits));
   const selected = points.length === 1 ? points[0] : undefined;
   return (
     <MapStage
@@ -170,5 +176,22 @@ function LargeMap({ title, points, zone }: MapViewer) {
         marks={positions}
       />
     </MapStage>
+  );
+}
+
+function LargeForestMap({ title, marks, inView, route }: ForestViewer) {
+  const panZoom = useMapPanZoom((limits) =>
+    inView ? firstMapView(inView, limits) : wholeMap(),
+  );
+  return (
+    <ForestStage
+      panZoom={panZoom}
+      marks={marks}
+      route={route}
+      label={title}
+      onClose={close}
+      class={styles.map}
+      controls={forestMiniMap(route, panZoom)}
+    />
   );
 }

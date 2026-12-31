@@ -3,6 +3,43 @@
   background: #000;
 }
 
+.pictures {
+  display: grid;
+  gap: 16px;
+}
+
+.map {
+  position: relative;
+  border: 1px solid #8a8a8a;
+}
+
+.stage {
+  height: var(--height-of-map);
+  background: #122434;
+}
+
+.map[data-whole] .stage {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* A light dot of the way, with a dark edge, on the land and on the sea. */
+.step {
+  composes: placed from "./stage.module.css";
+
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #0a2433;
+  border-radius: 50%;
+  background: var(--selected);
+  pointer-events: none;
+}
+
+.hint {
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
 .mark {
   composes: placed from "./stage.module.css";
 }
@@ -24,6 +61,21 @@
 
 .letter {
   background: var(--selected);
+}
+
+/* In a text, the letter does not change the height of the line. */
+.small {
+  width: 21px;
+  height: 21px;
+  margin-block: -3px;
+  border-width: 1.5px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* The shadow at the top of the page does not cover the heading. */
+.target {
+  scroll-margin-top: 32px;
 }
 
 /* The colors of the areas. The numbers have the same information. */
@@ -112,6 +164,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.places li {
+  line-height: 26px;
 }
 
 .areas li {

@@ -7,7 +7,7 @@ import {
   type Period,
   progressAt,
   STORY_POINTS,
-  TIMELINE_LENGTH,
+  timelineLength,
 } from '@/logic/story';
 import { isEventHidden, openSource, storyPoint } from '@/state/store';
 import { HoverTip } from './hover-tip';
@@ -17,12 +17,12 @@ import { PanelGroup } from './panel-group';
 import styles from './source-timeline.module.css';
 
 const percent = (value: number) => `${value * 100}%`;
-const STARTS = DISCS.map((disc) => progressAt(STORY_POINTS[disc][0]));
 const MARK_STEP = 10;
-const MARKS = Array.from(
-  { length: Math.ceil(TIMELINE_LENGTH / MARK_STEP) },
-  (_, index) => (index * MARK_STEP) / TIMELINE_LENGTH,
-);
+const marksOf = (length: number) =>
+  Array.from(
+    { length: Math.ceil(length / MARK_STEP) },
+    (_, index) => (index * MARK_STEP) / length,
+  );
 /** The name of a disc with less space ends at the end of the line. */
 const SMALLEST_DISC = 0.09;
 
@@ -35,12 +35,14 @@ export function SourceTimeline({ item }: { item: number }) {
   const nameOf = usePointName();
   if (!sources.length) return null;
   const now = percent(progressAt(storyPoint.value));
+  const starts = DISCS.map((disc) => progressAt(STORY_POINTS[disc][0]));
+  const marks = marksOf(timelineLength());
   return (
     <PanelGroup title={itemTexts.when}>
       <div class={styles.timeline}>
         <p aria-hidden="true" class={styles.discs}>
           {DISCS.map((disc, index) => {
-            const width = (STARTS[index + 1] ?? 1) - STARTS[index];
+            const width = (starts[index + 1] ?? 1) - starts[index];
             const name = fill(ui.disc, { disc });
             return width < SMALLEST_DISC ? (
               <small key={disc} class={styles.smallDisc}>
@@ -48,7 +50,7 @@ export function SourceTimeline({ item }: { item: number }) {
                 <span>{disc}</span>
               </small>
             ) : (
-              <small key={disc} style={{ left: percent(STARTS[index]) }}>
+              <small key={disc} style={{ left: percent(starts[index]) }}>
                 {name}
               </small>
             );
@@ -69,14 +71,14 @@ export function SourceTimeline({ item }: { item: number }) {
                 <span>{itemTexts.actions[source]}</span>
               </button>
               <div aria-hidden="true" class={styles.line}>
-                {MARKS.map((mark) => (
+                {marks.map((mark) => (
                   <i
                     key={mark}
                     class={styles.mark}
                     style={{ left: percent(mark) }}
                   />
                 ))}
-                {STARTS.slice(1).map((start) => (
+                {starts.slice(1).map((start) => (
                   <i
                     key={start}
                     class={styles.disc}

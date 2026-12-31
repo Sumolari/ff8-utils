@@ -50,6 +50,7 @@ import {
   setFighter,
   setLevel,
   situation,
+  storyInData,
   storyPoint,
 } from './store';
 
@@ -101,7 +102,7 @@ export const previousBuild = signal<Build | null>(null);
 export const isLastBattle = computed(() => storyPoint.value === LAST_POINT);
 export const gfsAtPoint = computed(() =>
   GUARDIAN_FORCES.map(({ id }) => id).filter((name) =>
-    isGfAt(name, storyPoint.value),
+    isGfAt(name, storyInData()),
   ),
 );
 export const ownGfs = computed(() =>

@@ -1,8 +1,9 @@
-import giftData from '@/data/gifts.json';
-import data from '@/data/items.json';
+import giftsJson from '@/data/gifts.json';
+import itemsJson from '@/data/items.json';
 import type { SpellName } from '@/models/spell';
 import { PLAYERS } from './card-players';
 import { DRAW_POINTS, type Position } from './draw-points';
+import { ofEdition, perEdition } from './edition';
 import {
   ALL_ENEMIES,
   ENEMIES,
@@ -24,6 +25,10 @@ import {
   stateAt,
 } from './story';
 import { ZONES } from './zones';
+
+const data = ofEdition('items', itemsJson);
+
+const giftData = ofEdition('gifts', giftsJson);
 
 /** The order of the groups in the list. */
 export const ITEM_KINDS = [
@@ -89,7 +94,7 @@ export const isWeapon = (index: number) => Boolean(WEAPONS[index]);
 export const weaponsWith = (id: number) =>
   WEAPONS.filter(({ items }) => items.some(({ item }) => item === id));
 
-export type GiftRelation = 'all' | 'random' | 'one' | 'story';
+export type GiftRelation = 'all' | 'random' | 'one' | 'story' | 'shops';
 export interface GiftItem {
   item: number;
   amount: number;
@@ -152,8 +157,9 @@ const HIGHEST_CHANCE = 256;
 /** In percent. A small one is not zero. */
 export const percentOf = (chance: number) =>
   Math.max(1, Math.round((chance / HIGHEST_CHANCE) * 100));
-/** The chance to find nothing, if all the results have a chance. */
-export const chanceOfNothing = ({ items, cards = [] }: Gift) => {
+/** The chance to find nothing, if all the results have a chance and exclude each other. */
+export const chanceOfNothing = ({ items, cards = [], relation }: Gift) => {
+  if (relation !== 'random') return 0;
   const chances = [...items, ...cards].map(({ chance }) => chance);
   if (chances.some((chance) => chance === undefined)) return 0;
   const sum = chances.reduce<number>((a, b) => a + (b as number), 0);
@@ -232,15 +238,18 @@ const idsOf = (kind: 'mug' | 'drop', enemies = ALL_ENEMIES) =>
   new Set(
     enemies.flatMap((enemy) => ENEMIES[enemy][kind].flat().map(([id]) => id)),
   );
-const IDS: Record<ItemSource, Set<number>> = {
-  shop: SOLD,
-  mug: idsOf('mug'),
-  drop: idsOf('drop'),
-  refine: new Set(
-    REFINEMENTS.flatMap(({ to }) => (to.type === 'item' ? [to.id] : [])),
-  ),
-  gift: new Set(GIFTS.flatMap(({ items }) => items.map(({ item }) => item))),
-};
+let IDS: Record<ItemSource, Set<number>>;
+perEdition(() => {
+  IDS = {
+    shop: SOLD,
+    mug: idsOf('mug'),
+    drop: idsOf('drop'),
+    refine: new Set(
+      REFINEMENTS.flatMap(({ to }) => (to.type === 'item' ? [to.id] : [])),
+    ),
+    gift: new Set(GIFTS.flatMap(({ items }) => items.map(({ item }) => item))),
+  };
+});
 export const sourcesOf = (item: number) =>
   ITEM_SOURCES.filter((source) => IDS[source].has(item));
 
@@ -310,16 +319,19 @@ export type ItemColumn = (typeof ITEM_COLUMNS)[number];
 export const itemValue = (item: Item, column: ItemColumn) =>
   column === 'price' && !isSold(item.id) ? 0 : item[column];
 
-const PERIOD_ENDS = new Set(
-  [
-    ...ZONES,
-    ...DRAW_POINTS,
-    ...SHOPS,
-    ...GIFTS,
-    ...GIFTS.flatMap(({ items }) => items),
-    ...PLAYERS,
-  ].flatMap(({ periods }) => periods?.flat()),
-);
+let PERIOD_ENDS: Set<number | undefined>;
+perEdition(() => {
+  PERIOD_ENDS = new Set(
+    [
+      ...ZONES,
+      ...DRAW_POINTS,
+      ...SHOPS,
+      ...GIFTS,
+      ...GIFTS.flatMap(({ items }) => items),
+      ...PLAYERS,
+    ].flatMap(({ periods }) => periods?.flat()),
+  );
+});
 /** The story values at which something of the site opens or closes. */
 export const isPeriodEnd = (story: number) => PERIOD_ENDS.has(story);
 

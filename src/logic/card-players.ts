@@ -1,7 +1,10 @@
-import data from '@/data/cards.json';
+import cardsJson from '@/data/cards.json';
 import type { Position } from './draw-points';
+import { ofEdition } from './edition';
 import { type Period, stateAt } from './story';
 import type { Zone } from './zones';
+
+const data = ofEdition('cards', cardsJson);
 
 export interface CardPlayer {
   /** Its place in the data, from 1. Links use it, because a place can be a spoiler. */

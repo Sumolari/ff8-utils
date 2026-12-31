@@ -3,6 +3,7 @@ import type { Page } from '@/i18n/routes';
 import type { Mention } from '@/logic/mentions';
 import type { Detail } from './detail';
 import { hashOf } from './mentions';
+import { isPlaceInPage } from './place-in-page';
 import {
   abilityDetail,
   cardDetail,
@@ -93,7 +94,8 @@ export const connectHistory = (page: Page) => {
       selected: detail?.selected.value ?? null,
       mentions: mentions.value,
     };
-    const hash = detail?.hash.value ?? '';
+    const place = isPlaceInPage(location.hash) ? location.hash : '';
+    const hash = detail ? detail.hash.value : place;
     const address = `${location.pathname}${location.search}${hash}`;
     const entry = recorded();
     if (entry && !areEqual(entry, next)) history.pushState(next, '', address);

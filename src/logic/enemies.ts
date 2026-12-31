@@ -1,10 +1,13 @@
-import data from '@/data/enemies.json';
+import enemiesJson from '@/data/enemies.json';
 import type { Element } from '@/models/element';
 import type { SpellName } from '@/models/spell';
 import { BaseStat } from '@/models/stat';
 import type { Status } from '@/models/status';
+import { ofEdition } from './edition';
 import { allLevelsOf, possibleLevels } from './levels';
 import { ALL_POINTS, nextPoint } from './story';
+
+const data = ofEdition('enemies', enemiesJson);
 
 export type EnemyName = keyof typeof data;
 export const ENEMY_STATS = [

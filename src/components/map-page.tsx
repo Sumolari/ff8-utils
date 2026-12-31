@@ -174,7 +174,7 @@ const useSelectedInView = ({
 
 function WorldMap() {
   const { zoneTexts } = useMessages();
-  const panZoom = useMapPanZoom(firstView, freeMiddle);
+  const panZoom = useMapPanZoom(firstView, { middle: freeMiddle });
   useSelectedInView(panZoom);
   const { view } = panZoom;
   const pointedZone = useSignal<number | null>(null);

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MESSAGES } from '@/i18n/messages';
+import { EDITIONS } from '@/data/editions';
+import { MESSAGES, type Messages } from '@/i18n/messages';
 import { ALL_ELEMENTS } from '@/models/element';
 import {
   ALL_BASE_STATS,
@@ -19,6 +20,10 @@ const messageKeys = (messages: object, prefix = ''): string[] =>
       ? [`${prefix}${key}`]
       : messageKeys(value, `${prefix}${key}.`),
   );
+
+/** The editions have only the differences of each language. */
+const textKeys = ({ edition: _, ...texts }: Messages) =>
+  messageKeys(texts).sort();
 
 describe('magic data', () => {
   it.each(Object.entries(magic))(
@@ -51,9 +56,7 @@ describe('messages', () => {
   it.each(Object.entries(MESSAGES))(
     'have the same keys in English and in %s',
     (_language, messages) => {
-      expect(messageKeys(messages).sort()).toEqual(
-        messageKeys(MESSAGES.en).sort(),
-      );
+      expect(textKeys(messages)).toEqual(textKeys(MESSAGES.en));
     },
   );
 
@@ -65,4 +68,19 @@ describe('messages', () => {
       expect(Object.keys(effects).sort()).toEqual(EFFECTS);
     },
   );
+});
+
+describe('the differences of each language', () => {
+  const code = Object.values(
+    import.meta.glob<string>(['/src/logic/**/*.ts', '/src/state/*.ts'], {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }),
+  ).join('\n');
+
+  it.each(EDITIONS)('all have an effect: $language', ({ data }) => {
+    for (const name of Object.keys(data))
+      expect(code).toMatch(new RegExp(`ofEdition\\(\\s*'${name}'`));
+  });
 });

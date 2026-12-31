@@ -90,10 +90,14 @@ interface StageProps {
   label: string;
   class?: string;
   children: ComponentChildren;
+  /** The stage is a part of a page that moves. */
+  isInPage?: boolean;
   /** The elements above the image, which do not move with it. */
   controls?: ComponentChildren;
   /** The stage of a dialog has a button that closes it. */
   onClose?: () => void;
+  /** The stage of a page can have a button that shows it in a dialog. */
+  onEnlarge?: () => void;
   events?: Pick<
     HTMLAttributes<HTMLDivElement>,
     'onClick' | 'onPointerMove' | 'onPointerLeave'
@@ -120,8 +124,10 @@ export function Stage({
   label,
   class: className = '',
   children,
+  isInPage,
   controls,
   onClose,
+  onEnlarge,
   events,
 }: StageProps) {
   const { zoneTexts, ui } = useMessages();
@@ -141,6 +147,7 @@ export function Stage({
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the keys move the image.
         tabIndex={0}
         class={`${styles.frame} ${styles.moving}`}
+        data-in-page={isInPage || undefined}
         style={{
           // A stage can have a different first view, so that the image does not move when the code starts.
           '--cx': `var(--first-cx, ${image[0] / 2})`,
@@ -148,7 +155,9 @@ export function Stage({
           '--unit': `var(--first-unit, min(100cqw / ${image[0]}, 100cqh / ${image[1]}))`,
         }}
       >
-        <ImageWidthContext.Provider value={{ sizes }}>
+        <ImageWidthContext.Provider
+          value={{ sizes, loading: isInPage ? 'lazy' : undefined }}
+        >
           {children}
         </ImageWidthContext.Provider>
       </div>
@@ -167,6 +176,17 @@ export function Stage({
             >
               ×
             </button>
+          </div>
+        )}
+        {onEnlarge && (
+          <div class={styles.group}>
+            <button
+              type="button"
+              class={styles.enlarge}
+              aria-label={zoneTexts.enlargeMap}
+              title={zoneTexts.enlargeMap}
+              onClick={onEnlarge}
+            />
           </div>
         )}
         <div class={styles.group}>

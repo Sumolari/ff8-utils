@@ -684,10 +684,10 @@
       "zone": 159,
       "scene": "ecmall1",
       "mark": [235, 179],
-      "relation": "random",
+      "relation": "shops",
       "periods": [[2300, 3860]],
       "items": [
-        { "item": 3, "isOnce": true, "amount": 1 },
+        { "item": 3, "chance": 55, "amount": 1 },
         { "item": 5, "isOnce": true, "chance": 55, "amount": 1 },
         { "item": 6, "isOnce": true, "chance": 55, "amount": 1 },
         { "item": 8, "isOnce": true, "chance": 55, "amount": 1 },

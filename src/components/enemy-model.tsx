@@ -1,5 +1,6 @@
 import { fill } from '@/i18n/format';
 import { assetUrl } from '@/logic/asset-url';
+import { modelPath } from '@/logic/edition';
 import type { EnemyName } from '@/logic/enemies';
 import { modelEnemy, modelOpen, openModel } from '@/state/store';
 import { CloseButton, DialogWindow } from './dialog-window';
@@ -10,7 +11,7 @@ import { useModelViewer } from './use-model-viewer';
 const ROTATION_STEP = Math.PI / 8;
 const ZOOM_STEP = 0.8;
 
-const urlOf = (enemy: EnemyName) => assetUrl(`/models/enemies/${enemy}.glb`);
+const urlOf = (enemy: EnemyName) => assetUrl(modelPath(`enemies/${enemy}`));
 
 /** A small 3D model. It is a button that opens the large one. */
 export function EnemyModel({ enemy }: { enemy: EnemyName }) {

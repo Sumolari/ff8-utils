@@ -16,3 +16,89 @@ test('the chocobo forests show their solutions, and the card goes to them', asyn
   await page.getByRole('link', { name: 'Show the chocobo quest' }).click();
   await expect(page).toHaveURL(new RegExp(PATHS.en.chocobo));
 });
+
+test('the maps of the forests move, and the page still scrolls over them', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'There is no wheel');
+  await page.goto(PATHS.en.chocobo);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const map = page.getByRole('group', {
+    name: 'The way of the chocobo to the Sanctuary',
+  });
+  await map.scrollIntoViewIfNeeded();
+  const step = map.locator('[data-route]').first();
+  await expect(step).toBeVisible();
+  const widthOfMap = () =>
+    map.locator('[data-route]').evaluateAll((all) => {
+      const lefts = all.map((one) => one.getBoundingClientRect().left);
+      return Math.max(...lefts) - Math.min(...lefts);
+    });
+  const topOfMap = async () => (await map.boundingBox())?.y ?? 0;
+  const first = { width: await widthOfMap(), top: await topOfMap() };
+
+  await map.hover();
+  await page.mouse.wheel(0, -100);
+  await expect.poll(topOfMap).toBeGreaterThan(first.top);
+  expect(await widthOfMap()).toBeCloseTo(first.width, 0);
+
+  await map.hover();
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -300);
+  await page.keyboard.up('Control');
+  await expect.poll(widthOfMap).toBeGreaterThan(first.width * 1.1);
+
+  const before = await step.boundingBox();
+  await map.hover();
+  await page.mouse.down();
+  await page.mouse.move(700, 300, { steps: 5 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => (await step.boundingBox())?.x)
+    .not.toBeCloseTo(before?.x ?? 0, 0);
+});
+
+test('each map opens in a large dialog', async ({ page }) => {
+  await page.goto(PATHS.en.chocobo);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const name = 'The Roaming Forest on the map of the world';
+  const small = page.getByRole('group', { name });
+  await small.scrollIntoViewIfNeeded();
+  const before = await small.boundingBox();
+  const button = page.getByRole('button', { name: 'Enlarge the map' }).nth(3);
+  await button.click();
+  const dialog = page.getByRole('dialog', { name });
+  await expect(dialog.getByText('C', { exact: true })).toBeVisible();
+  const large = await dialog.getByRole('group', { name }).boundingBox();
+  expect(large?.height).toBeGreaterThan((before?.height ?? 0) * 1.3);
+  expect(await accessibilityDefects(page)).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test('the name of a forest goes to its solution, and the browser goes back', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.chocobo);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const heading = page.getByRole('heading', { name: 'Roaming Forest' });
+  const link = page.getByRole('link', { name: 'C Roaming Forest' });
+  await link.click();
+  await expect(page).toHaveURL(/#forest-roaming$/);
+  await expect(heading).toBeInViewport();
+  await expect
+    .poll(async () => (await heading.boundingBox())?.y)
+    .toBeLessThan(300);
+  await page.goBack();
+  await expect(link).toBeInViewport();
+  await page.goForward();
+  await expect(heading).toBeInViewport();
+
+  await page.goto(`${PATHS.en.chocobo}#forest-fun`);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: 'Forest of Fun' }),
+  ).toBeInViewport();
+});

@@ -52,7 +52,7 @@
     "gameData": "Dati, immagini e modelli 3D",
     "gameDataSource": "Dischi originali per PlayStation (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 e SLPS-01880)",
     "versions": "Versioni",
-    "versionsNote": "Le versioni americana ed europee hanno gli stessi dati, ma in quella tedesca Seifer ha resistenze più basse. La versione giapponese originale (SLPS-01880) ha altri valori per alcuni nemici e alcune battaglie. Questo strumento usa i dati della versione americana.",
+    "versionsNote": "Ogni lingua mostra i dati dei propri dischi; l'inglese usa quelli americani. Le versioni americana, francese, spagnola e italiana hanno gli stessi valori. Nelle versioni tedesca e giapponese, Seifer ha resistenze più basse. Nella versione giapponese originale (SLPS-01880) sono diversi anche alcuni nemici, battaglie, G.F. e immagini.",
     "thanks": "Grazie a",
     "redditTable": "La tabella delle Junction di FlickMasher su Reddit",
     "redditComment": "Versione ordinata di quella tabella",
@@ -854,13 +854,15 @@
       "all": "Ottieni anche altri oggetti",
       "random": "Puoi trovare anche altri oggetti",
       "one": "Puoi ottenere un oggetto diverso al suo posto",
-      "story": "In un altro momento c'è un altro oggetto"
+      "story": "In un altro momento c'è un altro oggetto",
+      "shops": "Gli altri negozi danno altri oggetti"
     },
     "othersHints": {
       "all": "Ottieni tutti questi oggetti insieme.",
       "random": "Ottieni solo uno di questi risultati.",
       "one": "Ottieni solo uno di questi oggetti.",
-      "story": "L'oggetto dipende dal punto della storia."
+      "story": "L'oggetto dipende dal punto della storia.",
+      "shops": "Ogni negozio ha i suoi regali, e puoi ottenerli tutti."
     },
     "thisItem": "Questo oggetto",
     "thisCard": "Questa carta",
@@ -1465,10 +1467,13 @@
   "chocoboTexts": {
     "show": "Mostra la missione dei Chocobo",
     "intro": "Sei boschi hanno un enigma con i Kochocobo. Se risolvi i sei enigmi, un Kochocobo ti dà la sua carta unica in un settimo bosco. Ogni bosco ha anche delle pietre nascoste.",
-    "whistles": { "sonar": "ChocoSonar", "ziner": "ChocoZiner" },
+    "whistles": {
+      "sonar": "ChocoSonar",
+      "ziner": "ChocoZiner"
+    },
     "rules": "Come funzionano gli enigmi",
     "ruleList": [
-      "Chocoboy, che è in ogni bosco, ti dà due flauti gratis. La sua spiegazione costa 1.000 guil, e puoi rifiutarla.",
+      "Chocoboy, che è in ogni bosco, ti dà gratis un flauto speciale, il Chocoflauto, che ha due funzioni. La sua spiegazione costa 1.000 guil, e puoi rifiutarla.",
       "Il ChocoSonar trova i Kochocobo: il suo suono cambia nei punti in cui si trovano.",
       "Il ChocoZiner fa cadere dagli alberi i Kochocobo di quel punto. Se sono già a terra, li fa risalire.",
       "Quando a terra c'è un solo Kochocobo, parlagli. Arriva sua madre, e puoi cavalcarla.",
@@ -1478,6 +1483,8 @@
       "Il Chocobo resta nel bosco completo, e puoi cavalcarlo ogni volta che torni."
     ],
     "where": "Dove sono i boschi",
+    "mapHint": "Per ingrandire una mappa, tieni premuto Ctrl o ⌘ e gira la rotellina. Su uno schermo tattile, usa due dita.",
+    "forestOnMap": "Sulla mappa del mondo: {forest}",
     "solutions": "La soluzione di ogni bosco",
     "solutionsText": "Vai in ogni area nell'ordine dei numeri e usa lì il ChocoZiner. I piedi del personaggio devono essere nell'area. Prima usa il ChocoSonar per essere sicuro del punto. Se sbagli, esci dal bosco ed entra di nuovo.",
     "picture": "I punti dell'enigma: {forest}",
@@ -1527,11 +1534,13 @@
       }
     },
     "sanctuary": "Santuario dei Chocobo",
+    "sanctuaryShort": "santuario",
     "sanctuarySteps": [
       "Completa i sei boschi, con i loro oggetti nascosti.",
-      "Cavalca il Chocobo del Bosco dei principianti e attraversa il mare fino al santuario, nel nord-est di Esthar.",
+      "Cavalca il Chocobo del Bosco della lontananza, che è il più vicino, e attraversa il mare fino al santuario, nel nord-est di Esthar. Anche i Chocobo del Bosco dei principianti e del Bosco livello base possono arrivarci.",
       "I Chocobo dei sei boschi si riuniscono. Poi parla con il Kochocobo, e ti dà la sua carta."
     ],
+    "route": "Il percorso del Chocobo fino al santuario",
     "queen": "Questa carta fa parte anche della missione della Regina delle carte."
   },
   "importTexts": {

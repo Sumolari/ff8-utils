@@ -1,5 +1,8 @@
-import data from '@/data/scenes.json';
+import scenesJson from '@/data/scenes.json';
+import { ofEdition } from './edition';
 import { type Scene, zoneOf } from './zones';
+
+const data = ofEdition('scenes', scenesJson);
 
 export const SCENES = data as unknown as Record<string, Scene>;
 

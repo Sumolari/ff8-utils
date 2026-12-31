@@ -1,13 +1,23 @@
 .thumbnail {
+  --sheet: image-set(
+    url("/models/thumbnails-1x.webp") 1x,
+    url("/models/thumbnails-2x.webp") 2x,
+    url("/models/thumbnails.webp") 3x
+  );
+
   flex: none;
   width: var(--size);
   height: var(--size);
   background:
-    image-set(
-      url("/models/thumbnails-1x.webp") 1x,
-      url("/models/thumbnails-2x.webp") 2x,
-      url("/models/thumbnails.webp") 3x
-    )
-    calc(var(--column) * -1 * var(--size)) calc(var(--row) * -1 * var(--size)) /
-    calc(var(--columns) * var(--size)) auto no-repeat;
+    var(--sheet) calc(var(--column) * -1 * var(--size))
+    calc(var(--row) * -1 * var(--size)) / calc(var(--columns) * var(--size))
+    auto no-repeat;
+}
+
+:global(html[lang="ja"]) .thumbnail {
+  --sheet: image-set(
+    url("/models/ja/thumbnails-1x.webp") 1x,
+    url("/models/ja/thumbnails-2x.webp") 2x,
+    url("/models/ja/thumbnails.webp") 3x
+  );
 }

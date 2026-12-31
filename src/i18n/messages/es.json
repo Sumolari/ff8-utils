@@ -52,7 +52,7 @@
     "gameData": "Datos, imágenes y modelos 3D",
     "gameDataSource": "Discos originales de PlayStation (SLES-02081, SLES-02082, SLES-02083, SLES-02084, SLUS-00892 y SLPS-01880)",
     "versions": "Versiones",
-    "versionsNote": "Las versiones americana y europeas tienen los mismos datos, pero Seifer tiene menos resistencias en la alemana. La versión japonesa original (SLPS-01880) tiene otros valores en algunos enemigos y combates. Esta herramienta usa los datos de la versión americana.",
+    "versionsNote": "Cada idioma muestra los datos de sus propios discos; el inglés usa los americanos. Las versiones americana, francesa, española e italiana tienen los mismos valores. En las versiones alemana y japonesa, Seifer tiene menos resistencias. En la versión japonesa original (SLPS-01880) también son distintos algunos enemigos, combates, G. F. e imágenes.",
     "thanks": "Gracias a",
     "redditTable": "Tabla de enlaces de FlickMasher en Reddit",
     "redditComment": "Versión ordenada de esa tabla",
@@ -313,7 +313,7 @@
     "sleep": "Sueño",
     "slow": "Freno",
     "stop": "Paro",
-    "zombie": "Zombie"
+    "zombie": "Zombi"
   },
   "spells": {
     "aero": "Aero",
@@ -365,7 +365,7 @@
     "tornado": "Tornado",
     "ultima": "Artema",
     "water": "Aqua",
-    "zombie": "Zombie"
+    "zombie": "Zombi"
   },
   "notes": {
     "apocalypse": "No puedes enlazar Apocalipsis: solo se puede extraer del jefe final, durante el último combate."
@@ -544,7 +544,7 @@
       "darkness": "Ceguera",
       "silence": "Mudez",
       "berserk": "Locura",
-      "zombie": "Zombie",
+      "zombie": "Zombi",
       "quarterHp": "menos del 25% de su {hpShort}",
       "halfHp": "menos del 50% de su {hpShort}",
       "sleep": "Sueño",
@@ -727,12 +727,12 @@
     "winhill": "Winhill",
     "trabia": "Trabia",
     "trabiaGarden": "Jardín de Trabia",
-    "shumi": "Pueblo Shumi",
+    "shumi": "Pueblo shumi",
     "centra": "Centra",
     "edeaHouse": "Casa de Edea",
-    "seedShip": "Buque de los Seeds blancos",
+    "seedShip": "Buque Seeds blancos",
     "esthar": "Esthar",
-    "lunarBase": "Base Lunaside",
+    "lunarBase": "Estación Lunaside",
     "ragnarok": "Lagunamov",
     "lunaticPandora": "Lunatic Pandora",
     "researchCenter": "Isla de investigación submarina",
@@ -854,13 +854,15 @@
       "all": "También recibes otros objetos",
       "random": "También puedes encontrar otros objetos",
       "one": "Puedes recibir otro objeto en su lugar",
-      "story": "En otro momento hay otro objeto"
+      "story": "En otro momento hay otro objeto",
+      "shops": "Las otras tiendas dan otros objetos"
     },
     "othersHints": {
       "all": "Recibes todos estos objetos a la vez.",
       "random": "Solo recibes uno de estos resultados.",
       "one": "Solo recibes uno de estos objetos.",
-      "story": "El objeto depende del punto de la historia."
+      "story": "El objeto depende del punto de la historia.",
+      "shops": "Cada tienda tiene sus propios regalos, y puedes conseguirlos todos."
     },
     "thisItem": "Este objeto",
     "thisCard": "Esta carta",
@@ -1467,7 +1469,10 @@
   "chocoboTexts": {
     "show": "Ver la misión de los chocobos",
     "intro": "Seis bosques tienen un rompecabezas con chocobitos. Si completas los seis, un chocobito te da su carta única en un séptimo bosque. Cada bosque tiene también piedras ocultas.",
-    "whistles": { "sonar": "chocosonar", "ziner": "chococebo" },
+    "whistles": {
+      "sonar": "chocosonar",
+      "ziner": "chococebo"
+    },
     "rules": "Cómo funcionan los rompecabezas",
     "ruleList": [
       "Chocopeque, que está en cada bosque, te da dos flautas gratis. Su explicación cuesta 1000 guiles, y puedes rechazarla.",
@@ -1475,11 +1480,13 @@
       "El chococebo hace que los chocobitos de ese lugar caigan de los árboles. Si ya están en el suelo, hace que vuelvan a subir.",
       "Cuando solo quede un chocobito en el suelo, habla con él. Viene su madre, y puedes montar en ella.",
       "No salgas todavía del bosque. Usa el chococebo en el lugar con la marca ◆ para conseguir los objetos ocultos. Solo entonces está completo el bosque. Si sales antes, el rompecabezas vuelve a empezar.",
-      "Si usas el chococebo en un lugar sin chocobitos, pierdes la flauta, y una nueva cuesta 700 guiles. Cuando ya tienes el chocobo, no puedes perderla.",
+      "Si usas el chococebo en un lugar sin chocobitos, pierdes las flautas, y otras nuevas cuestan 700 guiles. Cuando ya tienes el chocobo, no puedes perderlas.",
       "La opción «Ayúdame» cuesta 1200 guiles. Chocopeque captura un chocobo para ti, pero el bosque no queda completo.",
       "El chocobo se queda en el bosque completo, y puedes montar en él cada vez que vuelvas."
     ],
     "where": "Dónde están los bosques",
+    "mapHint": "Para ampliar un mapa, mantén pulsada la tecla Ctrl o ⌘ y gira la rueda. En una pantalla táctil, usa dos dedos.",
+    "forestOnMap": "En el mapa del mundo: {forest}",
     "solutions": "La solución de cada bosque",
     "solutionsText": "Ve a cada zona en el orden de los números y usa allí el chococebo. Los pies del personaje tienen que estar en la zona. Antes, usa el chocosonar para asegurarte del lugar. Si te equivocas, sal del bosque y vuelve a entrar.",
     "picture": "Los lugares del rompecabezas: {forest}",
@@ -1529,11 +1536,13 @@
       }
     },
     "sanctuary": "Santuario de los chocobos",
+    "sanctuaryShort": "santuario",
     "sanctuarySteps": [
       "Completa los seis bosques, con sus objetos ocultos.",
-      "Monta en el chocobo del Bosque de los Principiantes y cruza el mar hasta el santuario, en el noreste de Esthar.",
+      "Monta en el chocobo del Bosque de la Distancia, que es el más cercano, y cruza el mar hasta el santuario, en el noreste de Esthar. Los chocobos del Bosque de los Principiantes y del Bosque de los Fundamentos también pueden llegar.",
       "Los chocobos de los seis bosques se reúnen. Después, habla con el chocobito, y te da su carta."
     ],
+    "route": "El camino del chocobo hasta el santuario",
     "queen": "Esta carta también forma parte de la misión de la Reina de las cartas."
   },
   "importTexts": {

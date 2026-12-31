@@ -1,6 +1,7 @@
 // The items, the shops and the gifts, in the form that the site uses.
 
 import type { Actor } from './actors.mts';
+import { ofEdition } from './editions.mts';
 import { GAME_NAMES, type NameLanguage, SITE_TEXTS } from './game-names.mts';
 import {
   FIRST_WEAPON_SHOP,
@@ -8,14 +9,20 @@ import {
   type GiftSource,
   SHOPS,
 } from './item-sources.mts';
-import actorTable from './output/actors.json' with { type: 'json' };
-import itemTable from './output/items.json' with { type: 'json' };
-import refinements from './output/refinements.json' with { type: 'json' };
-import shopTable from './output/shops.json' with { type: 'json' };
-import weaponTable from './output/weapons.json' with { type: 'json' };
+import actorTableJson from './output/actors.json' with { type: 'json' };
+import itemTableJson from './output/items.json' with { type: 'json' };
+import refinementsJson from './output/refinements.json' with { type: 'json' };
+import shopTableJson from './output/shops.json' with { type: 'json' };
+import weaponTableJson from './output/weapons.json' with { type: 'json' };
 import { joined, type StoryPeriod, ZONES, zoneOfField } from './places.mts';
 import { PICTURES, sceneOfField } from './site-places.mts';
 import { SPELL_KEYS } from './tables.mts';
+
+const actorTable = ofEdition('actors', actorTableJson);
+const itemTable = ofEdition('items', itemTableJson);
+const refinements = ofEdition('refinements', refinementsJson);
+const shopTable = ofEdition('shops', shopTableJson);
+const weaponTable = ofEdition('weapons', weaponTableJson);
 
 export const ACTORS = actorTable as unknown as Record<string, Actor[]>;
 

@@ -1,7 +1,10 @@
 // Make the enemy data, the 3D models, the portraits and the game names that the site uses, from the output of extract.mts.
 // Usage: node site.mts
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
+import type { Edition } from '../../src/logic/edition.ts';
+import { differences, type Patch } from '../../src/logic/patch.ts';
 import type { Behavior, Use } from '../../src/models/script.ts';
 import { DISC_STORY } from './access.mts';
 import {
@@ -12,6 +15,14 @@ import {
   periodsOf,
 } from './availability.mts';
 import { allSteps, behaviorsOf } from './behavior.mts';
+import {
+  EDITIONS,
+  FIRST_LANGUAGE,
+  LANGUAGE_VARIABLE,
+  OUTPUT,
+  ofEdition,
+  ownFilesOf,
+} from './editions.mts';
 import type { EnemyScript } from './enemy-scripts.mts';
 import {
   ENEMY_IDS,
@@ -21,19 +32,22 @@ import {
   type NameLanguage,
   SITE_TEXTS,
 } from './game-names.mts';
-import cardShapes from './output/card-shapes.json' with { type: 'json' };
-import characterStats from './output/character-stats.json' with {
+import cardShapesJson from './output/card-shapes.json' with { type: 'json' };
+import characterStatsJson from './output/character-stats.json' with {
   type: 'json',
 };
-import chocoboForests from './output/chocobo-forests.json' with {
+import chocoboForestsJson from './output/chocobo-forests.json' with {
   type: 'json',
 };
-import monsters from './output/enemies.json' with { type: 'json' };
-import attacks from './output/enemy-attacks.json' with { type: 'json' };
-import scripts from './output/enemy-scripts.json' with { type: 'json' };
-import junctions from './output/junctions.json' with { type: 'json' };
+import chocoboRoutesJson from './output/chocobo-routes.json' with {
+  type: 'json',
+};
+import monstersJson from './output/enemies.json' with { type: 'json' };
+import attacksJson from './output/enemy-attacks.json' with { type: 'json' };
+import scriptsJson from './output/enemy-scripts.json' with { type: 'json' };
+import junctionsJson from './output/junctions.json' with { type: 'json' };
 import spanishNames from './output/names/es.json' with { type: 'json' };
-import timeline from './output/timeline.json' with { type: 'json' };
+import timelineJson from './output/timeline.json' with { type: 'json' };
 import remasteredShapes from './remastered-shapes.json' with { type: 'json' };
 import { PLAYER_MODELS, siteCards } from './site-cards.mts';
 import {
@@ -46,6 +60,16 @@ import { enemyPlaces, sitePlaces } from './site-places.mts';
 import { SUMMONS } from './summons.mts';
 import type { Ability, ItemEntry, Monster } from './tables.mts';
 import { LEVELS, SPELL_KEYS } from './tables.mts';
+
+const cardShapes = ofEdition('card-shapes', cardShapesJson);
+const characterStats = ofEdition('character-stats', characterStatsJson);
+const chocoboForests = ofEdition('chocobo-forests', chocoboForestsJson);
+const chocoboRoutes = ofEdition('chocobo-routes', chocoboRoutesJson);
+const monsters = ofEdition('enemies', monstersJson);
+const attacks = ofEdition('enemy-attacks', attacksJson);
+const scripts = ofEdition('enemy-scripts', scriptsJson);
+const junctions = ofEdition('junctions', junctionsJson);
+const timeline = ofEdition('timeline', timelineJson);
 
 /** The last attacks with a name have only their number in it. */
 const NUMBER_NAME = /^A\d+$/;
@@ -330,6 +354,7 @@ export function siteFiles(): Record<string, object> {
       remastered: remasteredShapes,
     },
     'src/data/chocobo-forests.json': chocoboForests,
+    'src/data/chocobo-routes.json': chocoboRoutes,
     'src/data/guardian-forces.json': siteGuardianForces((id) => ENEMY_KEYS[id]),
     'src/data/character-stats.json': {
       ...characterStats,
@@ -355,15 +380,107 @@ export function siteFiles(): Record<string, object> {
   };
 }
 
-if (import.meta.main) {
+const DATA_FILE = /^src\/data\/(.+)\.json$/;
+/** The files of src/data for the language of this process. */
+const dataFiles = () =>
+  Object.fromEntries(
+    Object.entries(siteFiles()).flatMap(([path, content]) => {
+      const [, name] = DATA_FILE.exec(path) ?? [];
+      return name ? [[name, content]] : [];
+    }),
+  );
+const ONLY_DATA = '--data';
+const dataOf = (language: NameLanguage): Record<string, object> =>
+  JSON.parse(
+    execFileSync(
+      process.execPath,
+      ['--no-warnings', import.meta.filename, ONLY_DATA],
+      {
+        encoding: 'utf8',
+        env: { ...process.env, [LANGUAGE_VARIABLE]: language },
+        maxBuffer: 2 ** 26,
+      },
+    ),
+  );
+
+const siteModelNames = () =>
+  new Map(
+    Object.entries({ ...siteModels(), ...siteCharacters() }).map(
+      ([path, source]) => [
+        relative(OUTPUT, source),
+        path.replace('public/models/', '').replace('.glb', ''),
+      ],
+    ),
+  );
+
+/** The pictures of the output that are a part of a larger image of the site. */
+const SHEETS = new Set(['cards', 'weapons']);
+
+/** What is different on the discs of each language. */
+export function siteEditions(): Record<string, Edition> {
+  const first = dataOf(FIRST_LANGUAGE);
+  const models = siteModelNames();
+  return Object.fromEntries(
+    NAME_LANGUAGES.map((language): [string, Edition] => {
+      const files = ownFilesOf(language);
+      const own = language === FIRST_LANGUAGE ? first : dataOf(language);
+      return [
+        `src/data/editions/${language}.json`,
+        {
+          language,
+          data: Object.fromEntries(
+            Object.entries(own)
+              .map(([name, data]): [string, Patch] => [
+                name,
+                differences(first[name], data),
+              ])
+              .filter(([, patch]) => Object.keys(patch).length),
+          ),
+          pictures: files
+            .map((path) => /^pictures\/(.+)\.png$/.exec(path)?.[1] ?? '')
+            .filter((name) => name in own.scenes || SHEETS.has(name)),
+          models: files.flatMap((path) => models.get(path) ?? []),
+        },
+      ];
+    }),
+  );
+}
+
+/** The source file of each 3D model that is different in a language. */
+export const editionModels = (): Record<string, string> => {
+  const models = siteModelNames();
+  return Object.fromEntries(
+    NAME_LANGUAGES.flatMap((language) =>
+      ownFilesOf(language).flatMap((path) => {
+        const name = models.get(path);
+        return name
+          ? [
+              [
+                `public/models/${language}/${name}.glb`,
+                join(EDITIONS, language, path),
+              ],
+            ]
+          : [];
+      }),
+    ),
+  );
+};
+
+if (process.argv.includes(ONLY_DATA)) {
+  process.stdout.write(JSON.stringify(dataFiles()));
+} else if (import.meta.main) {
   const inProject = (path: string) => join(import.meta.dirname, '../..', path);
-  for (const [path, content] of Object.entries(siteFiles()))
+  for (const [path, content] of Object.entries({
+    ...siteFiles(),
+    ...siteEditions(),
+  }))
     writeFileSync(inProject(path), `${JSON.stringify(content)}\n`);
   for (const [path, source] of Object.entries({
     ...siteModels(),
     ...siteCharacters(),
     ...siteSummons(),
     ...sitePortraits(),
+    ...editionModels(),
   })) {
     mkdirSync(dirname(inProject(path)), { recursive: true });
     copyFileSync(source, inProject(path));

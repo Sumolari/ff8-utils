@@ -40,3 +40,4 @@ yarn-error.log*
 
 # the pictures of the disc, which pictures.mts makes smaller for the site
 /tools/datamine/output/pictures
+/tools/datamine/output/editions/*/pictures

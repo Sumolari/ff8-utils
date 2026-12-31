@@ -11,7 +11,7 @@ const MAP_ROWS = 24;
 const BLOCKS = 16;
 const BLOCKS_PER_SIDE = 4;
 const BLOCK_UNITS = 2048;
-const SEGMENT_UNITS = BLOCKS_PER_SIDE * BLOCK_UNITS;
+export const SEGMENT_UNITS = BLOCKS_PER_SIDE * BLOCK_UNITS;
 const FACE_SIZE = 16;
 const VERTEX_SIZE = 8;
 const TOWN_FLAG = 8;
@@ -73,10 +73,12 @@ interface Face {
   material: number;
   ground: number;
   isTown: boolean;
+  /** One flag for each vehicle that can go on it. */
+  vehicles: number;
 }
 
 /** Return the triangles of a segment. Their positions are in the units of the segment. */
-function* facesOf(segment: Buffer): Generator<Face> {
+export function* facesOf(segment: Buffer): Generator<Face> {
   for (let block = 0; block < BLOCKS; block++) {
     const start = segment.readUInt32LE(4 + 4 * block);
     const count = segment[start];
@@ -100,12 +102,13 @@ function* facesOf(segment: Buffer): Generator<Face> {
         material: materialOf(face[12], face[14]),
         ground: face[13],
         isTown: (face[14] & TOWN_FLAG) > 0,
+        vehicles: face[15],
       };
     }
   }
 }
 
-const readSegment = (disc: Disc, number: number) =>
+export const readSegment = (disc: Disc, number: number) =>
   disc.read(modelSector(disc) + SEGMENT_SECTORS * number, SEGMENT_SIZE);
 
 const materialOf = (texture: number, flags: number) => {
@@ -332,14 +335,28 @@ function landOf(cell: number, land: Uint8Array) {
 const ENTRANCE_SCRIPTS = 7;
 const SEGMENT = 0xff06;
 const WARP = 0xff08;
+const END = 0xff05;
 const RETURN = 0xff16;
+/** A part of a segment, in the units of the disc. */
+type Box = Record<'x' | 'y', [low: number, high: number]>;
+/** The conditions of a script for the position in the segment: the axis and the end of the box. */
+const LIMITS: Record<number, ['x' | 'y', 0 | 1]> = {
+  65295: ['x', 1],
+  65296: ['y', 1],
+  65297: ['x', 0],
+  65298: ['y', 0],
+};
+const wholeSegment = (): Box => ({
+  x: [0, SEGMENT_UNITS],
+  y: [0, SEGMENT_UNITS],
+});
 
 export interface MapEntrance {
   segment: number;
   field: number;
   x: number;
   y: number;
-  /** The segment has no model of a town, so the position is its middle. */
+  /** The segment has no model of a town, so the position is the middle of the place of the entrance. */
   isApproximate: boolean;
 }
 
@@ -350,36 +367,61 @@ export function mapEntrances(
   fields: number[],
 ): MapEntrance[] {
   const section = sections[ENTRANCE_SCRIPTS];
-  const found = new Map<string, MapEntrance>();
+  const found = new Map<
+    string,
+    { segment: number; field: number; places: Box[] }
+  >();
   for (let i = 0; section.readUInt32LE(i); i += 4) {
     let segment = 0;
+    let place = wholeSegment();
     let at = section.readUInt32LE(i);
     for (; at < section.length - 3; at += 4) {
       const [opcode, value] = readWords(section, at, 2);
       if (opcode === RETURN) break;
       if (opcode === SEGMENT) segment = value;
+      if (opcode === END) place = wholeSegment();
+      const [axis, end] = LIMITS[opcode] ?? [];
+      if (axis && end !== undefined) place[axis][end] = value;
       if (opcode === WARP && value < fields.length) {
         const field = fields[value];
-        found.set(`${segment} ${field}`, {
-          segment,
-          field,
-          ...townPosition(disc, segment),
-        });
+        const key = `${segment} ${field}`;
+        const { places } = found.get(key) ?? { places: [] };
+        found.set(key, { segment, field, places: [...places, place] });
       }
     }
   }
-  return [...found.values()];
+  return [...found.values()].map(({ segment, field, places }) => ({
+    segment,
+    field,
+    ...townPosition(disc, segment, places),
+  }));
 }
 
-/** The middle of the models of towns in a segment, on the image of the map. */
-function townPosition(disc: Disc, segment: number) {
+const isInside = ({ x, y }: Box, corner: Vertex) =>
+  corner.x >= x[0] && corner.x <= x[1] && corner.y >= y[0] && corner.y <= y[1];
+
+/**
+ * The middle of the models of towns in a segment, on the image of the map. A segment can have the models of
+ * two entrances, so only the ones in the places of the entrance count.
+ */
+function townPosition(disc: Disc, segment: number, places: Box[]) {
   const corners = [...facesOf(readSegment(disc, segment))]
-    .filter(({ isTown }) => isTown)
+    .filter(
+      ({ isTown, corners }) =>
+        isTown &&
+        corners.some((corner) =>
+          places.some((place) => isInside(place, corner)),
+        ),
+    )
     .flatMap(({ corners }) => corners);
   const middle = (axis: 'x' | 'y') =>
     corners.length
       ? corners.reduce((sum, corner) => sum + corner[axis], 0) / corners.length
-      : SEGMENT_UNITS / 2;
+      : places.reduce(
+          (sum, place) => sum + place[axis][0] + place[axis][1],
+          0,
+        ) /
+        (2 * places.length);
   const scale = SEGMENT_PIXELS / SEGMENT_UNITS;
   const left = (segment % MAP_COLUMNS) * SEGMENT_PIXELS;
   const top = Math.floor(segment / MAP_COLUMNS) * SEGMENT_PIXELS;
@@ -398,7 +440,7 @@ const COAST_MATERIAL = 300;
 const HEIGHT_STEP = 8;
 const HEIGHT_COLUMNS = MAP_WIDTH / HEIGHT_STEP;
 const HEIGHT_ROWS = MAP_HEIGHT / HEIGHT_STEP;
-const UNITS_PER_PIXEL = SEGMENT_UNITS / SEGMENT_PIXELS;
+export const UNITS_PER_PIXEL = SEGMENT_UNITS / SEGMENT_PIXELS;
 /** The heights are bytes, so the unit is a part of a pixel of the map. */
 const HEIGHT_UNITS = 12;
 

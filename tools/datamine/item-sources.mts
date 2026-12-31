@@ -98,7 +98,9 @@ export type Relation =
   /** The player gets only one of them. */
   | 'one'
   /** Each part of the story has a different one. */
-  | 'story';
+  | 'story'
+  /** Each shop has its own ones, and the player can get all of them. */
+  | 'shops';
 
 export interface GiftItem {
   item: number;
@@ -655,9 +657,9 @@ export const GIFTS: GiftSource[] = [
     copies: [432],
     isFound: true,
 
-    relation: 'random',
+    relation: 'shops',
     items: [
-      once(3),
+      { ...always(3), chance: 55 },
       { ...once(5), chance: 55 },
       { ...once(6), chance: 55 },
       { ...once(8), chance: 55 },

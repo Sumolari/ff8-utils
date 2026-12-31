@@ -18,6 +18,7 @@ const read = (name: string) =>
 /** The places on the map at which the site puts a mark or a name. */
 export function markedPlaces(): Point[] {
   const { regions, entrances } = read('map');
+  const routes: Record<string, Point[]> = read('chocobo-routes');
   return [
     ...read('zones').flatMap(({ center }: { center?: Point }) =>
       center ? [center] : [],
@@ -27,6 +28,7 @@ export function markedPlaces(): Point[] {
     ),
     ...regions.map(({ center }: { center: Point }) => center),
     ...entrances.map(({ x, y }: { x: number; y: number }): Point => [x, y]),
+    ...Object.values(routes).flat(),
   ];
 }
 

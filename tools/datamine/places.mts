@@ -14,12 +14,21 @@ import {
   regionStart,
   START,
 } from './availability.mts';
-import drawPointTable from './output/draw-points.json' with { type: 'json' };
-import fieldTable from './output/fields.json' with { type: 'json' };
+import { ofEdition } from './editions.mts';
+import drawPointTableJson from './output/draw-points.json' with {
+  type: 'json',
+};
+import fieldTableJson from './output/fields.json' with { type: 'json' };
 import names from './output/names/es.json' with { type: 'json' };
-import timeline from './output/timeline.json' with { type: 'json' };
-import world from './output/world.json' with { type: 'json' };
-import worldMap from './output/world-map.json' with { type: 'json' };
+import timelineJson from './output/timeline.json' with { type: 'json' };
+import worldJson from './output/world.json' with { type: 'json' };
+import worldMapJson from './output/world-map.json' with { type: 'json' };
+
+const drawPointTable = ofEdition('draw-points', drawPointTableJson);
+const fieldTable = ofEdition('fields', fieldTableJson);
+const timeline = ofEdition('timeline', timelineJson);
+const world = ofEdition('world', worldJson);
+const worldMap = ofEdition('world-map', worldMapJson);
 
 export type StoryPeriod = [from: number, until?: number];
 
@@ -400,6 +409,8 @@ export function joined(periods: StoryPeriod[]): StoryPeriod[] {
 /** The entrances to a town have the name of its area. */
 const TOWN_ENTRANCES =
   /^(bggate|bcgate|dogate|gg|glrent|tigate|fhparar|gfv|tgview|ec|ehenter)/;
+/** The two ends of the valley are near, so the map shows only one of them. */
+const VALLEY = /^tvglen/;
 /** The map does not show the Garden as a town. Its entrance is on the two segments next to this point. */
 const BALAMB_GARDEN_ENTRANCE = { x: 1216, y: 544 };
 /** It opens at the same point as the entrance of Fisherman's Horizon. */
@@ -449,9 +460,9 @@ export function mapEntrances(): Entrance[] {
     ),
     ({ field, x, y }) => {
       const zone = zoneOfField(field) as number;
-      return TOWN_ENTRANCES.test(FIELDS[field].name)
-        ? areaOf(zone)
-        : `${zone} ${x} ${y}`;
+      const { name } = FIELDS[field];
+      if (TOWN_ENTRANCES.test(name)) return areaOf(zone);
+      return VALLEY.test(name) ? String(zone) : `${zone} ${x} ${y}`;
     },
   );
   return [...groups].map(([key, all]) => {

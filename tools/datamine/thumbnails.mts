@@ -6,6 +6,8 @@ import { stripTypeScriptTypes } from 'node:module';
 import { extname, join } from 'node:path';
 import { type Browser, chromium, type Page } from '@playwright/test';
 import siteGfs from '../../src/data/guardian-forces.json' with { type: 'json' };
+import { NAME_LANGUAGES, type NameLanguage } from './game-names.mts';
+import { editionModels } from './site.mts';
 import { PLAYER_MODELS } from './site-cards.mts';
 import { GIVER_MODELS } from './site-items.mts';
 
@@ -48,11 +50,6 @@ const answer = (path: string, size: number) => {
       body: stripTypeScriptTypes(
         readFileSync(join(ROOT, 'src/components/model-viewer.ts'), 'utf8'),
       ),
-    };
-  if (path.startsWith('/characters/'))
-    return {
-      contentType: 'model/gltf-binary',
-      body: readFileSync(join(import.meta.dirname, 'output', path)),
     };
   const isScript = extname(path) === '.js';
   return {
@@ -172,33 +169,69 @@ async function writeSheet(
 
 const headsOf = (models: string[]) =>
   models.map((name) => ({
-    url: `/characters/${name}.glb`,
+    url: `/models/characters/${name}.glb`,
     ...(!ANIMALS.includes(name) && { head: HEADS[name] ?? HEAD }),
   }));
 
-const browser = await chromium.launch();
-try {
-  await writeSheet(
-    browser,
-    'thumbnails',
-    DRAWN,
-    Object.entries(ENEMIES).map(([name, { hasModel }]) =>
+interface Sheet {
+  name: string;
+  size: number;
+  thumbnails: (Thumbnail | null)[];
+}
+const SHEETS: Sheet[] = [
+  {
+    name: 'thumbnails',
+    size: DRAWN,
+    thumbnails: Object.entries(ENEMIES).map(([name, { hasModel }]) =>
       hasModel ? { url: `/models/enemies/${name}.glb` } : null,
     ),
-  );
-  await writeSheet(
-    browser,
-    'guardian-forces',
-    DRAWN,
-    siteGfs.guardianForces.map(({ models }) => ({
+  },
+  {
+    name: 'guardian-forces',
+    size: DRAWN,
+    thumbnails: siteGfs.guardianForces.map(({ models }) => ({
       url: `/models/${models[0]}.glb`,
     })),
+  },
+  ...Object.entries({
+    characters: GIVER_MODELS,
+    players: PLAYER_MODELS,
+  }).map(([name, models]) => ({
+    name,
+    size: DRAWN_WITH_HEAD,
+    thumbnails: headsOf(models),
+  })),
+];
+
+/** The images with a model that is different in a language, with the models of that language. */
+function sheetsOf(language: NameLanguage): Sheet[] {
+  const own = new Map(
+    Object.keys(editionModels())
+      .filter((path) => path.startsWith(`public/models/${language}/`))
+      .map((path) => [
+        path.replace(`public/models/${language}`, '/models'),
+        path.replace('public', ''),
+      ]),
   );
-  for (const [name, models] of [
-    ['characters', GIVER_MODELS],
-    ['players', PLAYER_MODELS],
-  ] as const)
-    await writeSheet(browser, name, DRAWN_WITH_HEAD, headsOf(models));
+  return SHEETS.flatMap(({ name, size, thumbnails }) => {
+    if (!thumbnails.some((entry) => entry && own.has(entry.url))) return [];
+    return {
+      name: `${language}/${name}`,
+      size,
+      thumbnails: thumbnails.map(
+        (entry) => entry && { ...entry, url: own.get(entry.url) ?? entry.url },
+      ),
+    };
+  });
+}
+
+const browser = await chromium.launch();
+try {
+  for (const { name, size, thumbnails } of [
+    ...SHEETS,
+    ...NAME_LANGUAGES.flatMap(sheetsOf),
+  ])
+    await writeSheet(browser, name, size, thumbnails);
 } finally {
   await browser.close();
 }

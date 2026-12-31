@@ -201,6 +201,8 @@ export const cardPlayerNames = (actors: Map<number, Actor[]>) =>
 export function loadActors(source: DiscSource) {
   const actors = new Map<number, Actor[]>();
   const models = new Map<string, Buffer>();
+  /** The people that do not give things or play cards. The same person can have a different model in each field. */
+  const others = new Map<string, Buffer>();
   const known = new Set<number>();
   const decode = decoderOf(source);
   const dialogue = {
@@ -232,14 +234,17 @@ export function loadActors(source: DiscSource) {
       for (const { name, model } of characters) {
         const isIn = (actors: Actor[]) =>
           actors.some((actor) => actor.model === name);
-        const isNeeded = PERSON.test(name)
+        const isPerson = PERSON.test(name);
+        const isNeeded = isPerson
           ? isUnknown || isIn(shown)
           : MAIN_CHARACTER.test(name) && isIn(players);
-        if (!isNeeded || models.has(name)) continue;
+        if (!isNeeded && !(isPerson && isIn(own))) continue;
+        const group = isNeeded ? models : others;
+        if (group.has(name)) continue;
         const found = model();
-        if (found) models.set(name, modelFile(found));
+        if (found) group.set(name, modelFile(found));
       }
     }
   }
-  return { actors, models };
+  return { actors, models: new Map([...others, ...models]) };
 }

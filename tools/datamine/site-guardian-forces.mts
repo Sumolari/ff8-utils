@@ -1,15 +1,24 @@
 // The abilities and the Guardian Forces, in the form that the site uses.
 
+import { ofEdition } from './editions.mts';
 import { argumentsOf, type EnemyScript } from './enemy-scripts.mts';
 import { GAME_NAMES, type NameLanguage, SITE_TEXTS } from './game-names.mts';
 import type { LearnedAbility } from './guardian-forces.mts';
-import abilityTable from './output/abilities.json' with { type: 'json' };
-import monsters from './output/enemies.json' with { type: 'json' };
-import enemyScripts from './output/enemy-scripts.json' with { type: 'json' };
-import data from './output/guardian-forces.json' with { type: 'json' };
-import itemTable from './output/items.json' with { type: 'json' };
+import abilityTableJson from './output/abilities.json' with { type: 'json' };
+import monstersJson from './output/enemies.json' with { type: 'json' };
+import enemyScriptsJson from './output/enemy-scripts.json' with {
+  type: 'json',
+};
+import dataJson from './output/guardian-forces.json' with { type: 'json' };
+import itemTableJson from './output/items.json' with { type: 'json' };
 import spanishNames from './output/names/es.json' with { type: 'json' };
 import { LEVELS, type Monster } from './tables.mts';
+
+const abilityTable = ofEdition('abilities', abilityTableJson);
+const monsters = ofEdition('enemies', monstersJson);
+const enemyScripts = ofEdition('enemy-scripts', enemyScriptsJson);
+const data = ofEdition('guardian-forces', dataJson);
+const itemTable = ofEdition('items', itemTableJson);
 
 export const GF_IDS = [
   'quezacotl',

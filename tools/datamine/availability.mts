@@ -1,9 +1,18 @@
 // Find the first story value at which the player can fight in each battle.
-import encounters from './output/encounters.json' with { type: 'json' };
-import fieldRewards from './output/field-rewards.json' with { type: 'json' };
-import fields from './output/fields.json' with { type: 'json' };
-import world from './output/world.json' with { type: 'json' };
+
+import { ofEdition } from './editions.mts';
+import encountersJson from './output/encounters.json' with { type: 'json' };
+import fieldRewardsJson from './output/field-rewards.json' with {
+  type: 'json',
+};
+import fieldsJson from './output/fields.json' with { type: 'json' };
+import worldJson from './output/world.json' with { type: 'json' };
 import type { Encounter } from './tables.mts';
+
+const encounters = ofEdition('encounters', encountersJson);
+const fieldRewards = ofEdition('field-rewards', fieldRewardsJson);
+const fields = ofEdition('fields', fieldsJson);
+const world = ofEdition('world', worldJson);
 
 /** Why a first story value is correct. The tests compare each proof with the data of the discs. */
 export type Proof =

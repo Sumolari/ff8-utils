@@ -1,8 +1,10 @@
 // Extract the data of Final Fantasy VIII (PlayStation) to JSON, glTF and PNG files.
 // Usage: node extract.mts <folder with the .bin files> <output folder> [region of the data]
+// The first region is Spain. The other ones need its files, because the tool writes only their differences.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import type { Change } from '../../src/logic/patch.ts';
 import {
   DISC_STORY,
   findAccess,
@@ -13,6 +15,7 @@ import { cardPlayerNames, loadActors } from './actors.mts';
 import { cardShapes, cardSymbols } from './card-symbols.mts';
 import { characterStats, weaponStats } from './character-stats.mts';
 import { chocoboForests } from './chocobo-forests.mts';
+import { chocoboRoutes } from './chocobo-routes.mts';
 import {
   Disc,
   type DiscSource,
@@ -21,6 +24,7 @@ import {
   regionsIn,
   unlzs,
 } from './disc.mts';
+import { dataDifferences } from './editions.mts';
 import { enemyScript } from './enemy-scripts.mts';
 import { readWords } from './field.mts';
 import { loadScenes } from './field-scenes.mts';
@@ -282,6 +286,11 @@ export function extract(source: DiscSource): Record<string, object> {
   const worldSections = loadWorld(disc);
   const worldBattles = worldEncounters(worldSections);
   const entrances = worldEntrances(worldSections, disc.rootFile(ENTRANCE_FILE));
+  const walkedEntrances = mapEntrances(
+    disc,
+    worldSections,
+    entranceFields(disc.rootFile(ENTRANCE_FILE)),
+  );
   const analysis = analyseFields(source, entrances);
   const scenes = loadScenes(source);
   const { actors, models } = loadActors(source);
@@ -356,11 +365,7 @@ export function extract(source: DiscSource): Record<string, object> {
     'world-map': {
       places: areasOf(worldSections[PLACE_SECTION], terrain.land),
       regions: areasOf(worldSections[REGION_SECTION], terrain.land),
-      entrances: mapEntrances(
-        disc,
-        worldSections,
-        entranceFields(disc.rootFile(ENTRANCE_FILE)),
-      ),
+      entrances: walkedEntrances,
     },
     scenes: new Map(
       [...scenes].map(([name, { pixels, ...scene }]) => [name, scene]),
@@ -386,6 +391,7 @@ export function extract(source: DiscSource): Record<string, object> {
     },
     'card-ai': cardAi(cardGame),
     'chocobo-forests': chocoboForests(source),
+    'chocobo-routes': chocoboRoutes(disc, walkedEntrances),
     'card-shapes': cardShapes(cardGame),
     junctions: junctions(kernel),
     sources: buildSources({
@@ -425,23 +431,54 @@ export function extract(source: DiscSource): Record<string, object> {
   };
 }
 
-const [folder, target, region = 'Spain'] = process.argv.slice(2);
+const FIRST_REGION: Region = 'Spain';
+const [folder, target, region = FIRST_REGION] = process.argv.slice(2);
 if (!folder || !target || !(region in LANGUAGE_OF_REGION)) {
   throw new Error(
     `Usage: node extract.mts <folder with the .bin files> <output folder> [${Object.keys(LANGUAGE_OF_REGION).join('|')}]`,
   );
 }
-const names = regionsIn(folder).map((other) => [
-  `names/${LANGUAGE_OF_REGION[other]}`,
-  gameNames({ folder, region: other }),
-]);
-const files: Record<string, object> = {
-  ...extract({ folder, region: region as Region }),
-  ...Object.fromEntries(names),
-};
-for (const [name, content] of Object.entries(files)) {
-  const isBinary = Buffer.isBuffer(content);
-  const path = join(target, isBinary ? name : `${name}.json`);
+const write = (name: string, content: string | Buffer) => {
+  const path = join(target, name);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, isBinary ? content : toLines(content));
+  writeFileSync(path, content);
+};
+
+/** Writes the data of the Spanish discs, and the names of all the regions. */
+function writeAll() {
+  const names = regionsIn(folder).map((other) => [
+    `names/${LANGUAGE_OF_REGION[other]}`,
+    gameNames({ folder, region: other }),
+  ]);
+  const files: Record<string, object> = {
+    ...extract({ folder, region: FIRST_REGION }),
+    ...Object.fromEntries(names),
+  };
+  for (const [name, content] of Object.entries(files))
+    if (Buffer.isBuffer(content)) write(name, content);
+    else write(`${name}.json`, toLines(content));
 }
+
+/** Writes only what is different from the data of the Spanish discs, which must be in the output folder. */
+function writeDifferences(region: Region) {
+  const own = `editions/${LANGUAGE_OF_REGION[region]}`;
+  rmSync(join(target, own), { recursive: true, force: true });
+  const patches: Record<string, Change> = {};
+  for (const [name, content] of Object.entries(extract({ folder, region }))) {
+    const isBinary = Buffer.isBuffer(content);
+    const first = readFileSync(join(target, isBinary ? name : `${name}.json`));
+    if (isBinary) {
+      if (!first.equals(content)) write(`${own}/${name}`, content);
+      continue;
+    }
+    const patch = dataDifferences(
+      JSON.parse(first.toString()),
+      JSON.parse(toLines(content)),
+    );
+    if (patch) patches[name] = patch;
+  }
+  write(`${own}.json`, toLines(patches));
+}
+
+if (region === FIRST_REGION) writeAll();
+else writeDifferences(region as Region);

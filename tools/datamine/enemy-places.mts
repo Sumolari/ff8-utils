@@ -1,10 +1,14 @@
 // Find where each enemy appears in random battles, and in which parts of the story.
 import { DISC_STORY } from './access.mts';
 import { fieldStart, LUNAR_CRY, periodsInField } from './availability.mts';
-import world from './output/world.json' with { type: 'json' };
-import worldMap from './output/world-map.json' with { type: 'json' };
+import { ofEdition } from './editions.mts';
+import worldJson from './output/world.json' with { type: 'json' };
+import worldMapJson from './output/world-map.json' with { type: 'json' };
 import { FIELDS, type Field, groundOf, ZONES, type Zone } from './places.mts';
 import { NAMED_STORIES } from './story-names.mts';
+
+const world = ofEdition('world', worldJson);
+const worldMap = ofEdition('world-map', worldMapJson);
 
 /** Without an end, the period goes to the end of the game. */
 export type Period = [from: number, until?: number];

@@ -21,15 +21,22 @@ The name of each `.bin` file must contain its region. The folder can have the di
 | `USA`         | `en`     | `SLUS-00892` | Checked. The table of files is in a different sector.      |
 | `Japan, Asia` | `ja`     | `SLPS-01880` | Checked. It has different letters and different game data. |
 
-The tool writes the game data of one region, and the names of all the regions in the folder. The third argument selects the region of the game data:
+The files of `output` have the game data of the Spanish discs, and the names of all the regions in the folder. The third argument selects a different region. Then the tool writes only its differences from the Spanish discs, so run it for Spain first:
 
 ```bash
-node tools/datamine/extract.mts "<folder with the .bin files>" <output folder> France
+node tools/datamine/extract.mts "<folder with the .bin files>" tools/datamine/output "Japan, Asia"
 ```
+
+- `output/editions/<language>.json` has the different values. The keys are the names of the files of `output`. `src/logic/patch.ts` has the format: `[value]` is a new value, `0` removes the value, and an object has the changes inside a value.
+- `output/editions/<language>/` has the pictures, the 3D models and the textures with different pixels or bytes. Git ignores the pictures.
+
+`editions.mts` gives these data to the other files of the tool.
 
 The position of many tables changes with the language. The tool finds these tables from their first bytes, and it stops with an error if it does not find them exactly one time.
 
-The game data of the Spanish, French, Italian and American discs is the same, but not the texts and some pictures. The German disc has five other values: Seifer has a lower resistance to sleep 80 (1st battle), 30 (2nd battle) and 80 (3rd battle), and to darkness 20 and silence 20 (2nd battle). These values are 100 on the Spanish disc, and the Japanese disc has the values of the German one. The site shows the values of the Spanish disc in all the languages.
+The game data of the Spanish, French, Italian and American discs is the same, but not the texts and some pictures. The German disc has five other values: Seifer has a lower resistance to sleep 80 (1st battle), 30 (2nd battle) and 80 (3rd battle), and to darkness 20 and silence 20 (2nd battle). These values are 100 on the Spanish disc, and the Japanese disc has the values of the German one. On the Italian discs, the picture of the shopping center of Esthar (`ecmall1`) has a different size, so its marks and its exits are different, and the story also uses the field `ecmall1a`. 25 pictures have signs with a text in each language.
+
+Each language of the site shows the data of its own discs.
 
 ### Japanese disc
 
@@ -40,6 +47,7 @@ The game data of the Japanese version is different:
 - 4 battles have other levels: 363, 410, 462 and 813.
 - Some story values are different. For example, 3003 replaces 3002.
 - The refinements are in a file that the other discs do not have (position 10 of the table). Their values are the same.
+- The blood is red in the pictures of the Gerogero card and of one weapon, and in the 3D models of Gerogero and of one card player (`p011`).
 
 `japanese-text.mts` has the letters of the font of this disc (root file 129). Claude, an AI model, read them from the picture of the font, and used the order of their sounds and the texts of the disc to check them. No person who reads Japanese checked them. The letters after the code `0x1c` are different in each field: their pictures are at the end of the file with the picture of the field. The tool writes `\ufffd` in their place. They are only in the dialogues and in some names of the card players, and `texts/ja.json` has these names complete.
 
@@ -103,6 +111,8 @@ If the extraction finds a value without a name, it stops with an error.
 | `world.json`            | World map battles (by region and ground) and entrances.                                 |
 | `scenes.json`           | Size, draw points and exits of the picture of each field.                               |
 | `world-map.json`        | The squares of each place and region of the world map, and the entrances to places.     |
+| `chocobo-routes.json`   | The points of the way of a chocobo from three forests to the Sanctuary.                 |
+| `editions/`             | The differences of the discs of the other languages.                                    |
 | `timeline.json`         | Each story value, its name and the fields that set it.                                  |
 | `guardian-forces/*.glb` | The 3D models of the Guardian Forces that are not also enemies.                         |
 | `models/*.glb`          | The 3D model of each enemy, with its textures and one animation.                        |
@@ -223,7 +233,7 @@ The rules page of the site uses these facts. They come from the code of the card
 - Elemental, `0x8009c7a8`: each cell has an element with a probability of 30 %, and the eight elements have the same probability. Sudden Death calls the same function, so the elements change in each round.
 - The field `start` sets the trade rule of the eight regions (variables 280 to 287) to 1, One.
 
-These facts come from a reading of the code. They were not compared with a real game.
+The discs of the six languages have the same rules. A small interpreter ran the code of each disc with 20,000 random plays, and `playCard` of the site gave the same result each time. The trade rules One, Diff and All also agree. This is a test of the code of the disc, not of a real game.
 
 ### The quest of the Queen of Cards
 
@@ -256,7 +266,18 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 - `cwwood4` compares the six variables with 128. If all of them are complete, the scene of the chocobos occurs (variable 619), and then the chicobo gives the card 81.
 - The scripts of the six languages have the same limits. The Japanese version uses a different button for the whistle.
 
-These facts come from a reading of the scripts. They were not compared with a real game. The way to the Sanctuary, with the chocobo of `cwwood1` across the sea, comes from the user of this project and not from the disc. The names of the forests come from the hints of the Chocoboy (message 53). In the Japanese names, the font does not give the letters 孤独, 遊 and 囲: they come from the meaning of the names in the other languages.
+These facts come from a reading of the scripts. They were not compared with a real game. The names of the forests come from the hints of the Chocoboy (message 53). In the Japanese names, the font does not give the letters 孤独, 遊 and 囲: they come from the meaning of the names in the other languages.
+
+`chocobo-routes.mts` finds the way of a chocobo from the three forests in the north to the Sanctuary, and writes `chocobo-routes.json`. The code of the world map (root file 26, load address `0x80098000`) proves it:
+
+- The byte 15 of each triangle of the map tells who can go on it: `0x80` a person, `0x40` a car, `0x20` the Garden (vehicle 48) and `0x10` a chocobo (vehicle 49). The functions `0x800a2d50` and `0x800a45d8` examine it.
+- The scripts of the forests set the vehicle 49 when the user leaves on a chocobo.
+- The sea near the coast (grounds 32 and 33) has `0x30`, and the deep sea (ground 34) has only `0x20`. So a chocobo can cross the shallow sea.
+- Between two triangles with a ground of 6 or more, the difference in height must be less than 200.
+
+The position of an entrance is the middle of its model in its segment of the map. One segment can have two entrances: segment 150 has the Roaming Forest and a part of Trabia Garden. The scripts of the entrances (section 7 of the map file) then compare the position of the user in the segment: `0xff0f` and `0xff11` are the largest and the smallest x, `0xff10` and `0xff12` are the largest and the smallest y. `mapEntrances` in `world-map.mts` uses only the models inside these limits.
+
+With these rules, a chocobo can go from each of the six forests to the Sanctuary. The site shows the ways of the nearest ones. The result is the same on the Spanish and the Japanese discs. The other four discs were not examined, and no person played the way in a real game.
 
 ## Data of the site
 
@@ -266,13 +287,15 @@ These facts come from a reading of the scripts. They were not compared with a re
 node tools/datamine/site.mts
 ```
 
-It writes `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/scenes.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/data/card-shapes.json`, `src/data/chocobo-forests.json`, `src/data/guardian-forces.json`, `src/data/character-stats.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb`, `public/models/guardian-forces/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+It writes `src/data/editions/*.json`, `src/data/chocobo-routes.json`, `src/data/enemies.json`, `src/data/enemy-places.json`, `src/data/zones.json`, `src/data/points.json`, `src/data/map.json`, `src/data/scenes.json`, `src/data/story.json`, `src/data/items.json`, `src/data/shops.json`, `src/data/gifts.json`, `src/data/cards.json`, `src/data/card-shapes.json`, `src/data/chocobo-forests.json`, `src/data/guardian-forces.json`, `src/data/character-stats.json`, `src/i18n/names/*.json`, `public/models/enemies/*.glb`, `public/models/guardian-forces/*.glb` and `public/portraits/*.png`. A unit test fails if these files are not up to date.
+
+`src/data` has the data of the Spanish discs, and `src/data/editions/<language>.json` has the differences of each language: the values, and the names of the images and of the 3D models that have their own version. `site.mts` runs one process for each language and compares the results. `src/logic/edition.ts` changes the data of the site when the language changes. The different files are in a folder of the language, for example `public/pictures/ja` and `public/models/ja`. The thumbnails of the zones have the Spanish pictures in all the languages, because the texts of the signs are not visible in their size.
 
 `remastered-shapes.json` has the numbers of the cards and the marks +1 and -1 of Final Fantasy VIII Remastered, in the form of `card-shapes.json`. They are not from a disc: they come from one official screenshot of the Steam store (application 1026680). This screenshot does not have the number 6, so its shape is the 9 turned by 180°.
 
-`thumbnails.mts` draws `public/models/thumbnails.webp`, `public/models/guardian-forces.webp`, `public/models/characters.webp` and `public/models/players.webp` (the card players) from the 3D models, with the viewer of the site in the browser of Playwright. Each one has a version for the screens with 1, 2 and 3 pixels in each CSS pixel: `-1x`, `-2x` and the name without a suffix. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
+`thumbnails.mts` draws `public/models/thumbnails.webp`, `public/models/guardian-forces.webp`, `public/models/characters.webp` and `public/models/players.webp` (the card players) from the 3D models, with the viewer of the site in the browser of Playwright. Each one has a version for the screens with 1, 2 and 3 pixels in each CSS pixel: `-1x`, `-2x` and the name without a suffix. `public/models/ja` has the versions with the models of the Japanese discs. Run it after `site.mts` when the enemies or their models change. A unit test compares only the size of the image.
 
-`pictures.mts` makes the images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, the world map and one image each for the thumbnails of the zones, the weapons and the cards, and the back of the cards and the board of the card game. The frames of the cards on the disc are too small for large screens, so `card-frames.mts` removes them from the pictures and draws new ones in `card-frames.webp`. `card-board.mts` draws the board of the match simulator, which is not from the disc: a green felt mat with printed lines, and a square one for narrow screens. They are SVG images, and their filters compute the fibers of the felt. `card-symbols.mts` makes `card-symbols.webp`: the symbols of the elements and the middle of the nine cells of the board, with which the site reads a picture of a match. `extract.mts` must run first, because Git ignores its pictures. The images are WebP files. The world map, the frames of the cards and the cards also have AVIF files, which are smaller. The site uses one image for each level of cards (`cards/1.avif`), so a page loads only the levels that it shows. The site reads the pixels of `cards.webp`, which has all the cards, to import a picture of a match. A unit test compares the names and the sizes of the images.
+`pictures.mts` makes the images in `public/pictures` from `output/pictures`, also in the browser of Playwright: each picture, the world map and one image each for the thumbnails of the zones, the weapons and the cards, and the back of the cards and the board of the card game. The frames of the cards on the disc are too small for large screens, so `card-frames.mts` removes them from the pictures and draws new ones in `card-frames.webp`. `card-board.mts` draws the board of the match simulator, which is not from the disc: a green felt mat with printed lines, and a square one for narrow screens. They are SVG images, and their filters compute the fibers of the felt. `card-symbols.mts` makes `card-symbols.webp`: the symbols of the elements and the middle of the nine cells of the board, with which the site reads a picture of a match. `extract.mts` must run first for all the regions, because Git ignores its pictures, and then `site.mts`, which selects the pictures of each language. The images are WebP files. The world map, the frames of the cards and the cards also have AVIF files, which are smaller. The site uses one image for each level of cards (`cards/1.avif`), so a page loads only the levels that it shows. The site reads the pixels of `cards.webp`, which has all the cards, to import a picture of a match. A unit test compares the names and the sizes of the images.
 
 Each picture and the world map have smaller versions in folders with their height, for example `public/pictures/144`. `src/logic/image-versions.ts` has the heights, and the site gives these versions to the browser in `srcset`. The images with many small pictures are backgrounds, so the styles use `image-set()` for their versions. The cards (64 × 64 pixels) and the portraits (32 × 48 pixels) have only one version, because the site never shows them smaller than on the disc.
 

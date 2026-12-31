@@ -1,12 +1,13 @@
 // The cards and the card players, in the form that the site uses.
 
 import { LUNAR_CRY } from './availability.mts';
-import cardAi from './output/card-ai.json' with { type: 'json' };
-import cardTable from './output/card-players.json' with { type: 'json' };
-import cardValues from './output/cards.json' with { type: 'json' };
-import monsters from './output/enemies.json' with { type: 'json' };
-import sources from './output/sources.json' with { type: 'json' };
-import timeline from './output/timeline.json' with { type: 'json' };
+import { ofEdition } from './editions.mts';
+import cardAiJson from './output/card-ai.json' with { type: 'json' };
+import cardTableJson from './output/card-players.json' with { type: 'json' };
+import cardValuesJson from './output/cards.json' with { type: 'json' };
+import monstersJson from './output/enemies.json' with { type: 'json' };
+import sourcesJson from './output/sources.json' with { type: 'json' };
+import timelineJson from './output/timeline.json' with { type: 'json' };
 import {
   FIELDS,
   joined,
@@ -19,6 +20,13 @@ import { PICTURES, sceneOfField } from './site-places.mts';
 import { FIRST_RARE_CARD, RARE_CARD_DECK_OFFSET } from './sources.mts';
 import { STORY_MAX } from './story.mts';
 import type { Monster } from './tables.mts';
+
+const cardAi = ofEdition('card-ai', cardAiJson);
+const cardTable = ofEdition('card-players', cardTableJson);
+const cardValues = ofEdition('cards', cardValuesJson);
+const monsters = ofEdition('enemies', monstersJson);
+const sources = ofEdition('sources', sourcesJson);
+const timeline = ofEdition('timeline', timelineJson);
 
 /** The ranges are closed. */
 type Ranges = [first: number, last: number][];

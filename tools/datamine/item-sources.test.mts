@@ -96,6 +96,7 @@ describe('the gifts', () => {
   it('are random only with a chance, and the chances are at most 256', () => {
     for (const { cards = [], items: own, relation } of GIFTS) {
       const chances = own.map(({ chance = 0 }) => chance);
+      if (relation === 'shops') continue;
       if (relation !== 'random') expect(Math.max(0, ...chances)).toBe(0);
       if (own.length + cards.length === 1) expect(relation).toBeUndefined();
       else expect(relation).toBeDefined();

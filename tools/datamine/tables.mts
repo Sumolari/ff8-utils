@@ -31,13 +31,13 @@ const USE_START = '000a0000000003040000030800000314';
 const CARD_VALUES_START = '01010504001500000501030100120000';
 const CARD_SEARCH_START = '01010101010101010101020202010101';
 const DRAW_POINT_START = '5544999b0dccc7d5c1e9e6725506e3d8';
+const WEAPON_START = '0000000a6d0676020000000002000014';
 export const WEAPON_COUNT = 28;
 const TEACHING_KIND = 17;
 const AFFINITY_KIND = 16;
 const ALL_GUARDIAN_FORCES = 255;
 /** The menu shows the affinity in units of 5. */
 export const AFFINITY_UNIT = 5;
-const WEAPON_OFFSET = 17312;
 const WEAPON_SIZE = 12;
 const WEAPON_ITEMS = 4;
 const BATTLE_ITEM_COUNT = 33;
@@ -488,9 +488,10 @@ export function itemUses(menu: Buffer): ItemUse[] {
 }
 
 /** Return the price and the items for the improvement of each weapon. */
-export const weapons = (code: Buffer): Weapon[] =>
-  Array.from({ length: WEAPON_COUNT }, (_, i) => {
-    const entry = code.subarray(WEAPON_OFFSET + WEAPON_SIZE * i);
+export function weapons(code: Buffer): Weapon[] {
+  const start = findTable(code, WEAPON_START);
+  return Array.from({ length: WEAPON_COUNT }, (_, i) => {
+    const entry = code.subarray(start + WEAPON_SIZE * i);
     return {
       price: 10 * entry[3],
       items: Array.from(
@@ -499,6 +500,7 @@ export const weapons = (code: Buffer): Weapon[] =>
       ).filter(([, amount]) => amount),
     };
   });
+}
 
 export function drawPoints(executable: Buffer): Map<number, DrawPoint> {
   const start = findTable(executable, DRAW_POINT_START);

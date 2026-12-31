@@ -1,12 +1,15 @@
 // The zones, the draw points and the map of the world, in the form that the site uses.
 
+import { ofEdition } from './editions.mts';
 import { type Period, placesOf } from './enemy-places.mts';
 import { ENEMY_IDS } from './game-names.mts';
-import encounters from './output/encounters.json' with { type: 'json' };
-import fieldRewards from './output/field-rewards.json' with { type: 'json' };
-import sceneTable from './output/scenes.json' with { type: 'json' };
-import world from './output/world.json' with { type: 'json' };
-import worldMap from './output/world-map.json' with { type: 'json' };
+import encountersJson from './output/encounters.json' with { type: 'json' };
+import fieldRewardsJson from './output/field-rewards.json' with {
+  type: 'json',
+};
+import sceneTableJson from './output/scenes.json' with { type: 'json' };
+import worldJson from './output/world.json' with { type: 'json' };
+import worldMapJson from './output/world-map.json' with { type: 'json' };
 import {
   DRAW_POINTS,
   type DrawPoint,
@@ -20,6 +23,12 @@ import {
   zoneOfPoint,
 } from './places.mts';
 import { type Encounter, SPELL_KEYS } from './tables.mts';
+
+const encounters = ofEdition('encounters', encountersJson);
+const fieldRewards = ofEdition('field-rewards', fieldRewardsJson);
+const sceneTable = ofEdition('scenes', sceneTableJson);
+const world = ofEdition('world', worldJson);
+const worldMap = ofEdition('world-map', worldMapJson);
 
 interface SceneData {
   width: number;

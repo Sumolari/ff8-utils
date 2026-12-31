@@ -1,15 +1,18 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { avifOf, versionsOf } from '../../src/logic/image-versions.ts';
+import { applyPatch } from '../../src/logic/patch.ts';
 import { MATS } from './card-board.mts';
 import { FRAME_GROUPS, FRAME_SIZE } from './card-frames.mts';
 import {
   CHARACTER_FOLDER,
+  editionModels,
   GF_FOLDER,
   MODEL_FOLDER,
   PORTRAIT_FOLDER,
   siteCharacters,
+  siteEditions,
   siteFiles,
   siteModels,
   sitePortraits,
@@ -27,7 +30,12 @@ import {
 } from './site-places.mts';
 
 const SLOW = 20_000;
+interface Scene {
+  size: [number, number];
+}
 const FILES = siteFiles();
+const EDITIONS = Object.values(siteEditions());
+const ROOT = resolve(import.meta.dirname, '../..');
 
 it('the files of the site are up to date', { timeout: SLOW }, () => {
   for (const [path, content] of Object.entries(FILES)) {
@@ -36,6 +44,35 @@ it('the files of the site are up to date', { timeout: SLOW }, () => {
       JSON.parse(JSON.stringify(content)),
     );
   }
+});
+
+it('the differences of each language are up to date', () => {
+  for (const edition of EDITIONS) {
+    const file = `src/data/editions/${edition.language}.json`;
+    expect(JSON.parse(readFileSync(resolve(ROOT, file), 'utf8'))).toEqual(
+      JSON.parse(JSON.stringify(edition)),
+    );
+  }
+});
+
+it('the 3D models of each language are up to date', () => {
+  const files = Object.entries(editionModels());
+  const folders = EDITIONS.map(({ language }) => `public/models/${language}`);
+  const found = folders
+    .filter((folder) => existsSync(resolve(ROOT, folder)))
+    .flatMap((folder) =>
+      readdirSync(resolve(ROOT, folder), {
+        recursive: true,
+        encoding: 'utf8',
+      }).map((name) => `${folder}/${name}`),
+    )
+    .filter((name) => name.endsWith('.glb'));
+  expect(found.sort()).toEqual(files.map(([path]) => path).sort());
+  for (const [path, source] of files)
+    expect(
+      readFileSync(resolve(ROOT, path)).equals(readFileSync(source)),
+      path,
+    ).toBe(true);
 });
 
 it.each([
@@ -79,6 +116,16 @@ it('the images of the thumbnails have a cell for each model', () => {
         columns * cell,
         Math.ceil(count / columns) * cell,
       ]);
+  const own = EDITIONS.flatMap(({ language, models }) =>
+    models.map((name) => [language, name.split('/')[0]]),
+  );
+  for (const [language, folder] of own) {
+    const name = folder === 'enemies' ? 'thumbnails' : 'players';
+    for (const suffix of ['-1x', '-2x', ''])
+      expect(sizeOf(`public/models/${language}/${name}${suffix}.webp`)).toEqual(
+        sizeOf(`public/models/${name}${suffix}.webp`),
+      );
+  }
 });
 
 it('the images of the cards and of the weapons have all their cells', () => {
@@ -106,12 +153,27 @@ it('the mats of the match simulator are up to date', () => {
 
 it('there are all the versions of the map and of each scene of the zones', () => {
   const root = resolve(import.meta.dirname, '../..', PICTURE_FOLDER);
+  const scenes = FILES['src/data/scenes.json'] as Record<string, Scene>;
   const versions = [
-    ...Object.entries(PICTURES).map(
-      ([name, { width, height }]) => [name, [width, height]] as const,
+    versionsOf('world-map', [2048, 1536]),
+    ...Object.entries(PICTURES).map(([name, { width, height }]) =>
+      versionsOf(name, [width, height]),
     ),
-    ['world-map', [2048, 1536]] as const,
-  ].flatMap(([name, size]) => versionsOf(name, size));
+    ...EDITIONS.flatMap(({ language, data, pictures }) => {
+      const own = structuredClone(scenes);
+      applyPatch(own, data.scenes ?? {});
+      const added = Object.keys(own).filter((name) => !(name in scenes));
+      expect(pictures).toEqual(expect.arrayContaining(added));
+      return pictures
+        .filter((name) => name in own)
+        .map((name) =>
+          versionsOf(name, own[name].size).map((version) => ({
+            ...version,
+            path: `${language}/${version.path}`,
+          })),
+        );
+    }),
+  ].flat();
   const levels = Array.from({ length: 10 }, (_, i) => `cards/${i + 1}.webp`);
   const avif = [
     ...levels,
@@ -134,6 +196,12 @@ it('there are all the versions of the map and of each scene of the zones', () =>
     'zones-1x.webp',
     'zones-2x.webp',
     'zones.webp',
+    // The Japanese game has a different color of blood.
+    'ja/cards.webp',
+    'ja/cards/6.avif',
+    'ja/cards/6.webp',
+    'ja/weapons-1x.webp',
+    'ja/weapons.webp',
   ];
   const files = readdirSync(root, { recursive: true, encoding: 'utf8' });
   expect(files.filter((file) => file.includes('.')).sort()).toEqual(

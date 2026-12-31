@@ -8,7 +8,7 @@ import { isPeriodEnd } from '@/logic/items';
 import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
 import type { Mention } from '@/logic/mentions';
-import { SPELL_SOURCES } from '@/logic/spell-sources';
+import { SPELL_ABILITIES, SPELL_SOURCES } from '@/logic/spell-sources';
 import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
 import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
@@ -57,6 +57,7 @@ import {
   shopFilter,
   showOnMap,
   showSpoilers,
+  skippedAbilities,
   spellDetail,
   spellFilter,
   spellSort,
@@ -87,6 +88,10 @@ const restore = () => {
       );
     // The states of the first versions have only the cards.
     else setCounted('card', saved.countsCards !== false);
+    if (Array.isArray(saved.skippedAbilities))
+      skippedAbilities.value = new Set(
+        SPELL_ABILITIES.filter((id) => saved.skippedAbilities.includes(id)),
+      );
     if (isStoryPoint(saved.story)) storyPoint.value = saved.story;
     if (isCardView(saved.cards)) selectedView.value = saved.cards;
     if (isEvent(saved.party)) partyEvent.value = saved.party;
@@ -120,6 +125,7 @@ const save = () => {
     hidden: [...hiddenSpells.value],
     spoilers: showSpoilers.value,
     sources: [...countedSources.value],
+    skippedAbilities: [...skippedAbilities.value],
     story: storyPoint.value,
     party: partyEvent.value,
     cards: selectedView.value,

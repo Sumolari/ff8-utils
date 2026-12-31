@@ -5,6 +5,7 @@ import {
   cardsForSpell,
   refinableAt,
   refinedIntoSpell,
+  SPELL_ABILITIES,
   sourcesOfSpell,
   thingsAt,
 } from './spell-sources';
@@ -91,6 +92,22 @@ describe('the sources of a spell', () => {
 
   it('are only the drawn spells without refinements', () => {
     expect([...thingsWith(false, false).spell]).toEqual(['fire']);
+  });
+
+  it('do not use the skipped abilities, also in the middle of several refinements', () => {
+    const options = {
+      hasSpell: () => false,
+      refinesItems: true,
+      refinesCards: true,
+    };
+    const all = thingsAt(LAST_POINT, options).spell;
+    for (const ability of SPELL_ABILITIES) {
+      const skippedAbilities = new Set([ability]);
+      const { spell } = thingsAt(LAST_POINT, { ...options, skippedAbilities });
+      expect(spell.isSubsetOf(all)).toBe(true);
+    }
+    const none = { ...options, skippedAbilities: new Set(SPELL_ABILITIES) };
+    expect(thingsAt(LAST_POINT, none).spell.size).toBe(0);
   });
 
   it('can be only the cards and the items that come from them', () => {

@@ -546,7 +546,10 @@ test('the table has shadows only if it can scroll', async ({
   await expect.poll(shadows).toEqual([true, true]);
 
   await page.getByRole('button', { name: /^Filter spells/ }).click();
-  await page.getByRole('button', { name: 'None' }).click();
+  await page
+    .getByRole('region', { name: 'Spells', exact: true })
+    .getByRole('button', { name: 'None' })
+    .click();
   await page.getByRole('checkbox', { name: 'Aero' }).click();
   await page.getByRole('button', { name: 'Close' }).click();
   await expect.poll(shadows).toEqual([false, false]);

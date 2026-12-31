@@ -39,6 +39,23 @@ const CARDS_INTO_ITEMS = new Map(
 export const cardsForSpell = (spell: SpellName) =>
   CARDS_INTO_ITEMS.get(spell) ?? [];
 
+/** The abilities that can help to get a spell, also with several refinements, in the order of the game. */
+export const SPELL_ABILITIES = (() => {
+  const keyOf = ({ type, id }: Pick<Refinement['from'], 'type' | 'id'>) =>
+    `${type} ${id}`;
+  const useful = new Set(ALL_SPELLS.map((id) => keyOf({ type: 'spell', id })));
+  let count = 0;
+  while (count !== useful.size) {
+    count = useful.size;
+    for (const { from, to } of REFINEMENTS)
+      if (useful.has(keyOf(to))) useful.add(keyOf(from));
+  }
+  const abilities = REFINEMENTS.filter(
+    ({ from, to }) => from.type !== 'card' && useful.has(keyOf(to)),
+  ).map(({ ability }) => ability);
+  return [...new Set(abilities)].sort((a, b) => a - b);
+})();
+
 const hasSource: Record<SpellSource, (spell: SpellName) => boolean> = {
   enemy: (spell) =>
     ALL_ENEMIES.some((enemy) => ENEMIES[enemy].draw.flat().includes(spell)),
@@ -75,13 +92,15 @@ interface Options {
   refinesItems: boolean;
   /** If the player refines cards, and also the items that come from them. */
   refinesCards: boolean;
+  /** The abilities that the player does not use. */
+  skippedAbilities?: ReadonlySet<number>;
 }
 type Things = Record<Refinement['from']['type'], Set<string | number>>;
 
 /** All the things that the player can get, also with several refinements one after the other. */
 export const thingsAt = (
   story: number,
-  { hasSpell, refinesItems, refinesCards }: Options,
+  { hasSpell, refinesItems, refinesCards, skippedAbilities }: Options,
 ): Things => {
   const things: Things = {
     item: new Set(refinesItems ? itemsAt(story) : []),
@@ -91,6 +110,7 @@ export const thingsAt = (
   let left = REFINEMENTS.filter(
     ({ ability, from }) =>
       isAbilityAt(ability, story) &&
+      !skippedAbilities?.has(ability) &&
       (refinesCards || from.type !== 'card') &&
       (refinesItems || from.type !== 'spell'),
   );

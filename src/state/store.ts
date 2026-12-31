@@ -112,6 +112,8 @@ export const showSpoilers = signal(true);
 export const countedSources = signal<ReadonlySet<SpellSource>>(
   new Set(SPELL_SOURCES),
 );
+/** The refinement abilities that do not make a spell available. */
+export const skippedAbilities = signal<ReadonlySet<number>>(new Set());
 export const storyPoint = signal(LAST_POINT);
 /** The event that selects one of the parties of the story point. Null is the first one. */
 export const partyEvent = signal<number | null>(null);
@@ -279,19 +281,24 @@ const spellsOfEnemies = computed(
       ),
     ),
 );
-const thingsFrom = (sources: ReadonlySet<SpellSource>) =>
+const thingsFrom = (
+  sources: ReadonlySet<SpellSource>,
+  skipped?: ReadonlySet<number>,
+) =>
   thingsAt(storyInData(), {
     hasSpell: (spell) =>
       (sources.has('enemy') && spellsOfEnemies.value.has(spell)) ||
       (sources.has('point') && hasDrawPoint(spell, storyPoint.value)),
     refinesItems: sources.has('refine'),
     refinesCards: sources.has('card'),
+    skippedAbilities: skipped,
   });
 const obtainableThings = computed(() => thingsFrom(new Set(SPELL_SOURCES)));
 const countedThings = computed(() =>
-  countedSources.value.size === SPELL_SOURCES.length
+  countedSources.value.size === SPELL_SOURCES.length &&
+  !skippedAbilities.value.size
     ? obtainableThings.value
-    : thingsFrom(countedSources.value),
+    : thingsFrom(countedSources.value, skippedAbilities.value),
 );
 export const availableItems = computed(() => obtainableThings.value.item);
 export const isRefinable = computed(() =>
@@ -316,7 +323,7 @@ export const countSpells = (filter: SpellFilter) =>
 /** The tables of spells also have a filter of their own. */
 export const isListed = (spell: SpellName) =>
   passesFilter(spell, spellFilter.value);
-/** The player can get the spell, but only from sources that do not count. */
+/** The player can get the spell, but only with sources or abilities that do not count. */
 export const needsSources = (spell: SpellName) =>
   !isObtainable(spell) && obtainableThings.value.spell.has(spell);
 
@@ -686,6 +693,15 @@ export const setCounted = (source: SpellSource, counts: boolean) => {
   );
 };
 
+export const setSkipped = (abilities: Iterable<number>, skipped: boolean) => {
+  const next = new Set(skippedAbilities.value);
+  for (const ability of abilities) {
+    if (skipped) next.add(ability);
+    else next.delete(ability);
+  }
+  skippedAbilities.value = next;
+};
+
 export const showAllSpells = () => {
   hiddenSpells.value = new Set();
 };
@@ -739,6 +755,7 @@ export const resetStore = () =>
     hiddenSpells.value = new Set(DEFAULT_HIDDEN);
     showSpoilers.value = true;
     countedSources.value = new Set(SPELL_SOURCES);
+    skippedAbilities.value = new Set();
     storyPoint.value = LAST_POINT;
     partyEvent.value = null;
     partyLevels.value = {};

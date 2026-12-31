@@ -25,11 +25,35 @@
   min-width: 0;
 }
 
+.refinements {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & .name {
+    line-height: 20px;
+    white-space: normal;
+  }
+}
+
+.filter:disabled {
+  opacity: 0.5;
+
+  & .spell {
+    cursor: default;
+  }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 10px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
 }
 
 .total {

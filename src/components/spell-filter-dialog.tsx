@@ -1,7 +1,7 @@
 import { spellFilterOpen } from '@/state/store';
 import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 import { useMessages } from './messages-context';
-import { SourceFilter, SpellFilter } from './spell-filter';
+import { RefinementFilter, SourceFilter, SpellFilter } from './spell-filter';
 import styles from './spell-filter.module.css';
 
 export function SpellFilterDialog() {
@@ -15,6 +15,7 @@ export function SpellFilterDialog() {
       <DialogBody>
         <div class={styles.sections}>
           <SourceFilter />
+          <RefinementFilter />
           <SpellFilter />
         </div>
       </DialogBody>

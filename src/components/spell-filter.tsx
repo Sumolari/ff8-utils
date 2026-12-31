@@ -1,6 +1,6 @@
 import { Fragment } from 'preact';
 import { useRef } from 'preact/hooks';
-import { SPELL_SOURCES } from '@/logic/spell-sources';
+import { SPELL_ABILITIES, SPELL_SOURCES } from '@/logic/spell-sources';
 import { ALL_SPELLS } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import {
@@ -9,7 +9,9 @@ import {
   hideAllSpells,
   setCounted,
   setHidden,
+  setSkipped,
   showAllSpells,
+  skippedAbilities,
   visibleCount,
 } from '@/state/store';
 import { ItemIcon } from './item-icon';
@@ -25,21 +27,15 @@ export function SpellFilter() {
   const names = useAlphabeticalSpells();
   const { onPaint, onEnter, onToggle } = usePaint();
   return (
-    <section class={styles.filter}>
-      <div class={styles.actions}>
-        <h3>{ui.spells}</h3>
-        <span aria-live="polite" class={styles.total}>
-          <span class={styles.count}>
-            {visibleCount.value}/{ALL_SPELLS.length}
-          </span>
-        </span>
-        <button type="button" class="button" onClick={showAllSpells}>
-          {ui.all}
-        </button>
-        <button type="button" class="button" onClick={hideAllSpells}>
-          {ui.none}
-        </button>
-      </div>
+    <section class={styles.filter} aria-labelledby="spell-filter">
+      <Heading
+        id="spell-filter"
+        title={ui.spells}
+        count={visibleCount.value}
+        total={ALL_SPELLS.length}
+        onAll={showAllSpells}
+        onNone={hideAllSpells}
+      />
       <p class={`${styles.hint} for-mouse`}>{ui.filterHintMouse}</p>
       <p class={`${styles.hint} for-touch`}>{ui.filterHintTouch}</p>
       <div class={styles.spells}>
@@ -97,6 +93,77 @@ export function SourceFilter() {
         ))}
       </div>
     </section>
+  );
+}
+
+/** The refinement abilities that make a spell available. */
+export function RefinementFilter() {
+  const { abilities, ui } = useMessages();
+  const skipped = skippedAbilities.value;
+  const isUsed =
+    countedSources.value.has('refine') || countedSources.value.has('card');
+  return (
+    <fieldset
+      class={`${styles.filter} ${styles.refinements}`}
+      disabled={!isUsed}
+      aria-labelledby="refinement-filter"
+    >
+      <Heading
+        id="refinement-filter"
+        title={ui.refineAbilities}
+        count={SPELL_ABILITIES.length - skipped.size}
+        total={SPELL_ABILITIES.length}
+        onAll={() => setSkipped(SPELL_ABILITIES, false)}
+        onNone={() => setSkipped(SPELL_ABILITIES, true)}
+      />
+      <p class={styles.hint}>{ui.refineAbilitiesHint}</p>
+      <div class={styles.spells}>
+        {SPELL_ABILITIES.map((id) => (
+          <label key={id} class={styles.spell}>
+            <input
+              type="checkbox"
+              checked={!skipped.has(id)}
+              onChange={({ currentTarget }) =>
+                setSkipped([id], !currentTarget.checked)
+              }
+            />
+            <span class={styles.name}>{abilities[id]}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+interface HeadingProps {
+  id: string;
+  title: string;
+  count: number;
+  total: number;
+  onAll: () => void;
+  onNone: () => void;
+}
+
+/** The title of a list of boxes, with the number of selected ones. */
+function Heading({ id, title, count, total, onAll, onNone }: HeadingProps) {
+  const { ui } = useMessages();
+  return (
+    <div class={styles.actions}>
+      <h3 id={id}>{title}</h3>
+      <span aria-live="polite" class={styles.total}>
+        <span class={styles.count}>
+          {count}/{total}
+        </span>
+      </span>
+      <div class={styles.buttons}>
+        <button type="button" class="button" onClick={onAll}>
+          {ui.all}
+        </button>
+        <button type="button" class="button" onClick={onNone}>
+          {ui.none}
+        </button>
+      </div>
+    </div>
   );
 }
 

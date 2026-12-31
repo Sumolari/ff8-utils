@@ -290,7 +290,9 @@ describe('a spell that the player cannot get', () => {
     await user.click(option);
     expect(flare).toHaveAttribute(
       'title',
-      expect.stringMatching(/only from sources that you do not count/),
+      expect.stringMatching(
+        /only with sources or abilities that you do not count/,
+      ),
     );
     expect(nameOf('Float')).toHaveAttribute(
       'title',
@@ -382,12 +384,16 @@ describe('spell filter', () => {
   it('has a message and a button when all the spells are hidden', async () => {
     const { user } = renderPage('spellList');
     await user.click(button('Filter spells 49/50'));
-    await user.click(button('None'));
+    const choice = (name: string) =>
+      within(screen.getByRole('region', { name: 'Spells' })).getByRole(
+        'button',
+        { name },
+      );
+    await user.click(choice('None'));
     await user.click(button('Close'));
     expect(screen.getByText('No spells are selected.')).toBeInTheDocument();
     await user.click(button('Filter spells'));
-    const dialog = within(screen.getByRole('dialog'));
-    await user.click(dialog.getByRole('button', { name: 'All' }));
+    await user.click(choice('All'));
     expect(screen.queryByText('No spells are selected.')).toBeNull();
   });
 
@@ -436,6 +442,44 @@ describe('spell filter', () => {
     await user.click(button('Close'));
     expect(screen.queryByRole('rowheader')).toBeNull();
     expect(screen.getByText(/with the selected sources/)).toBeInTheDocument();
+  });
+
+  it('counts only the selected refinement abilities', async () => {
+    const { user } = renderPage('spellList');
+    await user.click(button(/^Filter spells/));
+    const box = (name: string) => screen.getByRole('checkbox', { name });
+    const tab = () => button(/^Available/).textContent;
+    const abilities = within(
+      screen.getByRole('group', { name: 'Refinement abilities' }),
+    );
+    expect(abilities.queryByText('Card Mod')).toBeNull();
+    await user.click(box('Draw from enemies'));
+    await user.click(box('Draw points'));
+    const all = tab();
+    await user.click(box('Time Mag-RF'));
+    const withoutTime = tab();
+    expect(withoutTime).not.toBe(all);
+    expect(localStorage.getItem(STORAGE_KEY)).toContain(
+      '"skippedAbilities":[101]',
+    );
+    await user.click(abilities.getByRole('button', { name: 'None' }));
+    expect(tab()).toMatch(/ 0$|\D0$/);
+    await user.click(abilities.getByRole('button', { name: 'All' }));
+    expect(tab()).toBe(all);
+
+    await user.click(box('Refine from items or spells'));
+    expect(box('Time Mag-RF')).toBeEnabled();
+    await user.click(box('Refine from cards'));
+    expect(box('Time Mag-RF')).toBeDisabled();
+  });
+
+  it('uses the saved refinement abilities, but not bad ones', async () => {
+    saveState({ skippedAbilities: [101, 115, 'x'] });
+    const { user } = renderPage('spellList');
+    await user.click(button(/^Filter spells/));
+    const group = screen.getByRole('group', { name: 'Refinement abilities' });
+    const boxes = within(group).getAllByRole<HTMLInputElement>('checkbox');
+    expect(boxes.filter(({ checked }) => !checked)).toHaveLength(1);
   });
 
   it('has a message when none of the selected spells is available', async () => {

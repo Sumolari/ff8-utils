@@ -177,7 +177,7 @@
 /* The ways to get a spell. */
 .table .sources {
   width: 1%;
-  padding-inline: 6px var(--scroll-bar-space);
+  padding-inline: 0 var(--scroll-bar-space);
 }
 
 .table thead .sources {
@@ -201,7 +201,7 @@
   & > * {
     box-sizing: content-box;
     flex: none;
-    padding: 6px 3px;
+    padding: 6px 2px;
   }
 }
 
@@ -537,6 +537,16 @@
     display: none;
   }
 
+  .table[data-power="line"] td:not([data-none]) .bar {
+    --bar-track: rgb(255 255 255 / 0.13);
+
+    position: absolute;
+    right: var(--end, 8px);
+    bottom: 3px;
+    left: 4px;
+    display: block;
+  }
+
   .table thead th:not(.corner, [data-sorted]) {
     color: var(--text-weak);
   }
@@ -596,7 +606,14 @@
     background: var(--pointed-row);
   }
 
+  .table td[data-sorted] {
+    --bar: var(--selected-slot);
+    --mark-color: var(--selected-slot);
+  }
+
   .table tbody tr td[data-junctioned] {
+    --mark-color: var(--junctioned);
+
     color: var(--junctioned);
   }
 

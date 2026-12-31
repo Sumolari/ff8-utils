@@ -65,6 +65,9 @@
 }
 
 .table td {
+  --bar: #bdbdbd;
+  --bar-track: rgb(255 255 255 / 0.13);
+
   padding: 0;
   color: var(--text-weak);
 }
@@ -88,6 +91,9 @@
 }
 
 .table td[data-selected] {
+  --bar: var(--selected-slot);
+  --mark-color: var(--selected-slot);
+
   background: rgb(var(--slot-strength) / var(--heat));
 }
 
@@ -136,7 +142,16 @@
 }
 
 .table tbody tr td[data-used] {
+  --bar: var(--junctioned);
+  --mark-color: var(--junctioned);
+
   color: var(--junctioned);
+}
+
+.table tbody tr td[data-hover] {
+  --bar: #141414;
+  --bar-track: rgb(0 0 0 / 0.2);
+  --mark-color: #141414;
 }
 
 .table td[data-hover] button {

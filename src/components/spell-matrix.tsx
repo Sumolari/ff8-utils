@@ -1,7 +1,7 @@
 import { useComputed } from '@preact/signals';
 import { slotOfSpell, type Target } from '@/logic/junctions';
 import { groupOfStat, type Slot, statOfSlot } from '@/logic/slots';
-import { relativePower } from '@/logic/spell-bars';
+import { barWidths, relativePower } from '@/logic/spell-bars';
 import { effectNames, hasEffect } from '@/logic/spells';
 import { RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
@@ -15,13 +15,17 @@ import {
   isObtainable,
   junctionFromTable,
   junctions,
+  markedPlace,
+  powerView,
   selectedSlot,
   selectSlot,
   slotForStat,
 } from '@/state/store';
+import { Bar } from './bar';
 import { EffectIcons } from './effect-icons';
 import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
+import power from './power.module.css';
 import styles from './spell-matrix.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
 import { useGoneHint } from './use-gone-hint';
@@ -154,6 +158,8 @@ function MatrixRow({ spell, slot, selectedStat }: RowProps) {
         return (
           <td
             key={stat}
+            class={power.cell}
+            data-place={markedPlace(spell, stat)}
             data-selected={stat === selectedStat || undefined}
             data-used={isUsed || undefined}
             data-hover={hoverStat === stat || undefined}
@@ -176,6 +182,9 @@ function MatrixRow({ spell, slot, selectedStat }: RowProps) {
               >
                 <EffectIcons spell={spell} stat={stat} variant="grid" />{' '}
                 <span class={styles.value}>{value}</span>
+                {powerView.value === 'line' && (
+                  <Bar {...barWidths(spell, stat)} class={power.line} />
+                )}
               </button>
             )}
           </td>

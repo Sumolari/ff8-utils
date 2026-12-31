@@ -79,6 +79,12 @@
   },
   "ui": {
     "filter": "Zauber filtern",
+    "power": "Stärke der Zauber",
+    "powerViews": {
+      "none": "Nur die Werte",
+      "line": "Linie mit der Stärke jedes Werts",
+      "best": "Markierung der drei besten Zauber für jeden Statuswert"
+    },
     "filterHintMouse": "Klicke auf einen Zauber, oder halte die Taste und fahre über mehrere.",
     "filterHintTouch": "Auf allen Seiten erscheinen nur die ausgewählten Zauber.",
     "all": "Alle",

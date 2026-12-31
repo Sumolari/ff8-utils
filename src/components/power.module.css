@@ -1,0 +1,96 @@
+/* The power of a value in the tables of spells: a line below it, or a mark on the three best spells. */
+.cell {
+  position: relative;
+}
+
+.cell .line {
+  position: absolute;
+  right: var(--end, 8px);
+  bottom: 3px;
+  left: 4px;
+  pointer-events: none;
+}
+
+.cell[data-place]::after,
+.example[data-view="best"]::after {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: var(--mark, 9px);
+  height: var(--mark, 9px);
+  background: var(--mark-color, #bdbdbd);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.cell[data-place="2"] {
+  --mark: 7px;
+}
+
+.cell[data-place="3"] {
+  --mark: 5px;
+}
+
+.picker {
+  display: flex;
+}
+
+.picker button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  color: var(--text-weak);
+}
+
+.picker [aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  color: var(--accent);
+}
+
+.example {
+  --mark: 7px;
+  --mark-color: currentcolor;
+
+  position: relative;
+  display: block;
+  padding: 0 7px 0 3px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.example[data-view="line"] {
+  padding-right: 3px;
+  background:
+    linear-gradient(currentcolor, currentcolor) bottom / 100% 3px no-repeat;
+}
+
+.example[data-view="none"] {
+  padding-right: 3px;
+}
+
+.example[data-view="best"]::after {
+  right: 0;
+}
+
+/* The phone shows one stat, always with its line. */
+@media (width < 700px) {
+  .picker {
+    display: none;
+  }
+
+  .cell {
+    position: static;
+  }
+
+  .cell[data-place]::after {
+    content: none;
+  }
+}
+
+@media (hover: hover) {
+  .picker button:hover {
+    color: var(--text);
+  }
+}

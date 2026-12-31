@@ -79,6 +79,12 @@
   },
   "ui": {
     "filter": "Filtrar magias",
+    "power": "Potencia de las magias",
+    "powerViews": {
+      "none": "Solo los valores",
+      "line": "Línea con la potencia de cada valor",
+      "best": "Marca en las tres mejores magias de cada atributo"
+    },
     "filterHintMouse": "Haz clic en una magia, o mantén pulsado el botón y pasa sobre varias.",
     "filterHintTouch": "Solo se muestran las magias seleccionadas en todas las páginas.",
     "all": "Todas",

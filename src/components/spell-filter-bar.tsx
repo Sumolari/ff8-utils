@@ -8,10 +8,11 @@ import {
 } from '@/state/store';
 import { FilterTabs } from './filter-tabs';
 import { useMessages } from './messages-context';
+import { PowerPicker } from './power-picker';
 import styles from './spell-filter-bar.module.css';
 
 /** The filter of the tables of spells, and the button for the spells that all the pages show. */
-export function SpellFilterBar() {
+export function SpellFilterBar({ hasTable }: { hasTable: boolean }) {
   const { ui } = useMessages();
   return (
     <div class={styles.bar}>
@@ -21,6 +22,7 @@ export function SpellFilterBar() {
         names={ui}
         countOf={countSpells}
       />
+      {hasTable && <PowerPicker />}
       <button
         type="button"
         class={styles.select}

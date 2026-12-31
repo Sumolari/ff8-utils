@@ -30,6 +30,7 @@ import {
   gfFilter,
   held,
   hiddenSpells,
+  isPowerView,
   isSecretKey,
   isStatic,
   itemDetail,
@@ -46,6 +47,7 @@ import {
   playerFilter,
   pointDetail,
   pointFilter,
+  powerView,
   revealedEnemies,
   revealedEvents,
   revealedNames,
@@ -93,6 +95,7 @@ const restore = () => {
         SPELL_ABILITIES.filter((id) => saved.skippedAbilities.includes(id)),
       );
     if (isStoryPoint(saved.story)) storyPoint.value = saved.story;
+    if (isPowerView(saved.power)) powerView.value = saved.power;
     if (isCardView(saved.cards)) selectedView.value = saved.cards;
     if (isEvent(saved.party)) partyEvent.value = saved.party;
     const levels = Object(saved.levels);
@@ -128,6 +131,7 @@ const save = () => {
     skippedAbilities: [...skippedAbilities.value],
     story: storyPoint.value,
     party: partyEvent.value,
+    power: powerView.value,
     cards: selectedView.value,
     levels: partyLevels.value,
     fighters: fighters.value,

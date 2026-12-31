@@ -482,6 +482,43 @@ describe('spell filter', () => {
     expect(boxes.filter(({ checked }) => !checked)).toHaveLength(1);
   });
 
+  it.each(['spellList', 'builder'] as const)(
+    'selects how the page %s shows the power',
+    async (page) => {
+      useScreen(COMPUTER);
+      const { user } = renderPage(page);
+      const view = (name: RegExp) =>
+        within(
+          screen.getByRole('group', { name: 'Power of the spells' }),
+        ).getByRole('button', { name });
+      const placesOf = (spell: string) => {
+        const row = screen
+          .getByRole('rowheader', { name: spell })
+          .closest('tr');
+        return [...(row?.querySelectorAll('td[data-place]') ?? [])].map(
+          (cell) => cell.getAttribute('data-place'),
+        );
+      };
+      expect(view(/^Only/)).toHaveAttribute('aria-pressed', 'true');
+      expect(placesOf('Ultima')).toEqual([]);
+      await user.click(view(/^Mark/));
+      expect(view(/^Mark/)).toHaveAttribute('aria-pressed', 'true');
+      expect(placesOf('Ultima')).toEqual([...'1111121211']);
+      expect(placesOf('Scan')).toEqual([]);
+      expect(localStorage.getItem(STORAGE_KEY)).toContain('"power":"best"');
+      await user.click(view(/^Line/));
+      expect(placesOf('Ultima')).toEqual([]);
+    },
+  );
+
+  it('marks the best of the spells in the table', () => {
+    useScreen(COMPUTER);
+    saveState({ power: 'best', hidden: ['ultima'] });
+    renderPage('builder');
+    const cell = screen.getByRole('button', { name: /^Full-life, HP:/ });
+    expect(cell.closest('td')).toHaveAttribute('data-place', '1');
+  });
+
   it('has a message when none of the selected spells is available', async () => {
     const others = ALL_SPELLS.filter((spell) => spell !== 'ultima');
     saveState({ story: 0, hidden: others });

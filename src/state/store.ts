@@ -66,7 +66,7 @@ import {
   type SpellSource,
   thingsAt,
 } from '@/logic/spell-sources';
-import { ALL_SPELLS } from '@/logic/spells';
+import { ALL_SPELLS, bestSpells } from '@/logic/spells';
 import {
   type Character,
   isCharacterLater,
@@ -157,6 +157,12 @@ export const mapDetail = createDetail<string>(layout);
 export const SPELL_FILTERS = ['all', 'available'] as const;
 export type SpellFilter = (typeof SPELL_FILTERS)[number];
 export const spellFilter = signal<SpellFilter>('all');
+/** How the tables of spells show the power of each value. */
+export const POWER_VIEWS = ['none', 'line', 'best'] as const;
+export type PowerView = (typeof POWER_VIEWS)[number];
+export const isPowerView = (value: unknown): value is PowerView =>
+  POWER_VIEWS.includes(value as PowerView);
+export const powerView = signal<PowerView>('none');
 export const pointFilter = signal<PointFilter>('all');
 export const zoneFilter = signal<ZoneFilter>('all');
 export const itemFilter = signal<ItemFilter>('all');
@@ -323,6 +329,15 @@ export const countSpells = (filter: SpellFilter) =>
 /** The tables of spells also have a filter of their own. */
 export const isListed = (spell: SpellName) =>
   passesFilter(spell, spellFilter.value);
+const bestListed = computed(() => {
+  const listed = ALL_SPELLS.filter(isListed);
+  return new Map(ALL_STATS.map((stat) => [stat, bestSpells(listed, stat)]));
+});
+/** The place of the spell between the ones of the table, from 1 to 3, if the user wants to see it. */
+export const markedPlace = (spell: SpellName, stat: Stat) =>
+  powerView.value === 'best'
+    ? bestListed.value.get(stat)?.get(spell)
+    : undefined;
 /** The player can get the spell, but only with sources or abilities that do not count. */
 export const needsSources = (spell: SpellName) =>
   !isObtainable(spell) && obtainableThings.value.spell.has(spell);
@@ -762,6 +777,7 @@ export const resetStore = () =>
     fighters.value = [];
     hideRevealed();
     spellFilter.value = 'all';
+    powerView.value = 'none';
     pointFilter.value = 'all';
     zoneFilter.value = 'all';
     itemFilter.value = 'all';

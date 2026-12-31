@@ -44,6 +44,21 @@ export const powerOf = (spell: SpellName, stat: Stat) =>
         totalOf(spell, stat) / Math.max(1, effectNames(spell, stat).length),
       );
 
+/** The spells in the first three places for a stat. Equal spells have the same place. */
+export const bestSpells = (spells: readonly SpellName[], stat: Stat) => {
+  const totals = spells
+    .filter((spell) => hasEffect(spell, stat))
+    .map((spell) => ({ spell, total: totalOf(spell, stat) }));
+  return new Map(
+    totals
+      .map(({ spell, total }) => {
+        const better = totals.filter((other) => other.total > total);
+        return [spell, better.length + 1] as const;
+      })
+      .filter(([, place]) => place <= 3),
+  );
+};
+
 export const isPercentage = (stat: Stat) => groupOfStat(stat) !== 'base';
 
 export const MAX_GRID_ICONS = 6;

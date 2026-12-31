@@ -79,6 +79,12 @@
   },
   "ui": {
     "filter": "Filter spells",
+    "power": "Power of the spells",
+    "powerViews": {
+      "none": "Only the values",
+      "line": "Line with the power of each value",
+      "best": "Mark on the three best spells of each stat"
+    },
     "filterHintMouse": "Click a spell, or hold the button and move across several.",
     "filterHintTouch": "Only the selected spells are shown on all pages.",
     "all": "All",

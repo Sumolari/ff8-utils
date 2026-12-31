@@ -134,7 +134,7 @@ function SpellArea() {
                 <BuilderHelp />
               </div>
             )}
-            <SpellFilterBar />
+            <SpellFilterBar hasTable={isComputer} />
             {isComputer ? (
               <SpellMatrix slot={slot} />
             ) : (

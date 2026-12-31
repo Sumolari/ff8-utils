@@ -14,6 +14,8 @@ import {
   isSourceAvailable,
   junctions,
   layout,
+  markedPlace,
+  powerView,
   showGroup,
   showSource,
   spellDetail,
@@ -26,6 +28,7 @@ import { HoverTip } from './hover-tip';
 import { ItemIcon } from './item-icon';
 import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
+import power from './power.module.css';
 import { SpellFilterBar } from './spell-filter-bar';
 import { SpellPanel } from './spell-panel';
 import styles from './table-page.module.css';
@@ -45,7 +48,7 @@ export function SpellListPage() {
   return (
     <main class={styles.page} data-table="wide">
       <Window title={pages.spellList} class={styles.list}>
-        <SpellFilterBar />
+        <SpellFilterBar hasTable />
         <div class={styles.groups}>
           {GROUPS.map(({ group, text }) => (
             <button
@@ -86,6 +89,7 @@ function SpellTable() {
         class={styles.table}
         data-shown-group={groupOfStat(shown)}
         data-sources
+        data-power={powerView.value}
         style={{ '--icon-columns': MAX_ICON_COLUMNS[shown] }}
       >
         <thead>
@@ -139,6 +143,8 @@ function SpellRow({ spell }: { spell: SpellName }) {
       {ALL_STATS.map((stat) => (
         <td
           key={stat}
+          class={power.cell}
+          data-place={markedPlace(spell, stat)}
           data-group={groupOfStat(stat)}
           data-shown={stat === spellSort.shown.value || undefined}
           data-sorted={stat === sorted || undefined}

@@ -5,6 +5,10 @@
   background: #222;
 }
 
+.bar > :first-child {
+  flex: 1;
+}
+
 .select {
   flex: none;
   min-height: 44px;

@@ -234,6 +234,17 @@ test.describe('the states of the pages have no defects', () => {
     await openSpellFilter(page);
   });
 
+  for (const power of ['line', 'best'])
+    test(`tables of spells with the power view "${power}"`, async ({
+      page,
+    }) => {
+      onlyOn('computer', 'tablet');
+      await open(page, spellList, { power });
+      await expect(
+        page.getByRole('group', { name: 'Power of the spells' }),
+      ).toBeVisible();
+    });
+
   test('bar of the story', async ({ page }) => {
     onlyOn('computer', 'tablet');
     await open(page, enemyList, { spoilers: false });

@@ -699,7 +699,6 @@
     "revealPlace": "Spoiler: press here to show this place.",
     "showPlace": "Show this place",
     "hiddenArea": "Hidden area",
-    "picture": "Picture: {place}",
     "worldMap": "Map of the world",
     "enlargePicture": "Enlarge the picture",
     "enlargeMap": "Enlarge the map",
@@ -1570,7 +1569,7 @@
     "choose": "Select a picture",
     "camera": "Take a picture",
     "paste": "You can also paste a screenshot here.",
-    "picture": "Picture of the match",
+    "picture": "The match to import",
     "reading": "Reading the picture…",
     "stages": {
       "opening": "Opening the picture…",

@@ -59,16 +59,11 @@ export function SceneContent({
   hasName,
   onSelect,
 }: SceneProps) {
-  const { zoneTexts } = useMessages();
   const { nameOf } = usePlaceNames();
   const { size, exits } = SCENES[scene];
   return (
     <>
-      <StageImage
-        name={scene}
-        size={size}
-        label={fill(zoneTexts.picture, { place: nameOf(zone) })}
-      />
+      <StageImage name={scene} size={size} label={nameOf(zone)} />
       <ExitMarks exits={exits} size={size} zone={zone} onSelect={onSelect} />
       {pointsAt(scene, points).map(({ position, points: own }) => (
         <PointMarks

@@ -699,7 +699,6 @@
     "revealPlace": "Spoiler: Drücke hier, um diesen Ort anzuzeigen.",
     "showPlace": "Diesen Ort anzeigen",
     "hiddenArea": "Verborgenes Gebiet",
-    "picture": "Bild: {place}",
     "worldMap": "Karte der Welt",
     "enlargePicture": "Bild vergrößern",
     "enlargeMap": "Karte vergrößern",
@@ -1572,7 +1571,7 @@
     "choose": "Bild auswählen",
     "camera": "Foto machen",
     "paste": "Du kannst hier auch einen Screenshot einfügen.",
-    "picture": "Bild der Partie",
+    "picture": "Die Partie für den Import",
     "reading": "Das Bild wird gelesen…",
     "stages": {
       "opening": "Das Bild wird geöffnet…",

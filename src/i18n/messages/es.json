@@ -699,7 +699,6 @@
     "revealPlace": "Destripe: pulsa aquí para mostrar este lugar.",
     "showPlace": "Mostrar este lugar",
     "hiddenArea": "Zona oculta",
-    "picture": "Imagen: {place}",
     "worldMap": "Mapa del mundo",
     "enlargePicture": "Ampliar la imagen",
     "enlargeMap": "Ampliar el mapa",
@@ -1569,7 +1568,7 @@
     "choose": "Elegir imagen",
     "camera": "Hacer una foto",
     "paste": "También puedes pegar una captura aquí.",
-    "picture": "Imagen de la partida",
+    "picture": "La partida que se importa",
     "reading": "Leyendo la imagen…",
     "stages": {
       "opening": "Abriendo la imagen…",

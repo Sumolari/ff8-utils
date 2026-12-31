@@ -699,7 +699,6 @@
     "revealPlace": "Spoiler: premi qui per vedere questo luogo.",
     "showPlace": "Mostra questo luogo",
     "hiddenArea": "Area nascosta",
-    "picture": "Immagine: {place}",
     "worldMap": "Mappa del mondo",
     "enlargePicture": "Ingrandisci l'immagine",
     "enlargeMap": "Ingrandisci la mappa",
@@ -1567,7 +1566,7 @@
     "choose": "Scegli un'immagine",
     "camera": "Scatta una foto",
     "paste": "Puoi anche incollare qui una schermata.",
-    "picture": "Immagine della partita",
+    "picture": "La partita da importare",
     "reading": "Lettura dell'immagine…",
     "stages": {
       "opening": "Apertura dell'immagine…",

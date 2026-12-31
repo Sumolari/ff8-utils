@@ -218,10 +218,13 @@ test('a click on the map selects a zone and a point', async ({ page }) => {
   await expect(page.locator('tr[data-selected]')).toBeInViewport();
 });
 
+/** The small pictures have no description. */
+const PLACE_PICTURE = 'img:not([alt=""], [alt="Map of the world"])';
+
 test('the strip changes the picture', async ({ page }) => {
   await open(page, `${zoneList}#zone-93`);
   const strip = page.getByRole('list', { name: 'Parts of the zone' });
-  const picture = page.getByRole('img', { name: /^Picture/ });
+  const picture = page.locator(PLACE_PICTURE);
   const first = await picture.getAttribute('src');
   await strip.getByRole('button', { name: 'Exit A' }).click();
   await expect(picture).not.toHaveAttribute('src', first ?? '');
@@ -238,7 +241,7 @@ test('the letters on the picture show and open the linked places', async ({
   page,
 }, { project }) => {
   await open(page, `${zoneList}#zone-93`);
-  const picture = page.getByRole('img', { name: /^Picture/ });
+  const picture = page.locator(PLACE_PICTURE);
   const frame = page.locator('[data-still]').filter({ has: picture });
   const hotel = frame.getByRole('link', { name: 'Exit D' });
   const name = hotel.getByText('Hotel');
@@ -274,7 +277,7 @@ for (const from of ['letter', 'strip'])
   }) => {
     await open(page, `${pointList}#point-10`);
     const strip = page.getByRole('list', { name: 'Parts of the zone' });
-    const picture = page.getByRole('img', { name: /^Picture/ });
+    const picture = page.locator(PLACE_PICTURE);
     const place =
       from === 'strip'
         ? strip
@@ -287,7 +290,7 @@ for (const from of ['letter', 'strip'])
     await place.getByRole('link', { name: 'Exit A' }).click();
     const linked = page
       .getByRole('dialog', { name: 'Zone' })
-      .getByRole('img', { name: /^Picture/ });
+      .locator(PLACE_PICTURE);
     await expect(linked).not.toHaveAttribute('src', first ?? '');
     expect(sceneOf(await linked.getAttribute('src'))).toBe(sceneOf(target));
   });

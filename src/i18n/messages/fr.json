@@ -699,7 +699,6 @@
     "revealPlace": "Spoiler : appuyez ici pour afficher ce lieu.",
     "showPlace": "Afficher ce lieu",
     "hiddenArea": "Région masquée",
-    "picture": "Image : {place}",
     "worldMap": "Carte du monde",
     "enlargePicture": "Agrandir l'image",
     "enlargeMap": "Agrandir la carte",
@@ -1570,7 +1569,7 @@
     "choose": "Choisir une image",
     "camera": "Prendre une photo",
     "paste": "Vous pouvez aussi coller une capture ici.",
-    "picture": "Image de la partie",
+    "picture": "La partie à importer",
     "reading": "Lecture de l'image…",
     "stages": {
       "opening": "Ouverture de l'image…",

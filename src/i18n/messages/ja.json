@@ -699,7 +699,6 @@
     "revealPlace": "ネタバレ：ここを押すと、この場所が表示されます。",
     "showPlace": "この場所を表示",
     "hiddenArea": "隠された地域",
-    "picture": "画像：{place}",
     "worldMap": "ワールドマップ",
     "enlargePicture": "画像を拡大",
     "enlargeMap": "マップを拡大",
@@ -1565,7 +1564,7 @@
     "choose": "画像を選ぶ",
     "camera": "写真を撮る",
     "paste": "スクリーンショットをここに貼り付けることもできます。",
-    "picture": "対戦の画像",
+    "picture": "読み込む対戦",
     "reading": "画像を読み取っています…",
     "stages": {
       "opening": "画像を開いています…",

@@ -368,6 +368,7 @@ test('the table of all junctions has the look of the table of the builder, and t
         const cells = [...(row?.children ?? [])].filter(
           (cell) => !cell.querySelector('[data-icon]'),
         );
+        const unit = row?.querySelector('td')?.getBoundingClientRect().width;
         return [table.querySelector('thead th'), ...cells].map(
           (cell, index, all) => {
             if (!cell) return null;
@@ -378,7 +379,7 @@ test('the table of all junctions has the look of the table of the builder, and t
             const box = [y, height].map(Math.round);
             return {
               look: [spell, color, backgroundColor, fontSize, ...box].join(),
-              width: hasSameWidth ? width : null,
+              width: hasSameWidth && unit ? width / unit : null,
             };
           },
         );
@@ -390,13 +391,13 @@ test('the table of all junctions has the look of the table of the builder, and t
   const builder = await looks();
   await page.goto(PATHS.en.spellList);
   await page.getByRole('button', { name: 'HP', exact: true }).click();
-  // The browser divides the free space of each table, so the widths have small differences.
+  // The tables have different free space, so only the proportions of the widths are the same.
   const expected = builder.map((cells) =>
     cells.map(
       (cell) =>
         cell && {
           ...cell,
-          width: cell.width && expect.closeTo(cell.width, 0),
+          width: cell.width && expect.closeTo(cell.width, 1),
         },
     ),
   );

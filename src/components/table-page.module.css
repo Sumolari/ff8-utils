@@ -344,7 +344,7 @@
 /* The table of the spells has more columns. */
 @media (1240px <= width < 1540px) and (pointer: fine) {
   .page[data-table="wide"] .panel {
-    flex-basis: 460px;
+    flex-basis: 420px;
   }
 }
 

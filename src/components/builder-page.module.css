@@ -261,6 +261,10 @@
     display: none;
   }
 
+  .content {
+    gap: 0;
+  }
+
   .content > :has(> table) {
     display: block;
   }

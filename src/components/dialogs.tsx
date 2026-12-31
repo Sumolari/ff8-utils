@@ -7,6 +7,7 @@ import { PlayerModelDialog } from './player-model';
 import { SearchDialog } from './search-dialog';
 import { SettingsDialog } from './settings-dialog';
 import { SourceDialog } from './source-dialog';
+import { SpellFilterDialog } from './spell-filter-dialog';
 import { StoryPicker } from './story-picker';
 import { ViewerDialog } from './viewer-dialog';
 
@@ -15,6 +16,7 @@ export function Dialogs() {
   return (
     <>
       <SettingsDialog />
+      <SpellFilterDialog />
       <StoryPicker />
       <SearchDialog />
       <MentionDialog />

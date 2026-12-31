@@ -6,7 +6,7 @@ test('the spell filter applies to the other pages', async ({ page }) => {
   const ultima = page.getByRole('rowheader', { name: 'Ultima' });
   await expect(ultima).toBeVisible();
 
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /^Filter spells/ }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('checkbox', { name: 'Ultima' }).uncheck();
   await page.keyboard.press('Escape');
@@ -294,10 +294,9 @@ test('a click locks a spell in the details of the spells list', async ({
   await row('Ultima').click();
   await row('Holy').hover();
   await expect(title).toHaveText('Ultima');
-  await expect(row('Ultima').getByRole('button')).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(
+    row('Ultima').getByRole('button', { name: 'Ultima' }),
+  ).toHaveAttribute('aria-pressed', 'true');
 
   await row('Holy').click();
   await expect(title).toHaveText('Holy');
@@ -504,3 +503,51 @@ async function stableImage(canvas: Locator) {
   }).toPass({ intervals: [50] });
   return image;
 }
+
+for (const [source, id] of [
+  ['Refine from cards', 'card'],
+  ['Refine from items or spells', 'refine'],
+  ['Draw points', 'point'],
+  ['Draw from enemies', 'enemy'],
+])
+  test(`the icon of a source shows its section in the details: ${source}`, async ({
+    page,
+  }, { project }) => {
+    test.skip(project.name === 'phone', 'The phone has no icons.');
+    await page.goto(PATHS.en.spellList);
+    const row = page.getByRole('row', { name: /^Fire / });
+    await row.getByRole('button', { name: 'Refine from cards' }).click();
+    await row.getByRole('button', { name: source }).click();
+    const heading = page.locator(`h4[data-source="${id}"]`);
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect(row.getByRole('button', { name: 'Fire' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+test('the table has shadows only if it can scroll', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Only Chrome keeps the old shadows.');
+  await page.goto(PATHS.en.spellList);
+  const shadows = () =>
+    page.locator('main [data-scroll]:has(> table)').evaluate((area) =>
+      ['::before', '::after'].map((part) => {
+        const { opacity, visibility } = getComputedStyle(area, part);
+        return visibility === 'visible' && Number(opacity) > 0;
+      }),
+    );
+  await expect.poll(shadows).toEqual([false, true]);
+  await page
+    .locator('main [data-scroll]:has(> table)')
+    .evaluate((area) => area.scrollTo(0, 400));
+  await expect.poll(shadows).toEqual([true, true]);
+
+  await page.getByRole('button', { name: /^Filter spells/ }).click();
+  await page.getByRole('button', { name: 'None' }).click();
+  await page.getByRole('checkbox', { name: 'Aero' }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect.poll(shadows).toEqual([false, false]);
+});

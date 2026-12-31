@@ -43,10 +43,14 @@ describe('the sources of a spell', () => {
       expect(sourcesOfSpell(spell), spell).not.toEqual([]);
   });
 
-  const isRefinable = (story: number, hasSpells = false, countsCards = true) =>
+  const isRefinable = (story: number, hasSpells = false) =>
     refinableAt(
       story,
-      thingsAt(story, { hasSpell: () => hasSpells, countsCards }),
+      thingsAt(story, {
+        hasSpell: () => hasSpells,
+        refinesItems: true,
+        refinesCards: true,
+      }),
     );
   const from = (spell: SpellName, id: number | string) => {
     const entry = refinedIntoSpell(spell).find((other) => other.from.id === id);
@@ -72,11 +76,26 @@ describe('the sources of a spell', () => {
     }
   });
 
+  const thingsWith = (refinesItems: boolean, refinesCards: boolean) =>
+    thingsAt(LAST_POINT, {
+      hasSpell: (spell) => spell === 'fire',
+      refinesItems,
+      refinesCards,
+    });
+
   it('do not count the items that need cards, if the user does not count them', () => {
-    const items = (countsCards: boolean) =>
-      thingsAt(LAST_POINT, { hasSpell: () => false, countsCards }).item;
-    const [all, own] = [items(true), items(false)];
-    expect([...own].every((item) => all.has(item))).toBe(true);
-    expect(own.size).toBeLessThan(all.size);
+    const [all, own] = [thingsWith(true, true), thingsWith(true, false)];
+    expect([...own.item].every((item) => all.item.has(item))).toBe(true);
+    expect(own.item.size).toBeLessThan(all.item.size);
+  });
+
+  it('are only the drawn spells without refinements', () => {
+    expect([...thingsWith(false, false).spell]).toEqual(['fire']);
+  });
+
+  it('can be only the cards and the items that come from them', () => {
+    const { item, spell } = thingsWith(false, true);
+    expect(spell.size).toBeGreaterThan(1);
+    expect(item.size).toBeLessThan(thingsWith(true, true).item.size);
   });
 });

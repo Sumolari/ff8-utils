@@ -9,12 +9,13 @@ import { MAX_ICON_COLUMNS, RANKING } from '@/logic/spells.build';
 import type { SpellName } from '@/models/spell';
 import { ALL_STATS } from '@/models/stat';
 import {
+  isListed,
   isObtainable,
   isSourceAvailable,
-  isVisible,
   junctions,
   layout,
   showGroup,
+  showSource,
   spellDetail,
   spellSort,
 } from '@/state/store';
@@ -25,6 +26,7 @@ import { HoverTip } from './hover-tip';
 import { ItemIcon } from './item-icon';
 import { useFormats, useMessages } from './messages-context';
 import { NoSpells } from './no-spells';
+import { SpellFilterBar } from './spell-filter-bar';
 import { SpellPanel } from './spell-panel';
 import styles from './table-page.module.css';
 import { useAlphabeticalSpells } from './use-alphabetical-spells';
@@ -43,6 +45,7 @@ export function SpellListPage() {
   return (
     <main class={styles.page} data-table="wide">
       <Window title={pages.spellList} class={styles.list}>
+        <SpellFilterBar />
         <div class={styles.groups}>
           {GROUPS.map(({ group, text }) => (
             <button
@@ -78,7 +81,7 @@ function SpellTable() {
   }));
   return (
     <div class={styles.scroller} data-scroll="y">
-      <NoSpells />
+      <NoSpells spells={order} />
       <table
         class={styles.table}
         data-shown-group={groupOfStat(shown)}
@@ -93,7 +96,7 @@ function SpellTable() {
           </ColumnHeaders>
         </thead>
         <tbody ref={ref}>
-          {order.filter(isVisible).map((spell) => (
+          {order.filter(isListed).map((spell) => (
             <SpellRow key={spell} spell={spell} />
           ))}
         </tbody>
@@ -174,13 +177,25 @@ function Sources({ spell }: { spell: SpellName }) {
         const isAvailable = isSourceAvailable(spell, source);
         const name = ui.sourceNames[source];
         return (
-          <HoverTip
+          <button
             key={source}
-            text={isAvailable ? name : fill(ui.sourceNotNow, { source: name })}
-            class={isAvailable ? undefined : styles.dimWay}
+            type="button"
+            // The keyboard goes to the details, so a long list has few stops.
+            tabIndex={-1}
+            onClick={(event) => {
+              event.stopPropagation();
+              showSource(spell, source);
+            }}
           >
-            <ItemIcon name={source} />
-          </HoverTip>
+            <HoverTip
+              text={
+                isAvailable ? name : fill(ui.sourceNotNow, { source: name })
+              }
+              class={isAvailable ? undefined : styles.dimWay}
+            >
+              <ItemIcon name={source} />
+            </HoverTip>
+          </button>
         );
       })}
     </span>

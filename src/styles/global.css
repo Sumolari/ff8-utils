@@ -338,6 +338,18 @@ input[type="checkbox"]:checked::before {
   }
 }
 
+/* When the area stops scrolling, Chrome keeps the last frame of its shadows. */
+:where([data-scroll]) {
+  container-type: scroll-state;
+}
+
+@container not scroll-state((scrollable: x) or (scrollable: y)) {
+  [data-scroll]::before,
+  [data-scroll]::after {
+    visibility: hidden;
+  }
+}
+
 @keyframes shadow-in {
   from {
     opacity: 0;

@@ -1,0 +1,26 @@
+.bar {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  background: #222;
+}
+
+.select {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.select small {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .select:hover {
+    text-decoration-color: currentcolor;
+  }
+}

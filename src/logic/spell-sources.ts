@@ -71,24 +71,28 @@ export const isUsefulCard = (
 interface Options {
   /** If the player can draw the spell. */
   hasSpell: (spell: SpellName) => boolean;
-  /** If the refinement of cards counts. The player can have the cards without it. */
-  countsCards: boolean;
+  /** If the player refines the items that they find and the spells. */
+  refinesItems: boolean;
+  /** If the player refines cards, and also the items that come from them. */
+  refinesCards: boolean;
 }
 type Things = Record<Refinement['from']['type'], Set<string | number>>;
 
 /** All the things that the player can get, also with several refinements one after the other. */
 export const thingsAt = (
   story: number,
-  { hasSpell, countsCards }: Options,
+  { hasSpell, refinesItems, refinesCards }: Options,
 ): Things => {
   const things: Things = {
-    item: new Set(itemsAt(story)),
+    item: new Set(refinesItems ? itemsAt(story) : []),
     card: new Set(cardsAt(story)),
     spell: new Set(ALL_SPELLS.filter(hasSpell)),
   };
   let left = REFINEMENTS.filter(
     ({ ability, from }) =>
-      isAbilityAt(ability, story) && (countsCards || from.type !== 'card'),
+      isAbilityAt(ability, story) &&
+      (refinesCards || from.type !== 'card') &&
+      (refinesItems || from.type !== 'spell'),
   );
   while (true) {
     const ready = left.filter(({ from }) => things[from.type].has(from.id));

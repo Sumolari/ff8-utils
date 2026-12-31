@@ -191,12 +191,17 @@
   --way: 18px;
 
   display: flex;
-  gap: 5px;
   color: var(--text);
 
   & i {
     width: var(--way);
     height: var(--way);
+  }
+
+  & > * {
+    box-sizing: content-box;
+    flex: none;
+    padding: 6px 3px;
   }
 }
 
@@ -320,6 +325,19 @@
 
   .enemy {
     --size: 30px;
+  }
+}
+
+/* The filter is between the title of the window and the table of the spells. */
+@media (width >= 1240px) and (pointer: fine) {
+  .page[data-table="wide"] {
+    & .scroller {
+      --head: 44px;
+    }
+
+    & .table thead :is(th, .corner) {
+      padding-top: 4px;
+    }
   }
 }
 

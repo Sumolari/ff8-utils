@@ -29,6 +29,7 @@ import { EffectTotals } from './effect-totals';
 import { useMessages } from './messages-context';
 import { SlotTile } from './slot-tile';
 import { SpellCards } from './spell-cards';
+import { SpellFilterBar } from './spell-filter-bar';
 import { SpellMatrix } from './spell-matrix';
 import { Window } from './window';
 
@@ -133,6 +134,7 @@ function SpellArea() {
                 <BuilderHelp />
               </div>
             )}
+            <SpellFilterBar />
             {isComputer ? (
               <SpellMatrix slot={slot} />
             ) : (

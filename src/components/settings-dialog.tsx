@@ -2,7 +2,6 @@ import type { Signal } from '@preact/signals';
 import { fill } from '@/i18n/format';
 import { useHiddenName, useStoryName } from '@/i18n/story-name';
 import {
-  countsCards,
   hasRevealed,
   hideRevealed,
   isEventHidden,
@@ -16,7 +15,6 @@ import { InfoTip } from './info-tip';
 import { useMessages } from './messages-context';
 import { PartyLevels } from './party-levels';
 import styles from './settings-dialog.module.css';
-import { SpellFilter } from './spell-filter';
 import { StoryBar } from './story-bar';
 
 export function SettingsDialog() {
@@ -27,7 +25,6 @@ export function SettingsDialog() {
         <div class={styles.sections}>
           <StorySettings />
           <PartyLevels />
-          <SpellFilter />
         </div>
       </DialogBody>
       <DialogActions />
@@ -41,7 +38,7 @@ function StorySettings() {
   const hiddenName = useHiddenName();
   const story = storyPoint.value;
   return (
-    <section class={`${styles.section} ${styles.story}`}>
+    <section class={styles.section}>
       <h3>{ui.story}</h3>
       <div class={styles.options}>
         <Option
@@ -58,14 +55,6 @@ function StorySettings() {
         >
           {ui.resetSpoilers}
         </button>
-        <div class={styles.cards}>
-          <Option
-            id="cards-hint"
-            value={countsCards}
-            label={ui.countCards}
-            hint={ui.countCardsHint}
-          />
-        </div>
       </div>
       <p class={styles.hint}>{ui.storyHint}</p>
       <StoryBar />

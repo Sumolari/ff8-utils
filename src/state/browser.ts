@@ -8,6 +8,7 @@ import { isPeriodEnd } from '@/logic/items';
 import { parseJunctions } from '@/logic/junctions';
 import { isLevel } from '@/logic/levels';
 import type { Mention } from '@/logic/mentions';
+import { SPELL_SOURCES } from '@/logic/spell-sources';
 import { isSpell } from '@/logic/spells';
 import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
 import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
@@ -22,7 +23,7 @@ import {
   abilityDetail,
   abilityFilter,
   cardDetail,
-  countsCards,
+  countedSources,
   enemyDetail,
   fighters,
   gfDetail,
@@ -50,12 +51,14 @@ import {
   revealedNames,
   revealedZones,
   selectedView,
+  setCounted,
   setLayer,
   shopDetail,
   shopFilter,
   showOnMap,
   showSpoilers,
   spellDetail,
+  spellFilter,
   spellSort,
   storyPoint,
   zoneDetail,
@@ -78,7 +81,12 @@ const restore = () => {
     if (Array.isArray(saved.hidden))
       hiddenSpells.value = new Set(saved.hidden.filter(isSpell));
     showSpoilers.value = saved.spoilers !== false;
-    countsCards.value = saved.countsCards !== false;
+    if (Array.isArray(saved.sources))
+      countedSources.value = new Set(
+        SPELL_SOURCES.filter((source) => saved.sources.includes(source)),
+      );
+    // The states of the first versions have only the cards.
+    else setCounted('card', saved.countsCards !== false);
     if (isStoryPoint(saved.story)) storyPoint.value = saved.story;
     if (isCardView(saved.cards)) selectedView.value = saved.cards;
     if (isEvent(saved.party)) partyEvent.value = saved.party;
@@ -111,7 +119,7 @@ const save = () => {
     junctions: junctions.value,
     hidden: [...hiddenSpells.value],
     spoilers: showSpoilers.value,
-    countsCards: countsCards.value,
+    sources: [...countedSources.value],
     story: storyPoint.value,
     party: partyEvent.value,
     cards: selectedView.value,
@@ -194,6 +202,7 @@ const watchLayout = () => {
 const showInList = (mention: Mention) => {
   switch (mention.kind) {
     case 'spell':
+      spellFilter.value = 'all';
       return spellDetail.lock(mention.id);
     case 'enemy':
       return enemyDetail.lock(mention.id);
@@ -257,9 +266,14 @@ export const readHash = (hash: string, page: Page) => {
   const mention = mentionOf(LISTS[page] ?? page, hash);
   mentions.value = [];
   if (mention) showInList(mention);
-  if (page === 'builder' && isSpell(name)) held.value = name;
-  if (page === 'spellList' && ALL_STATS.includes(name as Stat))
+  if (page === 'builder' && isSpell(name)) {
+    spellFilter.value = 'all';
+    held.value = name;
+  }
+  if (page === 'spellList' && ALL_STATS.includes(name as Stat)) {
+    spellFilter.value = 'all';
     spellSort.by(name as Stat);
+  }
   if (page === 'team') offerHash(name);
   if (page === 'map') readMapEntry(name);
   if (page === 'solver') readOpponent(name);

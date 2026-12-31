@@ -9,6 +9,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { MESSAGES } from '@/i18n/messages';
 import { PAGES } from '@/i18n/routes';
+import { ALL_SPELLS } from '@/logic/spells';
 import { REVEALED_KEY, STORAGE_KEY } from '@/state/browser';
 import { renderPage } from '@/test/render';
 import { createModelViewer } from './model-viewer';
@@ -52,7 +53,9 @@ describe('builder', () => {
     expect(screen.getAllByRole('button', { name: /: Empty$/ })).toHaveLength(
       19,
     );
-    expect(screen.queryByRole('button', { pressed: true })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /: /, pressed: true }),
+    ).toBeNull();
   });
 
   it('junctions a spell with a click on its value, and releases it', async () => {
@@ -281,15 +284,13 @@ describe('a spell that the player cannot get', () => {
       screen.getAllByRole('img', { name: 'Refine from cards' }).length;
     const before = cardIcons();
     expect(flare).not.toHaveAttribute('title');
-    await user.click(button('Settings'));
-    const option = screen.getByRole('checkbox', {
-      name: 'Count card refinement',
-    });
+    await user.click(button(/^Filter spells/));
+    const option = screen.getByRole('checkbox', { name: 'Refine from cards' });
     expect(option).toBeChecked();
     await user.click(option);
     expect(flare).toHaveAttribute(
       'title',
-      expect.stringMatching(/only from cards/),
+      expect.stringMatching(/only from sources that you do not count/),
     );
     expect(nameOf('Float')).toHaveAttribute(
       'title',
@@ -297,15 +298,43 @@ describe('a spell that the player cannot get', () => {
     );
     expect(nameOf('Cure')).not.toHaveAttribute('title');
     expect(cardIcons()).toBe(before);
-    expect(localStorage.getItem(STORAGE_KEY)).toContain('"countsCards":false');
+    expect(localStorage.getItem(STORAGE_KEY)).toContain(
+      '"sources":["enemy","point","refine"]',
+    );
   });
 
-  it('is not in the best junctions without the cards', () => {
-    saveState({ story: FIRE_CAVERN, countsCards: false });
-    renderPage('best');
-    const strength = screen.getByRole('region', { name: 'Strength' });
-    expect(within(strength).queryByText('Flare')).toBeNull();
-    expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
+  it.each([{ countsCards: false }, { sources: ['enemy', 'point', 'refine'] }])(
+    'is not in the best junctions without the cards: %j',
+    (state) => {
+      saveState({ story: FIRE_CAVERN, ...state });
+      renderPage('best');
+      const strength = screen.getByRole('region', { name: 'Strength' });
+      expect(within(strength).queryByText('Flare')).toBeNull();
+      expect(within(strength).getAllByRole('listitem')).not.toHaveLength(0);
+    },
+  );
+
+  it('selects the spell with its icons, and a second one does not release it', async () => {
+    const { user } = renderPage('spellList');
+    const row = screen.getByRole('row', { name: /^Fire / });
+    const icon = (name: RegExp) => within(row).getByRole('button', { name });
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+    const last = () => scroll.mock.contexts.at(-1) as Element;
+    for (const [name, source] of [
+      [/^Refine from cards/, 'card'],
+      [/^Draw points/, 'point'],
+      [/^Draw points/, 'point'],
+    ] as const) {
+      scroll.mockClear();
+      await user.click(icon(name));
+      expect(screen.getByRole('heading', { name: 'Fire' })).toBeVisible();
+      expect(last()).toHaveAttribute('data-source', source);
+    }
+    expect(within(row).getByRole('button', { name: 'Fire' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    scroll.mockRestore();
   });
 
   it('has a dim icon for the enemies, if the levels of the party are too low', () => {
@@ -324,8 +353,8 @@ describe('a spell that the player cannot get', () => {
 describe('spell filter', () => {
   it('hides a spell', async () => {
     const { user } = renderPage('spellList');
-    await user.click(button('Settings'));
-    const dialog = screen.getByRole('dialog', { name: 'Settings' });
+    await user.click(button('Filter spells 49/50'));
+    const dialog = screen.getByRole('dialog', { name: 'Filter spells' });
     await user.click(within(dialog).getByRole('checkbox', { name: 'Ultima' }));
     expect(within(dialog).getByText('48/50')).toBeInTheDocument();
     expect(
@@ -334,8 +363,8 @@ describe('spell filter', () => {
   });
 
   it('changes several spells while the mouse button is down', async () => {
-    const { user } = renderPage('best');
-    await user.click(button('Settings'));
+    const { user } = renderPage('builder');
+    await user.click(button('Filter spells 49/50'));
     const box = (name: string) => screen.getByRole('checkbox', { name });
     await user.pointer([
       { keys: '[MouseLeft>]', target: box('Aero') },
@@ -352,13 +381,71 @@ describe('spell filter', () => {
 
   it('has a message and a button when all the spells are hidden', async () => {
     const { user } = renderPage('spellList');
-    await user.click(button('Settings'));
+    await user.click(button('Filter spells 49/50'));
     await user.click(button('None'));
     await user.click(button('Close'));
     expect(screen.getByText('No spells are selected.')).toBeInTheDocument();
     await user.click(button('Filter spells'));
-    await user.click(button('All'));
+    const dialog = within(screen.getByRole('dialog'));
+    await user.click(dialog.getByRole('button', { name: 'All' }));
     expect(screen.queryByText('No spells are selected.')).toBeNull();
+  });
+
+  it('shows only the available spells', async () => {
+    saveState({ story: FIRE_CAVERN });
+    const { user } = renderPage('spellList');
+    const rows = () =>
+      screen.getAllByRole('rowheader').map(({ textContent }) => textContent);
+    expect(rows()).toHaveLength(49);
+    await user.click(button(/^Available/));
+    expect(button(`Available ${rows().length}`)).toBeInTheDocument();
+    expect(rows()).toContain('Fire');
+    expect(rows()).not.toContain('Ultima');
+    await user.click(button('All 49'));
+    expect(rows()).toHaveLength(49);
+  });
+
+  it('shows only the available spells in the builder', async () => {
+    saveState({ story: FIRE_CAVERN });
+    const { user } = renderPage('builder');
+    expect(screen.getAllByText('Ultima')).not.toHaveLength(0);
+    await user.click(button(/^Available/));
+    expect(screen.queryByText('Ultima')).toBeNull();
+    expect(screen.getAllByText('Fire')).not.toHaveLength(0);
+  });
+
+  it('counts only the selected sources', async () => {
+    const { user } = renderPage('spellList');
+    await user.click(button(/^Filter spells/));
+    const source = (name: string) => screen.getByRole('checkbox', { name });
+    for (const name of [
+      'Draw points',
+      'Refine from items or spells',
+      'Refine from cards',
+    ])
+      await user.click(source(name));
+    await user.click(button('Close'));
+    await user.click(button(/^Available/));
+    const rows = screen.getAllByRole('rowheader');
+    const icons = screen.getAllByRole('img', { name: 'Draw from enemies' });
+    expect(rows.length).toBeLessThan(49);
+    expect(icons).toHaveLength(rows.length);
+
+    await user.click(button(/^Filter spells/));
+    await user.click(source('Draw from enemies'));
+    await user.click(button('Close'));
+    expect(screen.queryByRole('rowheader')).toBeNull();
+    expect(screen.getByText(/with the selected sources/)).toBeInTheDocument();
+  });
+
+  it('has a message when none of the selected spells is available', async () => {
+    const others = ALL_SPELLS.filter((spell) => spell !== 'ultima');
+    saveState({ story: 0, hidden: others });
+    const { user } = renderPage('spellList');
+    await user.click(button('Available 0'));
+    expect(screen.queryByRole('rowheader')).toBeNull();
+    await user.click(button('Show all'));
+    expect(screen.getByRole('rowheader')).toHaveTextContent('Ultima');
   });
 });
 
@@ -546,7 +633,7 @@ describe('story and party settings', () => {
 
   it('explains why the user cannot junction Apocalypse', async () => {
     const { user } = renderPage('spellList');
-    await user.click(button('Settings'));
+    await user.click(button('Filter spells 49/50'));
     expect(
       screen.getByRole('checkbox', { name: /^Apocalypse/ }),
     ).toHaveAccessibleDescription(/last battle/);

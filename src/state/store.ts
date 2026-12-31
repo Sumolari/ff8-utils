@@ -62,6 +62,7 @@ import {
   isUsefulCard,
   refinableAt,
   refinedIntoSpell,
+  SPELL_SOURCES,
   type SpellSource,
   thingsAt,
 } from '@/logic/spell-sources';
@@ -107,8 +108,10 @@ export const hiddenSpells = signal<ReadonlySet<SpellName>>(
 
 /** Without spoilers, the site hides the names of the events. */
 export const showSpoilers = signal(true);
-/** Without it, a spell that needs the refinement of cards counts as not available. */
-export const countsCards = signal(true);
+/** A spell that the player can get only from other sources counts as not available. */
+export const countedSources = signal<ReadonlySet<SpellSource>>(
+  new Set(SPELL_SOURCES),
+);
 export const storyPoint = signal(LAST_POINT);
 /** The event that selects one of the parties of the story point. Null is the first one. */
 export const partyEvent = signal<number | null>(null);
@@ -138,12 +141,20 @@ export const shopDetail = createDetail<number>(layout);
 export const cardDetail = createDetail<number>(layout);
 /** The number of the player. */
 export const playerDetail = createDetail<number>(layout);
+/** The section to which the details of a spell scroll. */
+export const linkedSource = signal<{
+  spell: SpellName;
+  source: SpellSource;
+} | null>(null);
 /** The weapon to which a link goes. */
 export const linkedWeapon = signal<number | null>(null);
 /** The picture of a zone to which a link goes. */
 export const linkedScene = signal<string | null>(null);
 /** The map shows points and zones, for example "point-10" and "zone-93". */
 export const mapDetail = createDetail<string>(layout);
+export const SPELL_FILTERS = ['all', 'available'] as const;
+export type SpellFilter = (typeof SPELL_FILTERS)[number];
+export const spellFilter = signal<SpellFilter>('all');
 export const pointFilter = signal<PointFilter>('all');
 export const zoneFilter = signal<ZoneFilter>('all');
 export const itemFilter = signal<ItemFilter>('all');
@@ -166,6 +177,7 @@ export const enemySort = createSort<EnemyColumn>(BaseStat.hp);
 export const itemSort = createSort<ItemColumn>('price');
 export const abilitySort = createSort<'points'>('points');
 export const settingsOpen = signal(false);
+export const spellFilterOpen = signal(false);
 export const storyPickerOpen = signal(false);
 /** The events with a name that the user wanted to see. */
 export const revealedEvents = signal<ReadonlySet<number>>(new Set());
@@ -267,13 +279,19 @@ const spellsOfEnemies = computed(
       ),
     ),
 );
-const isDrawable = (spell: SpellName) =>
-  spellsOfEnemies.value.has(spell) || hasDrawPoint(spell, storyPoint.value);
-const obtainableThings = computed(() =>
+const thingsFrom = (sources: ReadonlySet<SpellSource>) =>
   thingsAt(storyInData(), {
-    hasSpell: isDrawable,
-    countsCards: countsCards.value,
-  }),
+    hasSpell: (spell) =>
+      (sources.has('enemy') && spellsOfEnemies.value.has(spell)) ||
+      (sources.has('point') && hasDrawPoint(spell, storyPoint.value)),
+    refinesItems: sources.has('refine'),
+    refinesCards: sources.has('card'),
+  });
+const obtainableThings = computed(() => thingsFrom(new Set(SPELL_SOURCES)));
+const countedThings = computed(() =>
+  countedSources.value.size === SPELL_SOURCES.length
+    ? obtainableThings.value
+    : thingsFrom(countedSources.value),
 );
 export const availableItems = computed(() => obtainableThings.value.item);
 export const isRefinable = computed(() =>
@@ -290,13 +308,17 @@ export const isSourceAvailable = (spell: SpellName, source: SpellSource) => {
 export const isCardUseful = (spell: SpellName, card: Refinement) =>
   isRefinable.value(card) && isUsefulCard(spell, card, storyPoint.value);
 export const isObtainable = (spell: SpellName) =>
-  obtainableThings.value.spell.has(spell);
-const thingsWithCards = computed(() =>
-  thingsAt(storyInData(), { hasSpell: isDrawable, countsCards: true }),
-);
-/** The settings do not count the cards, and there is no other way to get the spell. */
-export const needsCards = (spell: SpellName) =>
-  !isObtainable(spell) && thingsWithCards.value.spell.has(spell);
+  countedThings.value.spell.has(spell);
+const passesFilter = (spell: SpellName, filter: SpellFilter) =>
+  isVisible(spell) && (filter === 'all' || isObtainable(spell));
+export const countSpells = (filter: SpellFilter) =>
+  ALL_SPELLS.filter((spell) => passesFilter(spell, filter)).length;
+/** The tables of spells also have a filter of their own. */
+export const isListed = (spell: SpellName) =>
+  passesFilter(spell, spellFilter.value);
+/** The player can get the spell, but only from sources that do not count. */
+export const needsSources = (spell: SpellName) =>
+  !isObtainable(spell) && obtainableThings.value.spell.has(spell);
 
 /** The enemies that come later in the story. The table shows them without names, if there are no spoilers. */
 export const futureEnemies = computed(() =>
@@ -480,6 +502,7 @@ export const closeTemporary = () =>
     gfModelOpen.value = false;
     viewerOpen.value = false;
     settingsOpen.value = false;
+    spellFilterOpen.value = false;
     storyPickerOpen.value = false;
     menuOpen.value = false;
     searchOpen.value = false;
@@ -642,11 +665,25 @@ export const showGroup = (group: StatGroup) => {
   });
 };
 
+export const showSource = (spell: SpellName, source: SpellSource) =>
+  batch(() => {
+    spellDetail.lock(spell);
+    linkedSource.value = { spell, source };
+  });
+
 export const setHidden = (spell: SpellName, hidden: boolean) => {
   const next = new Set(hiddenSpells.value);
   if (hidden) next.add(spell);
   else next.delete(spell);
   hiddenSpells.value = next;
+};
+
+export const setCounted = (source: SpellSource, counts: boolean) => {
+  countedSources.value = new Set(
+    SPELL_SOURCES.filter((other) =>
+      other === source ? counts : countedSources.value.has(other),
+    ),
+  );
 };
 
 export const showAllSpells = () => {
@@ -701,12 +738,13 @@ export const resetStore = () =>
     junctions.value = {};
     hiddenSpells.value = new Set(DEFAULT_HIDDEN);
     showSpoilers.value = true;
-    countsCards.value = true;
+    countedSources.value = new Set(SPELL_SOURCES);
     storyPoint.value = LAST_POINT;
     partyEvent.value = null;
     partyLevels.value = {};
     fighters.value = [];
     hideRevealed();
+    spellFilter.value = 'all';
     pointFilter.value = 'all';
     zoneFilter.value = 'all';
     itemFilter.value = 'all';

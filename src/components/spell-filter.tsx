@@ -1,14 +1,18 @@
 import { Fragment } from 'preact';
 import { useRef } from 'preact/hooks';
+import { SPELL_SOURCES } from '@/logic/spell-sources';
 import { ALL_SPELLS } from '@/logic/spells';
 import type { SpellName } from '@/models/spell';
 import {
+  countedSources,
   hiddenSpells,
   hideAllSpells,
+  setCounted,
   setHidden,
   showAllSpells,
   visibleCount,
 } from '@/state/store';
+import { ItemIcon } from './item-icon';
 import { useMessages } from './messages-context';
 import styles from './spell-filter.module.css';
 import tooltip from './tooltip.module.css';
@@ -23,7 +27,7 @@ export function SpellFilter() {
   return (
     <section class={styles.filter}>
       <div class={styles.actions}>
-        <h3>{ui.filter}</h3>
+        <h3>{ui.spells}</h3>
         <span aria-live="polite" class={styles.total}>
           <span class={styles.count}>
             {visibleCount.value}/{ALL_SPELLS.length}
@@ -64,6 +68,32 @@ export function SpellFilter() {
               </span>
             )}
           </Fragment>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** The ways to get a spell that make it available. */
+export function SourceFilter() {
+  const { ui } = useMessages();
+  return (
+    <section class={styles.filter}>
+      <h3>{ui.sources}</h3>
+      <p class={styles.hint}>{ui.sourcesHint}</p>
+      <div class={styles.sources}>
+        {SPELL_SOURCES.map((source) => (
+          <label key={source} class={styles.spell}>
+            <input
+              type="checkbox"
+              checked={countedSources.value.has(source)}
+              onChange={({ currentTarget }) =>
+                setCounted(source, currentTarget.checked)
+              }
+            />
+            <ItemIcon name={source} />
+            {ui.sourceNames[source]}
+          </label>
         ))}
       </div>
     </section>

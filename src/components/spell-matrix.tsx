@@ -11,8 +11,8 @@ import {
   activeSpell,
   held,
   hover,
+  isListed,
   isObtainable,
-  isVisible,
   junctionFromTable,
   junctions,
   selectedSlot,
@@ -69,7 +69,7 @@ export function SpellMatrix({ slot }: { slot: Slot | null }) {
         if (pointerType === 'mouse' && !held.value) hover.value = null;
       }}
     >
-      <NoSpells />
+      <NoSpells spells={order} />
       <table class={styles.table}>
         <thead>
           <tr>
@@ -96,7 +96,7 @@ export function SpellMatrix({ slot }: { slot: Slot | null }) {
           </tr>
         </thead>
         <tbody>
-          {order.filter(isVisible).map((spell) => (
+          {order.filter(isListed).map((spell) => (
             <MatrixRow
               key={spell}
               spell={spell}

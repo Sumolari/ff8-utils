@@ -10,8 +10,8 @@ import {
   held,
   hold,
   hover,
+  isListed,
   isObtainable,
-  isVisible,
   junctions,
   toggleInSelectedSlot,
 } from '@/state/store';
@@ -34,9 +34,9 @@ export function SpellCards({ slot }: { slot: Slot | null }) {
     : alphabetical;
   return (
     <div ref={ref} class={styles.scroller} data-scroll="y">
-      <NoSpells />
+      <NoSpells spells={spells} />
       <div class={styles.cards}>
-        {spells.filter(isVisible).map((spell) => (
+        {spells.filter(isListed).map((spell) => (
           <SpellCard key={spell} spell={spell} slot={slot} />
         ))}
       </div>

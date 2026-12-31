@@ -33,7 +33,6 @@ This website is a reference for Final Fantasy VIII. You can use it in English, S
 - **Settings**
   - **Story point**: select your point in the story and hide the spoilers.
   - **Party levels**: enter the levels of your party to calculate the levels of the enemies.
-  - **Spells**: hide the spells that you do not want to see.
 - **Search**: find pages, spells, enemies, items and more with `/` or `Ctrl+K` (`⌘K` on a Mac).
 
 ## 🚀 Start

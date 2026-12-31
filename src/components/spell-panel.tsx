@@ -44,6 +44,7 @@ import { SourceTitle } from './source-title';
 import { SpellPoints } from './spell-points';
 import { SpellRefinements } from './spell-refinements';
 import { useAlphabetical } from './use-alphabetical';
+import { useLinkedSource } from './use-linked-source';
 
 /** The details of the spell that the user points at or touches. */
 export function SpellPanel() {
@@ -63,6 +64,7 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
   const messages = useMessages();
   const { spells, ui } = messages;
   const slot = slotOfSpell(junctions.value, spell);
+  const ref = useLinkedSource<HTMLElement>(spell);
   return (
     <div
       class={styles.details}
@@ -79,6 +81,7 @@ export function SpellDetails({ spell }: { spell: SpellName }) {
         </span>
       </div>
       <section
+        ref={ref}
         class={styles.scroller}
         data-scroll="y"
         aria-label={ui.spellSources}

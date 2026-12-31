@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import magic from '../src/data/magic.json' with { type: 'json' };
 import { LANGUAGES, PAGES, PATHS } from '../src/i18n/routes';
 import { accessibilityDefects } from './accessibility';
 
@@ -31,6 +32,13 @@ const openSettings = async (page: Page) => {
   if (isPhone()) await button(page, 'Menu').click();
   await page.getByRole('button', { name: 'Settings' }).last().click();
   await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+};
+
+const openSpellFilter = async (page: Page) => {
+  await button(page, /^Filter spells/).click();
+  await expect(
+    page.getByRole('dialog', { name: 'Filter spells' }),
+  ).toBeVisible();
 };
 
 for (const language of LANGUAGES) {
@@ -221,6 +229,11 @@ test.describe('the states of the pages have no defects', () => {
     await openSettings(page);
   });
 
+  test('filter of the spells', async ({ page }) => {
+    await open(page, spellList, state);
+    await openSpellFilter(page);
+  });
+
   test('bar of the story', async ({ page }) => {
     onlyOn('computer', 'tablet');
     await open(page, enemyList, { spoilers: false });
@@ -252,7 +265,7 @@ test.describe('the states of the pages have no defects', () => {
 
   test('note about Apocalypse', async ({ page }) => {
     await open(page, spellList);
-    await openSettings(page);
+    await openSpellFilter(page);
     const spell = page.locator('label', { hasText: 'Apocalypse' });
     if (test.info().project.name === 'computer') await spell.hover();
     else await spell.tap();
@@ -395,10 +408,7 @@ test.describe('the states of the pages have no defects', () => {
 
 for (const name of ['builder', 'spellList', 'best'] as const)
   test(`${PATHS.en[name]} has no defects without spells`, async ({ page }) => {
-    await open(page, PATHS.en[name]);
-    await openSettings(page);
-    await button(page, 'None').click();
-    await button(page, 'Close').click();
+    await open(page, PATHS.en[name], { hidden: Object.keys(magic) });
     expect(await accessibilityDefects(page)).toEqual([]);
   });
 

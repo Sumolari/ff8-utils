@@ -1,4 +1,6 @@
 .title {
+  /* The shadow of the scrolled area. */
+  scroll-margin-top: 32px;
   display: flex;
   align-items: center;
   gap: 8px;

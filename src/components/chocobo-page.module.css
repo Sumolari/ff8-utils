@@ -18,6 +18,12 @@
   background: #122434;
 }
 
+.map[data-whole] {
+  /* The Sanctuary is on the right of the world. */
+  --buttons-right: auto;
+  --buttons-left: 14px;
+}
+
 .map[data-whole] .stage {
   height: auto;
   aspect-ratio: 4 / 3;
@@ -27,9 +33,11 @@
 .step {
   composes: placed from "./stage.module.css";
 
-  width: 7px;
-  height: 7px;
-  border: 1.5px solid #0a2433;
+  --size: clamp(4px, 1.2cqw, 7px);
+
+  width: var(--size);
+  height: var(--size);
+  border: calc(var(--size) / 5) solid #0a2433;
   border-radius: 50%;
   background: var(--selected);
   pointer-events: none;

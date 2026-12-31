@@ -3,6 +3,9 @@ import type { Disc } from './disc.mts';
 import {
   facesOf,
   MAP_COLUMNS,
+  MAP_HEIGHT,
+  MAP_ROWS,
+  MAP_WIDTH,
   type MapEntrance,
   readSegment,
   SEGMENT_UNITS,
@@ -11,8 +14,15 @@ import {
 
 export type Point = [x: number, y: number];
 
-/** The fields of the forests in the north. The sea of the other forests also goes to the Sanctuary, but it is far. */
-const STARTS = { beginner: 287, basics: 288, roaming: 289 };
+/** The fields of the forests. */
+const STARTS = {
+  beginner: 287,
+  basics: 288,
+  roaming: 289,
+  solitude: 292,
+  fun: 293,
+  enclosed: 291,
+};
 const SANCTUARY = 290;
 
 const CHOCOBO_FLAG = 0x10;
@@ -22,11 +32,8 @@ const HIGHEST_STEP = 200;
 
 const CELL_UNITS = 64;
 const CELLS_PER_PIXEL = UNITS_PER_PIXEL / CELL_UNITS;
-/** The part of the map with these forests, in pixels. */
-const LEFT = 960;
-const TOP = 64;
-const COLUMNS = (1920 - LEFT) * CELLS_PER_PIXEL;
-const ROWS = (576 - TOP) * CELLS_PER_PIXEL;
+const COLUMNS = MAP_WIDTH * CELLS_PER_PIXEL;
+const ROWS = MAP_HEIGHT * CELLS_PER_PIXEL;
 const CELLS = COLUMNS * ROWS;
 /** A bridge and the ground below it are two floors. */
 const FLOORS = 3;
@@ -43,35 +50,59 @@ const POINT_DISTANCE = 10;
 const SMOOTHING = 4 * CELLS_PER_PIXEL;
 
 const cellOf = ([x, y]: Point) =>
-  Math.floor((y - TOP) * CELLS_PER_PIXEL) * COLUMNS +
-  Math.floor((x - LEFT) * CELLS_PER_PIXEL);
+  Math.floor(y * CELLS_PER_PIXEL) * COLUMNS + Math.floor(x * CELLS_PER_PIXEL);
 const placeOf = (cell: number): Point => [
-  LEFT + ((cell % COLUMNS) + 0.5) / CELLS_PER_PIXEL,
-  TOP + (Math.floor(cell / COLUMNS) + 0.5) / CELLS_PER_PIXEL,
+  ((cell % COLUMNS) + 0.5) / CELLS_PER_PIXEL,
+  (Math.floor(cell / COLUMNS) + 0.5) / CELLS_PER_PIXEL,
 ];
+
+/** The walls are thinner than a cell. This is the distance between the examined points of their sides, in cells. */
+const WALL_STEP = 1 / 16;
 
 /** The height and the kind of the ground of the cells on which a chocobo can walk. */
 function readGround(disc: Disc) {
   const heights = new Float32Array(CELLS * FLOORS).fill(Number.NaN);
   const grounds = new Uint8Array(CELLS * FLOORS);
-  const segmentPixels = SEGMENT_UNITS / UNITS_PER_PIXEL;
-  const [first, last] = [TOP, TOP + ROWS / CELLS_PER_PIXEL - 1].map((y) =>
-    Math.floor(y / segmentPixels),
-  );
-  const [start, end] = [LEFT, LEFT + COLUMNS / CELLS_PER_PIXEL - 1].map((x) =>
-    Math.floor(x / segmentPixels),
-  );
-  for (let row = first; row <= last; row++)
-    for (let column = start; column <= end; column++)
+  /** The lowest and the highest points of the walls in a cell. */
+  const walls = new Map<number, [low: number, high: number][]>();
+  const addWall = (...corners: { x: number; y: number; height: number }[]) => {
+    const heightsOfWall = corners.map(({ height }) => height);
+    const range: [number, number] = [
+      Math.min(...heightsOfWall),
+      Math.max(...heightsOfWall),
+    ];
+    const cells = new Set<number>();
+    for (const [i, from] of corners.entries()) {
+      const to = corners[(i + 1) % corners.length];
+      const [dx, dy] = [to.x - from.x, to.y - from.y];
+      const count = Math.ceil(Math.hypot(dx, dy) / WALL_STEP) || 1;
+      for (let step = 0; step <= count; step++) {
+        const x = Math.floor(from.x + (dx * step) / count);
+        const y = Math.floor(from.y + (dy * step) / count);
+        if (x >= 0 && y >= 0 && x < COLUMNS && y < ROWS)
+          cells.add(y * COLUMNS + x);
+      }
+    }
+    for (const cell of cells) {
+      const ranges = walls.get(cell);
+      if (ranges) ranges.push(range);
+      else walls.set(cell, [range]);
+    }
+  };
+  for (let row = 0; row < MAP_ROWS; row++)
+    for (let column = 0; column < MAP_COLUMNS; column++)
       for (const { corners, vehicles, ground } of facesOf(
         readSegment(disc, row * MAP_COLUMNS + column),
       )) {
-        if (!(vehicles & CHOCOBO_FLAG)) continue;
         const [a, b, c] = corners.map(({ x, y, height }) => ({
-          x: (column * SEGMENT_UNITS + x) / CELL_UNITS - LEFT * CELLS_PER_PIXEL,
-          y: (row * SEGMENT_UNITS + y) / CELL_UNITS - TOP * CELLS_PER_PIXEL,
+          x: (column * SEGMENT_UNITS + x) / CELL_UNITS,
+          y: (row * SEGMENT_UNITS + y) / CELL_UNITS,
           height,
         }));
+        if (!(vehicles & CHOCOBO_FLAG)) {
+          addWall(a, b, c);
+          continue;
+        }
         const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
         if (!area) continue;
         const range = (axis: 'x' | 'y', size: number) => {
@@ -97,6 +128,21 @@ function readGround(disc: Disc) {
             grounds[at + floor] = ground;
           }
       }
+  // A wall closes the floors of its cells, but not a floor above or below it.
+  for (const [cell, ranges] of walls) {
+    const at = cell * FLOORS;
+    const open = [0, 1, 2]
+      .map((i) => ({ height: heights[at + i], ground: grounds[at + i] }))
+      .filter(
+        ({ height }) =>
+          !Number.isNaN(height) &&
+          !ranges.some(([low, high]) => height >= low && height <= high),
+      );
+    for (let i = 0; i < FLOORS; i++) {
+      heights[at + i] = open[i]?.height ?? Number.NaN;
+      grounds[at + i] = open[i]?.ground ?? 0;
+    }
+  }
   return { heights, grounds };
 }
 
@@ -133,6 +179,7 @@ function neighborOf(cell: number, dx: number, dy: number) {
 function waysTo(target: number, disc: Disc) {
   const { heights, grounds } = readGround(disc);
   const widths = readWidths(heights);
+  const isGround = (cell: number) => widths[cell] > 0;
   const costs = new Float64Array(CELLS * FLOORS).fill(Number.POSITIVE_INFINITY);
   const next = new Int32Array(CELLS * FLOORS).fill(-1);
   /** The floors to examine, by the whole part of their cost. */
@@ -154,6 +201,10 @@ function waysTo(target: number, disc: Disc) {
       for (const [dx, dy, length] of NEIGHBORS) {
         const near = neighborOf(Math.floor(node / FLOORS), dx, dy);
         if (near < 0) continue;
+        // The way does not go between two closed cells that touch at a corner.
+        const cell = Math.floor(node / FLOORS);
+        if (dx && dy && !isGround(cell + dx) && !isGround(cell + dy * COLUMNS))
+          continue;
         const price = length * (1 + NARROW_COST * (WIDE_ENOUGH - widths[near]));
         for (let floor = 0; floor < FLOORS; floor++) {
           const other = near * FLOORS + floor;
@@ -169,7 +220,58 @@ function waysTo(target: number, disc: Disc) {
     }
     delete queue[cost];
   }
-  return { next, isGround: (cell: number) => widths[cell] > 0 };
+  return { next, isGround };
+}
+
+/** If the straight line between two points does not touch the closed ground. */
+function isClear(
+  [ax, ay]: Point,
+  [bx, by]: Point,
+  isGround: (cell: number) => boolean,
+) {
+  const length = Math.hypot(bx - ax, by - ay) * CELLS_PER_PIXEL;
+  const count = Math.ceil(length / WALL_STEP) || 1;
+  for (let i = 0; i <= count; i++) {
+    const x = ax + ((bx - ax) * i) / count;
+    const y = ay + ((by - ay) * i) / count;
+    if (!isGround(cellOf([x, y]))) return false;
+  }
+  return true;
+}
+
+/** Return a smooth line with few points. Near the walls, the line is less smooth. */
+function lineOf(places: Point[], isGround: (cell: number) => boolean) {
+  const smooth = (i: number, size: number): Point => {
+    if (!size) return places[i];
+    const near = places.slice(Math.max(0, i - size), i + size + 1);
+    const middle = (axis: 0 | 1) =>
+      Math.round(
+        near.reduce((sum, place) => sum + place[axis], 0) / near.length,
+      );
+    return [middle(0), middle(1)];
+  };
+  const points: Point[] = [];
+  let clear = places[0];
+  for (let i = 0; i < places.length; i++) {
+    const nextTo = (from: Point) =>
+      [SMOOTHING, SMOOTHING / 2, SMOOTHING / 4, 0]
+        .map((size) => smooth(i, size))
+        .find((point) => isClear(from, point, isGround));
+    let point = nextTo(points.at(-1) ?? places[0]);
+    if (!point) {
+      points.push(clear);
+      point = nextTo(clear);
+    }
+    if (!point) throw new Error(`A chocobo cannot go to ${places[i]}`);
+    clear = point;
+    const last = points.at(-1);
+    if (
+      !last ||
+      Math.hypot(point[0] - last[0], point[1] - last[1]) >= POINT_DISTANCE
+    )
+      points.push(point);
+  }
+  return points;
 }
 
 /** Return the points of the way from each forest. The points that two ways share are the same. */
@@ -192,29 +294,7 @@ export function chocoboRoutes(
       cells.reverse();
       if (cells[0] !== cellOfField(SANCTUARY))
         throw new Error(`There is no way from the field ${field}`);
-      const places = cells.map(placeOf);
-      const points: Point[] = [];
-      for (let i = 0; i < places.length; i++) {
-        const near = places.slice(
-          Math.max(0, i - SMOOTHING),
-          i + SMOOTHING + 1,
-        );
-        const middle = (axis: 0 | 1) =>
-          Math.round(
-            near.reduce((sum, place) => sum + place[axis], 0) / near.length,
-          );
-        const point: Point = [middle(0), middle(1)];
-        const last = points.at(-1);
-        if (
-          last &&
-          Math.hypot(point[0] - last[0], point[1] - last[1]) < POINT_DISTANCE
-        )
-          continue;
-        if (!isGround(cellOf(point)))
-          throw new Error(`A chocobo cannot go to ${point}`);
-        points.push(point);
-      }
-      return [name, points.reverse()];
+      return [name, lineOf(cells.map(placeOf), isGround).reverse()];
     }),
   );
 }

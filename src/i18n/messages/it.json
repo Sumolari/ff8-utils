@@ -1554,10 +1554,10 @@
     "sanctuaryShort": "santuario",
     "sanctuarySteps": [
       "Completa i sei boschi, con i loro oggetti nascosti.",
-      "Cavalca il Chocobo del Bosco della lontananza, che è il più vicino, e attraversa il mare fino al santuario, nel nord-est di Esthar. Anche i Chocobo del Bosco dei principianti e del Bosco livello base possono arrivarci.",
+      "Cavalca il Chocobo di uno qualsiasi dei sei boschi e attraversa il mare poco profondo fino al santuario, nel nord-est di Esthar. La mappa mostra il percorso da ogni bosco. Il più vicino è il Bosco della lontananza.",
       "I Chocobo dei sei boschi si riuniscono. Poi parla con il Kochocobo, e ti dà la sua carta."
     ],
-    "route": "Il percorso del Chocobo fino al santuario",
+    "route": "I percorsi dei Chocobo fino al santuario",
     "queen": "Questa carta fa parte anche della missione della Regina delle carte."
   },
   "importTexts": {

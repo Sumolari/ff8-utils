@@ -7,7 +7,7 @@ import {
   type ForestArea,
   type ForestId,
   SANCTUARY,
-  SANCTUARY_ROUTE,
+  SANCTUARY_ROUTES,
 } from '@/logic/chocobo-forests';
 import type { Position } from '@/logic/draw-points';
 import { SCENES } from '@/logic/scenes';
@@ -82,9 +82,8 @@ export function ChocoboPage() {
                 )}
                 <ForestMap
                   label={chocoboTexts.route}
-                  marks={ROUTE_MARKS}
-                  inView={SANCTUARY_ROUTE}
-                  route={SANCTUARY_ROUTE}
+                  marks={ALL_MARKS}
+                  route={SANCTUARY_ROUTES}
                 />
               </div>
               <div class={styles.data}>
@@ -219,10 +218,7 @@ const FOREST_MARKS = FORESTS.map(({ position }, index) =>
   markOf(position, index),
 );
 const SANCTUARY_MARK = markOf(SANCTUARY.position, FORESTS.length);
-const ROUTE_FORESTS = ['beginner', 'basics', 'roaming'];
-const ROUTE_MARKS = FOREST_MARKS.filter((_, index) =>
-  ROUTE_FORESTS.includes(FORESTS[index].id),
-).concat(SANCTUARY_MARK);
+const ALL_MARKS = [...FOREST_MARKS, SANCTUARY_MARK];
 
 /** The map of the world with the forests, and their names. */
 function AllForests() {
@@ -242,10 +238,7 @@ function AllForests() {
   return (
     <div class={styles.world}>
       <div class={styles.pictures}>
-        <ForestMap
-          label={zoneTexts.worldMap}
-          marks={[...FOREST_MARKS, SANCTUARY_MARK]}
-        />
+        <ForestMap label={zoneTexts.worldMap} marks={ALL_MARKS} />
         <p class={styles.hint}>{chocoboTexts.mapHint}</p>
       </div>
       <ol class={styles.places}>

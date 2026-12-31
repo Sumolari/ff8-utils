@@ -1557,10 +1557,10 @@
     "sanctuaryShort": "Sanctuary",
     "sanctuarySteps": [
       "Complete the six forests, with their hidden items.",
-      "Ride the chocobo of the Roaming Forest, which is the nearest one, and cross the sea to the Sanctuary, in the northeast of Esthar. The chocobos of the Beginner's Forest and the Basics Forest can also get there.",
+      "Ride the chocobo of any of the six forests and cross the shallow sea to the Sanctuary, in the northeast of Esthar. The map shows the way from each forest. The nearest one is the Roaming Forest.",
       "The chocobos of the six forests come together. Then talk to the chicobo, and it gives you its card."
     ],
-    "route": "The way of the chocobo to the Sanctuary",
+    "route": "The ways of the chocobos to the Sanctuary",
     "queen": "This card is also part of the quest of the Queen of Cards."
   },
   "importTexts": {

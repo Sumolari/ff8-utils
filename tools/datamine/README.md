@@ -111,7 +111,7 @@ If the extraction finds a value without a name, it stops with an error.
 | `world.json`            | World map battles (by region and ground) and entrances.                                 |
 | `scenes.json`           | Size, draw points and exits of the picture of each field.                               |
 | `world-map.json`        | The squares of each place and region of the world map, and the entrances to places.     |
-| `chocobo-routes.json`   | The points of the way of a chocobo from three forests to the Sanctuary.                 |
+| `chocobo-routes.json`   | The points of the way of a chocobo from each forest to the Sanctuary.                   |
 | `editions/`             | The differences of the discs of the other languages.                                    |
 | `timeline.json`         | Each story value, its name and the fields that set it.                                  |
 | `guardian-forces/*.glb` | The 3D models of the Guardian Forces that are not also enemies.                         |
@@ -268,16 +268,17 @@ The profiles come from the disc. The page [CARDGAME](https://github.com/HobbitDu
 
 These facts come from a reading of the scripts. They were not compared with a real game. The names of the forests come from the hints of the Chocoboy (message 53). In the Japanese names, the font does not give the letters 孤独, 遊 and 囲: they come from the meaning of the names in the other languages.
 
-`chocobo-routes.mts` finds the way of a chocobo from the three forests in the north to the Sanctuary, and writes `chocobo-routes.json`. The code of the world map (root file 26, load address `0x80098000`) proves it:
+`chocobo-routes.mts` finds the way of a chocobo from each of the six forests to the Sanctuary, and writes `chocobo-routes.json`. The code of the world map (root file 26, load address `0x80098000`) proves it:
 
 - The byte 15 of each triangle of the map tells who can go on it: `0x80` a person, `0x40` a car, `0x20` the Garden (vehicle 48) and `0x10` a chocobo (vehicle 49). The functions `0x800a2d50` and `0x800a45d8` examine it.
 - The scripts of the forests set the vehicle 49 when the user leaves on a chocobo.
 - The sea near the coast (grounds 32 and 33) has `0x30`, and the deep sea (ground 34) has only `0x20`. So a chocobo can cross the shallow sea.
 - Between two triangles with a ground of 6 or more, the difference in height must be less than 200.
+- The sides of the walls and of the cliffs are triangles without `0x10`. They are almost vertical, so on the map they are thinner than a cell of the search. The tool closes each cell that they touch, at their height. Without this rule, the way goes over the wall of Esthar (ground 29). The line between two points also must not touch a closed cell.
 
 The position of an entrance is the middle of its model in its segment of the map. One segment can have two entrances: segment 150 has the Roaming Forest and a part of Trabia Garden. The scripts of the entrances (section 7 of the map file) then compare the position of the user in the segment: `0xff0f` and `0xff11` are the largest and the smallest x, `0xff10` and `0xff12` are the largest and the smallest y. `mapEntrances` in `world-map.mts` uses only the models inside these limits.
 
-With these rules, a chocobo can go from each of the six forests to the Sanctuary. The site shows the ways of the nearest ones. The result is the same on the Spanish and the Japanese discs. The other four discs were not examined, and no person played the way in a real game.
+With these rules, a chocobo can go from each of the six forests to the Sanctuary. The site shows the six ways. The result is the same on the discs of the six languages. A way across the edge of the map is not shorter. No person played the ways in a real game.
 
 ## Data of the site
 

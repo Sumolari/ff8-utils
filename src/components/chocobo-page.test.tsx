@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/preact';
 import { describe, expect, it } from 'vitest';
 import { MESSAGES } from '@/i18n/messages';
 import { LANGUAGES, PATHS } from '@/i18n/routes';
-import { FORESTS, SANCTUARY_ROUTE } from '@/logic/chocobo-forests';
+import { FORESTS, SANCTUARY_ROUTES } from '@/logic/chocobo-forests';
 import { showSpoilers, storyPoint } from '@/state/store';
 import { renderPage } from '@/test/render';
 
@@ -59,7 +59,7 @@ describe('the chocobo forests', () => {
     }
   });
 
-  it('have a map for each forest, one for all, and one with the way', () => {
+  it('have a map for each forest, one for all, and one with the ways', () => {
     const { container } = renderPage('chocobo');
     const solutions = region('The solution of each forest');
     const maps = solutions.getAllByRole('group', {
@@ -72,11 +72,11 @@ describe('the chocobo forests', () => {
       expect(map.querySelector('[data-route]')).toBeNull();
     expect(
       region('Chocobo Sanctuary').getByRole('group', {
-        name: 'The way of the chocobo to the Sanctuary',
+        name: 'The ways of the chocobos to the Sanctuary',
       }),
     ).toBeVisible();
     expect(container.querySelectorAll('[data-route]')).toHaveLength(
-      SANCTUARY_ROUTE.length,
+      SANCTUARY_ROUTES.length,
     );
   });
 
@@ -87,7 +87,7 @@ describe('the chocobo forests', () => {
     for (const [index, title, letters] of [
       [0, 'Map of the world', 'ABCDEFG'],
       [3, 'The Roaming Forest on the map of the world', 'C'],
-      [7, 'The way of the chocobo to the Sanctuary', 'ABCG'],
+      [7, 'The ways of the chocobos to the Sanctuary', 'ABCDEFG'],
     ] as const) {
       await user.click(buttons[index]);
       const dialog = screen.getByRole('dialog', { name: title });
@@ -97,7 +97,7 @@ describe('the chocobo forests', () => {
           .join(''),
       ).toBe(letters);
       expect(dialog.querySelectorAll('[data-route]')).toHaveLength(
-        index === 7 ? SANCTUARY_ROUTE.length : 0,
+        index === 7 ? SANCTUARY_ROUTES.length : 0,
       );
       await user.click(
         within(dialog).getAllByRole('button', { name: 'Close' })[0],
@@ -116,7 +116,7 @@ describe('the chocobo forests', () => {
       expect(links.map(({ textContent }) => textContent)).toEqual([
         ...names,
         sanctuary,
-        ...[2, 0, 1].map((index) => `${'ABC'[index]} ${names[index]}`),
+        `C ${names[2]}`,
       ]);
       for (const link of links)
         expect(

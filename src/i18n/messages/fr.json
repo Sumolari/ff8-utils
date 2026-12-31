@@ -1557,10 +1557,10 @@
     "sanctuaryShort": "sanctuaire",
     "sanctuarySteps": [
       "Terminez les six forêts, avec leurs objets cachés.",
-      "Montez le Chocobo de la Forêt de l'errance, qui est la plus proche, et traversez la mer jusqu'au sanctuaire, au nord-est d'Esthar. Les Chocobos de la Forêt des novices et de la Forêt Classica peuvent aussi y aller.",
+      "Montez le Chocobo de l'une des six forêts et traversez la mer peu profonde jusqu'au sanctuaire, au nord-est d'Esthar. La carte montre le chemin depuis chaque forêt. La plus proche est la Forêt de l'errance.",
       "Les Chocobos des six forêts se réunissent. Parlez ensuite au Chicobo, et il vous donne sa carte."
     ],
-    "route": "Le chemin du Chocobo jusqu'au sanctuaire",
+    "route": "Les chemins des Chocobos jusqu'au sanctuaire",
     "queen": "Cette carte fait aussi partie de la quête d'Ishtar."
   },
   "importTexts": {

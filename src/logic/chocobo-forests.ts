@@ -218,11 +218,15 @@ export const SANCTUARY = {
   position: entranceOf(GRANDIDI_FOREST).position,
   gift: GIFTS.find(({ id }) => id === 'chocobo-sanctuary') as Gift,
 };
-/** The points of the way of a chocobo across the sea, from the forests in the north to the Sanctuary. */
-export const SANCTUARY_ROUTE = [
+/** The points of the ways of a chocobo across the sea, from the forests to the Sanctuary, for a small map. */
+const POINTS_PER_DOT = 2;
+export const SANCTUARY_ROUTES = [
   ...new Map(
     Object.values(routes)
-      .flat()
+      // The ways share their last points, so each one counts from its end.
+      .flatMap((points) =>
+        points.toReversed().filter((_, index) => index % POINTS_PER_DOT === 0),
+      )
       .map((point) => [point.join(), point as Position]),
   ).values(),
 ];

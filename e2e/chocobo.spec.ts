@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 import { PATHS } from '../src/i18n/routes';
 import { accessibilityDefects } from './accessibility';
 
@@ -25,7 +25,7 @@ test('the maps of the forests move, and the page still scrolls over them', async
   await page.goto(PATHS.en.chocobo);
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   const map = page.getByRole('group', {
-    name: 'The way of the chocobo to the Sanctuary',
+    name: 'The ways of the chocobos to the Sanctuary',
   });
   await map.scrollIntoViewIfNeeded();
   const step = map.locator('[data-route]').first();
@@ -57,6 +57,36 @@ test('the maps of the forests move, and the page still scrolls over them', async
   await expect
     .poll(async () => (await step.boundingBox())?.x)
     .not.toBeCloseTo(before?.x ?? 0, 0);
+});
+
+test('the buttons of the map do not cover the ways to the Sanctuary', async ({
+  page,
+}) => {
+  await page.goto(PATHS.en.chocobo);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const map = page.getByRole('group', {
+    name: 'The ways of the chocobos to the Sanctuary',
+  });
+  await map.scrollIntoViewIfNeeded();
+  const boxesOf = (items: Locator) =>
+    items.evaluateAll((all) =>
+      all.map((one) => {
+        const { left, right, top, bottom } = one.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }),
+    );
+  const buttons = await boxesOf(map.locator('xpath=..').getByRole('button'));
+  const marks = await boxesOf(map.locator('[data-route], [class*="letter"]'));
+  expect(buttons.length).toBeGreaterThan(0);
+  expect(marks.length).toBeGreaterThan(100);
+  for (const button of buttons)
+    for (const mark of marks)
+      expect(
+        mark.right < button.left ||
+          mark.left > button.right ||
+          mark.bottom < button.top ||
+          mark.top > button.bottom,
+      ).toBe(true);
 });
 
 test('each map opens in a large dialog', async ({ page }) => {

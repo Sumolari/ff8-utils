@@ -84,7 +84,8 @@
   position: absolute;
   z-index: 6;
   top: 14px;
-  right: 14px;
+  right: var(--buttons-right, 14px);
+  left: var(--buttons-left, auto);
   display: grid;
   gap: 10px;
 }

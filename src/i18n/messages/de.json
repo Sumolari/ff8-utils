@@ -1559,10 +1559,10 @@
     "sanctuaryShort": "Heiligtum",
     "sanctuarySteps": [
       "Schließ die sechs Wälder ab, mit ihren versteckten Items.",
-      "Reite auf dem Chocobo aus dem Wald der Trennung, der am nächsten liegt, über das Meer zum Heiligtum im Nordosten von Esthar. Die Chocobos aus dem Wald für Anfänger und dem Wald der Grundlagen können auch dorthin gelangen.",
+      "Reite auf dem Chocobo aus einem der sechs Wälder über das seichte Meer zum Heiligtum im Nordosten von Esthar. Die Karte zeigt den Weg von jedem Wald aus. Am nächsten liegt der Wald der Trennung.",
       "Die Chocobos der sechs Wälder versammeln sich. Sprich danach mit dem Chocobo-Kid, und es gibt dir seine Karte."
     ],
-    "route": "Der Weg des Chocobos zum Heiligtum",
+    "route": "Die Wege der Chocobos zum Heiligtum",
     "queen": "Diese Karte gehört auch zur Aufgabe der Card-Queen."
   },
   "importTexts": {

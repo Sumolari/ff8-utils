@@ -1556,10 +1556,10 @@
     "sanctuaryShort": "santuario",
     "sanctuarySteps": [
       "Completa los seis bosques, con sus objetos ocultos.",
-      "Monta en el chocobo del Bosque de la Distancia, que es el más cercano, y cruza el mar hasta el santuario, en el noreste de Esthar. Los chocobos del Bosque de los Principiantes y del Bosque de los Fundamentos también pueden llegar.",
+      "Monta en el chocobo de cualquiera de los seis bosques y cruza el mar poco profundo hasta el santuario, en el noreste de Esthar. El mapa muestra el camino desde cada bosque. El más cercano es el Bosque de la Distancia.",
       "Los chocobos de los seis bosques se reúnen. Después, habla con el chocobito, y te da su carta."
     ],
-    "route": "El camino del chocobo hasta el santuario",
+    "route": "Los caminos de los chocobos hasta el santuario",
     "queen": "Esta carta también forma parte de la misión de la Reina de las cartas."
   },
   "importTexts": {

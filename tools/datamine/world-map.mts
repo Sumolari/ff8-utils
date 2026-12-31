@@ -7,7 +7,7 @@ import { modelSector } from './world.mts';
 const SEGMENT_SIZE = 0x9000;
 const SEGMENT_SECTORS = SEGMENT_SIZE / 2048;
 export const MAP_COLUMNS = 32;
-const MAP_ROWS = 24;
+export const MAP_ROWS = 24;
 const BLOCKS = 16;
 const BLOCKS_PER_SIDE = 4;
 const BLOCK_UNITS = 2048;

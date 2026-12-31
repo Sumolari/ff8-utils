@@ -20,11 +20,6 @@
   margin: 0 auto;
 }
 
-.blocks > p {
-  user-select: text;
-  -webkit-user-select: text;
-}
-
 .blocks > p,
 .rule > p,
 .explanation p {
@@ -51,11 +46,6 @@
 
 .explanation p + p {
   margin-top: 10px;
-}
-
-.explanation {
-  user-select: text;
-  -webkit-user-select: text;
 }
 
 .trade {

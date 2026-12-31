@@ -11,8 +11,6 @@
   padding: 14px 0 18px;
   overflow-y: auto;
   scrollbar-width: none;
-  user-select: text;
-  -webkit-user-select: text;
 }
 
 .blocks {

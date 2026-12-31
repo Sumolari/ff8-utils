@@ -9,6 +9,7 @@ import { PageContext } from './messages-context';
 import { partsOf } from './page-parts';
 import { PhoneMenu, SiteHeader } from './site-header';
 import { useNavigation } from './use-navigation';
+import { useTextSelection } from './use-text-selection';
 
 const isSearchShortcut = (event: KeyboardEvent) =>
   event.metaKey || event.ctrlKey
@@ -23,6 +24,7 @@ interface Props {
 
 export function App(first: Props) {
   const { page, language, messages, announcement } = useNavigation(first);
+  useTextSelection();
   // biome-ignore lint/correctness/useExhaustiveDependencies: only the first page has the link.
   useEffect(() => connectBrowser(first.page), []);
   useEffect(() => {

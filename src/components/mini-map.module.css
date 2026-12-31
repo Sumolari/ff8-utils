@@ -1,4 +1,6 @@
 .miniMap {
+  user-select: none;
+  -webkit-user-select: none;
   position: absolute;
   z-index: 5;
   right: 14px;

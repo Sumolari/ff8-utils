@@ -37,6 +37,8 @@
 }
 
 .spell {
+  user-select: none;
+  -webkit-user-select: none;
   display: flex;
   align-items: center;
   gap: 10px;

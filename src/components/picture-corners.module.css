@@ -1,4 +1,6 @@
 .picture {
+  user-select: none;
+  -webkit-user-select: none;
   position: relative;
   align-self: center;
   width: fit-content;

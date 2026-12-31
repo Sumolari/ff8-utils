@@ -85,7 +85,20 @@ a {
   text-decoration: none;
 }
 
+/* In a page with drag and drop, a movement of the pointer must not select text. */
+body:has(
+  [data-page="builder"],
+  [data-page="team"],
+  [data-page="arena"],
+  [data-page="solver"]
+) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 button {
+  user-select: none;
+  -webkit-user-select: none;
   margin: 0;
   padding: 0;
   border: 0;

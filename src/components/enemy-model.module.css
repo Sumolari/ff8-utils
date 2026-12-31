@@ -40,6 +40,12 @@
   mask: url("./icons/expand.svg") center / contain no-repeat;
 }
 
+.preview,
+.stage {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .preview canvas,
 .stage canvas {
   position: absolute;

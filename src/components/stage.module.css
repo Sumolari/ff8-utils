@@ -4,6 +4,8 @@
  * of the image (--x, --y), so only these three values change when the user moves the image.
  */
 .frame {
+  user-select: none;
+  -webkit-user-select: none;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -55,6 +57,10 @@
   touch-action: none;
 }
 
+.moving[data-in-page] {
+  touch-action: pan-x pan-y;
+}
+
 .moving:active {
   cursor: grabbing;
 }
@@ -99,6 +105,16 @@
 
 .group button + button {
   border-top: 1px solid #1a1a1a;
+}
+
+.enlarge::before {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  background: currentcolor;
+  content: "";
+  mask: url("./icons/expand.svg") center / contain no-repeat;
 }
 
 .group button[aria-disabled="true"] {

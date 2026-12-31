@@ -6,8 +6,6 @@
   overflow: visible;
   background: none;
   color: inherit;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .dialog::backdrop {

@@ -73,9 +73,16 @@
       "hint": "Optionaler Boss: Sein Kampf findet nur ein einziges Mal statt, und du kannst ihn verpassen."
     },
     "story": {
-      "name": "Gegner der Handlung",
-      "hint": "Gegner der Handlung: Du kannst ihn mehrmals treffen, aber nur in bestimmten Abschnitten der Handlung."
+      "name": "Zeitweiliger Gegner",
+      "hint": "Zeitweiliger Gegner: Du kannst ihn mehrmals treffen, aber nur in bestimmten Abschnitten der Handlung."
     }
+  },
+  "enemyFilters": {
+    "all": "Alle",
+    "available": "Verfügbar",
+    "story": "Zeitweise",
+    "boss": "Bosse",
+    "optional": "Optionale Bosse"
   },
   "ui": {
     "filter": "Zauber filtern",
@@ -215,6 +222,7 @@
     "noAverage": "Ohne Level zeigt die Seite alle Level.",
     "drawFrom": "Draw von Gegnern",
     "enemyIsGone": "Du kannst diesen Gegner an diesem Zeitpunkt der Handlung nicht finden.",
+    "noEnemies": "An diesem Zeitpunkt der Handlung gibt es keine Gegner dieser Art.",
     "spellIsGone": "Du kannst diesen Zauber an diesem Zeitpunkt der Handlung mit den Leveln deiner Truppe weder mit Draw noch durch Umwandlung bekommen.",
     "spellNeedsSources": "An diesem Zeitpunkt der Handlung bekommst du diesen Zauber nur auf Wegen oder mit Abilitys, die du im Zauberfilter nicht mitzählst.",
     "noObtainable": "An diesem Zeitpunkt der Handlung bekommst du keine Zauber für diesen Statuswert.",

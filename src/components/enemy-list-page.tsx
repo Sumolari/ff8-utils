@@ -10,8 +10,11 @@ import { relativeValue } from '@/logic/enemy-bars';
 import { BaseStat } from '@/models/stat';
 import {
   availableEnemies,
+  ENEMY_FILTERS,
   enemyDetail,
+  enemyFilter,
   enemySort,
+  filterEnemies,
   highestLevel,
   layout,
   situation,
@@ -21,6 +24,7 @@ import { ColumnHeaders } from './column-headers';
 import { EncounterIcon } from './encounter-icon';
 import { EnemyPanel } from './enemy-panel';
 import { EnemyThumbnail } from './enemy-thumbnail';
+import { FilterTabs } from './filter-tabs';
 import { useFormats, useMessages } from './messages-context';
 import styles from './table-page.module.css';
 import { useAlphabetical } from './use-alphabetical';
@@ -28,10 +32,16 @@ import { useRevealLocked } from './use-reveal-locked';
 import { Window } from './window';
 
 export function EnemyListPage() {
-  const { pages, ui } = useMessages();
+  const { enemyFilters, pages, ui } = useMessages();
   return (
-    <main class={styles.page} data-details="long">
+    <main class={styles.page} data-details="long" data-filter>
       <Window title={pages.enemyList} class={styles.list}>
+        <FilterTabs
+          filters={ENEMY_FILTERS}
+          selected={enemyFilter}
+          names={enemyFilters}
+          countOf={(filter) => filterEnemies(filter).length}
+        />
         <EnemyTable />
       </Window>
       <Window title={ui.enemy} class={styles.panel}>
@@ -46,7 +56,9 @@ const highestValue = (enemy: EnemyName, column: EnemyColumn) =>
 
 function EnemyTable() {
   const { enemies, stats, ui } = useMessages();
+  const filter = enemyFilter.value;
   const alphabetical = useAlphabetical(availableEnemies.value, enemies);
+  const listed = new Set(filterEnemies(filter));
   const ref = useRevealLocked(enemyDetail);
   const sorted = enemySort.sorted.value;
   const inOrder = (names: EnemyName[]) =>
@@ -63,15 +75,18 @@ function EnemyTable() {
       : stats[name]),
   }));
   return (
-    <div class={styles.scroller} data-scroll="y">
+    <div key={filter} class={styles.scroller} data-scroll="y">
+      {!listed.size && <p class={styles.empty}>{ui.noEnemies}</p>}
       <table class={styles.table} data-shown-group="base">
         <thead>
           <ColumnHeaders title={ui.enemy} columns={columns} sort={enemySort} />
         </thead>
         <tbody ref={ref}>
-          {inOrder(alphabetical).map((enemy) => (
-            <EnemyRow key={enemy} enemy={enemy} />
-          ))}
+          {inOrder(alphabetical)
+            .filter((enemy) => listed.has(enemy))
+            .map((enemy) => (
+              <EnemyRow key={enemy} enemy={enemy} />
+            ))}
         </tbody>
       </table>
     </div>

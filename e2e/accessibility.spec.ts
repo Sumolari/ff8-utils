@@ -285,6 +285,12 @@ test.describe('the states of the pages have no defects', () => {
     await expect(note).toBeInViewport({ ratio: 1 });
   });
 
+  test('filter of enemies without results', async ({ page }) => {
+    await open(page, enemyList, { story: 0 });
+    await button(page, /^Optional bosses/).click();
+    await expect(page.getByText(/^There are no enemies/)).toBeVisible();
+  });
+
   test('types of encounter and dim enemies in the table', async ({ page }) => {
     await open(page, enemyList, { spoilers: false, story: 648 });
     const table = page.getByRole('table');
@@ -349,7 +355,7 @@ test.describe('the states of the pages have no defects', () => {
   });
 
   for (const [path, spell, type] of [
-    [spellList, 'Cura', 'Story enemy'],
+    [spellList, 'Cura', 'Temporary enemy'],
     [spellList, 'Ultima', 'Optional boss'],
     [best, 'Ultima', 'Optional boss'],
   ])

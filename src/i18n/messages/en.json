@@ -73,9 +73,16 @@
       "hint": "Optional boss: its battle occurs only one time, and you can miss it."
     },
     "story": {
-      "name": "Story enemy",
-      "hint": "Story enemy: you can meet it several times, but only in some parts of the story."
+      "name": "Temporary enemy",
+      "hint": "Temporary enemy: you can meet it several times, but only in some parts of the story."
     }
+  },
+  "enemyFilters": {
+    "all": "All",
+    "available": "Available",
+    "story": "Temporary",
+    "boss": "Bosses",
+    "optional": "Optional bosses"
   },
   "ui": {
     "filter": "Filter spells",
@@ -215,6 +222,7 @@
     "noAverage": "Without levels, the site shows all the levels.",
     "drawFrom": "Draw from enemies",
     "enemyIsGone": "You cannot find this enemy at this point of the story.",
+    "noEnemies": "There are no enemies of this type at this point of the story.",
     "spellIsGone": "You cannot draw or refine this spell at this point of the story, with the levels of your party.",
     "spellNeedsSources": "At this point of the story, you can get this spell only with sources or abilities that you do not count in the filter of spells.",
     "noObtainable": "You cannot get spells for this stat at this point of the story.",

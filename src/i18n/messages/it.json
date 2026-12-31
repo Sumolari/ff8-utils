@@ -73,9 +73,16 @@
       "hint": "Boss facoltativo: la sua battaglia avviene una volta sola, e puoi perderla."
     },
     "story": {
-      "name": "Nemico della storia",
-      "hint": "Nemico della storia: puoi incontrarlo più volte, ma solo in alcune parti della storia."
+      "name": "Nemico temporaneo",
+      "hint": "Nemico temporaneo: puoi incontrarlo più volte, ma solo in alcune parti della storia."
     }
+  },
+  "enemyFilters": {
+    "all": "Tutti",
+    "available": "Disponibili",
+    "story": "Temporanei",
+    "boss": "Boss",
+    "optional": "Boss facoltativi"
   },
   "ui": {
     "filter": "Filtra le magie",
@@ -215,6 +222,7 @@
     "noAverage": "Senza livelli, il sito mostra tutti i livelli.",
     "drawFrom": "Assimila dai nemici",
     "enemyIsGone": "Non puoi trovare questo nemico in questo punto della storia.",
+    "noEnemies": "Non ci sono nemici di questo tipo in questo punto della storia.",
     "spellIsGone": "Non puoi assimilare né elaborare questa magia in questo punto della storia, con i livelli della tua squadra.",
     "spellNeedsSources": "In questo punto della storia puoi ottenere questa magia solo con fonti o abilità che hai scelto di non contare nel filtro delle magie.",
     "noObtainable": "Non puoi ottenere magie per questo parametro in questo punto della storia.",

@@ -533,6 +533,43 @@ describe('spell filter', () => {
 const saveState = (state: object) =>
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
+describe('enemy filter', () => {
+  const tab = (name: string) =>
+    within(screen.getByRole('group', { name: 'Filter the list' })).getByRole(
+      'button',
+      { name: new RegExp(`^${name} \\d+$`) },
+    );
+
+  it('shows only the enemies of the selected type', async () => {
+    saveState({ story: 648 });
+    const { user } = renderPage('enemyList');
+    const all = enemyNames();
+    for (const [name, enemy, other] of [
+      ['Available', 'Bite Bug', 'Ifrit'],
+      ['Temporary', 'Elite Soldier', 'Bite Bug'],
+      ['Bosses', 'Ifrit', 'Minotaur'],
+      ['Optional bosses', 'Minotaur', 'Ifrit'],
+    ]) {
+      await user.click(tab(name));
+      expect(tab(name)).toHaveAttribute('aria-pressed', 'true');
+      expect(tab(name)).toHaveTextContent(`${name} ${enemyNames().length}`);
+      expect(enemyNames()).toContain(enemy);
+      expect(enemyNames()).not.toContain(other);
+    }
+    await user.click(tab('All'));
+    expect(enemyNames()).toEqual(all);
+  });
+
+  it('has a message when no enemy is of the selected type', async () => {
+    saveState({ story: 0 });
+    const { user } = renderPage('enemyList');
+    await user.click(tab('Optional bosses'));
+    expect(
+      screen.getByText(/^There are no enemies of this type/),
+    ).toBeInTheDocument();
+  });
+});
+
 describe('story and party settings', () => {
   const openPicker = async (user: ReturnType<typeof renderPage>['user']) => {
     await user.click(button('Settings'));
@@ -937,7 +974,7 @@ describe('details of a spell', () => {
     const soldier = panel.getByText(/^G-Soldier/).closest('li');
     expect(
       within(soldier as HTMLElement).getByRole('button', {
-        name: 'Story enemy',
+        name: 'Temporary enemy',
       }),
     ).toHaveAccessibleDescription(/only in some parts of the story/);
   });

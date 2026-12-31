@@ -73,9 +73,16 @@
       "hint": "Jefe opcional: su combate ocurre una sola vez y puedes perdértelo."
     },
     "story": {
-      "name": "Enemigo de la historia",
-      "hint": "Enemigo de la historia: puedes encontrarlo varias veces, pero solo en algunas partes de la historia."
+      "name": "Enemigo temporal",
+      "hint": "Enemigo temporal: puedes encontrarlo varias veces, pero solo en algunas partes de la historia."
     }
+  },
+  "enemyFilters": {
+    "all": "Todos",
+    "available": "Disponibles",
+    "story": "Temporales",
+    "boss": "Jefes",
+    "optional": "Jefes opcionales"
   },
   "ui": {
     "filter": "Filtrar magias",
@@ -215,6 +222,7 @@
     "noAverage": "Sin niveles, la página muestra todos los niveles.",
     "drawFrom": "Extraer de enemigos",
     "enemyIsGone": "No puedes encontrar a este enemigo en este punto de la historia.",
+    "noEnemies": "No hay enemigos de este tipo en este punto de la historia.",
     "spellIsGone": "No puedes extraer ni refinar esta magia en este punto de la historia, con los niveles de tu grupo.",
     "spellNeedsSources": "En este punto de la historia, solo puedes conseguir esta magia con fuentes o habilidades que has elegido no contar en el filtro de magias.",
     "noObtainable": "No puedes conseguir magias para este atributo en este punto de la historia.",

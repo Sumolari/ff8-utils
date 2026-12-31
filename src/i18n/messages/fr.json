@@ -73,9 +73,16 @@
       "hint": "Boss facultatif : son combat n'a lieu qu'une seule fois, et vous pouvez le manquer."
     },
     "story": {
-      "name": "Ennemi de l'histoire",
-      "hint": "Ennemi de l'histoire : vous pouvez le rencontrer plusieurs fois, mais seulement à certains moments de l'histoire."
+      "name": "Ennemi temporaire",
+      "hint": "Ennemi temporaire : vous pouvez le rencontrer plusieurs fois, mais seulement à certains moments de l'histoire."
     }
+  },
+  "enemyFilters": {
+    "all": "Tous",
+    "available": "Disponibles",
+    "story": "Temporaires",
+    "boss": "Boss",
+    "optional": "Boss facultatifs"
   },
   "ui": {
     "filter": "Filtrer les magies",
@@ -215,6 +222,7 @@
     "noAverage": "Sans niveaux, le site affiche tous les niveaux.",
     "drawFrom": "Voler aux ennemis",
     "enemyIsGone": "Vous ne pouvez pas trouver cet ennemi à ce moment de l'histoire.",
+    "noEnemies": "Il n'y a pas d'ennemis de ce type à ce moment de l'histoire.",
     "spellIsGone": "Vous ne pouvez ni voler ni créer cette magie à ce moment de l'histoire, avec les niveaux de votre équipe.",
     "spellNeedsSources": "À ce moment de l'histoire, vous ne pouvez obtenir cette magie qu'avec des moyens ou des capacités que vous ne comptez pas dans le filtre des magies.",
     "noObtainable": "Aucune magie n'est disponible pour cette caractéristique à ce moment de l'histoire.",

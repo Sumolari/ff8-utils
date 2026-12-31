@@ -25,6 +25,7 @@ import {
   cardDetail,
   countedSources,
   enemyDetail,
+  enemyFilter,
   fighters,
   gfDetail,
   gfFilter,
@@ -215,6 +216,7 @@ const showInList = (mention: Mention) => {
       spellFilter.value = 'all';
       return spellDetail.lock(mention.id);
     case 'enemy':
+      enemyFilter.value = 'all';
       return enemyDetail.lock(mention.id);
     case 'gf':
       gfFilter.value = 'all';

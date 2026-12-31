@@ -20,6 +20,7 @@ import { edition } from '@/logic/edition';
 import {
   ALL_ENEMIES,
   drawsAt,
+  ENEMIES,
   type EnemyColumn,
   type EnemyName,
   firstStory,
@@ -163,6 +164,15 @@ export type PowerView = (typeof POWER_VIEWS)[number];
 export const isPowerView = (value: unknown): value is PowerView =>
   POWER_VIEWS.includes(value as PowerView);
 export const powerView = signal<PowerView>('none');
+export const ENEMY_FILTERS = [
+  'all',
+  'available',
+  'story',
+  'boss',
+  'optional',
+] as const;
+export type EnemyFilter = (typeof ENEMY_FILTERS)[number];
+export const enemyFilter = signal<EnemyFilter>('all');
 export const pointFilter = signal<PointFilter>('all');
 export const zoneFilter = signal<ZoneFilter>('all');
 export const itemFilter = signal<ItemFilter>('all');
@@ -278,6 +288,13 @@ const availableLevels = computed(
 export const availableEnemies = computed(() => [
   ...availableLevels.value.keys(),
 ]);
+/** The enemies that the player finds up to the story point. */
+export const filterEnemies = (filter: EnemyFilter) =>
+  availableEnemies.value.filter((enemy) => {
+    if (filter === 'all') return true;
+    if (filter === 'available') return isPresent(enemy, situation.value);
+    return ENEMIES[enemy].encounter === filter;
+  });
 /** The spells of the enemies, at the point of the story and with the levels of the party. */
 const spellsOfEnemies = computed(
   () =>
@@ -777,6 +794,7 @@ export const resetStore = () =>
     fighters.value = [];
     hideRevealed();
     spellFilter.value = 'all';
+    enemyFilter.value = 'all';
     powerView.value = 'none';
     pointFilter.value = 'all';
     zoneFilter.value = 'all';

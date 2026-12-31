@@ -46,7 +46,7 @@ const GROUPS = [
 export function SpellListPage() {
   const { pages, ui } = useMessages();
   return (
-    <main class={styles.page} data-table="wide">
+    <main class={styles.page} data-table="wide" data-filter>
       <Window title={pages.spellList} class={styles.list}>
         <SpellFilterBar hasTable />
         <div class={styles.groups}>

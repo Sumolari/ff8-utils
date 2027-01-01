@@ -383,7 +383,7 @@ test.describe('the states of the pages have no defects', () => {
     await open(page, enemyList, { spoilers: false, story: 0 });
     await openSettings(page);
     await button(page, /Change$/).click();
-    await button(page, 'Back').click();
+    await button(page, 'Other discs').click();
     await button(page, 'Disc 2').click();
     await button(page, /^Hidden event 1\./).click();
     await expect(

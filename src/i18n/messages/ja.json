@@ -202,6 +202,7 @@
     "afterEvent": "直前のイベント：{event}",
     "change": "変更",
     "back": "戻る",
+    "otherDiscs": "ほかのディスク",
     "hiddenEvent": "隠されたイベント{number}。選ぶと名前が表示されます。",
     "hiddenPoint": "ディスク{disc}、隠されたイベント{number}",
     "selectedPoint": "選んだ時点",

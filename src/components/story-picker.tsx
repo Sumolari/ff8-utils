@@ -61,7 +61,7 @@ function Levels() {
       <DialogActions>
         {disc && (
           <button type="button" class="button" onClick={() => setDisc(null)}>
-            {ui.back}
+            {ui.otherDiscs}
           </button>
         )}
       </DialogActions>

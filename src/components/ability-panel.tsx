@@ -15,6 +15,7 @@ import {
   isItemHidden,
   layout,
   storyPoint,
+  storyQuestionOpen,
 } from '@/state/store';
 import {
   ABILITY_ICONS,
@@ -35,14 +36,18 @@ import { RichText } from './rich-text';
 
 /** The details of the ability that the user points at or touches. */
 export function AbilityPanel() {
-  const { gfTexts } = useMessages();
+  const { gfTexts, ui } = useMessages();
+  const isWaiting = storyQuestionOpen.value;
   const ability = abilityDetail.shown.value;
   if (layout.value === 'phone') return null;
-  if (ability !== null) return <AbilityDetails key={ability} id={ability} />;
+  if (ability !== null && !isWaiting)
+    return <AbilityDetails key={ability} id={ability} />;
   return (
     <div role="status" class="empty">
       <p class="empty-title">{gfTexts.noAbility}</p>
-      <p class="for-mouse">{gfTexts.noAbilityMouse}</p>
+      <p class="for-mouse">
+        {isWaiting ? ui.questionFirst : gfTexts.noAbilityMouse}
+      </p>
       <p class="for-touch">{gfTexts.noAbilityTouch}</p>
     </div>
   );

@@ -31,7 +31,7 @@ This website is a reference for Final Fantasy VIII. You can use it in English, S
   - **Chocobo forests**: solve the puzzle of each forest, with its places on the picture.
   - **Shops**: see where each shop is, what it sells and its prices.
 - **Settings**
-  - **Story point**: select your point in the story and hide the spoilers.
+  - **Story point**: select your point in the story and hide the spoilers. The site asks for it when you first open a page or a panel with spoilers.
   - **Party levels**: enter the levels of your party to calculate the levels of the enemies.
 - **Search**: find pages, spells, enemies, items and more with `/` or `Ctrl+K` (`⌘K` on a Mac).
 

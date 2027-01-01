@@ -1,0 +1,19 @@
+.picker:global(.button) {
+  display: none;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding-block: 8px;
+  text-align: left;
+  white-space: normal;
+}
+
+.change {
+  color: var(--accent);
+}
+
+@media (width < 700px) {
+  .picker:global(.button) {
+    display: flex;
+  }
+}

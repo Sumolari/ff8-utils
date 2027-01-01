@@ -7,6 +7,8 @@ interface Props {
   open: Pick<Signal<boolean>, 'value'>;
   label: string;
   class?: string;
+  /** Only the content can close the dialog. */
+  isRequired?: boolean;
   children: ComponentChildren;
 }
 
@@ -35,6 +37,7 @@ export function Dialog({
   open,
   label,
   class: className = '',
+  isRequired = false,
   children,
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -70,9 +73,14 @@ export function Dialog({
       ref={ref}
       aria-label={label}
       class={`${styles.dialog} ${className}`}
+      closedby={isRequired ? 'none' : undefined}
+      // Not all the browsers know `closedby`.
+      onCancel={(event) => {
+        if (isRequired) event.preventDefault();
+      }}
       onClose={close}
       onClick={(event) => {
-        if (event.target === event.currentTarget) close();
+        if (!isRequired && event.target === event.currentTarget) close();
       }}
     >
       <CloseContext.Provider value={close}>{children}</CloseContext.Provider>

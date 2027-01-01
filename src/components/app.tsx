@@ -3,6 +3,7 @@ import type { Messages } from '@/i18n/messages';
 import type { Language, Page } from '@/i18n/routes';
 import { connectBrowser } from '@/state/browser';
 import { cancelMove, openSearch } from '@/state/store';
+import { storyQuestionShown } from '@/state/story-question';
 import styles from './app.module.css';
 import { LateDialogs } from './late-dialogs';
 import { PageContext } from './messages-context';
@@ -30,7 +31,7 @@ export function App(first: Props) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') cancelMove();
-      if (!isSearchShortcut(event)) return;
+      if (!isSearchShortcut(event) || storyQuestionShown.value) return;
       event.preventDefault();
       openSearch();
     };

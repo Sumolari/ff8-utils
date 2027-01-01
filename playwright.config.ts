@@ -14,6 +14,16 @@ export default defineConfig({
     launchOptions: { args: ['--enable-unsafe-swiftshader'] },
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
+    // Without it, the question of the first visit covers the page.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: `http://localhost:${PORT}`,
+          localStorage: [{ name: 'ff8-utils.story-confirmed', value: 'true' }],
+        },
+      ],
+    },
   },
   projects: [
     {
@@ -25,13 +35,13 @@ export default defineConfig({
       name: 'tablet',
       use: { ...touch, viewport: { width: 1180, height: 820 } },
       testMatch:
-        '**/{tablet,layout,enemies,items,guardian-forces,team,cards,queen,chocobo,history,mentions,arena,rules,solver,match-import,first-view,world,accessibility,routing}.spec.ts',
+        '**/{tablet,layout,enemies,items,guardian-forces,team,cards,queen,chocobo,history,mentions,arena,rules,solver,match-import,first-view,world,story-question,team-offer,accessibility,routing}.spec.ts',
     },
     {
       name: 'phone',
       use: { ...touch, viewport: { width: 390, height: 844 } },
       testMatch:
-        '**/{phone,layout,enemies,items,guardian-forces,team,cards,queen,chocobo,history,mentions,arena,rules,solver,match-import,first-view,world,accessibility,routing}.spec.ts',
+        '**/{phone,layout,enemies,items,guardian-forces,team,cards,queen,chocobo,history,mentions,arena,rules,solver,match-import,first-view,world,story-question,team-offer,accessibility,routing}.spec.ts',
     },
   ],
   webServer: {

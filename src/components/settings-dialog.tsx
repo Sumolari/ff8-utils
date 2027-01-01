@@ -1,26 +1,25 @@
 import type { Signal } from '@preact/signals';
 import { fill } from '@/i18n/format';
-import { useHiddenName, useStoryName } from '@/i18n/story-name';
+import { afterQuestion } from '@/state/after-question';
 import {
   hasRevealed,
   hideRevealed,
-  isEventHidden,
   settingsOpen,
   showSpoilers,
-  storyPickerOpen,
-  storyPoint,
 } from '@/state/store';
 import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 import { InfoTip } from './info-tip';
 import { useMessages } from './messages-context';
 import { PartyLevels } from './party-levels';
 import styles from './settings-dialog.module.css';
-import { StoryBar } from './story-bar';
+import { StorySelector } from './story-selector';
+
+const settings = afterQuestion(settingsOpen);
 
 export function SettingsDialog() {
   const { ui } = useMessages();
   return (
-    <DialogWindow open={settingsOpen} title={ui.settings} class={styles.dialog}>
+    <DialogWindow open={settings} title={ui.settings} class={styles.dialog}>
       <DialogBody>
         <div class={styles.sections}>
           <StorySettings />
@@ -34,9 +33,6 @@ export function SettingsDialog() {
 
 function StorySettings() {
   const { ui } = useMessages();
-  const storyName = useStoryName();
-  const hiddenName = useHiddenName();
-  const story = storyPoint.value;
   return (
     <section class={styles.section}>
       <h3>{ui.story}</h3>
@@ -57,25 +53,7 @@ function StorySettings() {
         </button>
       </div>
       <p class={styles.hint}>{ui.storyHint}</p>
-      <StoryBar />
-      <button
-        type="button"
-        class={`button ${styles.picker}`}
-        aria-haspopup="dialog"
-        onClick={() => {
-          storyPickerOpen.value = true;
-        }}
-      >
-        {isEventHidden(story) ? (
-          <>
-            <span class="visually-hidden">{hiddenName(story)}</span>
-            <span class="hidden-name" />
-          </>
-        ) : (
-          <span>{storyName(story)}</span>
-        )}
-        <span class={styles.change}>{ui.change}</span>
-      </button>
+      <StorySelector />
     </section>
   );
 }

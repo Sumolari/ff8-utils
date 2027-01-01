@@ -12,6 +12,8 @@ interface WindowProps {
   label?: string;
   /** Sets `--dialog-width` and `--dialog-height`. */
   class?: string;
+  /** Only the content can close the dialog. */
+  isRequired?: boolean;
   children: ComponentChildren;
 }
 
@@ -21,10 +23,16 @@ export function DialogWindow({
   title,
   label = title,
   class: className = '',
+  isRequired,
   children,
 }: WindowProps) {
   return (
-    <Dialog open={open} label={label} class={`${styles.dialog} ${className}`}>
+    <Dialog
+      open={open}
+      label={label}
+      class={`${styles.dialog} ${className}`}
+      isRequired={isRequired}
+    >
       <Window title={title} class={styles.window}>
         {children}
       </Window>
@@ -73,15 +81,20 @@ export function CloseButton({ class: className = '', autofocus }: CloseProps) {
 
 interface ActionsProps {
   autofocus?: boolean;
+  hasClose?: boolean;
   children?: ComponentChildren;
 }
 
-/** The buttons at the end of a dialog. The last one closes it. */
-export function DialogActions({ autofocus, children }: ActionsProps) {
+/** The buttons at the end of a dialog. The last one usually closes it. */
+export function DialogActions({
+  autofocus,
+  hasClose = true,
+  children,
+}: ActionsProps) {
   return (
     <div class={styles.actions}>
       {children}
-      <CloseButton autofocus={autofocus} />
+      {hasClose && <CloseButton autofocus={autofocus} />}
     </div>
   );
 }

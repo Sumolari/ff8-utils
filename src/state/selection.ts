@@ -53,6 +53,7 @@ const DETAILS: Partial<Record<Page, ReturnType<typeof detailOf>>> = {
 
 /** The object is new after each change of page or of language, so the history always gets it. */
 const shown = signal<{ page: Page } | null>(null);
+export const shownPage = computed(() => shown.value?.page);
 
 interface Entry {
   selected: Name | null;

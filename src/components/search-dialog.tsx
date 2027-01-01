@@ -20,6 +20,7 @@ import {
 import { SHOPS } from '@/logic/shops';
 import { ALL_SPELLS } from '@/logic/spells';
 import { ZONES, zoneOf } from '@/logic/zones';
+import { afterQuestion } from '@/state/after-question';
 import {
   availableEnemies,
   isCardHidden,
@@ -126,10 +127,12 @@ const entriesOf = (
   };
 };
 
+const dialogOpen = afterQuestion(searchOpen);
+
 export function SearchDialog() {
   const { ui } = useMessages();
   return (
-    <Dialog open={searchOpen} label={ui.search} class={styles.dialog}>
+    <Dialog open={dialogOpen} label={ui.search} class={styles.dialog}>
       <Window title={ui.search} class={styles.window}>
         <Search
           cards={CARDS.filter(({ id }) => !isCardHidden(id))}

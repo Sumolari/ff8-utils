@@ -10,7 +10,12 @@ import { isLevel } from '@/logic/levels';
 import type { Mention } from '@/logic/mentions';
 import { SPELL_ABILITIES, SPELL_SOURCES } from '@/logic/spell-sources';
 import { isSpell } from '@/logic/spells';
-import { ALL_CHARACTERS, isEvent, isStoryPoint } from '@/logic/story';
+import {
+  ALL_CHARACTERS,
+  isEvent,
+  isStoryPoint,
+  LAST_POINT,
+} from '@/logic/story';
 import { parseGfAbilities, parseGfs, parseLoadouts } from '@/logic/team';
 import { isZone, parseEntry, zoneOf } from '@/logic/zones';
 import { ALL_STATS, type Stat } from '@/models/stat';
@@ -65,6 +70,7 @@ import {
   spellFilter,
   spellSort,
   storyPoint,
+  storyQuestionOpen,
   zoneDetail,
   zoneFilter,
 } from './store';
@@ -72,6 +78,7 @@ import { gfAbilities, loadouts, missingGfs, offerHash } from './team';
 
 export const STORAGE_KEY = 'ff8-utils.state';
 export const REVEALED_KEY = 'ff8-utils.revealed';
+export const STORY_CONFIRMED_KEY = 'ff8-utils.story-confirmed';
 
 // The CSS files use the same limits.
 const COMPUTER = '(width >= 1240px) and (pointer: fine)';
@@ -150,6 +157,28 @@ const save = () => {
     localStorage.setItem(STORAGE_KEY, state);
   } catch {
     // The storage is full or not available: the page works without it.
+  }
+};
+
+/** Call it after `restore`. */
+const restoreQuestion = () => {
+  let confirmed: string | null = null;
+  try {
+    confirmed = localStorage.getItem(STORY_CONFIRMED_KEY);
+  } catch {
+    // As in `restore`.
+  }
+  // The users of the versions without the question can have a point that is not the first value.
+  storyQuestionOpen.value =
+    confirmed === null ? storyPoint.value === LAST_POINT : confirmed !== 'true';
+};
+
+const saveQuestion = () => {
+  const confirmed = String(!storyQuestionOpen.value);
+  try {
+    localStorage.setItem(STORY_CONFIRMED_KEY, confirmed);
+  } catch {
+    // As in `save`.
   }
 };
 
@@ -296,6 +325,7 @@ export const readHash = (hash: string, page: Page) => {
 export const connectBrowser = (page: Page) => {
   const stopLayout = batch(() => {
     restore();
+    restoreQuestion();
     restoreSession();
     const stop = watchLayout();
     // The layout decides how the details open.
@@ -305,11 +335,13 @@ export const connectBrowser = (page: Page) => {
   });
   const stopHistory = connectHistory(page);
   const stopSave = effect(save);
+  const stopSaveQuestion = effect(saveQuestion);
   const stopSaveSession = effect(saveSession);
   return () => {
     stopLayout();
     stopHistory();
     stopSave();
+    stopSaveQuestion();
     stopSaveSession();
   };
 };

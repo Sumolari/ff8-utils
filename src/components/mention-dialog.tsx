@@ -9,7 +9,7 @@ import {
   mentionOpen,
   sheetMention,
 } from '@/state/mentions';
-import { layout, mentions } from '@/state/store';
+import { layout, mentions, storyQuestionOpen } from '@/state/store';
 import { AbilityDetails } from './ability-panel';
 import { CardDetails } from './card-panel';
 import {
@@ -37,7 +37,7 @@ import { ZoneDetails } from './zone-panel';
 export function MentionDialog() {
   const kindName = useKindName();
   const content = useRef<HTMLDivElement>(null);
-  const mention = mentions.value.at(-1);
+  const mention = storyQuestionOpen.value ? undefined : mentions.value.at(-1);
   const key = mention && keyOf(mention);
   // The effect of the dialog, which opens it, is before this one.
   useEffect(() => {

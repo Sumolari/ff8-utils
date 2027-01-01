@@ -30,6 +30,7 @@ import {
   showSpoilers,
   situation,
   spellDetail,
+  storyQuestionOpen,
 } from '@/state/store';
 import { Bar } from './bar';
 import { BuilderAction, DetailActions } from './detail-actions';
@@ -50,11 +51,14 @@ import { useLinkedSource } from './use-linked-source';
 export function SpellPanel() {
   const { ui } = useMessages();
   const spell = spellDetail.shown.value;
-  if (spell) return <SpellDetails spell={spell} />;
+  const isWaiting = storyQuestionOpen.value;
+  if (spell && !isWaiting) return <SpellDetails spell={spell} />;
   return (
     <div role="status" class="empty">
       <p class="empty-title">{ui.noSpellSelected}</p>
-      <p class="for-mouse">{ui.noSpellHintMouse}</p>
+      <p class="for-mouse">
+        {isWaiting ? ui.questionFirst : ui.noSpellHintMouse}
+      </p>
       <p class="for-touch">{ui.noSpellHintTouch}</p>
     </div>
   );

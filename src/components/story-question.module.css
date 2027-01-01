@@ -1,0 +1,43 @@
+.dialog {
+  --dialog-width: 770px;
+}
+
+/* The page behind can have names that are spoilers. */
+.dialog::backdrop {
+  backdrop-filter: blur(12px);
+}
+
+.text {
+  margin-bottom: 12px;
+}
+
+.text:focus {
+  outline: none;
+}
+
+.answers {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+:is(.answers, .choices) > * {
+  padding-block: 8px;
+  text-align: center;
+  white-space: normal;
+}
+
+.warning {
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+.warning:empty {
+  margin: 0;
+}

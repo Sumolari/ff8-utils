@@ -7,6 +7,7 @@ import {
   codeOfBuild,
   fileOfBuild,
 } from '@/logic/build-code';
+import { partyForBuild, pointsForBuild } from '@/logic/build-story';
 import { distribute } from '@/logic/gf-distribution';
 import {
   abilityOf,
@@ -27,6 +28,7 @@ import {
   EMPTY_LOADOUT,
   type GfAbilities,
   groupOfAbility,
+  isLoadoutEmpty,
   kitOf,
   type Loadout,
   type Loadouts,
@@ -47,11 +49,15 @@ import {
   members,
   partyEvent,
   partyLevels,
+  selectStory,
   setFighter,
   setLevel,
+  showSpoilers,
   situation,
+  startWithoutSpoilers,
   storyInData,
   storyPoint,
+  storyQuestionOpen,
 } from './store';
 
 export const loadouts = signal<Loadouts>({});
@@ -313,14 +319,9 @@ export const undo = () =>
     previousBuild.value = null;
   });
 
-const isEmpty = ({ commands, equipped, gfs, stock, weapon }: Loadout) =>
-  !gfs.length &&
-  ![...commands, ...equipped].some((id) => id !== NO_ABILITY) &&
-  !Object.keys(stock).length &&
-  weapon === undefined;
 export const isBuildEmpty = computed(
   () =>
-    Object.values(loadouts.value).every(isEmpty) &&
+    Object.values(loadouts.value).every(isLoadoutEmpty) &&
     !Object.keys(gfAbilities.value).length &&
     !missingGfs.value.size,
 );
@@ -381,11 +382,85 @@ export const offerHash = (name: string) => {
   if (name.startsWith(HASH)) offer(buildOfCode(name.slice(HASH.length)));
 };
 export const offerFile = (text: string) => offer(buildOfFile(text));
-export const acceptOffer = () => {
-  const build = offeredBuild.value;
-  if (build) withUndo(() => show(build));
-  offerOpen.value = false;
-};
+
+interface StoryChoice {
+  story: number;
+  party: number | null;
+  spoilers: boolean;
+}
+/** The settings of the user before they started to select a point for the offered build. */
+const choiceBefore = signal<StoryChoice | null>(null);
+export const isPickingForOffer = computed(() => choiceBefore.value !== null);
+
+export const isOfferPossible = computed(
+  () =>
+    offeredBuild.value !== null &&
+    partyForBuild(offeredBuild.value, storyInData()) !== undefined,
+);
+/** The user has no story point yet, or cannot have the team at it. */
+export const offerNeedsStory = computed(
+  () =>
+    offeredBuild.value !== null &&
+    (storyQuestionOpen.value || !isOfferPossible.value),
+);
+const offerPoints = computed(() =>
+  offeredBuild.value ? pointsForBuild(offeredBuild.value) : [],
+);
+/** The next point with the team. If there is none, the first one of all the story. */
+export const firstOfferPoint = computed(
+  () =>
+    offerPoints.value.find(
+      (story) => storyQuestionOpen.value || story >= storyPoint.value,
+    ) ?? offerPoints.value[0],
+);
+
+export const pickStoryForOffer = () =>
+  batch(() => {
+    choiceBefore.value = {
+      story: storyPoint.value,
+      party: partyEvent.value,
+      spoilers: showSpoilers.value,
+    };
+    if (storyQuestionOpen.value) startWithoutSpoilers();
+  });
+export const stopPickingForOffer = () =>
+  batch(() => {
+    const before = choiceBefore.value;
+    if (!before) return;
+    storyPoint.value = before.story;
+    partyEvent.value = before.party;
+    showSpoilers.value = before.spoilers;
+    choiceBefore.value = null;
+  });
+export const closeOffer = () =>
+  batch(() => {
+    stopPickingForOffer();
+    offerOpen.value = false;
+  });
+
+/** The story point is a choice of the user, so the build does not change it, and "undo" keeps it. */
+export const acceptOffer = (story = storyPoint.value) =>
+  batch(() => {
+    const build = offeredBuild.value;
+    if (build) {
+      if (story !== storyPoint.value) selectStory(story);
+      const party = partyForBuild(build, story)?.from ?? partyEvent.value;
+      withUndo(() => show({ ...build, story, party }));
+      storyQuestionOpen.value = false;
+    }
+    choiceBefore.value = null;
+    offerOpen.value = false;
+  });
+export const acceptOfferWithSpoilers = () =>
+  batch(() => {
+    showSpoilers.value = true;
+    acceptOffer(offerPoints.value.at(-1));
+  });
+export const acceptOfferUntilPossible = () =>
+  batch(() => {
+    showSpoilers.value = false;
+    acceptOffer(firstOfferPoint.value);
+  });
 
 /** The thing that the pointer moves. */
 export type TeamThing =
@@ -485,7 +560,7 @@ export const closeTeam = () =>
     weaponPickerOpen.value = false;
     gfEditorOpen.value = false;
     shareOpen.value = false;
-    offerOpen.value = false;
+    closeOffer();
   });
 export const resetTeam = () =>
   batch(() => {

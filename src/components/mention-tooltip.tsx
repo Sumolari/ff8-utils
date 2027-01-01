@@ -1,6 +1,7 @@
 import { createPortal, type RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Mention } from '@/logic/mentions';
+import { storyQuestionOpen } from '@/state/store';
 import { mentionOfLink } from './mention-link';
 import { MentionPreview } from './mention-preview';
 import styles from './mention-tooltip.module.css';
@@ -105,7 +106,7 @@ export function MentionTooltip() {
     tooltip.current.showPopover?.();
     placeNextTo(pointed.link, tooltip.current);
   }, [pointed]);
-  if (!pointed) return null;
+  if (!pointed || storyQuestionOpen.value) return null;
   return createPortal(
     <div
       ref={tooltip}

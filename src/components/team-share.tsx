@@ -1,17 +1,29 @@
 import { useSignal } from '@preact/signals';
 import { useId, useRef } from 'preact/hooks';
-import { useStoryName } from '@/i18n/story-name';
-import { showSpoilers, storyPoint } from '@/state/store';
+import { fill } from '@/i18n/format';
+import { discOf } from '@/logic/story';
+import { storyQuestionOpen } from '@/state/store';
 import {
   acceptOffer,
+  acceptOfferUntilPossible,
+  acceptOfferWithSpoilers,
+  closeOffer,
   fileOfTeam,
+  firstOfferPoint,
+  isOfferPossible,
+  isPickingForOffer,
   linkOfBuild,
   offeredBuild,
+  offerNeedsStory,
   offerOpen,
+  pickStoryForOffer,
   shareOpen,
+  stopPickingForOffer,
 } from '@/state/team';
-import { DialogActions, DialogWindow } from './dialog-window';
+import { DialogActions, DialogBody, DialogWindow } from './dialog-window';
 import { useMessages } from './messages-context';
+import questionStyles from './story-question.module.css';
+import { PointStep, StepText } from './story-step';
 import pageStyles from './team-page.module.css';
 import styles from './team-share.module.css';
 
@@ -81,38 +93,102 @@ function Share() {
   );
 }
 
+const offerDialog = {
+  get value() {
+    return offerOpen.value;
+  },
+  set value(isOpen) {
+    if (!isOpen) closeOffer();
+  },
+};
+
 /** The question before a build of a link or of a file replaces the present one. */
 export function OfferDialog() {
   const { teamTexts, ui } = useMessages();
-  const storyName = useStoryName();
-  const build = offeredBuild.value;
-  const isLater = build !== null && build.story > storyPoint.value;
-  const isSecret = isLater && !showSpoilers.value;
+  const isPicking = isPickingForOffer.value;
   return (
-    <DialogWindow open={offerOpen} title={teamTexts.offerTitle}>
-      {build ? (
-        <>
-          <p>{teamTexts.offerText}</p>
-          <p>
-            {isSecret
-              ? teamTexts.offerSpoiler
-              : `${ui.story}: ${storyName(build.story)}`}
-          </p>
-        </>
-      ) : (
+    <DialogWindow
+      open={offerDialog}
+      title={isPicking ? ui.story : teamTexts.offerTitle}
+      class={questionStyles.dialog}
+    >
+      {isPicking ? <OfferPoint /> : <Offer />}
+    </DialogWindow>
+  );
+}
+
+function OfferPoint() {
+  const { teamTexts } = useMessages();
+  return (
+    <PointStep onBack={stopPickingForOffer} onConfirm={() => acceptOffer()}>
+      <p role="status" class={questionStyles.warning}>
+        {!isOfferPossible.value && teamTexts.notPossibleHere}
+      </p>
+    </PointStep>
+  );
+}
+
+function Offer() {
+  const { teamTexts } = useMessages();
+  if (!offeredBuild.value)
+    return (
+      <>
         <p role="alert">{teamTexts.badBuild}</p>
-      )}
+        <DialogActions autofocus />
+      </>
+    );
+  if (offerNeedsStory.value) return <OfferStory />;
+  return (
+    <>
+      <p>{teamTexts.offerText}</p>
       <DialogActions autofocus>
-        {build && (
+        <button
+          type="button"
+          class="button button-main"
+          onClick={() => acceptOffer()}
+        >
+          {teamTexts.accept}
+        </button>
+      </DialogActions>
+    </>
+  );
+}
+
+/** The team can be from a part of the story that the user does not know. */
+function OfferStory() {
+  const { teamTexts } = useMessages();
+  return (
+    <>
+      <DialogBody>
+        <StepText>
+          {storyQuestionOpen.value
+            ? teamTexts.offerWithoutPoint
+            : teamTexts.offerNotPossible}
+        </StepText>
+        <p class={questionStyles.text}>{teamTexts.offerText}</p>
+        <div class={questionStyles.choices}>
           <button
             type="button"
-            class="button button-main"
-            onClick={acceptOffer}
+            class="button"
+            onClick={acceptOfferUntilPossible}
           >
-            {teamTexts.accept}
+            {fill(teamTexts.untilPossible, {
+              disc: discOf(firstOfferPoint.value),
+            })}
           </button>
-        )}
-      </DialogActions>
-    </DialogWindow>
+          <button type="button" class="button" onClick={pickStoryForOffer}>
+            {teamTexts.pickPoint}
+          </button>
+          <button
+            type="button"
+            class="button"
+            onClick={acceptOfferWithSpoilers}
+          >
+            {teamTexts.withSpoilers}
+          </button>
+        </div>
+      </DialogBody>
+      <DialogActions />
+    </>
   );
 }

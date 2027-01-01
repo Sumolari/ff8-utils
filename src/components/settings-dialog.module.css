@@ -23,19 +23,6 @@
   color: var(--text-soft);
 }
 
-.section .picker {
-  display: none;
-  justify-content: space-between;
-  gap: 14px;
-  padding-block: 8px;
-  text-align: left;
-  white-space: normal;
-}
-
-.change {
-  color: var(--accent);
-}
-
 .options {
   display: flex;
   flex-wrap: wrap;
@@ -61,10 +48,6 @@
 }
 
 @media (width < 700px) {
-  .section .picker {
-    display: flex;
-  }
-
   .options .info {
     width: 32px;
   }

@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { afterQuestion } from '@/state/after-question';
 import type { Detail } from '@/state/detail';
 import { mentions } from '@/state/store';
 import styles from './detail-sheet.module.css';
@@ -20,7 +21,7 @@ export function DetailSheet<Name extends string | number>({
   if (name === null) return null;
   return (
     <DialogWindow
-      open={detail.open}
+      open={afterQuestion(detail.open)}
       title={title}
       class={mentions.value.length ? styles.covered : undefined}
     >

@@ -66,6 +66,18 @@ export const EMPTY_LOADOUT: Loadout = {
   equipped: [],
 };
 
+export const isLoadoutEmpty = ({
+  commands,
+  equipped,
+  gfs,
+  stock,
+  weapon,
+}: Loadout) =>
+  !gfs.length &&
+  ![...commands, ...equipped].some((id) => id !== NO_ABILITY) &&
+  !Object.keys(stock).length &&
+  weapon === undefined;
+
 // The abilities that open slots. The next ones after the first are the other stats, in the same order.
 const FIRST_STAT_JUNCTION = 1;
 const ELEMENT_ATTACK = 10;

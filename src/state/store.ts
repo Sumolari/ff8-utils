@@ -69,6 +69,7 @@ import {
 } from '@/logic/spell-sources';
 import { ALL_SPELLS, bestSpells } from '@/logic/spells';
 import {
+  ALL_POINTS,
   type Character,
   isCharacterLater,
   isDiscStart,
@@ -197,6 +198,8 @@ export const abilitySort = createSort<'points'>('points');
 export const settingsOpen = signal(false);
 export const spellFilterOpen = signal(false);
 export const storyPickerOpen = signal(false);
+/** It is true until the user selects their point of the story. Until then, the panels with spoilers do not open. */
+export const storyQuestionOpen = signal(false);
 /** The events with a name that the user wanted to see. */
 export const revealedEvents = signal<ReadonlySet<number>>(new Set());
 export const revealedEnemies = signal<ReadonlySet<EnemyName>>(new Set());
@@ -780,12 +783,27 @@ export const selectStory = (story: number) =>
     storyPickerOpen.value = false;
   });
 
+export const showAllStory = () =>
+  batch(() => {
+    showSpoilers.value = true;
+    selectStory(LAST_POINT);
+    storyQuestionOpen.value = false;
+  });
+
+/** The names are hidden immediately, also behind the question. */
+export const startWithoutSpoilers = () =>
+  batch(() => {
+    showSpoilers.value = false;
+    selectStory(ALL_POINTS[0]);
+  });
+
 export const resetStore = () =>
   batch(() => {
     cancelMove();
     junctions.value = {};
     hiddenSpells.value = new Set(DEFAULT_HIDDEN);
     showSpoilers.value = true;
+    storyQuestionOpen.value = false;
     countedSources.value = new Set(SPELL_SOURCES);
     skippedAbilities.value = new Set();
     storyPoint.value = LAST_POINT;
@@ -815,6 +833,8 @@ export const resetStore = () =>
       zoneDetail,
       mapDetail,
       itemDetail,
+      abilityDetail,
+      gfDetail,
       shopDetail,
       cardDetail,
       playerDetail,
